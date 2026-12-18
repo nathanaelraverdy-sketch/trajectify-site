@@ -1,0 +1,193 @@
+/* Le test de la courbe (index.html, chiffre.html) */
+:root {
+  --sim: #6583a4;
+  --sim-strong: #3b77b3;
+  --band: rgba(33, 76, 131, .10);
+  --grid: rgba(33, 76, 131, .13);
+  --scrim: rgba(20, 34, 54, .35);
+  --wave: #214c83;
+  --raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+}
+[data-theme="dark"] {
+  --sim: #6b87a6;
+  --sim-strong: #8fbbe8;
+  --band: rgba(180, 197, 219, .10);
+  --grid: rgba(180, 197, 219, .13);
+  --scrim: rgba(0, 0, 0, .5); --wave: #203854;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --sim: #6b87a6;
+    --sim-strong: #8fbbe8;
+    --band: rgba(180, 197, 219, .10);
+    --grid: rgba(180, 197, 219, .13);
+    --scrim: rgba(0, 0, 0, .5); --wave: #203854;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter Tight', system-ui, sans-serif; font-size: 16px; line-height: 1.4;
+  -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The single screen */
+.app { position: fixed; inset: 0; max-width: 560px; margin: 0 auto; display: grid; grid-template-rows: auto auto 1fr auto;
+  padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 10px); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--logo); text-decoration: none; font-weight: 600; font-size: 16px; }
+.brand svg { width: 26px; height: 22px; }
+.top-end { display: flex; align-items: center; gap: 8px; }
+.seg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; box-shadow: var(--inset); }
+.seg a { width: 40px; height: 32px; display: grid; place-items: center; border-radius: 9px; color: var(--muted); }
+.seg a[aria-current=page] { background: var(--bg); color: var(--primary); box-shadow: var(--raised-sm); }
+.seg .icon { width: 19px; height: 19px; }
+.lang-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--primary); background: var(--bg); border: 0; border-radius: 10px;
+  height: 38px; min-width: 40px; box-shadow: var(--raised-sm); cursor: pointer; }
+.info-btn { display: grid; place-items: center; color: var(--muted); }
+.info-btn .icon { width: 19px; height: 19px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (max-width: 389px) {
+  .top, .top-end { gap: 4px }
+  .brand { gap: 5px }
+}
+@media (max-width: 365px) { .brand span { display: none } }
+
+/* Text slot: the question, then the result, in the same place (fixed height, so the chart never moves) */
+.slot { position: relative; height: 92px; margin-top: 6px; }
+.slot > * { position: absolute; left: 0; right: 0; top: 0; margin: 0; transition: opacity .5s, transform .5s; }
+.slot .out { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+.prompt { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); }
+.prompt .w { display: inline-block; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.result-title { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); }
+.result-title b { font-weight: 600; }
+.result-title .you { color: var(--accent); }
+.result-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
+
+/* Where you draw / write, then where the chart forms */
+.area { position: relative; min-height: 0; touch-action: none; }
+.area > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.foot { height: 72px; display: grid; align-content: center; gap: 8px; position: relative; }
+.foot > * { transition: opacity .5s, transform .5s; }
+.foot .out { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--muted); text-align: center;
+  pointer-events: none; } /* the hint sits over the buttons: let taps reach them */
+.hint.warn { color: var(--accent); }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.actions { display: flex; justify-content: center; gap: 10px; }
+.act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; font: inherit;
+  font-size: 14px; font-weight: 500; color: var(--primary); background: var(--bg); box-shadow: var(--raised-sm); cursor: pointer; text-decoration: none; }
+.act:active { box-shadow: var(--inset); }
+.act.main { background: var(--primary); color: var(--on-primary); }
+.act .icon { width: 17px; height: 17px; }
+@media (max-width: 400px) {
+  .curve-actions .act { padding-inline: 10px; }
+}
+
+/* Chart */
+.chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 10px; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.chart .axis-text { transition: opacity .6s; }
+.chart .user { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.chart .sim { fill: none; stroke: var(--sim); stroke-width: .72; opacity: .54; stroke-linejoin: round; }
+/* The lowest and highest trajectories: drawn first, boldly, in the app's blue, with their value at
+   12 months; once the rest has appeared they stay stronger than the others */
+.chart .sim { transition: stroke-width .8s, opacity .8s; }
+.chart path.sim.extreme { stroke: var(--primary); stroke-width: 3; opacity: 1; stroke-linecap: round; }
+.chart path.sim.extreme-final { stroke: var(--primary); stroke-width: 2.5; opacity: 1; stroke-linecap: round; }
+.chart .tag.extreme-tag { fill: var(--primary); font-size: 12px; }
+.chart .sim.near { stroke: var(--accent); opacity: .8; }
+.chart .mean, .chart .user, .chart .estimate, .chart .extreme-final {
+  filter: drop-shadow(0 0 1px var(--bg));
+}
+.chart .mean { fill: none; stroke: var(--logo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart .estimate { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }
+.chart .estimate-dot, .chart .start { fill: var(--accent); }
+.chart .near-band { fill: var(--accent); opacity: .10; }
+.chart .end { fill: var(--sim-strong); }
+.chart .end.near { fill: var(--accent); opacity: 1; }
+.chart .tag { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
+.chart .tag.user-tag { fill: var(--accent); }
+.chart .tag.mean-tag { fill: var(--logo); }
+.chart .tag.friend-tag { fill: var(--primary); }
+.chart .pulse { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.8); opacity: 0; } }
+/* A ghost stroke shows, without words, that you draw from the dot */
+.chart .ghost { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: 0; animation: ghost 3.2s ease-in-out 0.6s infinite; }
+@keyframes ghost { 0% { stroke-dashoffset: var(--len); opacity: 0; } 15% { opacity: .35; } 60% { stroke-dashoffset: 0; opacity: .35; } 85%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.fade-in { animation: fadein .6s ease-out both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chart .pulse, .chart .ghost { animation: none; opacity: 0; } }
+
+/* The particle layer, over everything */
+#fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
+
+/* Beta handoff */
+.beta-departing .chart { opacity: .25; transition: opacity .55s ease; }
+.beta-departing .chart :is(.sim, .user) { visibility: hidden; }
+#beta-transition { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; }
+#beta-transition canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beta-brand { position: relative; display: grid; justify-items: center; gap: 12px; color: white; opacity: 0; }
+.beta-brand svg { width: 68px; height: 60px; }
+.beta-brand strong { font-size: clamp(36px, 9vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.beta-brand span { margin-top: 6px; border: 1px solid #ffad98; border-radius: 999px; padding: 3px 13px;
+  color: #ffcbbe; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.show-brand .beta-brand { animation: beta-brand-in .42s ease-out both; }
+@keyframes beta-brand-in {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Bottom sheet (data source and method) */
+dialog.sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 86dvh; background: var(--bg); color: var(--text);
+  border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, .18); -webkit-user-select: text; user-select: text; }
+dialog.sheet::backdrop { background: var(--scrim); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+dialog.sheet[open] { animation: rise .28s ease-out; }
+dialog:focus, dialog:focus-visible { outline: none; }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-body { padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; max-height: 86dvh; overscroll-behavior: contain; }
+.grabber { width: 40px; height: 5px; border-radius: 3px; background: var(--grid); margin: 0 auto 14px; }
+.sheet h2 { font-size: 20px; font-weight: 500; color: var(--primary); margin: 0 0 4px; }
+.sheet h3 { font-size: 14px; color: var(--primary); margin: 16px 0 2px; }
+.sheet p { margin: 0; font-size: 14px; }
+.sheet .legal { margin-top: 20px; font-size: 13px; color: var(--muted); display: grid; gap: 8px; }
+.sheet .legal a { color: var(--primary); }
+.sheet .close { margin-top: 18px; width: 100%; justify-content: center; }
+
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; z-index: 40;
+  background: var(--logo); color: var(--bg); padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 500;
+  transition: opacity .25s, transform .25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.shake { animation: shake .45s; }
+.gone { opacity: 0 !important; transition: none !important; }
+.chart .end-dot { fill: var(--accent); }
+.chart .end-dot.wait { animation: wait 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes wait { 50% { transform: scale(1.8); } }
+
+/* Comprehension quiz (assets/quiz.js) */
+.quiz .quiz-step { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+.quiz .quiz-q { font-size: 16px; font-weight: 500; color: var(--primary); margin: 0 0 12px; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-option { font: inherit; font-size: 14px; text-align: left; color: var(--text); background: var(--bg); border: 0; border-radius: 12px;
+  padding: 11px 14px; box-shadow: var(--raised-sm); cursor: pointer; }
+.quiz-option:disabled { cursor: default; opacity: 1; }
+.quiz-option.ok { opacity: 1; box-shadow: var(--inset); outline: 2px solid var(--primary); color: var(--primary); }
+.quiz-option.no { opacity: 1; box-shadow: var(--inset); outline: 2px solid var(--accent); }
+.quiz-feedback p { margin-top: 12px; font-size: 14px; }
+.quiz .quiz-score { font-size: 18px; font-weight: 600; color: var(--primary); margin: 8px 0 10px; }
+.quiz .quiz-keep { font-size: 14px; margin-bottom: 10px; }
+.quiz .quiz-privacy { font-size: 12px; color: var(--muted); }
+.quiz-end { display: flex; gap: 10px; margin-top: 18px; }
+.quiz-end .act { flex: 1; justify-content: center; }

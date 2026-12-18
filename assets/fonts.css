@@ -1,0 +1,9 @@
+/* Inter Tight, served from this site (no request to Google Fonts).
+   Variable font limited to weights 400-600 and Latin characters. Licence: fonts/OFL-InterTight.txt */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('fonts/InterTight-var.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le test de la courbe, version chiffre - Trajectify</title>
+<meta name="description" content="Écrivez au doigt la perte de poids moyenne que vous imaginez après 12 mois de traitement, puis découvrez ce qu’une moyenne ne montre pas.">
+<!-- Link preview (Instagram, WhatsApp, Messenger…): read by the apps without running JavaScript, so it must be written here -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trajectify">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le test de la courbe, version chiffre - Trajectify">
+<meta property="og:description" content="Écrivez au doigt la perte de poids moyenne que vous imaginez après 12 mois de traitement, puis découvrez ce qu’une moyenne ne montre pas.">
+<meta property="og:url" content="https://trajectify.org/chiffre.html">
+<meta property="og:image" content="https://trajectify.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une moyenne, 100 parcours très différents : 100 trajectoires de poids simulées sur 12 mois autour d’une moyenne. Le test de la courbe, Trajectify.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trajectify.org/chiffre.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e3eaf2">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="icon" href="assets/trajectify-logo.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/courbe.css">
+<style>
+  /* The writing area: the whole middle of the screen, a soft hollow */
+  #pad { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24px; box-shadow: var(--inset); touch-action: none;
+    cursor: crosshair; transition: box-shadow .5s, opacity .4s; }
+  #pad.gone { box-shadow: none; }
+  .pad-mark { position: absolute; inset: 0; display: grid; place-items: center; color: var(--icon-secondary); pointer-events: none; transition: opacity .3s; }
+  .pad-mark .icon { width: 46px; height: 46px; stroke-width: 1.3; animation: nudge 2.4s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(6px, -6px) rotate(-8deg); } }
+  .pad-unit { position: absolute; right: 18px; bottom: 10px; font-size: 44px; font-weight: 500; color: var(--icon-secondary); pointer-events: none; transition: opacity .3s; }
+  /* The number as it was read, briefly, before it breaks into dots */
+  .big-number { position: absolute; margin: 0; left: 0; right: 0; text-align: center; font-size: 120px; font-weight: 600; letter-spacing: -.05em;
+    line-height: 1; color: var(--accent); pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .3s, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
+  .big-number.show { opacity: 1; transform: none; }
+  .big-number small { font-size: .4em; font-weight: 500; margin-left: 4px; }
+  @media (prefers-reduced-motion: reduce) { .pad-mark .icon { animation: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="60 120 910 780">
+    <g fill="none" stroke="currentColor">
+      <path d="M626 181 A350 350 0 0 0 181 626" stroke-width="48"/>
+      <path d="M856 576 A350 350 0 0 1 282 776" stroke-width="48"/>
+      <path d="M122 762 C200 670 290 600 378 572 C470 585 560 560 645 450 C720 355 810 290 900 260" stroke-width="40" stroke-linecap="round"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="122" cy="762" r="48"/><circle cx="378" cy="572" r="48"/>
+      <circle cx="645" cy="450" r="48"/><circle cx="900" cy="260" r="48"/>
+    </g>
+  </symbol>
+  <symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 5c4 0 5 9 9 11s6 1 9 1"/><circle cx="3" cy="5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 4l9 9M4 4h4M4 4v4"/><path d="M20 4l-9 9M20 4h-4M20 4v4"/><path d="M7 17l-3 3M17 17l3 3M9 15l-2 2M15 15l2 2"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.4M12 17v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Trajectify"><svg aria-hidden="true"><use href="#logo"/></svg><span>Trajectify</span></a>
+    <div class="top-end">
+      <nav class="seg" data-aria="versions">
+        <a href="index.html" data-aria="versionCurve"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg></a>
+        <a href="chiffre.html" aria-current="page" data-aria="versionNumber"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></a>
+      </nav>
+      <button class="lang-btn info-btn" type="button" id="about" data-aria="sourceTitle"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+      <button class="lang-btn" type="button" id="lang"></button>
+    </div>
+  </header>
+
+  <div class="slot">
+    <h1 class="prompt" id="prompt"></h1>
+    <p class="result-title out" id="result" aria-live="polite"></p>
+  </div>
+
+  <div class="area" id="area">
+    <canvas id="pad"></canvas>
+    <div class="pad-mark" id="pad-mark" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></div>
+    <span class="pad-unit" aria-hidden="true">%</span>
+    <p class="big-number" id="big-number" aria-hidden="true"></p>
+    <svg class="chart" id="chart" role="img" hidden></svg>
+  </div>
+
+  <div class="foot">
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div class="legend out" id="legend"></div>
+    <div class="actions out" id="actions">
+      <button class="act" type="button" id="replay"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span data-t="replay"></span></button>
+      <button class="act" type="button" id="quiz-open"><svg class="icon" aria-hidden="true"><use href="#i-quiz"/></svg><span>Quiz</span></button>
+    </div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true" hidden></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog class="sheet" id="source" aria-labelledby="source-title">
+  <form method="dialog" class="sheet-body">
+    <div class="grabber"></div>
+    <h2 id="source-title" data-t="sourceTitle"></h2>
+    <div id="source-body"></div>
+    <div class="legal"><p data-t="footerNote"></p><p><a id="legal-link" href="mentions-legales.html" data-t="legal"></a> · <a id="privacy-link" href="confidentialite.html" data-t="privacy"></a> · © 2026 Trajectify</p></div>
+    <button class="act close" value="close" data-t="close"></button>
+  </form>
+</dialog>
+
+<script src="assets/courbe-commun.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/chiffres-reco.js"></script>
+<script src="assets/chiffre.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/quiz-start.js"></script>
+</body>
+</html>

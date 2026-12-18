@@ -1,0 +1,43 @@
+/* Shared NeumorphicStyle palette. The media query also covers disabled scripts. */
+:root {
+  color-scheme: light;
+  --bg: #e3eaf2;
+  --primary: #214c83;
+  --on-primary: #ffffff;
+  --text: #3a5c88;
+  --muted: #436490;
+  --logo: #111111;
+  --accent: #ad3b1e;
+  --icon-secondary: #5b7aa3;
+  --shadow-dark: #00000026;
+  --shadow-light: #fffc;
+  background: var(--bg);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #303234;
+  --primary: #b4c5db;
+  --on-primary: #303234;
+  --text: #c1cfe0;
+  --muted: #a3b2c5;
+  --logo: #f2f4f7;
+  --accent: #ff9676;
+  --icon-secondary: #7f8ea3;
+  --shadow-dark: #0006;
+  --shadow-light: #49494999;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #303234;
+    --primary: #b4c5db;
+    --on-primary: #303234;
+    --text: #c1cfe0;
+    --muted: #a3b2c5;
+    --logo: #f2f4f7;
+    --accent: #ff9676;
+    --icon-secondary: #7f8ea3;
+    --shadow-dark: #0006;
+    --shadow-light: #49494999;
+  }
+}
