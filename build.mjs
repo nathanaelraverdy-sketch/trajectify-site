@@ -1,7 +1,8 @@
 // Builds dist/: the only folder Cloudflare Pages publishes (build command "npm run build", output "dist").
 // Only the public pages and assets listed here are copied. E-mail tools, the Google script, archives
 // and notes are never published.
-import { cpSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, existsSync, writeFileSync } from 'node:fs';
+import { mergedI18n } from './content-merge.mjs';
 
 const FILES = [
   'index.html', 'chiffre.html', 'courbe.html', 'beta.html',
@@ -22,12 +23,22 @@ const FILES = [
   'public-extra/_headers:_headers', 'public-extra/robots.txt:robots.txt',
 ];
 
+// Texts edited online (content/*.json). Checked first: a refused text stops the build before dist/ is touched.
+const i18n = mergedI18n();
+
 rmSync('dist', { recursive: true, force: true });
 for (const entry of FILES) {
   const [src, dest = src] = entry.split(':');
   if (!existsSync(src)) throw new Error(`Missing file: ${src}`);
   mkdirSync(`dist/${dest}`.replace(/\/[^/]*$/, ''), { recursive: true });
   cpSync(src, `dist/${dest}`);
+}
+writeFileSync('dist/assets/i18n.js', i18n);
+// Previews of other branches must not record real sign-ups.
+const branch = process.env.CF_PAGES_BRANCH || process.env.GITHUB_REF_NAME;
+if (branch && branch !== 'main') {
+  writeFileSync('dist/assets/config.js', "window.TRJ_CONFIG = { signupUrl: '' };\n");
+  console.log(`Preview of ${branch}: sign-up form disconnected`);
 }
 console.log(`dist/ ready: ${FILES.length} files published:`);
 for (const entry of FILES) console.log('  ' + (entry.split(':')[1] || entry));
