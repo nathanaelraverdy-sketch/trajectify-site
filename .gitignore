@@ -5,6 +5,10 @@
 !/.github/
 !/package.json
 !/build.mjs
+!/content-rules.mjs
+!/content-merge.mjs
+!/content/
+!/.pages.yml
 !/index.html
 !/chiffre.html
 !/courbe.html
