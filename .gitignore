@@ -8,6 +8,9 @@
 !/content-rules.mjs
 !/content-merge.mjs
 !/content/
+!/preview.mjs
+!/preview/
+!/CLAUDE.md
 !/.pages.yml
 !/index.html
 !/chiffre.html
