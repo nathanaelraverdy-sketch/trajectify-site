@@ -1,0 +1,25 @@
+content:
+  - name: beta
+    type: file
+    path: beta.html
+  - name: chiffre
+    type: file
+    path: chiffre.html
+  - name: confidentialite
+    type: file
+    path: confidentialite.html
+  - name: courbe
+    type: file
+    path: courbe.html
+  - name: index
+    type: file
+    path: index.html
+  - name: legal-notice
+    type: file
+    path: legal-notice.html
+  - name: mentions-legales
+    type: file
+    path: mentions-legales.html
+  - name: privacy
+    type: file
+    path: privacy.html
