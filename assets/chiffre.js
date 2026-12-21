@@ -29,7 +29,7 @@
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre estimation est comparée à la moyenne d\'un groupe, jamais à une personne.'],
         ['Votre écriture', 'Le nombre est lu directement sur votre téléphone. Ni votre écriture ni votre estimation ne sont envoyées ou enregistrées.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
-        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Adultes sans diabète de type 2 (n = 6 477 avec un poids à 1 an) : variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
+        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
       ],
       footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
@@ -55,7 +55,7 @@
         ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your estimate is compared with a group average, never with a person.'],
         ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your estimate is sent or stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
-        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Adults without type 2 diabetes (n = 6,477 with a 1-year weight): mean change at 12 months −8.7%, SD 9.6%.'],
+        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%.'],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
@@ -237,11 +237,13 @@
       .map(([label, c]) => `<span><i style="background:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
     $('actions').classList.remove('out');
+    window.TRJ_QUIZ.openAfterReveal();
   }
 
   // ---------------------------------------------------------------- Buttons, language, start
 
   $('replay').addEventListener('click', () => {
+    window.TRJ_QUIZ.cancel();
     state.phase = 'write'; state.value = null; state.strokes = [];
     $('result').classList.add('out'); $('legend').classList.add('out'); $('actions').classList.add('out');
     $('prompt').classList.remove('out');

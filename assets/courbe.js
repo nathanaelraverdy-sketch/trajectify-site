@@ -19,8 +19,6 @@
       resultTitle: '<b>Une moyenne.</b> 100 parcours très différents.',
       resultSub: 'Exemples illustratifs, pas de vrais parcours de patients. Gasoyan et al., 2025.',
       you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne', sims: '100 exemples',
-      beta: "S'inscrire à la bêta",
-      betaLabel: 'Bêta',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -28,7 +26,7 @@
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne, ne compare jamais votre dessin aux simulations et ne dit rien de l\'efficacité d\'un traitement.'],
         ['Votre dessin', 'Il reste sur votre téléphone.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
-        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Adultes sans diabète de type 2 (n = 6 477 avec un poids à 1 an) : variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
+        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
       ],
       footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
@@ -45,8 +43,6 @@
       resultTitle: '<b>One average.</b> 100 very different journeys.',
       resultSub: 'Illustrative examples, not real patient journeys. Gasoyan et al., 2025.',
       you: 'Your guess', them: 'Your friend', mean: 'Average', sims: '100 examples',
-      beta: 'Join the beta',
-      betaLabel: 'Beta',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -54,7 +50,7 @@
         ['What the visualisation does not show', 'It does not predict anyone\'s journey, never compares your drawing with the simulations, and says nothing about how well a treatment works.'],
         ['Your drawing', 'It stays on your phone.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
-        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Adults without type 2 diabetes (n = 6,477 with a 1-year weight): mean change at 12 months −8.7%, SD 9.6%.'],
+        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%.'],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
@@ -73,11 +69,6 @@
   };
 
   const svg = $('chart');
-  const actions = $('actions');
-  const betaLink = $('beta');
-  actions.classList.add('out');
-  actions.inert = true;
-  $('quiz-open').hidden = false;
   const state = { phase: 'draw', values: new Array(N).fill(null), last: -1, friend: null };
   const done = () => state.last === N - 1;
   const userCurve = () => state.values.map(v => (v == null ? 0 : v));
@@ -225,8 +216,7 @@
       [t('mean'), 'var(--logo)'], [t('sims'), 'var(--sim-strong)'],
     ].map(([label, c]) => `<span><i style="background:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
-    actions.classList.remove('out');
-    actions.inert = false;
+    window.TRJ_QUIZ.openAfterReveal();
   }
 
   // ---------------------------------------------------------------- Challenge links
@@ -241,108 +231,6 @@
   }
   // ---------------------------------------------------------------- Buttons, language, start
 
-  const betaTransition = $('beta-transition');
-  const betaCanvas = betaTransition.querySelector('canvas');
-  const app = document.querySelector('.app');
-  const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-  function animateBeta(ctx, linkRect, destination) {
-    const width = window.innerWidth, height = window.innerHeight;
-    const dpr = Math.min(devicePixelRatio, 2);
-    betaCanvas.width = width * dpr;
-    betaCanvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    const x = linkRect.left + linkRect.width / 2;
-    const y = linkRect.top + linkRect.height / 2;
-    const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
-    const waveColor = S.css('--wave');
-    const blue = S.css('--sim-strong');
-    const accent = S.css('--accent');
-    const paths = [...SIM.sims, userCurve()].map(values => values.map((value, i) => {
-      const [px, py] = g.pt(i * (N - 1) / (values.length - 1), value);
-      return [g.sx(px) - x, g.sy(py) - y];
-    }));
-
-    betaTransition.hidden = false;
-    app.classList.add('beta-departing');
-    app.inert = true;
-
-    const duration = 1850;
-    const start = performance.now();
-    function frame(now) {
-      const elapsed = now - start;
-      ctx.clearRect(0, 0, width, height);
-
-      // Pull the tips first, then the rest of each line follows in an arc towards the button.
-      paths.forEach((points, index) => {
-        const delay = (index % 9) * 11;
-        if (elapsed >= 690 + delay) return;
-        const isUser = index === paths.length - 1;
-        const bend = .14 + (index % 7) * .04;
-        ctx.beginPath();
-        points.forEach(([dx, dy], point) => {
-          const progress = clamp((elapsed - delay - (1 - point / (points.length - 1)) * 210) / 480, 0, 1);
-          const angle = Math.sin(progress * Math.PI) * bend;
-          const trail = Math.pow(1 - progress, 1.15);
-          const px = x + (dx * Math.cos(angle) - dy * Math.sin(angle)) * trail;
-          const py = y + (dx * Math.sin(angle) + dy * Math.cos(angle)) * trail;
-          if (point === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
-        ctx.strokeStyle = isUser ? accent : blue;
-        ctx.lineWidth = isUser ? 3 : 1.2;
-        ctx.globalAlpha = isUser ? 1 : .25;
-        ctx.stroke();
-      });
-
-      // An orange rim travels with the blue wave and fades once it fills the screen.
-      if (elapsed >= 590) {
-        const progress = clamp((elapsed - 590) / 690, 0, 1);
-        const wave = 12 + radius * progress * progress * (3 - 2 * progress);
-        ctx.globalAlpha = 1;
-        ctx.beginPath();
-        ctx.arc(x, y, wave, 0, 2 * Math.PI);
-        ctx.fillStyle = waveColor;
-        ctx.fill();
-        ctx.globalAlpha = 1 - progress;
-        ctx.strokeStyle = '#ff8a6b';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-        if (elapsed >= 1020) betaTransition.classList.add('show-brand');
-      }
-
-      frameId = requestAnimationFrame(frame);
-    }
-    let frameId = requestAnimationFrame(frame);
-    setTimeout(() => {
-      cancelAnimationFrame(frameId);
-      location.assign(destination);
-    }, duration);
-  }
-
-  betaLink.addEventListener('click', event => {
-    if (event.defaultPrevented) return;
-    if (state.phase !== 'result' || prefersReducedMotion.matches ||
-        event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const ctx = betaCanvas.getContext('2d');
-    if (!ctx) return;
-    event.preventDefault();
-    const destination = new URL(betaLink.href);
-    destination.searchParams.set('transition', 'beta');
-    animateBeta(ctx, betaLink.getBoundingClientRect(), destination.href);
-  });
-  addEventListener('pageshow', event => {
-    if (!event.persisted || betaTransition.hidden) return;
-    betaTransition.hidden = true;
-    betaTransition.classList.remove('show-brand');
-    app.classList.remove('beta-departing');
-    app.inert = false;
-  });
-
   $('about').addEventListener('click', () => { $('source').showModal(); });
 
   function setPrompt() {
@@ -356,7 +244,6 @@
     document.querySelector('meta[name=description]').content = t('metaDescription');
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     document.querySelectorAll('[data-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.aria)); e.title = t(e.dataset.aria); });
-    betaLink.href = `beta.html?lang=${lang}`;
     $('lang').textContent = t('langCode');
     $('lang').setAttribute('aria-label', t('langSwitch'));
     $('legal-link').href = lang === 'fr' ? 'mentions-legales.html' : 'legal-notice.html';
