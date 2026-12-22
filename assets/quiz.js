@@ -12,7 +12,7 @@ window.TRJ_QUIZ = (function () {
     fr: {
       groupsTitle: 'Après un an, pour 100 personnes de l’étude, environ :',
       groups: ['ont perdu moins de 5 %*', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
-      stopped: '*Y compris les personnes dont le poids n’a pas changé ou a augmenté. Dans ce groupe, environ 7 personnes sur 10 avaient arrêté ou interrompu leur traitement au cours de l’année. L’étude n’en a pas enregistré les raisons et ne montre pas que l’arrêt a causé leur résultat. N’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
+      stable: '*Poids stable ou en hausse compris.',
       next: 'Continuer',
       title: 'Une dernière question…',
       question: 'Dans une étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
@@ -25,7 +25,7 @@ window.TRJ_QUIZ = (function () {
     en: {
       groupsTitle: 'After one year, out of 100 people in the study, about:',
       groups: ['lost less than 5%*', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
-      stopped: '*Includes people whose weight did not change or increased. About 7 in 10 people in this group had stopped or paused their treatment during the year. The study did not record why, and it does not show that stopping caused their result. Do not stop or change your treatment without talking to your doctor.',
+      stable: '*Including stable weight or weight gain.',
       next: 'Continue',
       title: 'One last question…',
       question: 'In a study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
@@ -48,7 +48,7 @@ window.TRJ_QUIZ = (function () {
   function showGroups() {
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
       <ul class="groups">${GROUPS.map((n, i) => `<li><span>${esc(S.groups[i])}</span><b>${n}</b><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
-      <p class="quiz-note">${esc(S.stopped)}</p>
+      <p class="quiz-note">${esc(S.stable)}</p>
       <p class="quiz-note">${esc(population[S === STRINGS.fr ? 'fr' : 'en'])}</p>
       <button type="button" class="act main close">${esc(S.next)}</button>`);
     dlg.querySelector('.close').addEventListener('click', showQuestion);

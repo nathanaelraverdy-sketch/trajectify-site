@@ -19,7 +19,7 @@
       months: 'mois',
       resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
       resultSub: '{n} sur 100 près de votre estimation. Exemples illustratifs, pas de vrais parcours de patients.',
-      you: 'Votre estimation', mean: 'Moyenne', sims: '100 exemples',
+      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 exemples',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -31,7 +31,7 @@
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
         ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
       ],
-      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé.',
+      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
     },
     en: {
@@ -45,7 +45,7 @@
       months: 'months',
       resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
       resultSub: '{n} out of 100 close to your estimate. Illustrative examples, not real patient journeys.',
-      you: 'Your estimate', mean: 'Average', sims: '100 examples',
+      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 examples',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -57,7 +57,7 @@
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%.'],
       ],
-      footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional.',
+      footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
     },
   };
@@ -164,6 +164,7 @@
   let g, L;
   async function buildResult() {
     state.phase = 'build';
+    const builtIn = lang;
     // The number breaks into dots that leave evenly by the four edges of the screen
     const sources = S.textPoints($('big-number'), 2).map(([x, y]) => ({ x, y }));
     $('big-number').classList.add('gone');
@@ -183,7 +184,9 @@
     await S.wait(150);
     await Promise.all([S.sweep(clip, g, 1500), S.drawSimulations(L.sims)]);
     await leaving;
-    if (state.phase === 'build') showResultTexts();
+    if (state.phase !== 'build') return;
+    if (lang !== builtIn) renderResult(false);   // the language was changed meanwhile
+    showResultTexts();
   }
 
   function renderResult(animated) {
@@ -204,14 +207,15 @@
       const [x, y] = g.pt(N - 1, s.at(-1));
       S.el('circle', { cx: x, cy: y, r: n ? 2.6 : 2, class: 'end' + (n ? ' near' : '') }, L.others);
     });
-    S.el('path', { d: g.modelPath(SIM.mean), class: 'mean' }, L.mean);
+    S.averageLine(L, g, SIM.mean);
+    const note = S.note(L.note, g);
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     const below = e < SIM.mean.at(-1);
-    S.tag(L.tags, g, t('mean'), SIM.mean.at(-1), 'mean-tag', below ? -8 : 15);
+    S.tag(L.tags, g, t('mean'), SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
     const lab = S.el('text', { x: g.x0 + 4, y: ye + (below ? 15 : -8), class: 'tag user-tag' }, L.tags);
     lab.textContent = `${t('you')} · ${S.signed(e)} %`;
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %`);
+    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
     state.near = near;
     if (!animated) {
       estimateLine();
@@ -233,8 +237,8 @@
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
     $('result').innerHTML = `${t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) })}<span class="result-sub">${S.escapeHTML(t('resultSub', { n: state.near }))}</span>`;
     $('result').classList.remove('out');
-    $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('mean'), 'var(--logo)'], [t('sims'), 'var(--sim-strong)']]
-      .map(([label, c]) => `<span><i style="background:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
+    $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)']]
+      .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
     $('actions').classList.remove('out');
     window.TRJ_QUIZ.openAfterReveal();

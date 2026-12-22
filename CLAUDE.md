@@ -12,6 +12,9 @@ Violeta demande ses changements dans la conversation. Répondre en français, sa
 - Le dépôt est public : ne jamais y ajouter un fichier ignoré par git.
 - La page bêta a été retirée en décembre 2026 à la demande de Violeta. Elle reste visible dans l'étiquette `site-janvier` : ne pas la remettre en ligne sans son accord.
 
+- Version figée pour le test utilisateurs (demande du 22 décembre 2026) : branche `version-test-utilisateurs-2026-12`, à ne pas déplacer. Jusqu'à la fin du test, ne publier sur `main` que des erreurs de fait, des mentions trompeuses et des problèmes techniques ou de confidentialité.
+- Pas de courbe d'exemple sur l'écran de dessin, ni de variations hebdomadaires sur les 100 lignes (audit du 22 décembre 2026).
+
 ## À chaque changement
 1. Faire la modification, puis `npm run build` : il refuse un nom de médicament, un formulaire, une requête réseau ou un lien vers une page absente.
 2. Faire relire par deux experts (demande de Nath) : un expert code et un expert design, en lecture seule. Le design se juge sur des captures à 1440 et 375 px.
