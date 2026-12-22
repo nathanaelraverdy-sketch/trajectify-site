@@ -18,14 +18,13 @@
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
       resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      resultSub: '{n} sur 100 près de votre estimation. Exemples illustratifs, pas de vrais parcours de patients.',
+      resultSub: 'Une moyenne décrit une population. Elle ne prédit pas votre résultat.',
       you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 exemples',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
-        ['« Près de votre estimation »', 'Une trajectoire qui finit à 2,5 points ou moins de votre estimation, à 12 mois.'],
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre estimation est comparée à la moyenne d\'un groupe, jamais à une personne.'],
         ['Votre écriture', 'Le nombre est lu directement sur votre téléphone. Ni votre écriture ni votre estimation ne sont envoyées ou enregistrées.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
@@ -44,14 +43,13 @@
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
       resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      resultSub: '{n} out of 100 close to your estimate. Illustrative examples, not real patient journeys.',
+      resultSub: 'An average describes a population. It does not predict your outcome.',
       you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 examples',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['"Close to your estimate"', 'A trajectory that ends within 2.5 points of your estimate, at 12 months.'],
         ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your estimate is compared with a group average, never with a person.'],
         ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your estimate is sent or stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
@@ -66,7 +64,7 @@
   const S = window.TRJ_SCENE;
   const SIM = S.chartData;
   const { recognise } = window.TRJ_DIGITS;
-  const MAX = 60, NEAR = 2.5;
+  const MAX = 60;
   const $ = id => document.getElementById(id);
   let lang = 'fr';
   const t = (key, vars) => {
@@ -195,17 +193,12 @@
     L = S.axes(svg, g, t('months'));
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
-    for (const layer of [L.band, L.sims, L.mean, L.others]) layer.setAttribute('clip-path', 'url(#sweep)');
-    S.el('rect', { x: g.x0, width: Math.max(0, g.x1 - g.x0), y: g.Y(e + NEAR), height: Math.max(0, g.Y(e - NEAR) - g.Y(e + NEAR)), class: 'near-band' }, L.band);
-    const isNear = s => Math.abs(s.at(-1) - e) <= NEAR;
+    for (const layer of [L.sims, L.mean, L.others]) layer.setAttribute('clip-path', 'url(#sweep)');
     const { lo, hi } = S.extremes(SIM.sims);
-    let near = 0;
     SIM.sims.forEach((s, k) => {
-      const n = isNear(s);
-      if (n) near++;
-      if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' + (n ? ' near' : '') }, L.sims);
+      if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims);
       const [x, y] = g.pt(N - 1, s.at(-1));
-      S.el('circle', { cx: x, cy: y, r: n ? 2.6 : 2, class: 'end' + (n ? ' near' : '') }, L.others);
+      S.el('circle', { cx: x, cy: y, r: 2, class: 'end' }, L.others);
     });
     S.averageLine(L, g, SIM.mean);
     const note = S.note(L.note, g);
@@ -216,7 +209,6 @@
     const lab = S.el('text', { x: g.x0 + 4, y: ye + (below ? 15 : -8), class: 'tag user-tag' }, L.tags);
     lab.textContent = `${t('you')} · ${S.signed(e)} %`;
     svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
-    state.near = near;
     if (!animated) {
       estimateLine();
       S.extremeLine(L, g, SIM.sims[lo], true, false);
@@ -235,7 +227,7 @@
     for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
-    $('result').innerHTML = `${t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) })}<span class="result-sub">${S.escapeHTML(t('resultSub', { n: state.near }))}</span>`;
+    $('result').innerHTML = `${t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) })}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
     $('result').classList.remove('out');
     $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)']]
       .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
