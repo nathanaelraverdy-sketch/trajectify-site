@@ -12,7 +12,7 @@ Violeta demande ses changements dans la conversation. Répondre en français, sa
 - Le dépôt est public : ne jamais y ajouter un fichier ignoré par git.
 - La page bêta a été retirée en décembre 2026 à la demande de Violeta. Elle reste visible dans l'étiquette `site-janvier` : ne pas la remettre en ligne sans son accord.
 
-- Version figée pour le test utilisateurs (demande du 22 décembre 2026) : branche `version-test-utilisateurs-2026-12-v2`, à ne pas déplacer. Jusqu'à la fin du test, ne publier sur `main` que des erreurs de fait, des mentions trompeuses et des problèmes techniques ou de confidentialité.
+- Version figée pour le test utilisateurs (demande du 22 décembre 2026) : branche `version-test-utilisateurs-2026-12-v3`, à ne pas déplacer. Jusqu'à la fin du test, ne publier sur `main` que des erreurs de fait, des mentions trompeuses et des problèmes techniques ou de confidentialité.
 - Pas de courbe d'exemple sur l'écran de dessin, ni de variations hebdomadaires sur les 100 lignes (audit du 22 décembre 2026).
 - Version chiffre : ne pas compter ni colorer les lignes « près de votre estimation » (risque d'être lu comme une prédiction, vérification du 22 décembre 2026).
 
