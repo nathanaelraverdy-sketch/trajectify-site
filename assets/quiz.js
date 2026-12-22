@@ -1,124 +1,104 @@
-// "Le test de la courbe": short comprehension quiz, opened from the result screen (button #quiz-open).
-// Quiz answers and score stay on this page.
+// "Le test de la courbe": what follows the 100 lines. One sheet, two steps:
+// the five groups of the study, then a single question. Every answer gets the same text:
+// no score, no right or wrong. The answer stays on this page.
 window.TRJ_QUIZ = (function () {
   'use strict';
-  const AGGREGATE_ANSWERS = false;
+
+  const { GROUPS } = window.TRJ_COURBE;
+  const { escapeHTML: esc, population } = window.TRJ_SCENE;
+  const OPEN_DELAY = 4000;   // time to look at the chart before the sheet opens
+
   const STRINGS = {
     fr: {
-      title: 'Avez-vous bien lu le graphique ?', button: 'Quiz',
-      intro: '5 situations, une correction après chaque réponse.',
-      next: 'Question suivante', finish: 'Voir le résultat', close: 'Fermer', again: 'Recommencer',
-      right: 'Exact.', wrong: 'Pas tout à fait.',
-      score: 'Compréhension du graphique : {n} sur {total}.',
-      keep: 'La moyenne résume un groupe. Une moyenne ne peut pas vous dire ce qui va vous arriver. Pour toute question sur votre traitement, parlez-en à votre médecin.',
-      privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
-      questions: [
-        { q: 'Après 3 mois, Lina a perdu moins de poids que la moyenne du graphique. Est-ce forcément un échec ?',
-          a: ['Oui, la moyenne est le minimum à atteindre.', 'Non, la perte de poids peut s’accentuer plus tard.', 'Oui, seul le début du parcours compte.'],
-          ok: 1, why: 'Sur le graphique, certaines courbes descendent peu au début, puis beaucoup plus par la suite. Lina peut en parler à son médecin.' },
-        { q: 'Malik a perdu beaucoup moins de poids que son amie Zoé en un an, avec le même traitement. Comment comprendre cet écart ?',
-          a: ['Le résultat de Zoé est la référence pour Malik.', 'Un tel écart indique une erreur de mesure.', 'Deux personnes peuvent avoir des résultats très différents.'],
-          ok: 2, why: 'À droite du graphique, les lignes sont très espacées. Pour un même traitement, les résultats peuvent varier beaucoup d’une personne à l’autre.' },
-        { q: 'Après 6 mois, le poids de Sofia remonte un peu. Que montre le graphique à ce sujet ?',
-          a: ['Certaines courbes remontent aussi par moments.', 'Toutes les courbes remontent après 6 mois.', 'La courbe indique la raison de cette remontée.'],
-          ok: 0, why: "Certaines lignes remontent un peu, sans que le graphique en indique la raison. N'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin." },
-        { q: 'Hugo veut connaître son poids dans un an. Que peut-il lire au bout de la ligne « Moyenne » ?',
-          a: ['Le poids qu’il doit viser.', 'La variation moyenne du poids du groupe.', 'Sa perte de poids minimale.'],
-          ok: 1, why: 'Sur le graphique, les lignes se terminent à des niveaux différents. Une moyenne ne peut pas vous dire ce qui va vous arriver.' },
-        { q: 'Aïcha croit que les 100 lignes retracent le poids de 100 vrais patients. Comment lui expliquer ces lignes ?',
-          a: ['Ce sont les parcours de patients dont on a retiré les noms.', 'Ce sont les 100 parcours les plus fréquents de l’étude.', 'Ce sont des exemples construits à partir de résultats publiés.'],
-          ok: 2, why: 'Les 100 lignes du graphique sont des exemples créés à partir de résultats publiés. Aucune ne retrace le parcours réel d’un patient.' },
-      ],
+      groupsTitle: 'Après un an, pour 100 personnes de l’étude, environ :',
+      groups: ['ont perdu moins de 5 %*', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
+      stopped: '*Y compris les personnes dont le poids n’a pas changé ou a augmenté. Dans ce groupe, environ 7 personnes sur 10 avaient arrêté ou interrompu leur traitement au cours de l’année. L’étude n’en a pas enregistré les raisons et ne montre pas que l’arrêt a causé leur résultat. N’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
+      next: 'Continuer',
+      title: 'Une dernière question…',
+      question: 'Dans une étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
+      answers: ['Oui', 'Non', 'Je ne sais pas'],
+      feedback: '8,7 % est la moyenne d’un groupe de personnes. Votre propre résultat peut être différent.',
+      keep: 'La moyenne ne prédit pas votre résultat.',
+      privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
+      close: 'Fermer',
     },
     en: {
-      title: 'Did you read the chart right?', button: 'Quiz',
-      intro: '5 situations, with feedback after each answer.',
-      next: 'Next question', finish: 'See my result', close: 'Close', again: 'Start again',
-      right: 'Correct.', wrong: 'Not quite.',
-      score: 'Understanding the chart: {n} out of {total}.',
-      keep: 'The average sums up a group. An average cannot tell you what will happen to you. If you have questions about your treatment, talk to your doctor.',
+      groupsTitle: 'After one year, out of 100 people in the study, about:',
+      groups: ['lost less than 5%*', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
+      stopped: '*Includes people whose weight did not change or increased. About 7 in 10 people in this group had stopped or paused their treatment during the year. The study did not record why, and it does not show that stopping caused their result. Do not stop or change your treatment without talking to your doctor.',
+      next: 'Continue',
+      title: 'One last question…',
+      question: 'In a study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
+      answers: ['Yes', 'No', 'I’m not sure'],
+      feedback: '8.7% is the average for a group of people. Your own result may be different.',
+      keep: 'The average does not predict your result.',
       privacy: 'Your answers stay on your device: they are neither sent nor kept.',
-      questions: [
-        { q: 'After 3 months, Lina has lost less weight than the average shown on the chart. Does that necessarily mean failure?',
-          a: ['Yes, the average is the minimum to reach.', 'No, weight loss can pick up later.', 'Yes, only the start matters.'],
-          ok: 1, why: 'On the chart, some lines dip only slightly at first, then drop much more later on. Lina can talk to her doctor about it.' },
-        { q: 'Over a year, Malik lost much less weight than his friend Zoé on the same treatment. How can we make sense of the difference?',
-          a: ['Zoé’s result is the benchmark for Malik.', 'A gap like this means there was a measurement error.', 'Two people can have very different results.'],
-          ok: 2, why: 'The lines are far apart on the right of the chart. With the same treatment, results can vary widely from person to person.' },
-        { q: 'After 6 months, Sofia’s weight goes back up a little. What does the chart show about this?',
-          a: ['Some lines also go back up at times.', 'All the lines go back up after 6 months.', 'The line shows the reason for the rise.'],
-          ok: 0, why: 'Some lines go back up a little, but the chart doesn’t tell us why. Do not stop or change your treatment without talking to your doctor.' },
-        { q: 'Hugo wants to know what he’ll weigh in a year. What can he read at the end of the “Average” line?',
-          a: ['The weight he should aim for.', 'The average weight change for the group.', 'The minimum amount of weight he’ll lose.'],
-          ok: 1, why: 'On the chart, the lines end at different levels. An average cannot tell you what will happen to you.' },
-        { q: 'Aïcha thinks the 100 lines track the weight of 100 real patients. How would you explain these lines to her?',
-          a: ['They show real patients’ journeys with the names removed.', 'They show the 100 most common journeys in the study.', 'They are examples based on published results.'],
-          ok: 2, why: 'The 100 lines on the chart are examples based on published results. None of them tracks a real patient’s journey.' },
-      ],
+      close: 'Close',
     },
   };
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const SIGNATURE = 'One average. Many realities.';   // the same line in both languages
 
-  function mount() {
-    const btn = document.getElementById('quiz-open');
-    if (!btn) return;
-    const dlg = document.createElement('dialog');
+  let dlg, S, timer, opened = false;
+
+  function show(html) {
+    dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>${html}</div>`;
+    dlg.querySelector('h2').focus();
+  }
+
+  function showGroups() {
+    show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
+      <ul class="groups">${GROUPS.map((n, i) => `<li><span>${esc(S.groups[i])}</span><b>${n}</b><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
+      <p class="quiz-note">${esc(S.stopped)}</p>
+      <p class="quiz-note">${esc(population[S === STRINGS.fr ? 'fr' : 'en'])}</p>
+      <button type="button" class="act main close">${esc(S.next)}</button>`);
+    dlg.querySelector('.close').addEventListener('click', showQuestion);
+  }
+
+  function showQuestion() {
+    show(`<h2 id="quiz-title" tabindex="-1">${esc(S.title)}</h2>
+      <p class="quiz-q" id="quiz-question">${esc(S.question)}</p>
+      <div class="quiz-options" role="group" aria-labelledby="quiz-question">${S.answers.map(a => `<button type="button" class="quiz-option" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
+      <div class="quiz-feedback" tabindex="-1"></div>
+      <p class="quiz-privacy">${esc(S.privacy)}</p>
+      <button type="button" class="act main close" hidden>${esc(S.close)}</button>`);
+    const options = dlg.querySelectorAll('.quiz-option');
+    options.forEach(option => option.addEventListener('click', event => {
+      if (event.detail > 1) return;   // second half of a double click on the previous step
+      option.classList.add('chosen');
+      option.setAttribute('aria-pressed', 'true');
+      options.forEach(o => { o.disabled = true; });
+      const feedback = dlg.querySelector('.quiz-feedback');
+      feedback.innerHTML = `<p>${esc(S.feedback)}</p><p class="quiz-keep">${esc(S.keep)}</p><p class="quiz-line" lang="en">${SIGNATURE}</p>`;
+      dlg.querySelector('.close').hidden = false;
+      feedback.focus({ preventScroll: true });   // read aloud; not the button, so a held Enter key cannot close the sheet
+      feedback.scrollIntoView({ block: 'nearest' });
+    }));
+    dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+  }
+
+  function open() {
+    // "About" is being read: wait until it is closed
+    const about = document.getElementById('source');
+    if (about.open) { about.addEventListener('close', openAfterReveal, { once: true }); return; }
+    opened = true;
+    S = STRINGS[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
+    dlg = document.createElement('dialog');
     dlg.className = 'sheet quiz';
     dlg.setAttribute('aria-labelledby', 'quiz-title');
+    // Escape on the groups goes on to the question instead of skipping it
+    dlg.addEventListener('cancel', event => { if (dlg.querySelector('.groups')) { event.preventDefault(); showQuestion(); } });
     document.body.appendChild(dlg);
-    let S, i, score, answered;
-    const lang = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
-    const label = () => { btn.querySelector('span').textContent = STRINGS[lang()].button; };
-    new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    label();
-
-    function render() {
-      const Q = S.questions[i];
-      dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>
-        <h2 id="quiz-title">${esc(S.title)}</h2>
-        <p class="quiz-step">${i + 1} / ${S.questions.length}${i === 0 ? ' · ' + esc(S.intro) : ''}</p>
-        <p class="quiz-q">${esc(Q.q)}</p>
-        <div class="quiz-options" role="group">${Q.a.map((a, k) => `<button type="button" class="quiz-option" data-k="${k}">${esc(a)}</button>`).join('')}</div>
-        <div class="quiz-feedback" aria-live="polite"></div>
-        <button type="button" class="act main close quiz-next" hidden>${esc(i + 1 < S.questions.length ? S.next : S.finish)}</button>
-      </div>`;
-      answered = false;
-      dlg.querySelectorAll('.quiz-option').forEach(b => b.addEventListener('click', () => choose(Number(b.dataset.k))));
-      dlg.querySelector('.quiz-next').addEventListener('click', () => { i += 1; i < S.questions.length ? render() : end(); });
-    }
-    function choose(k) {
-      if (answered) return;
-      answered = true;
-      const Q = S.questions[i];
-      if (k === Q.ok) score += 1;
-      dlg.querySelectorAll('.quiz-option').forEach(b => {
-        const n = Number(b.dataset.k);
-        b.disabled = true;
-        if (n === Q.ok) b.classList.add('ok');
-        else if (n === k) b.classList.add('no');
-      });
-      dlg.querySelector('.quiz-feedback').innerHTML = `<p><b>${esc(k === Q.ok ? S.right : S.wrong)}</b> ${esc(Q.why)}</p>`;
-      const next = dlg.querySelector('.quiz-next');
-      next.hidden = false;
-      next.focus();
-    }
-    function end() {
-      dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>
-        <h2 id="quiz-title">${esc(S.title)}</h2>
-        <p class="quiz-score">${esc(S.score.replace('{n}', score).replace('{total}', S.questions.length))}</p>
-        <p class="quiz-keep">${esc(S.keep)}</p>
-        <p class="quiz-privacy">${esc(S.privacy)}</p>
-        <div class="quiz-end"><button type="button" class="act quiz-again">${esc(S.again)}</button>
-        <button type="button" class="act main quiz-close">${esc(S.close)}</button></div></div>`;
-      dlg.querySelector('.quiz-again').addEventListener('click', start);
-      dlg.querySelector('.quiz-close').addEventListener('click', () => dlg.close());
-    }
-    function start() { S = STRINGS[lang()]; i = 0; score = 0; render(); }
-    btn.addEventListener('click', () => {
-      start();
-      dlg.showModal();
-    });
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.showModal();
+    showGroups();
   }
-  return { mount };
+
+  // Called each time the result is shown (also after a resize or a language change): opens once per visit.
+  function openAfterReveal() {
+    if (opened) return;
+    cancel();
+    timer = setTimeout(open, OPEN_DELAY);
+  }
+  function cancel() { clearTimeout(timer); }
+
+  return { openAfterReveal, cancel };
 })();

@@ -5,7 +5,6 @@
   --band: rgba(33, 76, 131, .10);
   --grid: rgba(33, 76, 131, .13);
   --scrim: rgba(20, 34, 54, .35);
-  --wave: #214c83;
   --raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
   --inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
 }
@@ -14,7 +13,7 @@
   --sim-strong: #8fbbe8;
   --band: rgba(180, 197, 219, .10);
   --grid: rgba(180, 197, 219, .13);
-  --scrim: rgba(0, 0, 0, .5); --wave: #203854;
+  --scrim: rgba(0, 0, 0, .5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -22,7 +21,7 @@
     --sim-strong: #8fbbe8;
     --band: rgba(180, 197, 219, .10);
     --grid: rgba(180, 197, 219, .13);
-    --scrim: rgba(0, 0, 0, .5); --wave: #203854;
+    --scrim: rgba(0, 0, 0, .5);
   }
 }
 
@@ -89,9 +88,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .act:active { box-shadow: var(--inset); }
 .act.main { background: var(--primary); color: var(--on-primary); }
 .act .icon { width: 17px; height: 17px; }
-@media (max-width: 400px) {
-  .curve-actions .act { padding-inline: 10px; }
-}
 
 /* Chart */
 .chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 10px; }
@@ -133,22 +129,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* The particle layer, over everything */
 #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
 
-/* Beta handoff */
-.beta-departing .chart { opacity: .25; transition: opacity .55s ease; }
-.beta-departing .chart :is(.sim, .user) { visibility: hidden; }
-#beta-transition { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; }
-#beta-transition canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.beta-brand { position: relative; display: grid; justify-items: center; gap: 12px; color: white; opacity: 0; }
-.beta-brand svg { width: 68px; height: 60px; }
-.beta-brand strong { font-size: clamp(36px, 9vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
-.beta-brand span { margin-top: 6px; border: 1px solid #ffad98; border-radius: 999px; padding: 3px 13px;
-  color: #ffcbbe; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.show-brand .beta-brand { animation: beta-brand-in .42s ease-out both; }
-@keyframes beta-brand-in {
-  from { opacity: 0; transform: translateY(14px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 /* Bottom sheet (data source and method) */
 dialog.sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 86dvh; background: var(--bg); color: var(--text);
   border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, .18); -webkit-user-select: text; user-select: text; }
@@ -176,18 +156,26 @@ dialog:focus, dialog:focus-visible { outline: none; }
 .chart .end-dot.wait { animation: wait 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes wait { 50% { transform: scale(1.8); } }
 
-/* Comprehension quiz (assets/quiz.js) */
-.quiz .quiz-step { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
-.quiz .quiz-q { font-size: 16px; font-weight: 500; color: var(--primary); margin: 0 0 12px; }
+/* After the chart: what the study found, then one question (assets/quiz.js) */
+dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
+.quiz h2 { line-height: 1.25; }
+/* Small screens: the button stays visible, the text scrolls under it */
+.quiz .groups ~ .close { position: sticky; bottom: 0;
+  box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+.quiz h2:focus, .quiz-feedback:focus { outline: none; }
+.groups { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.groups li { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; align-items: baseline; font-size: 14px; }
+.groups b { font-size: 18px; font-weight: 600; line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
+.groups .track { grid-column: 1 / -1; height: 8px; border-radius: 4px; box-shadow: var(--inset); overflow: hidden; }
+.groups .track i { display: block; height: 100%; border-radius: 4px; background: var(--sim-strong); }
+.quiz .quiz-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.quiz .quiz-q { font-size: 16px; font-weight: 500; color: var(--primary); margin: 8px 0 14px; text-wrap: balance; }
 .quiz-options { display: grid; gap: 8px; }
 .quiz-option { font: inherit; font-size: 14px; text-align: left; color: var(--text); background: var(--bg); border: 0; border-radius: 12px;
   padding: 11px 14px; box-shadow: var(--raised-sm); cursor: pointer; }
-.quiz-option:disabled { cursor: default; opacity: 1; }
-.quiz-option.ok { opacity: 1; box-shadow: var(--inset); outline: 2px solid var(--primary); color: var(--primary); }
-.quiz-option.no { opacity: 1; box-shadow: var(--inset); outline: 2px solid var(--accent); }
-.quiz-feedback p { margin-top: 12px; font-size: 14px; }
-.quiz .quiz-score { font-size: 18px; font-weight: 600; color: var(--primary); margin: 8px 0 10px; }
-.quiz .quiz-keep { font-size: 14px; margin-bottom: 10px; }
-.quiz .quiz-privacy { font-size: 12px; color: var(--muted); }
-.quiz-end { display: flex; gap: 10px; margin-top: 18px; }
-.quiz-end .act { flex: 1; justify-content: center; }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.chosen { box-shadow: var(--inset); color: var(--primary); font-weight: 600; }
+.quiz-feedback p { margin-top: 14px; }
+.quiz-feedback .quiz-keep { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--primary); }
+.quiz-feedback .quiz-line { margin-top: 8px; font-weight: 500; }
+.quiz .quiz-privacy { margin-top: 16px; font-size: 12px; color: var(--muted); }
