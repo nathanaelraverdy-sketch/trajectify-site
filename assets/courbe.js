@@ -15,7 +15,7 @@
       challenged: 'Défi reçu',
       chartLabel: 'Zone de dessin : variation du poids en %, de +15 % à −40 %, sur 12 mois. Partez du point, à gauche.',
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
-      keepGoing: 'Continuez jusqu\'à 12 mois →',
+      keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
       resultSub: 'Une moyenne décrit une population. Elle ne prédit pas votre résultat.',
@@ -40,7 +40,7 @@
       challenged: 'Challenge received',
       chartLabel: 'Drawing area: weight change in %, from +15% to −40%, over 12 months. Start from the dot, on the left.',
       start: 'Start from the dot and draw to 12 months.',
-      keepGoing: 'Keep going to 12 months →',
+      keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       resultTitle: '<b>One average.</b> Many realities.',
       resultSub: 'An average describes a population. It does not predict your outcome.',
@@ -73,22 +73,28 @@
   const svg = $('chart');
   const state = { phase: 'draw', values: new Array(N).fill(null), last: -1, friend: null };
   const done = () => state.last === N - 1;
+  // Lifting in the last month counts as finished: the line then stays level to 12 months.
+  // Any earlier, nothing is added to the drawing: the visitor is asked to carry on from the dot.
+  const NEARLY = Math.round(11 / STEP);
+  const GRAB = 32;   // pixels around the dot where touching picks the curve up without shortening it
   const userCurve = () => state.values.map(v => (v == null ? 0 : v));
 
   // ---------------------------------------------------------------- Drawing screen
 
-  let g, L, userPath, endDot, pulse;
+  let g, L, userPath, endDot, goal, goOn, pulse;
   function renderDraw() {
     g = S.geometry(svg);
     L = S.axes(svg, g, t('months'));
     svg.setAttribute('aria-label', t('chartLabel'));
     // Only the starting point is animated: an example curve would suggest a shape and an amount
+    goal = S.el('path', { class: 'goal', d: `M${g.x1} ${g.y0}V${g.y1}` }, L.others);   // where the drawing has to end
     userPath = S.el('path', { class: 'user', d: '' }, L.user);
     pulse = S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'pulse' }, L.top);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
     endDot = S.el('circle', { r: 5, class: 'end-dot', opacity: 0 }, L.top);
+    goOn = S.el('text', { class: 'tag go-on' }, L.top);
     redrawUser();
-    if (pointer === null) setHint(done() ? '' : t(state.last <= 0 ? 'start' : 'keepGoing'));
+    if (pointer === null) askForRest();
   }
 
   function redrawUser() {
@@ -99,6 +105,21 @@
       const [x, y] = g.pt(state.last, state.values[state.last]);
       endDot.setAttribute('cx', x); endDot.setAttribute('cy', y); endDot.setAttribute('opacity', 1);
     } else endDot.setAttribute('opacity', 0);
+  }
+
+  // Between two strokes: how to start, or that the curve is not finished and where to pick it up
+  function askForRest() {
+    const unfinished = state.last > 0 && !done();
+    setHint(done() ? '' : t(unfinished ? 'keepGoing' : 'start'), unfinished);
+    endDot.classList.toggle('wait', unfinished);
+    goal.classList.toggle('wait', unfinished);
+    goOn.textContent = unfinished ? t('goOn') : '';
+    if (!unfinished) return;
+    const [x, y] = g.pt(state.last, state.values[state.last]);
+    const room = g.x1 - x > 100;
+    goOn.setAttribute('x', room ? x + 16 : x - 4);
+    goOn.setAttribute('y', room ? y + 5 : y + (y + 34 < g.y1 ? 30 : -18));
+    goOn.setAttribute('text-anchor', room ? 'start' : 'end');
   }
 
   function toValue(evt) {
@@ -122,37 +143,53 @@
     }
   }
 
-  let pointer = null, goTimer = null;
+  function onDot(evt) {
+    if (state.last <= 0 || done()) return false;
+    const r = svg.getBoundingClientRect(), [x, y] = g.pt(state.last, state.values[state.last]);
+    return Math.hypot(evt.clientX - r.left - x, evt.clientY - r.top - y) <= GRAB;
+  }
+
+  let pointer = null, goTimer = null, picked = null;   // picked: the curve was picked up again by its 'dot' or its 'label'
   svg.addEventListener('pointerdown', e => {
-    if (state.phase !== 'draw') return;
+    if (state.phase !== 'draw' || (pointer !== null && !e.isPrimary)) return;   // a second finger does not disturb the drawing
     e.preventDefault();
     pointer = e.pointerId;
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
     clearTimeout(goTimer);
     setHint('');
     endDot.classList.remove('wait');
+    goal.classList.remove('wait');
+    const label = goOn.textContent && goOn.getBoundingClientRect();   // "Continuez →" may be touched like a button
+    const onLabel = label && e.clientX >= label.left - 8 && e.clientX <= label.right + 8 && e.clientY >= label.top - 8 && e.clientY <= label.bottom + 8;
+    goOn.textContent = '';
     const { i, v } = toValue(e);
-    drawTo(i, v);
+    picked = onLabel ? 'label' : onDot(e) ? 'dot' : null;
+    if (!picked) drawTo(i, v);
     redrawUser();
   });
   svg.addEventListener('pointermove', e => {
     if (pointer !== e.pointerId || state.phase !== 'draw') return;
     const events = e.getCoalescedEvents?.() || [];
-    for (const ev of (events.length ? events : [e])) { const { i, v } = toValue(ev); drawTo(i, v); }
+    for (const ev of (events.length ? events : [e])) {
+      const { i, v } = toValue(ev);
+      if (picked && i <= state.last && (picked === 'label' || onDot(ev))) continue;   // keep the curve whole
+      picked = null;
+      drawTo(i, v);
+    }
     redrawUser();
   });
   const endStroke = e => {
     if (pointer !== e.pointerId) return;
     pointer = null;
     if (state.phase !== 'draw') return;
+    if (state.last >= NEARLY && !done()) { drawTo(N - 1, state.values[state.last]); redrawUser(); }
+    askForRest();
     if (done()) goTimer = setTimeout(buildResult, 380);   // no confirmation screen: the curve is the answer
-    else if (state.last > 0) { setHint(t('keepGoing')); endDot.classList.add('wait'); }
-    else setHint(t('start'));
   };
   svg.addEventListener('pointerup', endStroke);
   svg.addEventListener('pointercancel', endStroke);
 
-  function setHint(text) { $('hint').textContent = text; }
+  function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
 
   // ---------------------------------------------------------------- Building the chart
   // No dots here: the drawing stays, then the lowest trajectory is drawn, then the highest,
