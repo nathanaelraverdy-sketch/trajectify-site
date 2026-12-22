@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aperçu du site Trajectify</title>
+<meta name="claude:search" content="Aperçu de travail du site Trajectify. On choisit une page et un format, ordinateur ou téléphone, et la page du site s'affiche en entier dans un cadre.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dfea,#232527);--bar:light-dark(#ebf0f6,#303234);--ink:light-dark(#183d6d,#eaf0f8);--soft:light-dark(#3e5b80,#b4c1d3);--on:light-dark(#214c83,#b7c7e0);--on-ink:light-dark(#fff,#232527)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;overflow:hidden}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 14px;background:var(--bar)}
+select,button{min-height:40px;padding:0 14px;border:1px solid var(--soft);border-radius:20px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:var(--on-ink)}
+:focus-visible{outline:3px solid #e8743b;outline-offset:2px}
+p{margin:0;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+main{flex:1;min-height:0;position:relative;overflow:hidden}
+iframe{position:absolute;top:0;border:0;background:var(--bg);transform-origin:0 0}
+</style>
+</head>
+<body>
+<header>
+  <select id="page" aria-label="Page du site">
+    <option value="index.html">Test de la courbe</option>
+    <option value="chiffre.html">Test du chiffre</option>
+    <option value="mentions-legales.html">Mentions légales</option>
+    <option value="confidentialite.html">Confidentialité</option>
+    <option value="legal-notice.html">Mentions légales (anglais)</option>
+    <option value="privacy.html">Confidentialité (anglais)</option>
+  </select>
+  <button type="button" id="desktop">Ordinateur</button>
+  <button type="button" id="phone">Téléphone</button>
+  <p><!--NOTE--></p>
+</header>
+<main><iframe id="site" title="Aperçu du site"></iframe></main>
+<script>
+{
+  const KEY = 'trajectify-apercu';
+  const $ = id => document.getElementById(id);
+  const frame = $('site'), stage = document.querySelector('main');
+  let state = { page: 'index.html', device: innerWidth < 600 ? 'phone' : 'desktop' };
+  try { Object.assign(state, JSON.parse(sessionStorage.getItem(KEY))); } catch { /* storage unavailable */ }
+  if (![...$('page').options].some(o => o.value === state.page)) state.page = 'index.html';
+
+  // The site is laid out at its real width, then scaled down to fit beside the conversation.
+  function fit() {
+    const { clientWidth: w, clientHeight: h } = stage;
+    const width = state.device === 'phone' ? 375 : 1440;
+    const scale = Math.min(1, w / width);
+    frame.style.width = `${width}px`;
+    frame.style.height = `${h / scale}px`;
+    frame.style.left = `${(w - width * scale) / 2}px`;
+    frame.style.transform = `scale(${scale})`;
+    for (const id of ['desktop', 'phone']) $(id).setAttribute('aria-pressed', id === state.device);
+    try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
+  }
+  const load = () => { frame.src = `site/${state.page}`; };
+  $('page').value = state.page;
+  $('page').addEventListener('change', () => { state.page = $('page').value; load(); fit(); });
+  for (const id of ['desktop', 'phone']) $(id).addEventListener('click', () => { state.device = id; fit(); });
+  const resize = new ResizeObserver(fit);
+  resize.observe(stage);
+  fit(); load();
+}
+</script>
+</body>
+</html>

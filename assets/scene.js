@@ -19,10 +19,15 @@ window.TRJ_SCENE = (function () {
       ['In the group that lost less than 5%', 'About 7 in 10 had stopped or paused their treatment during the year. The study did not record why and does not show that stopping caused their result. Do not stop or change your treatment without talking to your doctor.'],
     ],
   };
+  // Who was studied (wording of V0-RC5)
+  const population = {
+    fr: 'Étude en vie réelle de 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et avaient un poids mesuré après environ un an, y compris ceux qui ont arrêté le traitement.',
+    en: 'Real-world study of 6,477 adults without type 2 diabetes who started a medicine to lose weight and had a weight measured after about one year, including those who stopped treatment.',
+  };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const signed = (v, lang = document.documentElement.lang) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString(lang, { maximumFractionDigits: 2 });
+  const signed = (v, lang = document.documentElement.lang, digits = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString(lang, { maximumFractionDigits: digits });
 
   // ---------------------------------------------------------------- Chart geometry, sized to the screen
 
@@ -304,7 +309,8 @@ window.TRJ_SCENE = (function () {
     });
   }
 
-  // One of the two extreme trajectories, with its value at 12 months (shown once the line is drawn)
+  // One of the two extreme trajectories, with its value at 12 months (shown once the line is drawn).
+  // The label is rounded to a whole %: display only, the line keeps the model's value.
   function extremeLine(L, g, vals, low, drawing) {
     const path = el('path', { d: g.modelPath(vals), class: 'sim ' + (drawing ? 'extreme' : 'extreme-final') }, L.extremes);
     const v = vals.at(-1);
@@ -312,7 +318,7 @@ window.TRJ_SCENE = (function () {
     // Below the lowest line, above the highest; above both when there is no room below (month labels)
     const below = low && y + 16 < g.y1 - 4;
     const label = el('text', { x: g.x1 - 2, y: y + (below ? 16 : -9), 'text-anchor': 'end', class: 'tag extreme-tag' }, L.extremes);
-    label.textContent = `${signed(v)} %`;
+    label.textContent = `${signed(v, undefined, 0)} %`;
     if (drawing && !reducedMotion) { label.classList.add('fade-in'); label.style.animationDelay = '.85s'; }
     return path;
   }
@@ -395,7 +401,7 @@ window.TRJ_SCENE = (function () {
 
   // ---------------------------------------------------------------- Small shared pieces
 
-  // Language: FR / EN, shared with the home page's choice
+  // Language: FR / EN
   const LANGS = ['fr', 'en'];
   const STORAGE_KEY = 'trajectify-lang';
   function detectLanguage() {
@@ -404,9 +410,6 @@ window.TRJ_SCENE = (function () {
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (LANGS.includes(saved)) return saved;
-      if (saved) return 'en';   // es / pt on the home page: these pages are in French and English only
-      const betaLanguage = localStorage.getItem(STORAGE_KEY);
-      if (LANGS.includes(betaLanguage)) return betaLanguage;
     } catch (e) { /* storage unavailable */ }
     for (const l of navigator.languages || [navigator.language]) {
       const code = (l || '').slice(0, 2).toLowerCase();
@@ -419,7 +422,7 @@ window.TRJ_SCENE = (function () {
   function saveLanguage(lang) { try { sessionStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ } }
 
   return {
-    chartData, study, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip, tag,
+    chartData, study, population, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip, tag,
     polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, drawSimulations, sweep, extremes, extremeLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

@@ -5,10 +5,12 @@
 !/.github/
 !/package.json
 !/build.mjs
+!/preview.mjs
+!/preview/
+!/CLAUDE.md
 !/index.html
 !/chiffre.html
 !/courbe.html
-!/beta.html
 !/mentions-legales.html
 !/confidentialite.html
 !/legal-notice.html
