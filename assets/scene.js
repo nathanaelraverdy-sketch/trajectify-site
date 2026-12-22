@@ -4,25 +4,30 @@
 window.TRJ_SCENE = (function () {
   'use strict';
 
-  const { N, V_MAX, V_MIN, monthOf, clamp, chartData, GROUPS } = window.TRJ_COURBE;
+  const { N, V_MAX, V_MIN, monthOf, clamp, GROUPS, SHOWN_SET, displaySet } = window.TRJ_COURBE;
+  // The 100 lines without week-to-week variations: the study does not observe them (audit of 2026-12-22).
+  // The monthly points and the 12-month values are the model's, unchanged.
+  const chartData = { ...window.TRJ_COURBE.chartData, sims: displaySet(SHOWN_SET, false).map(row => row.map(loss => -loss)) };
   const [a, b, c, d, e] = GROUPS;
-  const { OSCILLATIONS } = window.TRJ_COURBE;
   const study = {
     fr: [
-      ['Ce que montre Trajectify', 'Les 100 lignes sont des exemples illustratifs, pas de vrais parcours de patients. Le trajet moyen est estimé à partir des courbes publiées et se termine à la moyenne observée de −8,7 %.' + (OSCILLATIONS ? ' Les petites variations d’une semaine à l’autre sont illustratives.' : '')],
+      ['Ce que montre Trajectify', 'Les 100 lignes sont des exemples illustratifs, pas de vrais parcours de patients. Leurs points d’arrivée sont construits à partir des résultats publiés à un an ; leur forme entre le départ et un an est simulée. Seul le point à 12 mois de la moyenne (−8,7 %) a été observé dans l’étude : le trajet moyen en pointillé est une estimation à partir des courbes publiées. Une position à 3 ou 6 mois n’est pas un résultat attendu.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris) → ${a}. De 5 à moins de 10 % → ${b}. De 10 à moins de 15 % → ${c}. De 15 à moins de 20 % → ${d}. Au moins 20 % → ${e}.`],
-      ['Dans le groupe ayant perdu moins de 5 %', 'Environ 7 sur 10 avaient arrêté ou interrompu leur traitement au cours de l’année. L’étude n’en précise pas les raisons et ne montre pas que l’arrêt a causé ce résultat. N’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.'],
     ],
     en: [
-      ['What Trajectify shows', 'The 100 lines are illustrative examples, not real patient journeys. The average path is estimated from published curves and ends at the observed average of −8.7%.' + (OSCILLATIONS ? ' Small week-to-week changes are illustrative.' : '')],
+      ['What Trajectify shows', 'The 100 lines are illustrative examples, not real patient journeys. Their end points are built from the published one-year results; their shape between the start and one year is simulated. Only the 12-month point of the average (−8.7%) was observed in the study: the dotted average path is an estimate from published curves. A position at 3 or 6 months is not an expected result.'],
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
-      ['In the group that lost less than 5%', 'About 7 in 10 had stopped or paused their treatment during the year. The study did not record why and does not show that stopping caused their result. Do not stop or change your treatment without talking to your doctor.'],
     ],
   };
   // Who was studied (wording of V0-RC5)
   const population = {
     fr: 'Étude en vie réelle de 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et avaient un poids mesuré après environ un an, y compris ceux qui ont arrêté le traitement.',
     en: 'Real-world study of 6,477 adults without type 2 diabetes who started a medicine to lose weight and had a weight measured after about one year, including those who stopped treatment.',
+  };
+  // Shown on the chart from the moment the lines start to appear
+  const chartNote = {
+    fr: 'Trajectoires illustratives. Résultats à un an publiés.',
+    en: 'Illustrative paths. Published one-year outcomes.',
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -103,7 +108,7 @@ window.TRJ_SCENE = (function () {
         .textContent = mo === 12 ? `12 ${monthsLabel}` : mo;
     }
     const L = { grid };
-    for (const name of ['band', 'sims', 'extremes', 'others', 'mean', 'user', 'tags', 'top']) L[name] = el('g', {}, svg);
+    for (const name of ['band', 'sims', 'extremes', 'others', 'mean', 'user', 'tags', 'top', 'note']) L[name] = el('g', {}, svg);
     return L;
   }
 
@@ -120,6 +125,19 @@ window.TRJ_SCENE = (function () {
     const e = el('text', { x: g.x1 - 2, y: g.Y(clamp(v, V_MIN, V_MAX)) + dy, 'text-anchor': 'end', class: 'tag ' + cls }, layer);
     e.textContent = text;
     return e;
+  }
+
+  // On narrow screens it starts further left, clear of the highest line's label
+  const note = (layer, g) => {
+    const e = el('text', { x: clamp(g.x1 - 285, 0, g.x0), y: g.y0 + 6, class: 'chart-note' }, layer);
+    e.textContent = chartNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
+    return e.textContent;   // for the chart's label: screen readers do not read text drawn in it
+  };
+
+  // The average: a dotted path (estimated), then a solid dot at 12 months (observed in the study)
+  function averageLine(L, g, values) {
+    el('path', { d: g.modelPath(values), class: 'mean' }, L.mean);
+    el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 5, class: 'mean-dot' }, L.mean);
   }
 
   // ---------------------------------------------------------------- Points to break apart / to re-form
@@ -423,6 +441,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, population, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip, tag,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, drawSimulations, sweep, extremes, extremeLine, scatterToEdges, detectLanguage, saveLanguage,
+    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, drawSimulations, sweep, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

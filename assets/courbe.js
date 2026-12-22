@@ -14,11 +14,12 @@
       prompt: 'Dessinez la perte de poids que vous imaginez sous traitement.',
       challenged: 'Défi reçu',
       chartLabel: 'Zone de dessin : variation du poids en %, de +15 % à −40 %, sur 12 mois. Partez du point, à gauche.',
+      start: 'Partez du point et tracez jusqu\'à 12 mois.',
       keepGoing: 'Continuez jusqu\'à 12 mois →',
       months: 'mois',
-      resultTitle: '<b>Une moyenne.</b> 100 parcours très différents.',
-      resultSub: 'Exemples illustratifs, pas de vrais parcours de patients. Gasoyan et al., 2025.',
-      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne', sims: '100 exemples',
+      resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
+      resultSub: 'Une moyenne décrit une population. Elle ne prédit pas votre résultat.',
+      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 exemples',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -28,7 +29,7 @@
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
         ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
       ],
-      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé.',
+      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
     },
     en: {
@@ -38,11 +39,12 @@
       prompt: 'Draw the weight loss you imagine under treatment.',
       challenged: 'Challenge received',
       chartLabel: 'Drawing area: weight change in %, from +15% to −40%, over 12 months. Start from the dot, on the left.',
+      start: 'Start from the dot and draw to 12 months.',
       keepGoing: 'Keep going to 12 months →',
       months: 'months',
-      resultTitle: '<b>One average.</b> 100 very different journeys.',
-      resultSub: 'Illustrative examples, not real patient journeys. Gasoyan et al., 2025.',
-      you: 'Your guess', them: 'Your friend', mean: 'Average', sims: '100 examples',
+      resultTitle: '<b>One average.</b> Many realities.',
+      resultSub: 'An average describes a population. It does not predict your outcome.',
+      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 examples',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -52,7 +54,7 @@
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%.'],
       ],
-      footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional.',
+      footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
     },
   };
@@ -75,28 +77,23 @@
 
   // ---------------------------------------------------------------- Drawing screen
 
-  let g, L, userPath, ghost, endDot, pulse;
+  let g, L, userPath, endDot, pulse;
   function renderDraw() {
     g = S.geometry(svg);
     L = S.axes(svg, g, t('months'));
     svg.setAttribute('aria-label', t('chartLabel'));
-    // A ghost stroke, drawn again and again from the dot, says "draw from here" without words
-    const ghostVals = Array.from({ length: N }, (_, i) => -13 * (1 - Math.exp(-3 * i / (N - 1))));
-    ghost = S.el('path', { class: 'ghost', d: g.path(ghostVals) }, L.others);
-    const len = ghost.getTotalLength();
-    ghost.style.setProperty('--len', len);
-    ghost.style.strokeDasharray = len;
+    // Only the starting point is animated: an example curve would suggest a shape and an amount
     userPath = S.el('path', { class: 'user', d: '' }, L.user);
     pulse = S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'pulse' }, L.top);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
     endDot = S.el('circle', { r: 5, class: 'end-dot', opacity: 0 }, L.top);
     redrawUser();
+    if (pointer === null) setHint(done() ? '' : t(state.last <= 0 ? 'start' : 'keepGoing'));
   }
 
   function redrawUser() {
     userPath.setAttribute('d', g.path(state.values, state.last));
     const started = state.last > 0;
-    ghost.style.display = started ? 'none' : '';
     pulse.style.display = started ? 'none' : '';
     if (started && !done()) {
       const [x, y] = g.pt(state.last, state.values[state.last]);
@@ -150,6 +147,7 @@
     if (state.phase !== 'draw') return;
     if (done()) goTimer = setTimeout(buildResult, 380);   // no confirmation screen: the curve is the answer
     else if (state.last > 0) { setHint(t('keepGoing')); endDot.classList.add('wait'); }
+    else setHint(t('start'));
   };
   svg.addEventListener('pointerup', endStroke);
   svg.addEventListener('pointercancel', endStroke);
@@ -162,6 +160,7 @@
 
   async function buildResult() {
     state.phase = 'build';
+    const builtIn = lang;
     setHint('');
     $('prompt').classList.add('out');
     const { clip, lowest, highest } = renderResult(true);
@@ -171,7 +170,9 @@
     await S.drawIn(highest(), 1000);
     await S.wait(150);
     await Promise.all([S.sweep(clip, g, 1500), S.drawSimulations(L.sims)]);
-    if (state.phase === 'build') showResultTexts();
+    if (state.phase !== 'build') return;
+    if (lang !== builtIn) renderResult(false);   // the language was changed meanwhile
+    showResultTexts();
   }
 
   // The result chart. With `animated`, the extremes are drawn later and the simulations wait for their staggered starts.
@@ -183,16 +184,17 @@
     for (const layer of [L.sims, L.mean]) layer.setAttribute('clip-path', 'url(#sweep)');
     const { lo, hi } = S.extremes(SIM.sims);
     SIM.sims.forEach((s, k) => { if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims); });
-    S.el('path', { d: g.modelPath(SIM.mean), class: 'mean' }, L.mean);
+    S.averageLine(L, g, SIM.mean);
+    const note = S.note(L.note, g);
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
     // Labels at the right end, kept apart
     const below = user[N - 1] < SIM.mean.at(-1);
-    S.tag(L.tags, g, t('mean') + ' · ' + S.signed(SIM.mean.at(-1)) + ' %', SIM.mean.at(-1), 'mean-tag', below ? -8 : 15);
-    S.tag(L.tags, g, t('you'), user[N - 1], 'user-tag', below ? 15 : -8);
+    S.tag(L.tags, g, t('mean') + ' · ' + S.signed(SIM.mean.at(-1)) + ' %', SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
+    S.tag(L.tags, g, t('you'), user[N - 1], 'user-tag', below || user[N - 1] > 8 ? 15 : -8);
     if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < user[N - 1] ? 15 : -8);
-    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('sims')}, ${t('you')}`);
+    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('sims')}, ${t('you')}. ${note}`);
     if (!animated) {
       S.extremeLine(L, g, SIM.sims[lo], true, false);
       S.extremeLine(L, g, SIM.sims[hi], false, false);
@@ -213,8 +215,8 @@
     $('result').classList.remove('out');
     $('legend').innerHTML = [
       [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)']] : []),
-      [t('mean'), 'var(--logo)'], [t('sims'), 'var(--sim-strong)'],
-    ].map(([label, c]) => `<span><i style="background:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
+      [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
+    ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
     window.TRJ_QUIZ.openAfterReveal();
   }

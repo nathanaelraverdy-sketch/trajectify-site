@@ -79,9 +79,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--muted); text-align: center;
   pointer-events: none; } /* the hint sits over the buttons: let taps reach them */
 .hint.warn { color: var(--accent); }
-.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; background: currentColor; }
+.legend i.dotted { width: 16px; background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 0 / 5.33px 3px; }
+@media (max-width: 389px) { .legend { font-size: 11px; column-gap: 9px; } }
 .actions { display: flex; justify-content: center; gap: 10px; }
 .act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; font: inherit;
   font-size: 14px; font-weight: 500; color: var(--primary); background: var(--bg); box-shadow: var(--raised-sm); cursor: pointer; text-decoration: none; }
@@ -107,6 +109,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   filter: drop-shadow(0 0 1px var(--bg));
 }
 .chart .mean { fill: none; stroke: var(--logo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.chart path.mean { stroke-dasharray: .1 5.5; stroke-width: 3; }
+.chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
+.chart .chart-note { font-size: 11px; font-weight: 500; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+@media (max-width: 359px) { .chart .chart-note { font-size: 10px; } }
 .chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .chart .estimate { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }
 .chart .estimate-dot, .chart .start { fill: var(--accent); }
@@ -119,12 +125,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .tag.friend-tag { fill: var(--primary); }
 .chart .pulse { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.8); opacity: 0; } }
-/* A ghost stroke shows, without words, that you draw from the dot */
-.chart .ghost { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: 0; animation: ghost 3.2s ease-in-out 0.6s infinite; }
-@keyframes ghost { 0% { stroke-dashoffset: var(--len); opacity: 0; } 15% { opacity: .35; } 60% { stroke-dashoffset: 0; opacity: .35; } 85%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 .fade-in { animation: fadein .6s ease-out both; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .chart .pulse, .chart .ghost { animation: none; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chart .pulse { animation: none; opacity: 0; } }
 
 /* The particle layer, over everything */
 #fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
