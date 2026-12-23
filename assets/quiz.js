@@ -34,7 +34,7 @@ window.TRJ_QUIZ = (function () {
     },
   };
 
-  let dlg, S, asked = false;
+  let dlg, S, asked = false, chosen = null;
 
   function show(html) {
     dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>${html}</div>`;
@@ -61,11 +61,12 @@ window.TRJ_QUIZ = (function () {
       <p class="quiz-q" id="quiz-question">${esc(S.question)}</p>
       <div class="quiz-options" role="group" aria-labelledby="quiz-question">${S.answers.map(a => `<button type="button" class="quiz-option" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
       <div class="quiz-feedback" tabindex="-1"></div>
-      <p class="quiz-privacy">${esc(S.privacy)}</p>
+      <p class="quiz-privacy">${esc(window.TRJ_AVIS?.privacy() ?? S.privacy)}</p>
       <button type="button" class="act main close" hidden>${esc(S.next)}</button>`);
     const options = dlg.querySelectorAll('.quiz-option');
-    options.forEach(option => option.addEventListener('click', event => {
+    options.forEach((option, i) => option.addEventListener('click', event => {
       if (event.detail > 1) return;   // second half of a double click on the previous step
+      chosen = i;
       option.classList.add('chosen');
       option.setAttribute('aria-pressed', 'true');
       options.forEach(o => { o.disabled = true; });
@@ -94,5 +95,8 @@ window.TRJ_QUIZ = (function () {
   // Resolves when the sheet is closed (Escape included)
   const closed = () => new Promise(ok => dlg.addEventListener('close', () => { dlg.remove(); ok(); }));
 
-  return { groups, question };
+  // For the test version, where testers can pass on their own answers
+  const final = lang => ({ question: STRINGS[lang].question, answer: STRINGS[lang].answers[chosen] });
+
+  return { groups, question, final };
 })();

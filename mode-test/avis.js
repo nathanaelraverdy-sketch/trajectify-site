@@ -1,0 +1,164 @@
+// Test version only ("npm run build:test"); the public build does not contain this file.
+// Two optional questions before the final one, then, after the closing message, a button that lets the tester
+// copy or share their own answers. The answers live in this page's memory: nothing is sent, nothing is stored.
+window.TRJ_AVIS = (function () {
+  'use strict';
+
+  const { escapeHTML: esc } = window.TRJ_SCENE;
+  const ALONE = 2500;   // the closing message first stays alone on the screen
+  const STRINGS = {
+    fr: {
+      title: 'Votre avis compte.',
+      intro: 'Deux petites questions pour nous aider à améliorer Trajectify. Participation facultative.',
+      kept: 'Qu’avez-vous retenu de cette expérience ?',
+      hint: 'N’écrivez aucune information personnelle ou médicale.',
+      useful: 'Avez-vous trouvé cette expérience utile ?',
+      choices: ['Très utile', 'Plutôt utile', 'Peu utile', 'Pas du tout utile'],
+      why: 'Pourquoi ?', optional: '(facultatif)',
+      note: 'Le site n’envoie pas vos réponses. À la fin, vous pourrez les transmettre vous-même.',
+      next: 'Continuer',
+      open: 'Copier ou partager mes réponses',
+      shareTitle: 'Vos réponses',
+      shareIntro: 'Le site ne les a pas envoyées. Copiez-les ou partagez-les avec la personne qui vous a invité.',
+      copy: 'Copier mes réponses', share: 'Partager', close: 'Fermer',
+      copied: 'Réponses copiées. Collez-les dans un message à la personne qui vous a invité.',
+      select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
+      none: '(pas de réponse)',
+      version: 'version test 1 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
+      privacy: 'Le site n’envoie et ne conserve pas vos réponses.',
+    },
+    en: {
+      title: 'Your feedback matters.',
+      intro: 'Two short questions to help us improve Trajectify. Taking part is optional.',
+      kept: 'What did you take away from this experience?',
+      hint: 'Do not write any personal or medical information.',
+      useful: 'Did you find this experience useful?',
+      choices: ['Very useful', 'Fairly useful', 'Not very useful', 'Not useful at all'],
+      why: 'Why?', optional: '(optional)',
+      note: 'The site does not send your answers. At the end, you can pass them on yourself.',
+      next: 'Continue',
+      open: 'Copy or share my answers',
+      shareTitle: 'Your answers',
+      shareIntro: 'The site has not sent them. Copy them or share them with the person who invited you.',
+      copy: 'Copy my answers', share: 'Share', close: 'Close',
+      copied: 'Answers copied. Paste them into a message to the person who invited you.',
+      select: 'Copying did not work: the text is selected, copy it by hand.',
+      none: '(no answer)',
+      version: 'test version 1, 23 December 2026', curve: 'drawing', number: 'number',
+      privacy: 'The site does not send or keep your answers.',
+    },
+  };
+  const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
+  const answers = { kept: '', useful: null, why: '' };
+  let asked = false, timer;
+
+  // A sheet like the others. Resolves when it is closed (Escape included)
+  function sheet(html, prepare) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'sheet quiz avis';
+    dlg.setAttribute('aria-labelledby', 'avis-title');
+    dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>${html}</div>`;
+    document.body.appendChild(dlg);
+    prepare(dlg);
+    dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+    dlg.showModal();
+    dlg.querySelector('h2').focus();
+    return new Promise(ok => dlg.addEventListener('close', () => { dlg.remove(); ok(); }));
+  }
+
+  // The two questions, once per visit
+  async function feedback() {
+    if (asked) return;
+    asked = true;
+    const about = document.getElementById('source');   // being read: wait until it is closed
+    if (about.open) await new Promise(ok => about.addEventListener('close', ok, { once: true }));
+    const S = STRINGS[language()];
+    return sheet(`<h2 id="avis-title" tabindex="-1">${esc(S.title)}</h2>
+      <p class="avis-intro">${esc(S.intro)}</p>
+      <label class="avis-label" for="avis-kept">1. ${esc(S.kept)}</label>
+      <textarea id="avis-kept" rows="3" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
+      <p class="avis-hint" id="avis-hint">${esc(S.hint)}</p>
+      <p class="avis-label" id="avis-useful">2. ${esc(S.useful)}</p>
+      <div class="quiz-options" role="group" aria-labelledby="avis-useful">${S.choices.map(c => `<button type="button" class="quiz-option" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
+      <div class="avis-why" hidden>
+        <label class="avis-label" for="avis-why">${esc(S.why)} <span class="avis-optional">${esc(S.optional)}</span></label>
+        <textarea id="avis-why" rows="2" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
+      </div>
+      <p class="avis-note">${esc(S.note)}</p>
+      <button type="button" class="act main close avis-next">${esc(S.next)}</button>`, dlg => {
+      dlg.querySelector('#avis-kept').addEventListener('input', event => { answers.kept = event.target.value; });
+      dlg.querySelector('#avis-why').addEventListener('input', event => { answers.why = event.target.value; });
+      const options = dlg.querySelectorAll('.quiz-option');
+      options.forEach((option, i) => option.addEventListener('click', () => {
+        answers.useful = i;
+        options.forEach((o, k) => { o.classList.toggle('chosen', k === i); o.setAttribute('aria-pressed', String(k === i)); });
+        const why = dlg.querySelector('.avis-why');
+        if (why.hidden) { why.hidden = false; why.scrollIntoView({ block: 'nearest' }); }
+      }));
+    });
+  }
+
+  // Everything the tester answered, and nothing else, with the name of this version to sort the answers
+  function summary() {
+    const lang = language(), S = STRINGS[lang], final = window.TRJ_QUIZ.final(lang);
+    const page = document.getElementById('pad') ? S.number : S.curve;
+    return [
+      `Trajectify, ${S.version} (${page})`,
+      `1. ${S.kept}\n${answers.kept.trim() || S.none}`,
+      `2. ${S.useful}\n${S.choices[answers.useful] ?? S.none}`,
+      ...(answers.why.trim() ? [`${S.why}\n${answers.why.trim()}`] : []),
+      `3. ${final.question}\n${final.answer ?? S.none}`,
+    ].join('\n\n');
+  }
+
+  async function copy(text, shown) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* refused here: the older way */ }
+    getSelection().selectAllChildren(shown);
+    try { return document.execCommand('copy'); } catch (e) { return false; }
+  }
+
+  function passOn() {
+    const S = STRINGS[language()], text = summary();
+    return sheet(`<h2 id="avis-title" tabindex="-1">${esc(S.shareTitle)}</h2>
+      <p class="avis-intro">${esc(S.shareIntro)}</p>
+      <pre class="avis-text" tabindex="0">${esc(text)}</pre>
+      <p class="avis-status" role="status"></p>
+      <div class="avis-actions">
+        <button type="button" class="act main avis-copy">${esc(S.copy)}</button>
+        ${navigator.share ? `<button type="button" class="act avis-share">${esc(S.share)}</button>` : ''}
+        <button type="button" class="act close">${esc(S.close)}</button>
+      </div>`, dlg => {
+      const copyText = async () => {
+        dlg.querySelector('.avis-status').textContent = await copy(text, dlg.querySelector('.avis-text')) ? S.copied : S.select;
+      };
+      dlg.querySelector('.avis-copy').addEventListener('click', copyText);
+      dlg.querySelector('.avis-share')?.addEventListener('click', async () => {
+        try { await navigator.share({ text }); } catch (e) { if (e.name !== 'AbortError') copyText(); }   // not allowed here: copy instead
+      });
+    });
+  }
+
+  // Under the closing message, after a moment
+  function closing() {
+    const screen = document.getElementById('closing');
+    clearTimeout(timer);
+    screen.querySelector('.avis-open')?.remove();
+    const nothing = !answers.kept.trim() && answers.useful === null && window.TRJ_QUIZ.final('fr').answer === undefined;
+    if (nothing) return;
+    timer = setTimeout(() => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'act main avis-open fade-in';
+      button.textContent = STRINGS[language()].open;
+      button.addEventListener('click', passOn);
+      screen.appendChild(button);
+    }, ALONE);
+  }
+  // After the page's own listener: the language is already changed
+  document.getElementById('lang').addEventListener('click', () => {
+    const button = document.querySelector('.avis-open');
+    if (button) button.textContent = STRINGS[language()].open;
+  });
+
+  return { feedback, closing, privacy: () => STRINGS[language()].privacy };
+})();

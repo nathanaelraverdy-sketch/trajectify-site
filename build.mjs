@@ -1,7 +1,12 @@
 // Builds dist/: the only folder that is published (GitHub Pages, .github/workflows/pages.yml).
 // Only the public pages and assets listed here are copied. E-mail tools, the Google script, archives
 // and notes are never published.
-import { cpSync, mkdirSync, readFileSync, rmSync, existsSync } from 'node:fs';
+// "npm run build:test" builds the user test version instead: the same site, plus the optional feedback screen of
+// mode-test/ and a privacy policy that describes it. It is never the version that GitHub Pages publishes.
+import { cpSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync } from 'node:fs';
+
+const TEST = process.argv.includes('--test');
+if (TEST && process.env.GITHUB_ACTIONS) throw new Error('The user test version is never published by GitHub Pages');
 
 const FILES = [
   'index.html', 'chiffre.html', 'courbe.html',
@@ -14,6 +19,7 @@ const FILES = [
   'assets/fonts/InterTight-var.woff2', 'assets/fonts/OFL-InterTight.txt',
   'public-extra/_headers:_headers', 'public-extra/robots.txt:robots.txt',
 ];
+if (TEST) FILES.push('mode-test/avis.js:assets/avis.js', 'mode-test/avis.css:assets/avis.css');
 
 // The public site names no medicine, collects nothing and sends nothing.
 const FORBIDDEN = [
@@ -33,6 +39,7 @@ for (const entry of FILES) {
   if (/\.(html|js|css|svg)$/.test(src)) {
     const text = readFileSync(src, 'utf8');
     for (const [pattern, reason] of FORBIDDEN) {
+      if (reason === 'form' && src === 'mode-test/avis.js') continue;   // its text fields; every other rule applies
       const found = text.match(pattern);
       if (found) problems.push(`${src}: ${reason} (${found[0]})`);
     }
@@ -43,10 +50,14 @@ for (const entry of FILES) {
   mkdirSync(`dist/${dest}`.replace(/\/[^/]*$/, ''), { recursive: true });
   cpSync(src, `dist/${dest}`);
 }
+if (TEST && !problems.length) {
+  const { adapt } = await import('./mode-test/pages.mjs');
+  try { adapt(path => readFileSync(`dist/${path}`, 'utf8'), (path, text) => writeFileSync(`dist/${path}`, text)); } catch (e) { problems.push(e.message); }
+}
 if (problems.length) {
   rmSync('dist', { recursive: true, force: true });
   throw new Error(`Not published:\n- ${problems.join('\n- ')}`);
 }
-console.log(`dist/ ready: ${FILES.length} files published:`);
+console.log(`dist/ ready${TEST ? ' (USER TEST VERSION, not for the public site)' : ''}: ${FILES.length} files published:`);
 for (const dest of published) console.log('  ' + dest);
 console.log('Nothing else is published (no conformite/, archives/, emails/, google/, notes).');

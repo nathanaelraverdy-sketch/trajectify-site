@@ -4,6 +4,7 @@
   "description": "Trajectify V0 : le test de la courbe (site statique) ; outils e-mail de l'ancienne bêta",
   "scripts": {
     "dev": "node emails/serveur.mjs",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "build:test": "node build.mjs --test"
   }
 }

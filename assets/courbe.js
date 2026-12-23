@@ -218,11 +218,13 @@
     await S.wait(600);
     await S.reveal({ L, g, clip, legend, groups: window.TRJ_QUIZ.groups,
       redraw: () => { const clip = renderResult(); return { L, g, clip }; } });
+    await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
     state.phase = 'done';
     covered.forEach(e => { e.inert = true; });
     $('closing').hidden = false;   // the message, alone on the screen
     $('closing-title').focus();
+    window.TRJ_AVIS?.closing();
   }
 
   // The result chart. The average is hidden until the reveal sweeps it in.

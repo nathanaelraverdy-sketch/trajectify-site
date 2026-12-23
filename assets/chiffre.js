@@ -180,12 +180,14 @@
     await S.reveal({ L, g, clip, legend, groups: window.TRJ_QUIZ.groups,
       redraw: () => { const { clip, estimate } = renderResult(); estimate(); L.top.style.opacity = ''; return { L, g, clip }; } });
     await leaving;
+    await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
     state.phase = 'done';
     covered.forEach(e => { e.inert = true; });
     setComparison();
     $('closing').hidden = false;   // the message, alone on the screen
     $('closing-title').focus();
+    window.TRJ_AVIS?.closing();
   }
 
   function renderResult() {
