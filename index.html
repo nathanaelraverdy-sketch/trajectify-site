@@ -26,6 +26,7 @@
 <link rel="preload" href="assets/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/courbe.css">
+<link rel="stylesheet" href="assets/retenir.css">
 </head>
 <body>
 
@@ -71,11 +72,15 @@
     <p class="welcome-note" data-t="welcomePurpose"></p>
   </section>
 
-  <section class="status out" id="status"></section>
+  <section class="remember" id="remember" hidden>
+    <div class="status out"></div>
+    <div class="next out"><button class="act main" type="button"></button></div>
+  </section>
 
   <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
     <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
     <h2 id="closing-title" tabindex="-1"><b data-t="closingAverage"></b> <span data-t="closingMany"></span></h2>
+    <button class="card fade-in" type="button" id="learn-more" hidden></button>
   </section>
 
   <div class="slot">
@@ -108,6 +113,7 @@
 <script src="assets/courbe-commun.js"></script>
 <script src="assets/scene.js"></script>
 <script src="assets/courbe.js"></script>
+<script src="assets/retenir.js"></script>
 <script src="assets/quiz.js"></script>
 </body>
 </html>

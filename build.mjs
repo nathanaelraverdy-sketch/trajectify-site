@@ -14,7 +14,7 @@ const FILES = [
   'assets/theme.js', 'assets/theme.css',
   'assets/courbe.css', 'assets/legal.css', 'assets/fonts.css',
   'assets/courbe-commun.js', 'assets/scene.js', 'assets/courbe.js', 'assets/chiffre.js', 'assets/chiffres-reco.js',
-  'assets/redirect.js', 'assets/quiz.js',
+  'assets/redirect.js', 'assets/quiz.js', 'assets/retenir.js', 'assets/retenir.css',
   'assets/trajectify-logo.svg', 'assets/og-image.png',
   'assets/fonts/InterTight-var.woff2', 'assets/fonts/OFL-InterTight.txt',
   'public-extra/_headers:_headers', 'public-extra/robots.txt:robots.txt',

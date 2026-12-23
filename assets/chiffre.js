@@ -2,8 +2,8 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, then the average and the simulated lines. What to remember, with the optional screens
-// behind "Learn more", one question and the closing message follow. Nothing is sent or stored.
+// as a line, then the average and the simulated lines. What to remember, one question, then the
+// closing message and, behind "Learn more", the optional subjects (retenir.js) follow. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -177,9 +177,10 @@
     await S.drawIn(estimate(), 700);
     L.top.style.opacity = ''; L.top.classList.add('fade-in');
     await S.wait(150);
-    await S.reveal({ L, g, clip, groups: window.TRJ_QUIZ.groups,
+    await S.reveal({ L, g, clip,
       redraw: () => { const { clip, estimate } = renderResult(); estimate(); L.top.style.opacity = ''; return { L, g, clip }; } });
     await leaving;
+    await window.TRJ_RETENIR.remember();
     await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
     state.phase = 'done';
@@ -188,11 +189,11 @@
     $('closing').hidden = false;   // the message, alone on the screen
     $('closing-title').focus();
     window.TRJ_AVIS?.closing();
+    window.TRJ_RETENIR.offer(window.TRJ_QUIZ.groups);
   }
 
   function renderResult() {
     const svg = $('chart');
-    svg.classList.remove('away');
     g = S.geometry(svg, true);
     L = S.axes(svg, g, t('months'));
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
@@ -220,6 +221,7 @@
   $('replay').addEventListener('click', () => {
     state.phase = 'write'; state.value = null; state.strokes = [];
     $('closing').hidden = true;
+    window.TRJ_RETENIR.leave();
     covered.forEach(e => { e.inert = false; });
     $('prompt').focus();
     $('prompt').classList.remove('out', 'gone');

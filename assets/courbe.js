@@ -1,7 +1,7 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
-// come the study's average, then ten simulated lines around the drawing, what to remember (with the
-// optional screens behind "Learn more"), one question and the closing message.
+// come the study's average, then ten simulated lines around the drawing, what to remember, one question,
+// then the closing message and, behind "Learn more", the optional subjects (retenir.js).
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -219,8 +219,9 @@
     const drawnTo = g.x1, clip = renderResult();
     S.makeRoom(L, g, drawnTo);
     await S.wait(600);
-    await S.reveal({ L, g, clip, legend, groups: window.TRJ_QUIZ.groups,
+    await S.reveal({ L, g, clip, legend,
       redraw: () => { const clip = renderResult(); return { L, g, clip }; } });
+    await window.TRJ_RETENIR.remember();
     await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
     state.phase = 'done';
@@ -228,6 +229,7 @@
     $('closing').hidden = false;   // the message, alone on the screen
     $('closing-title').focus();
     window.TRJ_AVIS?.closing();
+    window.TRJ_RETENIR.offer(window.TRJ_QUIZ.groups);
   }
 
   // The result chart. The average is hidden until the reveal sweeps it in.
