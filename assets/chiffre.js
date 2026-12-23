@@ -28,7 +28,7 @@
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre estimation est comparée à la moyenne d\'un groupe, jamais à une personne.'],
         ['Votre écriture', 'Le nombre est lu directement sur votre téléphone. Ni votre écriture ni votre estimation ne sont envoyées ou enregistrées.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
-        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Les facteurs cités (traitement et dose reçus, arrêt ou poursuite, caractéristiques des personnes) y sont associés à la perte de poids. Étude observationnelle : elle ne prouve pas qu’ils en sont la cause.'],
+        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Selon l’arrêt du traitement, la perte moyenne était de 3,6 % (écart-type 8,1) après un arrêt dans les 3 premiers mois, de 6,8 % (9,1) après un arrêt entre 3 et 12 mois et de 11,9 % (9,2) sans arrêt. Étude observationnelle : elle ne permet pas de dire que l’arrêt cause ces écarts.'],
       ],
       footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
@@ -53,7 +53,7 @@
         ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your estimate is compared with a group average, never with a person.'],
         ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your estimate is sent or stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
-        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%. The factors mentioned (treatment and dose received, stopping or not, personal characteristics) are associated with weight loss in this study. It is observational: it does not prove that they cause it.'],
+        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%. By treatment status, mean loss was 3.6% (SD 8.1) when treatment stopped within 3 months, 6.8% (9.1) when it stopped between 3 and 12 months and 11.9% (9.2) when it did not stop. Observational study: it cannot show that stopping causes these differences.'],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
@@ -176,16 +176,16 @@
     const { clip, estimate } = renderResult(true);
     await S.drawIn(estimate(), 700);
     await S.wait(150);
-    await S.reveal({ L, g, clip, sims: SIM.sims });
+    await S.reveal({ L, g, clip, sims: SIM.sims, redraw: side => { renderResult(false, side); if (!side) L.top.style.opacity = 0; return { L, g }; } });
     await leaving;
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
   }
 
-  function renderResult(animated) {
+  function renderResult(animated, side = false) {
     const svg = $('chart');
-    g = S.geometry(svg);
+    g = S.geometry(svg, side);
     L = S.axes(svg, g, t('months'));
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
@@ -197,6 +197,7 @@
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('examples')}, ${t('sims')}. ${note}`);
     if (!animated) {
+      if (side) svg.setAttribute('aria-label', `${svg.getAttribute('aria-label')} ${S.drawStatus(L.status, g)}`);
       estimateLine();
       clip.full();
       return { clip };

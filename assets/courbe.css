@@ -140,17 +140,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .end { fill: var(--sim-strong); }
 .chart .sim, .chart .end, .chart .mean, .chart .user, .chart .friend, .chart .estimate, .chart .mean-dot, .chart .estimate-dot, .chart .start { transition: opacity .6s, stroke-width .6s, stroke .6s, fill .6s; }
 /* The two examples, weight gain and weight regain: stronger, in the app's blue, never in a warning colour.
-   .plain: all the lines look the same. [data-example]: that example alone in full colour, with its words. */
+   .plain: all the lines look the same. data-focus: what the caption is about, everything else fades. */
 .chart:not(.plain) .sim { opacity: .5; }
 .chart:not(.plain) .sim.example { stroke: var(--primary); stroke-width: 2.4; opacity: 1; }
 .chart:not(.plain) .end.example { fill: var(--primary); }
-.chart[data-example] :is(.mean, .user, .friend, .estimate, .mean-dot, .estimate-dot, .start, .end),
-.chart[data-example]:not(.plain) .sim, .chart[data-example]:not(.plain) .sim.example { opacity: .13; }
-.chart[data-example=gain]:not(.plain) .sim.gain, .chart[data-example=regain]:not(.plain) .sim.regain { opacity: 1; stroke-width: 3.4; }
-.chart[data-example=gain] .end.gain, .chart[data-example=regain] .end.regain { opacity: 1; }
-.chart[data-example] .zero { stroke: var(--primary); }
+.chart[data-focus] :is(.mean, .user, .friend, .estimate, .mean-dot, .estimate-dot, .start, .end, .tag),
+.chart[data-focus]:not(.plain) .sim, .chart[data-focus=status]:not(.plain) .sim.example { opacity: .13; }
+.chart[data-focus=examples]:not(.plain) .sim.example { opacity: 1; stroke-width: 3.2; }
+.chart[data-focus=examples] .end.example { opacity: 1; }
+.chart[data-focus=examples] .zero { stroke: var(--primary); }
 .chart .mark { font-size: 12px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; opacity: 0; transition: opacity .6s; }
-.chart[data-example=gain] .mark.gain, .chart[data-example=regain] .mark.regain { opacity: 1; }
+.chart[data-focus=examples] .mark { opacity: 1; }
+/* The averages observed in the study, apart from the simulated lines and black like the overall average */
+.chart .status-panel { fill: var(--bg); stroke: var(--grid); stroke-width: 1.2; }
+.chart .status-heading { font-size: 11px; font-weight: 600; fill: var(--primary); }
+.chart .status-value { font-size: 14px; font-weight: 600; fill: var(--logo); }
+.chart .status-label { font-size: 11px; fill: var(--muted); }
+.chart .status-marker { fill: var(--logo); }
+.chart .status-link { stroke: var(--logo); stroke-width: 1; opacity: .45; }
+.chart .status-note { font-size: 11px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; opacity: 0; transition: opacity .5s; }
+.chart[data-focus=status] .status-note { opacity: 1; }
+.chart[data-focus=status] .chart-note { opacity: 0; }
 .chart .chart-note { font-size: 11px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
 @media (max-width: 359px) { .chart .chart-note { font-size: 10px; } }
 .chart .mean, .chart .user, .chart .estimate {
@@ -216,9 +226,6 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .groups b { grid-row: span 2; font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--primary); font-variant-numeric: tabular-nums; }
 .groups .track { height: 6px; border-radius: 3px; background: var(--grid); overflow: hidden; }
 .groups .track i { display: block; height: 100%; border-radius: 3px; background: var(--sim-strong); }
-.why { list-style: none; margin: 12px 0 0; padding: 0; }
-.why li { padding: 14px 0; border-bottom: 1px solid var(--grid); font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--primary); }
-.quiz .why-note { margin-top: 18px; font-size: 15px; }
 .quiz .quiz-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .quiz .quiz-q { font-size: 16px; font-weight: 500; color: var(--primary); margin: 8px 0 14px; text-wrap: balance; }
 .quiz-options { display: grid; gap: 8px; }
