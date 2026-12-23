@@ -101,10 +101,10 @@ window.TRJ_RETENIR = (function () {
   const pathsText = {
     fr: { title: 'Derrière cette moyenne, des parcours très différents.', gain: 'Prise de poids', loss: 'Perte de poids', start: 'Départ', end: '1 an',
       names: [['Prend du poids'], ['Reste stable'], ['Perd moins'], ['Perd plus'], ['Perd beaucoup', 'plus']], average: ['Moyenne', '8,7 % de perte'],
-      sum: ['Une moyenne.', 'Des réalités multiples.'], note: 'Exemples illustratifs, pas de vrais parcours de patients.', more: 'En savoir plus' },
+      sum: ['Une moyenne.', 'Des réalités multiples.'], real: 'Ces résultats reflètent ce qui a été observé dans la vie réelle, chez des personnes ayant poursuivi ou arrêté leur traitement.', note: 'Exemples illustratifs, pas de vrais parcours de patients.', more: 'En savoir plus' },
     en: { title: 'Behind this average, many different journeys.', gain: 'Weight gain', loss: 'Weight loss', start: 'Start', end: '1 year',
       names: [['Gain weight'], ['Stay stable'], ['Lose less'], ['Lose more'], ['Lose much', 'more']], average: ['Average', '8.7% loss'],
-      sum: ['One average.', 'Many realities.'], note: 'Illustrative paths, not actual patient journeys.', more: 'Learn more' },
+      sum: ['One average.', 'Many realities.'], real: 'These results reflect what happened in real life, including people who continued treatment and those who stopped.', note: 'Illustrative paths, not actual patient journeys.', more: 'Learn more' },
   };
   const ENDS = [40, 96, 131, 214, 262], AVERAGE = 169, STEP = 550, DRAWN = ENDS.length * STEP + 900;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
 
@@ -120,19 +120,21 @@ window.TRJ_RETENIR = (function () {
         <div class="mean-who"><p>${escapeHTML(who)}</p></div>`;
     },
     paths(lang) {
-      const { title, gain, loss, start, end, names, average, sum, note, more } = pathsText[lang];
+      const { title, gain, loss, start, end, names, average, real, sum, note, more } = pathsText[lang];
       const words = (lines, y, type = '') => `<text x="222" y="${y + 5 - (lines.length > 1 ? 4 : 0)}"${type}>${lines.map((line, i) => `<tspan x="222"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
-      const line = (y, i) => `<g class="${i < 2 ? 'path' : 'path loss'}" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 96C100 96 122 ${y} 206 ${y}"/><g><circle cx="206" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
+      const line = (y, i) => `<g class="path" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 96C100 96 122 ${y} 206 ${y}"/><g><circle cx="206" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
       const spoken = [...names, average].map(lines => lines.join(' ')).join(', ');
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2>
-        <svg class="paths-chart" viewBox="0 0 340 318" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
-          <rect class="zone" width="340" height="87" rx="14"/><rect class="zone loss" y="105" width="340" height="189" rx="14"/>
+        <p class="paths-real">${escapeHTML(real)}</p>
+        <svg class="paths-chart" viewBox="0 0 348 318" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
+          <rect class="zone" width="348" height="87" rx="14"/><rect class="zone" y="105" width="348" height="189" rx="14"/>
           <text x="10" y="20">${escapeHTML(gain)}</text><text x="10" y="284">${escapeHTML(loss)}</text>
           <text x="10" y="312">${escapeHTML(start)}</text><text x="206" y="312" text-anchor="middle">${escapeHTML(end)}</text>
           ${ENDS.map((y, i) => line(y, i)).join('')}
           <g class="path average-point" style="--at:${ENDS.length * STEP}ms"><g><circle cx="206" cy="${AVERAGE}" r="8"/>${words(average, AVERAGE, ' class="strong"')}</g></g>
         </svg>
-        <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p><p class="paths-note">${escapeHTML(note)}</p>
+        <p class="paths-note">${escapeHTML(note)}</p>
+        <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p>
         <button type="button" class="learn-link" data-panel="more" style="--at:${DRAWN}ms">${escapeHTML(more)}${icon('next')}</button>`;
     },
     more: lang => menu(moreText[lang]),

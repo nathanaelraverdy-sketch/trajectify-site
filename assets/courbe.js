@@ -21,12 +21,14 @@
       prompt: 'Quelle perte de poids attendriez-vous après avoir commencé un médicament pour maigrir ?',
       promptSub: 'Dessinez comment, selon vous, le poids évoluerait en un an.',
       challenged: 'Défi reçu',
-      chartLabel: 'Zone de dessin : le poids pendant un an. Vers le haut, une prise de poids ; vers le bas, une perte de poids. Partez du point, à gauche.',
-      start: 'Partez du point et tracez jusqu\'à 1 an.',
-      keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 1 an.', goOn: 'Continuez →',
+      chartLabel: 'Zone de dessin : variation du poids en %, de +15 % à −40 %, sur 12 mois. Partez du point, à gauche.',
+      start: 'Partez du point et tracez jusqu\'à 12 mois.',
+      keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
+      months: 'mois',
       thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
       resultTitle: 'Chacun réagit différemment.',
-      you: 'Votre intuition', them: 'Votre proche', sims: 'Simulations',
+      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris\u00a0du\u00a0poids.',
+      you: 'Votre intuition', them: 'Votre proche', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -53,12 +55,14 @@
       prompt: 'What weight loss would you expect after starting weight-loss medication?',
       promptSub: 'Draw how you think weight might change over one year.',
       challenged: 'Challenge received',
-      chartLabel: 'Drawing area: weight over one year. Upwards, weight gain; downwards, weight loss. Start from the dot, on the left.',
-      start: 'Start from the dot and draw to 1 year.',
-      keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 1 year.', goOn: 'Keep going →',
+      chartLabel: 'Drawing area: weight change in %, from +15% to −40%, over 12 months. Start from the dot, on the left.',
+      start: 'Start from the dot and draw to 12 months.',
+      keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
+      months: 'months',
       thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
       resultTitle: 'People respond differently.',
-      you: 'Your guess', them: 'Your friend', sims: 'Simulations',
+      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight.',
+      you: 'Your guess', them: 'Your friend', meanPath: 'Estimated average path', sims: 'Simulations',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -98,7 +102,7 @@
   let g, L, userPath, endDot, goal, goOn, pulse;
   function renderDraw() {
     g = S.geometry(svg);
-    L = S.axes(svg, g);
+    L = S.axes(svg, g, t('months'));
     svg.setAttribute('aria-label', t('chartLabel'));
     // Only the starting point is animated: an example curve would suggest a shape and an amount
     goal = S.el('path', { class: 'goal', d: `M${g.x1} ${g.y0}V${g.y1}` }, L.others);   // where the drawing has to end
@@ -216,7 +220,7 @@
     $('prompt').classList.add('out');
     const { clip, lowest, highest } = renderResult(true);
     await S.wait(300);
-    await S.reveal({ L, g, clip, sims: SIM.sims, you: () => t('you'), lowest, highest });
+    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
@@ -225,7 +229,7 @@
   // The result chart. With `animated`, the extremes are drawn later and the simulations wait for their staggered starts.
   function renderResult(animated) {
     g = S.geometry(svg);
-    L = S.axes(svg, g);
+    L = S.axes(svg, g, t('months'));
     const user = userCurve();
     const clip = S.sweepClip(svg, g, 'sweep');
     for (const layer of [L.sims, L.mean, L.average]) layer.setAttribute('clip-path', 'url(#sweep)');
@@ -237,7 +241,7 @@
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
     // Labels at the right end, kept apart
     const below = user[N - 1] < SIM.mean.at(-1);
-    const average = S.averagePoint(L, g, SIM.mean, user);
+    const average = S.averageLine(L, g, SIM.mean, user);
     S.endName(L.tags, g, t('you'), 'user-tag', !((below && user[N - 1] > V_MIN + 4) || user[N - 1] > 8), user[N - 1], user);
     if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < user[N - 1] ? 15 : -8);
     svg.setAttribute('aria-label', `${average}, ${t('sims')}, ${t('you')}. ${note}`);
@@ -247,16 +251,23 @@
       clip.full();
       return { clip };
     }
-    L.tags.classList.add('fade-in');   // the drawing is named from the first step on
+    L.tags.style.opacity = 0;
     return { clip, lowest: () => S.extremeLine(L, g, SIM.sims[lo], true), highest: () => S.extremeLine(L, g, SIM.sims[hi], true) };
   }
 
   function showResultTexts() {
     state.phase = 'result';
+    L.tags.style.opacity = ''; L.tags.classList.add('fade-in');
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out');
-    $('result').innerHTML = S.escapeHTML(t('resultTitle'));
+    const sub = t('resultSub');
+    $('result').innerHTML = `${t('resultTitle')}<span class="result-sub">${S.escapeHTML(sub)}</span>`;
     $('result').classList.remove('out');
+    $('legend').innerHTML = [
+      [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)']] : []),
+      [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
+    ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
+    $('legend').classList.remove('out');
     window.TRJ_QUIZ.start();
   }
 

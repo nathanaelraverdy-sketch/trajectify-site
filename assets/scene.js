@@ -11,12 +11,12 @@ window.TRJ_SCENE = (function () {
   const [a, b, c, d, e] = GROUPS;
   const study = {
     fr: [
-      ['Ce que montre Trajectify', 'Les 100 lignes sont des exemples illustratifs, pas de vrais parcours de patients. Leurs points d’arrivée sont construits à partir des résultats publiés à un an ; leur forme entre le départ et un an est simulée. Le point de la moyenne à un an (−8,7 %) et les trois moyennes selon l’arrêt du traitement ont été observés dans l’étude. Une position à 3 ou 6 mois n’est pas un résultat attendu.'],
+      ['Ce que montre Trajectify', 'Les 100 lignes sont des exemples illustratifs, pas de vrais parcours de patients. Leurs points d’arrivée sont construits à partir des résultats publiés à un an ; leur forme entre le départ et un an est simulée. Le point à 12 mois de la moyenne (−8,7 %) et les trois moyennes selon l’arrêt du traitement ont été observés dans l’étude : le trajet moyen en pointillé est une estimation à partir des courbes publiées. Une position à 3 ou 6 mois n’est pas un résultat attendu.'],
       ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. La «\u00a0durée du traitement\u00a0» désigne ici le moment de l’arrêt\u00a0: dans les 3 premiers mois, entre 3 et 12 mois, ou pas d’arrêt. Ce sont des associations, pas des causes prouvées. L’étude n’a pas relevé la participation à des programmes portant sur le mode de vie ni l’accompagnement nutritionnel\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris) → ${a}. De 5 à moins de 10 % → ${b}. De 10 à moins de 15 % → ${c}. De 15 à moins de 20 % → ${d}. Au moins 20 % → ${e}.`],
     ],
     en: [
-      ['What Trajectify shows', 'The 100 lines are illustrative examples, not real patient journeys. Their end points are built from the published one-year results; their shape between the start and one year is simulated. The one-year point of the average (−8.7%) and the three averages by treatment status were observed in the study. A position at 3 or 6 months is not an expected result.'],
+      ['What Trajectify shows', 'The 100 lines are illustrative examples, not real patient journeys. Their end points are built from the published one-year results; their shape between the start and one year is simulated. The 12-month point of the average (−8.7%) and the three averages by treatment status were observed in the study: the dotted average path is an estimate from published curves. A position at 3 or 6 months is not an expected result.'],
       ['Why results differ', 'In the study, losing at least 10% of body weight in one year was more common with one of the two medications studied, with a high dose, and among people who had not stopped treatment or had stopped later. “Treatment duration” here means when treatment stopped: within the first 3 months, between 3 and 12 months, or not at all. These are associations, not proven causes. The study did not record participation in lifestyle programmes or nutritional counselling, so it cannot assess the role of eating habits or physical activity. The other factors shown are general: they are not findings of this study.'],
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
     ],
@@ -32,38 +32,31 @@ window.TRJ_SCENE = (function () {
     en: 'Simulated paths — not actual patient journeys.',
   };
   // On the chart, at the end of the average: what the figure is, without a minus sign to decode. It is the one figure
-  // to remember, and the only one written on the chart (asked for on 2026-12-23)
+  // to remember, and the only one written on the chart apart from the scale (asked for on 2026-12-23)
   const averageLabel = { fr: 'Perte de poids moyenne : ', en: 'Average weight loss: ' };
-  // One caption per step of the reveal, as [title, text]: one essential sentence each. The first two hold the study and
-  // its average: they stay until the reader presses the button, which names what comes next.
+  // One caption per step of the reveal, as [title, text, last line]. The first two hold the study and its
+  // average: they stay until the reader presses "Continue", however long it takes.
   const stages = {
     fr: [
-      ['Et dans la vraie vie ?', 'Une étude a suivi pendant un an des adultes qui ont commencé un médicament pour perdre du poids.'],
-      ['8,7 %', 'C’est la perte de poids moyenne après un an, traitement arrêté ou non.'],
-      ['Mais les résultats varient beaucoup d’une personne à l’autre.'],
-      ['Voici quelques exemples. Une ligne n’est pas une vraie personne.'],
+      ['Et dans la vraie vie ?', 'Une étude a suivi des adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
+      ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
+      ['Derrière cette moyenne, les résultats varient beaucoup d’une personne à l’autre.'],
+      ['Voici quelques exemples. Une ligne n’est pas une vraie personne.'],
       ['Voici d’autres exemples, construits à partir des résultats de l’étude.'],
     ],
     en: [
-      ['What happened in real life?', 'A study followed adults for one year after they started weight-loss medication.'],
-      ['8.7%', 'This is the average weight loss after one year, whether or not treatment was stopped.'],
-      ['But results vary widely from person to person.'],
+      ['What happened in real life?', 'A study followed adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
+      ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
+      ['Behind this average, results vary widely from person to person.'],
       ['Here are a few examples. A line is not a real person.'],
       ['Here are more examples, built from the study’s results.'],
     ],
   };
-  const nextLabels = {
-    fr: ['Découvrir le résultat moyen', 'Voir les différences'],
-    en: ['Discover the average result', 'See the differences'],
-  };
-  // The scale of the charts, in words (asked for on 2026-12-23): above or below the starting weight, start and one year
-  const axisWords = {
-    fr: { gain: 'Prise de poids', loss: 'Perte de poids', start: 'Départ', end: '1\u00a0an' },
-    en: { gain: 'Weight gain', loss: 'Weight loss', start: 'Start', end: '1\u00a0year' },
-  };
+  const continueLabel = { fr: 'Continuer', en: 'Continue' };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const signed = (v, lang = document.documentElement.lang, digits = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString(lang, { maximumFractionDigits: digits });
 
   // A loss as people say it, without a minus sign: 8,7 % or 8.7%
   const loss = v => Math.abs(v).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 }) + (document.documentElement.lang === 'fr' ? '\u00a0%' : '%');
@@ -75,7 +68,7 @@ window.TRJ_SCENE = (function () {
   function geometry(svg) {
     const r = svg.getBoundingClientRect();
     const w = r.width, h = r.height;
-    const m = { l: 14, r: 14, t: 22, b: 26 };
+    const m = { l: 38, r: 14, t: 14, b: 26 };
     const plotW = w - m.l - m.r;
     const plotH = Math.min(h - m.t - m.b, plotW * 1.3);
     const y0 = m.t + (h - m.t - m.b - plotH) / 2;
@@ -96,6 +89,7 @@ window.TRJ_SCENE = (function () {
     };
     // Monotone cubic Hermite interpolation on a uniform grid (PCHIP).
     // Harmonic mean slopes, flat at reversals: no overshoot between samples.
+    // The average uses its 13 monthly values directly.
     g.modelPath = values => {
       const dx = (g.x1 - g.x0) / (values.length - 1);
       const y = values.map(g.Y);
@@ -128,16 +122,18 @@ window.TRJ_SCENE = (function () {
     return e;
   };
 
-  // Axes: two zones and four words, no figures. Returns the layers to draw in.
-  function axes(svg, g) {
+  // Axes: a few light lines and labels. Returns the layers to draw in.
+  function axes(svg, g, monthsLabel) {
     svg.textContent = '';
     svg.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`);
-    const grid = el('g', { class: 'grid' }, svg), words = axisWords[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
-    const zero = g.Y(0), gap = Math.min(5, (g.y1 - g.y0) / 40);   // the starting weight runs between the two zones
-    el('rect', { x: g.x0, y: g.y0, width: g.x1 - g.x0, height: zero - gap - g.y0, rx: 12, class: 'zone' }, grid);
-    el('rect', { x: g.x0, y: zero + gap, width: g.x1 - g.x0, height: g.y1 - zero - gap, rx: 12, class: 'zone loss' }, grid);
-    for (const [text, x, y, anchor] of [[words.gain, g.x0 + 10, g.y0 + 18, 'start'], [words.loss, g.x0 + 10, g.y1 - 11, 'start'], [words.start, g.x0, g.y1 + 18, 'start'], [words.end, g.x1, g.y1 + 18, 'end']]) {
-      el('text', { x, y, 'text-anchor': anchor, class: 'axis-text' }, grid).textContent = text;
+    const grid = el('g', { class: 'grid' }, svg);
+    for (const v of [10, 0, -10, -20, -30, -40]) {
+      el('line', { x1: g.x0, x2: g.x1, y1: g.Y(v), y2: g.Y(v), class: v === 0 ? 'zero' : 'gridline' }, grid);
+      el('text', { x: g.x0 - 6, y: g.Y(v) + 3.5, 'text-anchor': 'end', class: 'axis-text' }, grid).textContent = signed(v) + ' %';
+    }
+    for (const mo of [0, 6, 12]) {
+      el('text', { x: g.X(mo), y: g.y1 + 18, 'text-anchor': mo === 12 ? 'end' : 'middle', class: 'axis-text' }, grid)
+        .textContent = mo === 12 ? `12 ${monthsLabel}` : mo;
     }
     const L = { grid };
     for (const name of ['band', 'sims', 'extremes', 'others', 'mean', 'user', 'average', 'tags', 'top', 'note']) L[name] = el('g', {}, svg);
@@ -160,7 +156,7 @@ window.TRJ_SCENE = (function () {
   }
 
   const note = (layer, g) => {
-    const e = el('text', { x: g.x0, y: g.y0 - 7, class: 'chart-note' }, layer);
+    const e = el('text', { x: clamp(g.x1 - 285, 0, g.x0), y: g.y0 + 6, class: 'chart-note' }, layer);
     e.textContent = chartNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
     return e.textContent;   // for the chart's label: screen readers do not read text drawn in it
   };
@@ -177,13 +173,13 @@ window.TRJ_SCENE = (function () {
     return at;
   }
 
-  // The average at one year, as a point: the only value of it that the study observed. Its name stays clear of the
-  // reader's line (`own`)
-  function averagePoint(L, g, values, own) {
+  // The average: a dotted path (estimated), then a solid dot at 12 months (observed in the study)
+  function averageLine(L, g, values, own) {
+    el('path', { d: g.modelPath(values), class: 'mean' }, L.mean);
+    el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 5, class: 'mean-dot' }, L.mean);
     const end = values.at(-1), y = g.Y(end), words = averageText(end);
-    el('circle', { cx: g.x1, cy: y, r: 6.5, class: 'mean-dot' }, L.mean);
-    const at = endName(L.average, g, words, 'mean-tag', own.at(-1) < end, end, own);
-    if (y - at > 20) el('path', { d: `M${g.x1} ${at + 5}V${y - 6}`, class: 'leader' }, L.average);   // ties the name to its point
+    const at = endName(L.average, g, words, 'mean-tag', own.at(-1) < end, end, values, own);
+    if (y - at > 20) el('path', { d: `M${g.x1} ${at + 5}V${y - 5}`, class: 'leader' }, L.average);   // ties the name to its point
     return words;   // for the chart's label
   }
 
@@ -359,20 +355,18 @@ window.TRJ_SCENE = (function () {
   // lowest and highest lines, a few examples, then all of them. Each group is spread evenly over the end
   // points, so a partial chart already has the shape of the full one. Reduced motion keeps the study and
   // its average, then goes straight to the end.
-  async function reveal({ L, g, clip, sims, you, lowest, highest }) {
+  async function reveal({ L, g, clip, sims, lowest, highest }) {
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
     const langButton = document.getElementById('lang');
     let step = 0;
     const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-      const [title, text] = stages[lang][step];
-      caption.innerHTML = (step === 1 ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '');
-      button.textContent = nextLabels[lang][step] || '';
+      const [title, text, last] = stages[lang][step];
+      caption.innerHTML = (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
+        + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '');
+      button.textContent = continueLabel[lang];
       L.note.querySelector('text').textContent = chartNote[lang];
       L.average.querySelector('.mean-tag').textContent = averageText(MEAN_12);
-      L.tags.querySelector('.user-tag').textContent = you();
-      const { gain, loss, start, end } = axisWords[lang];
-      L.grid.querySelectorAll('.axis-text').forEach((e, i) => { e.textContent = [gain, loss, start, end][i]; });
     };
     const clear = async () => { caption.classList.add('out'); await wait(500); };
     const say = async i => {
@@ -407,9 +401,7 @@ window.TRJ_SCENE = (function () {
     await say(0);
     await read();
     await say(1);
-    clip.full();
-    for (const layer of [L.mean, L.average]) layer.classList.add('fade-in');
-    await read();
+    await Promise.all([sweep(clip, g, 1200), read()]);
     if (reducedMotion) {
       lowest(); highest();
       paths.forEach(path => { path.style.visibility = ''; });
@@ -435,6 +427,21 @@ window.TRJ_SCENE = (function () {
     langButton.removeEventListener('click', write);
     await clear();
     caption.textContent = '';   // no longer read by screen readers
+  }
+
+  // Uncovers a clipped part of the chart from left to right
+  function sweep(clip, g, ms) {
+    return new Promise(ok => {
+      if (reducedMotion) { clip.full(); return ok(); }
+      const t0 = performance.now();
+      const frame = now => {
+        const u = clamp((now - t0) / ms, 0, 1);
+        const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        clip.set(g.x0 + e * (g.x1 - g.x0) + 4);
+        if (u < 1) requestAnimationFrame(frame); else { clip.full(); ok(); }
+      };
+      requestAnimationFrame(frame);
+    });
   }
 
   // One of the two extreme trajectories. No value beside it: it is simulated, not observed in the study
@@ -540,6 +547,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, population, reducedMotion, css, escapeHTML, loss, geometry, el, axes, sweepClip, tag, endName,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, extremes, extremeLine, note, averagePoint, scatterToEdges, detectLanguage, saveLanguage,
+    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();
