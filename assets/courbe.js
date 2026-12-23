@@ -213,8 +213,9 @@
     state.phase = 'build';
     setHint('');
     $('prompt').classList.add('out');
-    const clip = renderResult();
-    await S.wait(300);
+    const drawnTo = g.x1, clip = renderResult();
+    S.makeRoom(L, g, drawnTo);
+    await S.wait(600);
     await S.reveal({ L, g, clip, legend, groups: window.TRJ_QUIZ.groups,
       redraw: () => { const clip = renderResult(); return { L, g, clip }; } });
     await window.TRJ_QUIZ.question();
@@ -226,14 +227,16 @@
 
   // The result chart. The average is hidden until the reveal sweeps it in.
   function renderResult() {
-    g = S.geometry(svg);
+    g = S.geometry(svg, true);
     L = S.axes(svg, g, t('months'));
     const user = userCurve();
     const clip = S.sweepClip(svg, g, 'sweep');
     L.mean.setAttribute('clip-path', 'url(#sweep)');
     S.examples(L, g, SIM.sims);
+    L.sims.style.visibility = 'hidden';   // until `reveal` shows them
     S.averageLine(L, g, SIM.mean);
     const note = S.note(L.note, g);
+    L.note.style.opacity = 0;
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
@@ -244,7 +247,7 @@
   // The chart's key, under the caption of the simulated lines
   const legend = () => [
     [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)', 'dotted']] : []),
-    [`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'],
+    [t('meanPath'), 'var(--logo)', 'dotted'],
   ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
 
   // ---------------------------------------------------------------- Challenge links

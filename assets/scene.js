@@ -39,6 +39,9 @@ window.TRJ_SCENE = (function () {
   };
   // Above the starting point, level with the 0 % label
   const startNote = { fr: 'Poids initial', en: 'Starting weight' };
+  // At 12 months, beside the end of the average. Only this value is written: it was observed in the study, while the
+  // ends of the simulated lines were not (asked for on 2026-12-23)
+  const meanNote = { fr: 'Moyenne', en: 'Average' };
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // On a screen of their own, away from the simulated lines: none of those shows who stopped treatment.
   const STATUS = [3.6, 6.8, 11.9];
@@ -81,14 +84,15 @@ window.TRJ_SCENE = (function () {
   // ---------------------------------------------------------------- Chart geometry, sized to the screen
 
   // Plot inside an element (CSS pixels). The plot is never taller than 1.3 × its width, and is centred.
-  function geometry(svg) {
+  // `labels` keeps room on the right for the name of the average; the heights do not change
+  function geometry(svg, labels = false) {
     const r = svg.getBoundingClientRect();
     const w = r.width, h = r.height;
     const m = { l: 38, r: 14, t: 14, b: 26 };
-    const plotW = w - m.l - m.r;
-    const plotH = Math.min(h - m.t - m.b, plotW * 1.3);
+    const plotW = w - m.l - (labels ? 58 : m.r);
+    const plotH = Math.min(h - m.t - m.b, (w - m.l - m.r) * 1.3);
     const y0 = m.t + (h - m.t - m.b - plotH) / 2;
-    const g = { w, h, left: r.left, top: r.top, x0: m.l, x1: m.l + plotW, y0, y1: y0 + plotH };
+    const g = { labels, w, h, left: r.left, top: r.top, x0: m.l, x1: m.l + plotW, y0, y1: y0 + plotH };
     g.X = mo => g.x0 + (mo / 12) * (g.x1 - g.x0);
     g.Y = v => g.y0 + ((V_MAX - v) / (V_MAX - V_MIN)) * (g.y1 - g.y0);
     g.pt = (i, v) => [g.X(monthOf(i)), g.Y(clamp(v, V_MIN - 2, V_MAX))];
@@ -149,7 +153,7 @@ window.TRJ_SCENE = (function () {
       el('text', { x: g.x0 - 6, y: g.Y(v) + 3.5, 'text-anchor': 'end', class: 'axis-text' }, grid).textContent = signed(v) + ' %';
     }
     for (const mo of [0, 3, 6, 9, 12]) {
-      el('text', { x: g.X(mo), y: g.y1 + 18, 'text-anchor': mo === 12 ? 'end' : 'middle', class: 'axis-text' }, grid)
+      el('text', { x: g.X(mo), y: g.y1 + 18, 'text-anchor': mo === 12 && !g.labels ? 'end' : 'middle', class: 'axis-text' }, grid)
         .textContent = mo === 12 ? `12 ${monthsLabel}` : mo;
     }
     const L = { grid };
@@ -171,7 +175,7 @@ window.TRJ_SCENE = (function () {
     const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
     const room = g.Y(0) - g.y0, flat = room < 34;   // phone held sideways: the two notes come closer
     const words = (text, x, y) => { el('text', { x, y, class: 'chart-note' }, layer).textContent = text; };
-    words(chartNote[lang], clamp(g.x1 - 295, 0, g.x0), g.y0 + (flat ? -6 : 6));
+    words(chartNote[lang], clamp(g.w - 300, 0, g.x0), g.y0 + (flat ? -6 : 6));
     words(startNote[lang], g.x0 + 6, g.Y(0) - (flat ? 7 : Math.max(20, g.Y(0) - g.Y(2.6) + 6)));
     return `${startNote[lang]}${lang === 'fr' ? '\u00a0' : ''}: 0 %. ${chartNote[lang]}`;   // for the chart's label: screen readers do not read text drawn in it
   };
@@ -188,6 +192,10 @@ window.TRJ_SCENE = (function () {
   function averageLine(L, g, values) {
     el('path', { d: g.modelPath(values), class: 'mean' }, L.mean);
     el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 5, class: 'mean-dot' }, L.mean);
+    const words = meanNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
+    [words, `${signed(values.at(-1))} %`].forEach((text, i) => {
+      el('text', { x: g.x1 + 9, y: g.Y(values.at(-1)) - 2 + i * 13, class: 'mean-label' }, L.mean).textContent = text;
+    });
   }
 
   // ---------------------------------------------------------------- Points to break apart / to re-form
@@ -438,6 +446,17 @@ window.TRJ_SCENE = (function () {
     await wait(500);
   }
 
+  // After the drawing, the chart narrows to make room for the name of the average: it slides from its former width
+  function makeRoom(L, g, formerX1) {
+    if (reducedMotion) return;
+    const k = (formerX1 - g.x0) / (g.x1 - g.x0);
+    for (const part of [L.user, ...L.grid.querySelectorAll('line')]) {
+      part.style.transformOrigin = `${g.x0}px 0`;
+      part.animate([{ transform: `scaleX(${k})` }, { transform: 'none' }], { duration: 600, easing: 'ease-in-out' });
+    }
+    L.grid.querySelectorAll('text').forEach(text => text.animate([{ opacity: 0 }, { opacity: 1 }], 600));
+  }
+
   // Uncovers a clipped part of the chart from left to right
   function sweep(clip, g, ms) {
     return new Promise(ok => {
@@ -547,6 +566,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, population, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, note, examples, averageLine, scatterToEdges, detectLanguage, saveLanguage,
+    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, note, examples, averageLine, makeRoom, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

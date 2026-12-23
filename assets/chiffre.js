@@ -191,14 +191,16 @@
   function renderResult() {
     const svg = $('chart');
     svg.classList.remove('away');
-    g = S.geometry(svg);
+    g = S.geometry(svg, true);
     L = S.axes(svg, g, t('months'));
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
     L.mean.setAttribute('clip-path', 'url(#sweep)');
     S.examples(L, g, SIM.sims);
+    L.sims.style.visibility = 'hidden';   // until `reveal` shows them
     S.averageLine(L, g, SIM.mean);
     const note = S.note(L.note, g);
+    L.note.style.opacity = 0;
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
@@ -210,7 +212,7 @@
   // The chart's key, under the caption of the simulated lines
   const legend = () => [
     [t('you'), 'var(--accent)'],
-    [`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'],
+    [t('meanPath'), 'var(--logo)', 'dotted'],
   ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
 
   const setComparison = () => { $('comparison').innerHTML = t('comparison', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) }); };
