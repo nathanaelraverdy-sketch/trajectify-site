@@ -25,10 +25,10 @@
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
-      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
       resultTitle: 'Chacun réagit différemment.',
-      resultSub: 'Dans l’étude, seules 21\u00a0personnes sur\u00a0100 environ ont perdu entre 5\u00a0et\u00a010\u00a0% de leur poids.',
-      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
+      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris\u00a0du\u00a0poids.',
+      you: 'Votre intuition', them: 'Votre proche', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -59,10 +59,10 @@
       start: 'Start from the dot and draw to 12 months.',
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
-      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
+      thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
       resultTitle: 'People respond differently.',
-      resultSub: 'In the study, only about 21\u00a0people in\u00a0100 lost between 5%\u00a0and\u00a010% of their body weight.',
-      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
+      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight.',
+      you: 'Your guess', them: 'Your friend', meanPath: 'Estimated average path', sims: 'Simulations',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -232,28 +232,27 @@
     L = S.axes(svg, g, t('months'));
     const user = userCurve();
     const clip = S.sweepClip(svg, g, 'sweep');
-    for (const layer of [L.sims, L.mean]) layer.setAttribute('clip-path', 'url(#sweep)');
+    for (const layer of [L.sims, L.mean, L.average]) layer.setAttribute('clip-path', 'url(#sweep)');
     const { lo, hi } = S.extremes(SIM.sims);
     SIM.sims.forEach((s, k) => { if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims); });
-    S.averageLine(L, g, SIM.mean);
     const note = S.note(L.note, g);
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
     // Labels at the right end, kept apart
     const below = user[N - 1] < SIM.mean.at(-1);
-    S.tag(L.tags, g, t('mean') + ' · ' + S.signed(SIM.mean.at(-1)) + ' %', SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
-    S.tag(L.tags, g, t('you'), user[N - 1], 'user-tag', below || user[N - 1] > 8 ? 15 : -8);
+    const average = S.averageLine(L, g, SIM.mean, user);
+    S.endName(L.tags, g, t('you'), 'user-tag', !((below && user[N - 1] > V_MIN + 4) || user[N - 1] > 8), user[N - 1], user);
     if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < user[N - 1] ? 15 : -8);
-    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('sims')}, ${t('you')}. ${note}`);
+    svg.setAttribute('aria-label', `${average}, ${t('sims')}, ${t('you')}. ${note}`);
     if (!animated) {
-      S.extremeLine(L, g, SIM.sims[lo], true, false);
-      S.extremeLine(L, g, SIM.sims[hi], false, false);
+      S.extremeLine(L, g, SIM.sims[lo], false);
+      S.extremeLine(L, g, SIM.sims[hi], false);
       clip.full();
       return { clip };
     }
     L.tags.style.opacity = 0;
-    return { clip, lowest: () => S.extremeLine(L, g, SIM.sims[lo], true, true), highest: () => S.extremeLine(L, g, SIM.sims[hi], false, true) };
+    return { clip, lowest: () => S.extremeLine(L, g, SIM.sims[lo], true), highest: () => S.extremeLine(L, g, SIM.sims[hi], true) };
   }
 
   function showResultTexts() {
