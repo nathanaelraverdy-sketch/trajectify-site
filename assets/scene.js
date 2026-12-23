@@ -64,12 +64,12 @@ window.TRJ_SCENE = (function () {
     fr: [
       ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
       ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
-      ['Des évolutions très différentes', 'Le poids peut diminuer, rester stable ou augmenter. Il peut aussi remonter après une perte initiale.'],
+      ['Des évolutions très différentes', 'Le poids peut diminuer, rester stable ou augmenter. Les résultats varient aussi bien chez les personnes qui poursuivent leur traitement que chez celles qui l’arrêtent.'],
     ],
     en: [
       ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
       ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
-      ['Very different journeys', 'Weight can decrease, stay stable or increase. It can also rise again after an initial loss.'],
+      ['Very different journeys', 'Weight can decrease, remain stable or increase. Outcomes vary among people who continue treatment and those who discontinue it.'],
     ],
   };
   const continueLabel = { fr: 'Continuer', en: 'Continue' };
@@ -364,6 +364,7 @@ window.TRJ_SCENE = (function () {
       if (!caption.classList.contains('out')) await clear();
       step = i;
       write();
+      if (i === 2) fit();
       caption.classList.remove('out');
     };
     const read = () => new Promise(ok => {
@@ -379,13 +380,26 @@ window.TRJ_SCENE = (function () {
     });
     // Until the lines come, together with their note, they are out of sight
     const hideLines = () => { L.sims.style.visibility = lines ? '' : 'hidden'; L.note.style.opacity = lines ? '' : 0; };
-    const refresh = () => {
-      if (!charted) {
-        ({ L, g, clip } = redraw());
-        if (step) clip.full();
-        hideLines();
+    const rebuild = () => {
+      ({ L, g, clip } = redraw());
+      if (step) clip.full();
+      hideLines();
+    };
+    // The caption of the lines is the longest: on a small screen, the chart gives it the room it lacks
+    const slot = caption.parentElement;
+    const fit = () => {
+      for (let i = 0; i < 4; i++) {
+        const missing = caption.scrollHeight + 4 - slot.clientHeight - L.note.querySelector('.chart-note').getBBox().y;
+        if (missing <= 0) return;
+        slot.style.height = `${Math.ceil(slot.clientHeight + missing)}px`;
+        rebuild();
       }
+    };
+    const refresh = () => {
+      slot.style.height = '';
+      if (!charted) rebuild();
       write();
+      if (!charted && step === 2) fit();
     };
     let resizeTimer;
     const resized = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(refresh, 120); };
@@ -413,6 +427,7 @@ window.TRJ_SCENE = (function () {
     await groups();
     L.grid.ownerSVGElement.classList.add('away');   // no line left beside the averages
     await wait(500);
+    slot.style.height = '';
     status.classList.remove('out');
     await new Promise(ok => setTimeout(ok, 80));   // it can only take the focus once visible
     status.querySelector('h2').focus();
