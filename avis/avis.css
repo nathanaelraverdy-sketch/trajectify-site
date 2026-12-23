@@ -19,7 +19,7 @@
   font: inherit; font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
 .avis .avis-status { min-height: 20px; margin: 12px 0; font-size: 14px; font-weight: 600; color: var(--primary); }
 .avis .avis-actions { display: grid; gap: 10px; }
-.avis .avis-actions .act { min-height: 44px; justify-content: center; font-size: 16px; }
+.avis .avis-actions .act { height: 48px; justify-content: center; font-size: 16px; }
 .avis .avis-actions .act.main { font-weight: 600; }
 /* Under the closing message, once it has had its moment alone */
 .welcome .avis-open { margin-top: 32px; }

@@ -63,7 +63,7 @@ window.TRJ_QUIZ = (function () {
 
   // Resolves when the reader goes on (Escape included)
   async function groups() {
-    await openSheet();
+    openSheet();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
       <ul class="groups">${GROUPS.map((n, i) => `<li><b>${n}</b> <span>${esc(S.groups[i])}</span><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
       <p class="quiz-note">${esc(S.base)}</p>
@@ -75,7 +75,7 @@ window.TRJ_QUIZ = (function () {
   async function question() {
     if (asked) return;
     asked = true;
-    await openSheet();
+    openSheet();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.title)}</h2>
       <p class="quiz-q" id="quiz-question">${esc(S.question)}</p>
       <div class="quiz-options" role="group" aria-labelledby="quiz-question">${S.answers.map(a => `<button type="button" class="quiz-option" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
@@ -99,10 +99,7 @@ window.TRJ_QUIZ = (function () {
   }
 
   // An empty sheet in the page's language, for `show` to fill
-  async function openSheet() {
-    // "About" is being read: wait until it is closed
-    const about = document.getElementById('source');
-    if (about.open) await new Promise(ok => about.addEventListener('close', ok, { once: true }));
+  function openSheet() {
     S = STRINGS[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
     dlg = document.createElement('dialog');
     dlg.className = 'sheet quiz';
@@ -127,6 +124,9 @@ window.TRJ_QUIZ = (function () {
   }
 
   async function run() {
+    // "About" is being read: wait until it is closed
+    const about = document.getElementById('source');
+    if (about.open) { about.addEventListener('close', openAfterReveal, { once: true }); return; }
     opened = true;
     await groups();
     await window.TRJ_AVIS?.feedback();   // optional feedback, only when build.mjs adds it

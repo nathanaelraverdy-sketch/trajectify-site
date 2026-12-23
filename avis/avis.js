@@ -25,7 +25,7 @@ window.TRJ_AVIS = (function () {
       select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
       version: 'site public, version du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
-      privacy: 'Le site n’envoie et ne conserve pas vos réponses.',
+      privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
       title: 'Your feedback matters.',
@@ -60,7 +60,7 @@ window.TRJ_AVIS = (function () {
     dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>${html}</div>`;
     document.body.appendChild(dlg);
     prepare(dlg);
-    dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+    dlg.querySelector('.close').addEventListener('click', event => { if (event.detail < 2) dlg.close(); });   // not the second half of a double click on the previous sheet
     dlg.showModal();
     dlg.querySelector('h2').focus();
     return new Promise(ok => dlg.addEventListener('close', () => { dlg.remove(); ok(); }));
@@ -89,7 +89,8 @@ window.TRJ_AVIS = (function () {
       dlg.querySelector('#avis-kept').addEventListener('input', event => { answers.kept = event.target.value; });
       dlg.querySelector('#avis-why').addEventListener('input', event => { answers.why = event.target.value; });
       const options = dlg.querySelectorAll('.quiz-option');
-      options.forEach((option, i) => option.addEventListener('click', () => {
+      options.forEach((option, i) => option.addEventListener('click', event => {
+        if (event.detail > 1 && answers.useful === null) return;
         answers.useful = i;
         options.forEach((o, k) => { o.classList.toggle('chosen', k === i); o.setAttribute('aria-pressed', String(k === i)); });
         const why = dlg.querySelector('.avis-why');

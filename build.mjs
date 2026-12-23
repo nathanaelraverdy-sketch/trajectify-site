@@ -38,8 +38,8 @@ for (const entry of FILES) {
   if (/\.(html|js|css|svg)$/.test(src)) {
     const text = readFileSync(src, 'utf8');
     for (const [pattern, reason] of FORBIDDEN) {
-      if (reason === 'form' && src === 'avis/avis.js') continue;   // its text fields; every other rule applies
-      const found = text.match(pattern);
+      // The feedback screen may have text fields; every other rule applies to it
+      const found = (src === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '') : text).match(pattern);
       if (found) problems.push(`${src}: ${reason} (${found[0]})`);
     }
     if (src.endsWith('.css') && text.split('{').length !== text.split('}').length) problems.push(`${src}: a brace is missing`);
@@ -52,7 +52,10 @@ for (const entry of FILES) {
 }
 if (FEEDBACK && !problems.length) {
   const { adapt } = await import('./avis/pages.mjs');
-  try { adapt(path => readFileSync(`dist/${path}`, 'utf8'), (path, text) => writeFileSync(`dist/${path}`, text)); } catch (e) { problems.push(e.message); }
+  try { adapt(path => readFileSync(`dist/${path}`, 'utf8'), (path, text) => {
+    for (const [pattern, reason] of FORBIDDEN) if (pattern.test(text)) problems.push(`${path} with the feedback: ${reason}`);
+    writeFileSync(`dist/${path}`, text);
+  }); } catch (e) { problems.push(e.message); }
 }
 if (problems.length) {
   rmSync('dist', { recursive: true, force: true });
