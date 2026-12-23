@@ -83,7 +83,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome h2 { margin: 0; max-width: 420px; font-size: 28px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); text-wrap: balance; }
 .welcome p { margin: 14px 0 0; max-width: 380px; font-size: 17px; line-height: 1.4; text-wrap: balance; }
 .welcome .act { flex: none; width: 100%; max-width: 400px; height: 50px; margin-top: 28px; justify-content: center; font-size: 17px; font-weight: 600; }
+.welcome .welcome-kicker { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.welcome .welcome-invite { font-size: 15px; }
 .welcome .welcome-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.welcome .welcome-note + .welcome-note { margin-top: 4px; }
+/* Short or narrow phones: everything stays on one screen, button included */
+@media (max-height: 700px), (max-width: 359px) {
+  .welcome { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .welcome-logo { width: 44px; height: 38px; margin-bottom: 14px; }
+  .welcome .welcome-kicker { margin-bottom: 8px; font-size: 11px; }
+  .welcome h2 { font-size: 23px; }
+  .welcome p { margin-top: 10px; font-size: 15px; line-height: 1.35; }
+  .welcome .welcome-invite { font-size: 14px; }
+  .welcome .act { margin-top: 18px; }
+  .welcome .welcome-note { margin-top: 12px; font-size: 12px; }
+}
 
 /* Where you draw / write, then where the chart forms */
 .area { position: relative; min-height: 0; touch-action: none; }
