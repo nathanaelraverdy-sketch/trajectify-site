@@ -11,6 +11,8 @@
       metaTitle: 'Le test de la courbe - Trajectify',
       metaDescription: 'Dessinez la perte de poids que vous attendriez d’un médicament pour maigrir, puis découvrez ce qu\'une moyenne ne montre pas. Aucune donnée de santé demandée.',
       versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
+      welcomeTitle: 'Comment évolue le poids avec un médicament pour maigrir ?', welcomeText: 'Donnez d’abord votre idée. Vous verrez ensuite ce qu’une étude a observé.',
+      welcomeNote: 'Environ deux minutes. Aucune donnée de santé demandée. Ce site ne remplace pas un avis médical.', welcomeStart: 'Commencer',
       prompt: 'Quelle perte de poids attendriez-vous après avoir commencé un médicament pour maigrir ?',
       promptSub: 'Dessinez comment, selon vous, le poids évoluerait en un an.',
       challenged: 'Défi reçu',
@@ -37,6 +39,8 @@
       metaTitle: 'The curve test - Trajectify',
       metaDescription: 'Draw the weight loss you would expect from weight-loss medication, then see what an average does not show. No health data asked.',
       versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
+      welcomeTitle: 'How does weight change with weight-\u2060loss medication?', welcomeText: 'First, make your guess. Then see what a study observed.',
+      welcomeNote: 'About two minutes. No health data asked. This site does not replace medical advice.', welcomeStart: 'Start',
       prompt: 'What weight loss would you expect after starting weight-loss medication?',
       promptSub: 'Draw how you think weight might change over one year.',
       challenged: 'Challenge received',
@@ -302,11 +306,20 @@
     applyTexts();
     rerender();
   });
+  // The welcome screen covers the drawing until "Start"; a challenge link goes straight to the drawing
+  const covered = document.querySelectorAll('.slot, .area, .foot');
+  function closeWelcome() {
+    $('welcome').remove();
+    covered.forEach(e => { e.inert = false; });
+  }
+  $('welcome-start').addEventListener('click', () => { closeWelcome(); $('prompt').focus(); });
+
   let resizeTimer;
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(rerender, 120); });
 
   // #defi=… (current links) or ?defi=… (older links)
   state.friend = decode(new URLSearchParams(location.hash.slice(1)).get('defi') || new URLSearchParams(location.search).get('defi'));
+  if (state.friend) closeWelcome(); else covered.forEach(e => { e.inert = true; });
   lang = S.detectLanguage();
   applyTexts();
   // Wait for the font, so the question breaks into dots exactly where its letters are
