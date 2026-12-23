@@ -61,7 +61,7 @@
 
   <section class="welcome" id="welcome" aria-labelledby="welcome-title">
     <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
-    <!-- The two lines marked "test" only serve the user test: remove both, with their texts in courbe.js, for a public presentation -->
+    <!-- The two lines marked "test" only serve the user test: remove both, with their texts in courbe.js, for a public presentation, and turn off FEEDBACK in build.mjs -->
     <p class="welcome-kicker" data-t="welcomeTestKicker"></p><!-- test -->
     <h2 id="welcome-title" data-t="welcomeTitle"></h2>
     <p data-t="welcomeText"></p>
@@ -69,6 +69,11 @@
     <button class="act main" type="button" id="welcome-start" data-t="welcomeStart"></button>
     <p class="welcome-note" data-t="welcomeNote"></p>
     <p class="welcome-note" data-t="welcomePurpose"></p>
+  </section>
+
+  <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
+    <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
+    <h2 id="closing-title" tabindex="-1"><b data-t="closingAverage"></b> <span data-t="closingMany"></span></h2>
   </section>
 
   <div class="slot">

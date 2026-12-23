@@ -6,7 +6,8 @@ Violeta demande ses changements dans la conversation. Répondre en français, sa
 - Travailler sur `violeta`. Ne rien pousser ni fusionner sur `main` sans l'accord de Nath : tout envoi sur `main` publie le site. Ne pas déplacer l'étiquette `site-janvier`.
 - Le respect du design est le plus important.
 - Ne jamais modifier `assets/courbe-commun.js` (END, AVG, GROUPS, SHOWN_SET = 432 et les fonctions des trajectoires).
-- Aucun nom de médicament, aucun formulaire, aucune requête réseau sur le site public : `build.mjs` le vérifie.
+- Aucun nom de médicament, aucun formulaire, aucune requête réseau sur le site public : `build.mjs` le vérifie. Seule exception, voulue : les champs de l'écran « Votre avis compte. » (`avis/avis.js`).
+- L'écran « Votre avis compte. » et le bouton « Copier ou partager mes réponses » sont en ligne depuis le 23 décembre 2026 (accord de Violeta). Le site n'envoie ni ne garde aucune réponse : chaque personne transmet les siennes. Pour les retirer (présentation, Pitchfest) : `FEEDBACK = false` dans `build.mjs`, et les deux lignes « test » de `index.html`. Les pages de confidentialité et la durée annoncée suivent (`avis/pages.mjs`). À chaque nouvelle version en ligne, changer le nom de la version dans `avis/avis.js`.
 - Textes, toujours dans les deux langues : test de la courbe dans `assets/courbe.js`, version chiffre dans `assets/chiffre.js`, « comprendre » et question finale dans `assets/quiz.js`, étude et population dans `assets/scene.js`.
 - Demander l'accord de Nath avant de toucher aux couleurs, à la mise en page, aux chiffres de l'étude, aux numéros d'urgence, aux limites et avis médicaux et aux pages légales.
 - Le dépôt est public : ne jamais y ajouter un fichier ignoré par git.
