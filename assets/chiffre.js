@@ -20,7 +20,7 @@
       months: 'mois',
       closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
       comparison: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: 'Exemples simulés',
+      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -45,7 +45,7 @@
       months: 'months',
       closingAverage: 'One average.', closingMany: 'Many realities.',
       comparison: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: 'Simulated examples',
+      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -201,7 +201,7 @@
     const note = S.note(L.note, g);
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('sims')}. ${note}`);
+    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
     L.grid.classList.add('fade-in');
     L.top.style.opacity = 0;
     return { clip, estimate: estimateLine };
@@ -210,7 +210,7 @@
   // The chart's key, under the caption of the simulated lines
   const legend = () => [
     [t('you'), 'var(--accent)'],
-    [`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
+    [`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'],
   ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
 
   const setComparison = () => { $('comparison').innerHTML = t('comparison', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) }); };

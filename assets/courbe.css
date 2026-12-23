@@ -114,24 +114,35 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .status h2 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); text-wrap: balance; }
 .status p { margin: 8px 0 0; font-size: 16px; line-height: 1.35; color: var(--muted); text-wrap: balance; }
 .status ul { list-style: none; margin: 14px 0; padding: 0; }
-.status li { display: grid; align-content: center; gap: 4px; padding: 14px 0; border-top: 1px solid var(--grid); }
+.status li { display: grid; grid-template-columns: 144px 1fr; align-items: center; gap: 6px 12px; padding: 14px 0; border-top: 1px solid var(--grid); }
 .status li:last-child { border-bottom: 1px solid var(--grid); }
-.status b { font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--logo); font-variant-numeric: tabular-nums; }
-.status li span { font-size: 18px; line-height: 1.25; }
+.status b { grid-row: span 2; font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--logo); font-variant-numeric: tabular-nums; }
+.status li span { font-size: 18px; line-height: 1.25; text-wrap: balance; }
+/* One scale for the three bars, from zero; black like the study's average */
+.status i { display: block; height: 8px; border-radius: 2px; background: var(--logo); }
 .status .status-text { margin: 0; font-size: 17px; color: var(--text); text-wrap: pretty; }
+.status .status-text + .status-text { margin-top: 10px; }
+.status strong { font-weight: 600; color: var(--primary); }
+.status small { font-size: 13px; color: var(--muted); white-space: nowrap; }
 @media (max-height: 700px) {
   .status h2 { font-size: 21px; }
   .status p { margin-top: 4px; font-size: 15px; }
   .status ul { margin: 10px 0; }
-  .status li { padding: 7px 0; gap: 1px; }
+  .status li { grid-template-columns: 106px 1fr; padding: 7px 0; gap: 4px 10px; }
   .status b { font-size: 34px; }
   .status li span { font-size: 16px; }
   .status .status-text { font-size: 15px; line-height: 1.3; }
+  .status .status-text + .status-text { margin-top: 6px; }
 }
+@media (max-height: 600px) { .status li { padding: 4px 0; } .status ul { margin: 7px 0; } }
 /* Phone held sideways: the three averages side by side */
 @media (max-height: 480px) {
-  .status ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0; }
-  .status li { border-bottom: 1px solid var(--grid); }
+  .status h2 { font-size: 19px; }
+  .status p, .status .status-text { margin-top: 2px; font-size: 14px; }
+  .status .status-text + .status-text { margin-top: 4px; }
+  .status ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0; }
+  .status li { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-content: stretch; border-bottom: 1px solid var(--grid); }
+  .status b { grid-row: auto; font-size: 32px; }
   .status li span { font-size: 14px; }
 }
 
@@ -158,7 +169,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; background: currentColor; }
 .legend i.dotted { width: 16px; background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 0 / 5.33px 3px; }
 @media (max-width: 389px) { .legend { font-size: 12.5px; gap: 2px 9px; } .legend span { gap: 4px; } }
-@media (max-width: 359px) { .legend { font-size: 12px; column-gap: 7px; } }
+@media (max-width: 359px) { .legend { font-size: 12px; column-gap: 7px; } .stage .result-sub { font-size: 13px; line-height: 1.3; margin-top: 4px; } }
 .act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; font: inherit;
   font-size: 14px; font-weight: 500; color: var(--primary); background: var(--bg); box-shadow: var(--raised-sm); cursor: pointer; text-decoration: none; }
 .act:active { box-shadow: var(--inset); }
@@ -176,8 +187,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .sim, .chart .end, .chart .mean, .chart .user, .chart .friend, .chart .estimate, .chart .mean-dot, .chart .estimate-dot, .chart .start { transition: opacity .6s, stroke-width .6s, stroke .6s, fill .6s; }
 .chart { transition: opacity .5s, visibility .5s; }
 .chart.away { opacity: 0; visibility: hidden; }
-.chart .chart-note { font-size: 11px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
-@media (max-width: 359px) { .chart .chart-note { font-size: 10px; } }
+.chart:has(.chart-note) .zero { stroke: var(--muted); }   /* the starting weight, named on the chart */
+.chart .chart-note { font-size: 12px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
+@media (max-width: 359px) { .chart .chart-note { font-size: 11px; } }
 .chart .mean, .chart .user, .chart .estimate {
   filter: drop-shadow(0 0 1px var(--bg));
 }

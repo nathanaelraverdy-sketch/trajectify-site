@@ -34,9 +34,11 @@ window.TRJ_SCENE = (function () {
   };
   // Shown on the chart as long as the simulated lines are
   const chartNote = {
-    fr: 'Simulations — pas de vrais parcours de patients.',
-    en: 'Simulated paths — not actual patient journeys.',
+    fr: 'Exemples simulés — pas de vrais parcours de patients.',
+    en: 'Simulated examples — not actual patient journeys.',
   };
+  // Beside the starting point, above the 0 % line
+  const startNote = { fr: 'Poids initial', en: 'Starting weight' };
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // On a screen of their own, away from the simulated lines: none of those shows who stopped treatment.
   const STATUS = [3.6, 6.8, 11.9];
@@ -44,14 +46,16 @@ window.TRJ_SCENE = (function () {
     fr: {
       title: 'Et selon la poursuite du traitement ?',
       heading: 'Perte de poids moyenne observée après un an. Dans toute l’étude : 8,7 %.',
-      labels: ['Arrêt avant 3 mois', 'Arrêt entre 3 et 12 mois', 'Traitement poursuivi'],
-      text: 'Dans cette étude, les personnes ayant arrêté leur traitement avaient, en moyenne, perdu moins de poids après un an. Mais les résultats variaient aussi au sein de chaque groupe.',
+      labels: ['Arrêt dans les 3 premiers mois', 'Arrêt entre 3 et 12 mois', 'Traitement poursuivi'],
+      text: 'Dans cette étude, les personnes ayant arrêté leur traitement avaient, en moyenne, perdu moins de poids. Mais les résultats variaient aussi au sein de chaque groupe.',
+      cause: 'Ces différences observées ne prouvent pas que l’arrêt du traitement en est la cause.',
     },
     en: {
       title: 'And depending on whether treatment continued?',
-      heading: 'Average weight loss observed after one year. In the whole study: 8.7%.',
-      labels: ['Stopped within 3 months', 'Stopped between 3 and 12 months', 'Treatment continued'],
-      text: 'In this study, people who discontinued treatment lost less weight on average after one year. However, outcomes also varied widely within each group.',
+      heading: 'Average weight loss observed after one year. In the whole study: 8.7%.',
+      labels: ['Stopped within the first 3 months', 'Stopped between 3 and 12 months', 'Treatment continued'],
+      text: 'In this study, people who discontinued treatment lost less weight on average. However, outcomes also varied widely within each group.',
+      cause: 'These observed differences do not prove that stopping treatment is the cause.',
     },
   };
   // One caption per step on the chart, as [title, text, last line]: the study, its average, the lines.
@@ -60,12 +64,12 @@ window.TRJ_SCENE = (function () {
     fr: [
       ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
       ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
-      ['Des évolutions très différentes', 'La ligne 0 % est le poids initial.'],
+      ['Des évolutions très différentes', 'Le poids peut diminuer, rester stable ou augmenter. Il peut aussi remonter après une perte initiale.'],
     ],
     en: [
       ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
       ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
-      ['Very different journeys', 'The 0% line is the starting weight.'],
+      ['Very different journeys', 'Weight can decrease, stay stable or increase. It can also rise again after an initial loss.'],
     ],
   };
   const continueLabel = { fr: 'Continuer', en: 'Continue' };
@@ -163,9 +167,12 @@ window.TRJ_SCENE = (function () {
 
   // On narrow screens it starts further left, clear of the top line
   const note = (layer, g) => {
-    const e = el('text', { x: clamp(g.x1 - 285, 0, g.x0), y: g.y0 + 6, class: 'chart-note' }, layer);
-    e.textContent = chartNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
-    return e.textContent;   // for the chart's label: screen readers do not read text drawn in it
+    const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+    const room = g.Y(0) - g.y0, flat = room < 34;   // phone held sideways: the two notes come closer
+    const words = (text, x, y) => { el('text', { x, y, class: 'chart-note' }, layer).textContent = text; };
+    words(chartNote[lang], clamp(g.x1 - 295, 0, g.x0), g.y0 + (flat ? -6 : 6));
+    words(startNote[lang], g.x0 + 6, g.Y(0) - (flat ? 7 : Math.max(20, g.Y(0) - g.Y(2.6) + 6)));
+    return `${startNote[lang]}${lang === 'fr' ? '\u00a0' : ''}: 0 %. ${chartNote[lang]}`;   // for the chart's label: screen readers do not read text drawn in it
   };
 
   // The simulated lines, each with its dot at 12 months
@@ -345,10 +352,11 @@ window.TRJ_SCENE = (function () {
       caption.innerHTML = charted ? '' : (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
         + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '') + (step === 2 ? `<span class="legend">${legend()}</span>` : '');
       button.textContent = continueLabel[lang];
-      const { title: heading, heading: unit, labels, text: words } = statusText[lang];
+      const { title: heading, heading: unit, labels, text: words, cause } = statusText[lang];
       status.innerHTML = `<h2 tabindex="-1">${escapeHTML(heading)}</h2><p>${escapeHTML(unit)}</p>
-        <ul>${STATUS.map((v, i) => `<li><b>${v.toLocaleString(lang)}${lang === 'fr' ? '\u00a0' : ''}%</b> <span>${escapeHTML(labels[i])}</span></li>`).join('')}</ul>
-        <p class="status-text">${escapeHTML(words)}</p>`;
+        <ul>${STATUS.map((v, i) => `<li><b>${v.toLocaleString(lang)}${lang === 'fr' ? '\u00a0' : ''}%</b> <span>${escapeHTML(labels[i])}</span><i style="width:${v / Math.max(...STATUS) * 100}%" aria-hidden="true"></i></li>`).join('')}</ul>
+        <p class="status-text">${escapeHTML(words)}</p>
+        <p class="status-text"><strong>${escapeHTML(cause)}</strong> <small>Gasoyan et\u00a0al.,\u00a02025</small></p>`;
     };
     const clear = async () => { caption.classList.add('out'); await wait(500); };
     const say = async i => {
