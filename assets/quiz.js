@@ -1,12 +1,11 @@
-// "Le test de la courbe": what follows the 100 lines. The five groups of the study, what to remember
-// (retenir.js), the optional feedback (avis/), a single question, then the closing message and "Learn more". Each answer
+// "Le test de la courbe": what follows the 100 lines. What to remember (retenir.js),
+// the optional feedback (avis/), a single question, sending one's answers, then "Thank you" and "Learn more". Each answer
 // gets its own explanation: no score, nobody is told they are wrong. The answer stays on this page.
 window.TRJ_QUIZ = (function () {
   'use strict';
 
   const { GROUPS } = window.TRJ_COURBE;
   const { escapeHTML: esc } = window.TRJ_SCENE;
-  const OPEN_DELAY = 6000;   // time to look at the chart before the sheet opens
 
   // What an average is, for those who answered "Yes" or "I'm not sure"
   const [few, , , more, most] = GROUPS;
@@ -21,9 +20,7 @@ window.TRJ_QUIZ = (function () {
   const STRINGS = {
     fr: {
       groupsTitle: 'Après un an, sur 100 personnes de l’étude, environ :',
-      groups: ['ont perdu moins de 5 % de leur poids, sont restées stables ou ont pris du poids', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
-      base: 'Les pourcentages sont calculés sur le poids de départ.',
-      moreGroups: [['Moins de 5\u00a0%', 'ou prise de poids'], ['5 à 10\u00a0%'], ['10 à 15\u00a0%'], ['15 à 20\u00a0%'], ['20\u00a0% ou plus']],
+      groups: [['Moins de 5\u00a0%', 'ou prise de poids'], ['5 à 10\u00a0%'], ['10 à 15\u00a0%'], ['15 à 20\u00a0%'], ['20\u00a0% ou plus']],
       heads: ['Perte de poids', 'Personnes'],
       average: `La perte moyenne dans l’étude est de 8,7 %, mais seules ${GROUPS[1]} personnes sur 100 environ ont perdu entre 5 et 10 %.`,
       next: 'Continuer', back: 'Retour',
@@ -41,9 +38,7 @@ window.TRJ_QUIZ = (function () {
     },
     en: {
       groupsTitle: 'After one year, out of 100 people in the study, about:',
-      groups: ['lost less than 5% of their body weight, stayed stable or gained weight', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
-      base: 'Percentages are based on starting body weight.',
-      moreGroups: [['Less than 5%', 'or weight gain'], ['5% to 10%'], ['10% to 15%'], ['15% to 20%'], ['20% or more']],
+      groups: [['Less than 5%', 'or weight gain'], ['5% to 10%'], ['10% to 15%'], ['15% to 20%'], ['20% or more']],
       heads: ['Weight loss', 'People'],
       average: `The average loss in the study is 8.7%, but only about ${GROUPS[1]} people in 100 lost between 5% and 10%.`,
       next: 'Continue', back: 'Back',
@@ -60,30 +55,19 @@ window.TRJ_QUIZ = (function () {
     },
   };
 
-  let dlg, S, timer, opened = false, asked = false, chosen = null;
+  let dlg, S, asked = false, chosen = null;
 
   function show(html) {
     dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>${html}</div>`;
     dlg.querySelector('h2').focus();
   }
 
-  // Resolves when the reader goes on (Escape included)
+  // The five groups of the study as bars, behind "Learn more" (retenir.js). Resolves when the reader goes back
   async function groups() {
     await openSheet();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
-      <ul class="groups">${GROUPS.map((n, i) => `<li><b>${n}</b> <span>${esc(S.groups[i])}</span><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
-      <p class="quiz-note">${esc(S.base)}</p>
-      <button type="button" class="act main close">${esc(S.next)}</button>`);
-    return closed();
-  }
-
-  // The same groups as bars, behind "Learn more" (retenir.js). Resolves when the reader goes back
-  async function moreGroups() {
-    await openSheet();
-    dlg.classList.add('more-groups');
-    show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
       <p class="groups-heads" aria-hidden="true"><span>${esc(S.heads[0])}</span><span>${esc(S.heads[1])}</span></p>
-      <ul class="groups" role="list">${GROUPS.map((n, i) => `<li><span>${esc(S.moreGroups[i][0])}${S.moreGroups[i][1] ? ` <small>${esc(S.moreGroups[i][1])}</small>` : ''}</span> <span class="track" aria-hidden="true"><i style="width:${n / Math.max(...GROUPS) * 100}%"></i></span> <b>${n}</b></li>`).join('')}</ul>
+      <ul class="groups" role="list">${GROUPS.map((n, i) => `<li><span>${esc(S.groups[i][0])}${S.groups[i][1] ? ` <small>${esc(S.groups[i][1])}</small>` : ''}</span> <span class="track" aria-hidden="true"><i style="width:${n / Math.max(...GROUPS) * 100}%"></i></span> <b>${n}</b></li>`).join('')}</ul>
       <p class="groups-average">${esc(S.average)}</p>
       <button type="button" class="act main close">${esc(S.back)}</button>`);
     return closed();
@@ -134,7 +118,7 @@ window.TRJ_QUIZ = (function () {
     return new Promise(ok => dlg.addEventListener('close', () => { dlg.remove(); ok(); }));
   }
 
-  // The closing message, alone on the screen
+  // The closing screen
   const covered = document.querySelectorAll('.slot, .area, .foot');
   function closing(shown) {
     document.getElementById('closing').hidden = !shown;
@@ -142,30 +126,40 @@ window.TRJ_QUIZ = (function () {
     if (!shown) return;
     document.getElementById('closing-title').focus();
     window.TRJ_AVIS?.closing();
-    window.TRJ_RETENIR.offer(moreGroups);
+    window.TRJ_RETENIR.offer(groups);
   }
 
   async function run() {
-    // "About" is being read: wait until it is closed
-    const about = document.getElementById('source');
-    if (about.open) { about.addEventListener('close', openAfterReveal, { once: true }); return; }
-    opened = true;
-    await groups();
     await window.TRJ_RETENIR.remember();
     await window.TRJ_AVIS?.feedback();   // optional feedback, only when build.mjs adds it
     await question();
+    await window.TRJ_AVIS?.send();   // the reader's own answers
     closing(true);
   }
 
-  // Called each time the result is shown (also after a resize or a language change): opens once per result.
-  function openAfterReveal() {
+  // Called each time the result is shown (also after a resize or a language change): the reader looks at the chart as
+  // long as they like, then presses "Continue"
+  const next = document.getElementById('next'), button = next.querySelector('button');
+  let waiting = false, opened = false, shown;
+  function start() {
     if (opened) return;
-    clearTimeout(timer);
-    timer = setTimeout(run, OPEN_DELAY);
+    button.textContent = STRINGS[document.documentElement.lang === 'fr' ? 'fr' : 'en'].next;
+    next.classList.remove('out');
+    if (waiting) return;
+    waiting = true;
+    shown = performance.now();
+    button.addEventListener('click', press);
   }
-  // "Play again"
+  function press() {
+    if (performance.now() - shown < 400) return;   // second half of a double click on the previous step
+    button.removeEventListener('click', press);
+    next.classList.add('out');
+    waiting = false;
+    opened = true;
+    run();
+  }
+  // "Play again", on the closing screen
   function reset() {
-    clearTimeout(timer);
     opened = false;
     closing(false);
     window.TRJ_RETENIR.leave();
@@ -174,5 +168,5 @@ window.TRJ_QUIZ = (function () {
   // For the readers who pass on their own answers
   const final = lang => ({ question: STRINGS[lang].question, answer: STRINGS[lang].answers[chosen] });
 
-  return { openAfterReveal, reset, final };
+  return { start, reset, final };
 })();

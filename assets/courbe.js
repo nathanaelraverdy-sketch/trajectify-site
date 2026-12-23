@@ -25,9 +25,9 @@
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
-      closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
-      resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
-      resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
+      resultTitle: 'Chacun réagit différemment.',
+      resultSub: 'Dans l’étude, seules 21\u00a0personnes sur\u00a0100 environ ont perdu entre 5\u00a0et\u00a010\u00a0% de leur poids.',
       you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -59,9 +59,9 @@
       start: 'Start from the dot and draw to 12 months.',
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
-      closingAverage: 'One average.', closingMany: 'Many realities.',
-      resultTitle: '<b>One average.</b> Many realities.',
-      resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
+      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
+      resultTitle: 'People respond differently.',
+      resultSub: 'In the study, only about 21\u00a0people in\u00a0100 lost between 5%\u00a0and\u00a010% of their body weight.',
       you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
       sourceTitle: 'About and method',
       sections: [
@@ -269,7 +269,7 @@
       [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
     ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
-    window.TRJ_QUIZ.openAfterReveal();
+    window.TRJ_QUIZ.start();
   }
 
   // ---------------------------------------------------------------- Challenge links

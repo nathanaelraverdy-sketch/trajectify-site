@@ -17,9 +17,9 @@
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
-      closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
       resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
+      resultSub: 'Dans l’étude, seules 21\u00a0personnes sur\u00a0100 environ ont perdu entre 5\u00a0et\u00a010\u00a0% de leur poids.',
       you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
@@ -43,9 +43,9 @@
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
-      closingAverage: 'One average.', closingMany: 'Many realities.',
+      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
       resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
+      resultSub: 'In the study, only about 21\u00a0people in\u00a0100 lost between 5%\u00a0and\u00a010% of their body weight.',
       you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
       replay: 'Play again',
       sourceTitle: 'About and method',
@@ -226,14 +226,12 @@
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
     const comparison = t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) });
-    $('comparison').innerHTML = comparison;   // on the closing screen
     $('result').innerHTML = `${comparison}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
     $('result').classList.remove('out');
     $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)']]
       .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
-    $('actions').classList.remove('out');
-    window.TRJ_QUIZ.openAfterReveal();
+    window.TRJ_QUIZ.start();
   }
 
   // ---------------------------------------------------------------- Buttons, language, start
@@ -241,7 +239,7 @@
   document.querySelectorAll('.replay').forEach(button => button.addEventListener('click', () => {
     window.TRJ_QUIZ.reset();
     state.phase = 'write'; state.value = null; state.strokes = [];
-    $('result').classList.add('out'); $('legend').classList.add('out'); $('actions').classList.add('out');
+    $('result').classList.add('out'); $('legend').classList.add('out');
     $('prompt').classList.remove('out');
     $('chart').setAttribute('hidden', '');
     pad.classList.remove('gone');
