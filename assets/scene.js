@@ -30,8 +30,7 @@ window.TRJ_SCENE = (function () {
     en: 'Simulated paths — not actual patient journeys.',
   };
   // One caption per step of the reveal, as [title, text, last line]. The first two hold the study and its
-  // average: they stay until "Continue", or READING_TIME when it is not used.
-  const READING_TIME = [16000, 13000];
+  // average: they stay until the reader presses "Continue", however long it takes.
   const stages = {
     fr: [
       ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
@@ -353,19 +352,14 @@ window.TRJ_SCENE = (function () {
     };
     const read = () => new Promise(ok => {
       next.classList.remove('out');
-      let timer;
-      const done = () => {
-        clearTimeout(timer);
+      const shown = performance.now();
+      const press = () => {
+        if (performance.now() - shown < 400) return;   // second half of a double click on the previous step
         button.removeEventListener('click', press);
         next.classList.add('out');
         ok();
       };
-      const press = event => { if (event.detail <= 1) done(); };   // not the second half of a double click
-      const start = () => { timer = setTimeout(timeUp, READING_TIME[step]); };
-      // "About" is open or the tab is hidden: the caption is not being read, start again
-      const timeUp = () => { if (document.hidden || document.getElementById('source').open) start(); else done(); };
       button.addEventListener('click', press);
-      start();
     });
     langButton.addEventListener('click', write);   // after the page's own listener: the language is already changed
 
