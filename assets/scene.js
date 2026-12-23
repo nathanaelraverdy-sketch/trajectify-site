@@ -20,10 +20,12 @@ window.TRJ_SCENE = (function () {
   const study = {
     fr: [
       ['Ce que montre Trajectify', 'Les 10 lignes sont des exemples illustratifs, pas de vrais parcours de patients. Leurs points d’arrivée sont construits à partir des résultats publiés à un an ; leur forme entre le départ et un an est simulée. Elles représentent les cinq groupes de résultats. Trajectoires fictives à visée pédagogique : les formes des courbes et la fréquence des reprises de poids ne sont pas issues de données individuelles observées. Le point à 12 mois de la moyenne (−8,7 %) et les trois moyennes selon l’arrêt du traitement ont été observés dans l’étude : le trajet moyen en pointillé est une estimation à partir des courbes publiées. Une position à 3 ou 6 mois n’est pas un résultat attendu.'],
+      ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. La «\u00a0durée du traitement\u00a0» désigne ici le moment de l’arrêt\u00a0: dans les 3 premiers mois, entre 3 et 12 mois, ou pas d’arrêt. Ce sont des associations, pas des causes prouvées. L’étude n’a pas relevé la participation à des programmes portant sur le mode de vie ni l’accompagnement nutritionnel\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris) → ${a}. De 5 à moins de 10 % → ${b}. De 10 à moins de 15 % → ${c}. De 15 à moins de 20 % → ${d}. Au moins 20 % → ${e}.`],
     ],
     en: [
       ['What Trajectify shows', 'The 10 lines are illustrative examples, not real patient journeys. Their end points are built from the published one-year results; their shape between the start and one year is simulated. They represent the five groups of results. These are fictional journeys for education: the shapes of the curves and the frequency of weight regain do not come from observed individual data. The 12-month point of the average (−8.7%) and the three averages by treatment status were observed in the study: the dotted average path is an estimate from published curves. A position at 3 or 6 months is not an expected result.'],
+      ['Why results differ', 'In the study, losing at least 10% of body weight in one year was more common with one of the two medications studied, with a high dose, and among people who had not stopped treatment or had stopped later. “Treatment duration” here means when treatment stopped: within the first 3 months, between 3 and 12 months, or not at all. These are associations, not proven causes. The study did not record participation in lifestyle programmes or nutritional counselling, so it cannot assess the role of eating habits or physical activity. The other factors shown are general: they are not findings of this study.'],
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
     ],
   };
@@ -62,24 +64,43 @@ window.TRJ_SCENE = (function () {
     },
   };
   // Kept in view on every result screen, so that nobody has to remember what the figures are about (2026-12-23)
-  const context = { fr: ['Médicaments', '1\u00a0an', '6\u00a0477\u00a0adultes'], en: ['Medications', '1\u00a0year', '6,477\u00a0adults'] };
-  // Before the averages by treatment status. The study examined the first two factors; the others are general, and
-  // it did not record diet or exercise: the two lists stay apart, and none is given a weight.
+  // What follows "|" is left out on the narrowest screens
+  const context = { fr: ['Médicaments| pour perdre du poids', '1\u00a0an', '6\u00a0477\u00a0adultes'], en: ['Weight-loss medication', '1\u00a0year', '6,477\u00a0adults'] };
+  // Before the averages by treatment status, after a mock-up of 2026-12-23. Two levels that must not be confused: tiles
+  // for what the study found associated with weight loss, plain icons for general factors, which it does not weigh.
   const reasons = {
     fr: {
-      title: 'Pourquoi des résultats différents ?',
-      studied: ['Associés aux résultats dans l’étude', ['Médicament et dose', 'Durée du traitement']],
-      general: ['Peuvent aussi jouer, en général', ['Alimentation', 'Activité physique', 'Biologie individuelle', 'État de santé']],
-      limit: 'L’étude n’a pas mesuré l’alimentation ni l’activité physique.',
-      text: 'Elle ne permet pas de dire pourquoi une personne a obtenu un résultat particulier.',
+      title: 'Pourquoi les résultats sont-ils différents\u00a0?',
+      sub: 'Le médicament n’explique pas tout.',
+      studied: ['Facteurs associés à la perte de poids dans cette étude', [['pill', 'Médicament et dose'], ['calendar', 'Durée du traitement']]],
+      general: ['Autres facteurs pouvant influencer la perte de poids', [['food', 'Alimentation'], ['steps', 'Activité physique'], ['dna', 'Biologie individuelle'], ['heart', 'État de santé']]],
+      end: 'Aucun facteur ne suffit à tout expliquer.',
+      limit: 'Cette étude ne permet pas d’expliquer pourquoi chaque personne a obtenu un résultat particulier.',
     },
     en: {
-      title: 'Why do results differ?',
-      studied: ['Associated with results in the study', ['Medication and dose', 'Length of treatment']],
-      general: ['Can also play a part, in general', ['Diet', 'Physical activity', 'Individual biology', 'State of health']],
-      limit: 'The study did not measure diet or physical activity.',
-      text: 'It cannot tell us why a person got a particular result.',
+      title: 'Why do weight‑loss results differ?',
+      sub: 'Medication is only part of the story.',
+      studied: ['Factors associated with weight loss in this study', [['pill', 'Medication and dose'], ['calendar', 'Treatment duration']]],
+      general: ['Other factors that may influence weight loss', [['food', 'Eating habits'], ['steps', 'Physical activity'], ['dna', 'Individual biology'], ['heart', 'Overall health']]],
+      end: 'No single factor tells the whole story.',
+      limit: 'This study cannot explain why each person experienced a particular weight change.',
     },
+  };
+  /* Icons: Lucide (lucide.dev). ISC License. Copyright (c) 2026 Lucide Icons and Contributors.
+     Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+     granted, provided that the above copyright notice and this permission notice appear in all copies.
+     THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL
+     IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+     INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
+     AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+     PERFORMANCE OF THIS SOFTWARE. */
+  const ICONS = {
+    pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/>',
+    calendar: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 2v3"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>',
+    food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
+    steps: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4"/><path d="M4 13h4"/>',
+    dna: '<path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>',
+    heart: '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
   };
   // One caption per step on the chart, as [title, text, last line, example]: the study, its average, the lines.
   // Each stays until the reader presses "Continue", however long it takes.
@@ -403,17 +424,18 @@ window.TRJ_SCENE = (function () {
     const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
       const [title, text, last, example] = stages[lang][step];
-      const reminder = `<span class="context">${context[lang].map(escapeHTML).join(' · ')}</span>`;
+      const reminder = `<span class="context">${context[lang].map(escapeHTML).join(' · ').replace(/\|([^·]*) ·/, '<span class="wide">$1</span> ·')}</span>`;
       caption.classList.toggle('average', !charted && step === 1);
       caption.innerHTML = charted ? '' : (step ? reminder + ' ' : '') + (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
         + (example ? ` <span class="example"><small>${escapeHTML(example[0])}</small> ${escapeHTML(example[1])}</span>` : '')
         + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '') + (step === 2 ? `<span class="legend">${legend()}</span>` : '');
       button.textContent = continueLabel[lang];
+      status.classList.toggle('why', why);
       if (why) {
-        const { title: question, studied, general, limit, text: words } = reasons[lang];
-        const list = ([name, items]) => `<h3>${escapeHTML(name)}</h3><ul class="reasons">${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
-        status.innerHTML = `${reminder}<h2 tabindex="-1">${escapeHTML(question)}</h2>${list(studied)}${list(general)}
-          <p class="status-text">${escapeHTML(limit)} <strong>${escapeHTML(words)}</strong></p>`;
+        const { title: question, sub, studied, general, end, limit } = reasons[lang];
+        const list = ([name, items]) => `<div class="factors"><h3>${escapeHTML(name)}</h3><ul role="list">${items.map(([icon, item]) => `<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg><span>${escapeHTML(item)}</span></li>`).join('')}</ul></div>`;
+        status.innerHTML = `${reminder}<h2 tabindex="-1">${escapeHTML(question)}</h2><p>${escapeHTML(sub)}</p>${list(studied)}${list(general)}
+          <div class="factors-end"><p><strong>${escapeHTML(end)}</strong></p><p>${escapeHTML(limit)}</p></div>`;
         return;
       }
       const { title: heading, heading: unit, labels, text: words, cause } = statusText[lang];
