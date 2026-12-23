@@ -44,15 +44,15 @@
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
       closingAverage: 'One average.', closingMany: 'Many realities.',
-      comparison: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path',
+      comparison: 'Your expectation: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
+      you: 'Your expectation', mean: 'Observed average', meanPath: 'Estimated average path',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your estimate is compared with a group average, never with a person.'],
-        ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your estimate is sent or stored.'],
+        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your expectation is compared with a group average, never with a person.'],
+        ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your expectation is sent or stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%. By treatment status, mean loss was 3.6% (SD 8.1) when treatment stopped within 3 months, 6.8% (9.1) when it stopped between 3 and 12 months and 11.9% (9.2) when it did not stop. Observational study: it cannot show that stopping causes these differences.'],
       ],
@@ -205,6 +205,7 @@
     L.note.style.opacity = 0;
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
+    S.ownLabel(L.top, g, t('you'), e);
     svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
     L.grid.classList.add('fade-in');
     L.top.style.opacity = 0;
@@ -213,7 +214,6 @@
 
   // The chart's key, under the caption of the simulated lines
   const legend = () => [
-    [t('you'), 'var(--accent)'],
     [t('meanPath'), 'var(--logo)', 'dotted'],
   ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
 

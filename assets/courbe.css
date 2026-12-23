@@ -208,7 +208,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .user { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .chart .sim { fill: none; stroke: var(--sim-strong); stroke-width: 1.5; opacity: .7; stroke-linecap: round; stroke-linejoin: round; }
 .chart .end { fill: var(--sim-strong); }
-.chart .mean-label { font-size: 13px; font-weight: 600; fill: var(--logo); }
+.chart .mean-label, .chart .own-label { font-size: 13px; font-weight: 600; fill: var(--logo); }
+.chart .own-label { fill: var(--accent); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
 .chart .sim, .chart .end, .chart .mean, .chart .user, .chart .friend, .chart .estimate, .chart .mean-dot, .chart .estimate-dot, .chart .start { transition: opacity .6s, stroke-width .6s, stroke .6s, fill .6s; }
 .chart { transition: opacity .5s, visibility .5s; }
 .chart.away { opacity: 0; visibility: hidden; }

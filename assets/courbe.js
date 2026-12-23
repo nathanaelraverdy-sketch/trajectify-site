@@ -26,7 +26,7 @@
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
-      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
+      you: 'Votre estimation', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -58,7 +58,7 @@
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       closingAverage: 'One average.', closingMany: 'Many realities.',
-      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path',
+      you: 'Your expectation', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -95,7 +95,7 @@
 
   // ---------------------------------------------------------------- Drawing screen
 
-  let g, L, userPath, endDot, goal, goOn, pulse;
+  let g, L, userPath, ownName, endDot, goal, goOn, pulse;
   function renderDraw() {
     g = S.geometry(svg);
     L = S.axes(svg, g, t('months'));
@@ -103,6 +103,7 @@
     // Only the starting point is animated: an example curve would suggest a shape and an amount
     goal = S.el('path', { class: 'goal', d: `M${g.x1} ${g.y0}V${g.y1}` }, L.others);   // where the drawing has to end
     userPath = S.el('path', { class: 'user', d: '' }, L.user);
+    ownName = S.el('text', { class: 'own-label' }, L.user);
     pulse = S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'pulse' }, L.top);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
     endDot = S.el('circle', { r: 5, class: 'end-dot', opacity: 0 }, L.top);
@@ -115,6 +116,8 @@
     userPath.setAttribute('d', g.path(state.values, state.last));
     const started = state.last > 0;
     pulse.style.display = started ? 'none' : '';
+    ownName.textContent = started ? t('you') : '';
+    if (started) S.placeOwnLabel(ownName, g, state.values, state.last);
     if (started && !done()) {
       const [x, y] = g.pt(state.last, state.values[state.last]);
       endDot.setAttribute('cx', x); endDot.setAttribute('cy', y); endDot.setAttribute('opacity', 1);
@@ -241,6 +244,7 @@
     L.note.style.opacity = 0;
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
+    S.ownLabel(L.top, g, t('you'), user.at(-1));
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
     svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('you')}. ${note}`);
     return clip;
@@ -248,7 +252,7 @@
 
   // The chart's key, under the caption of the simulated lines
   const legend = () => [
-    [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)', 'dotted']] : []),
+    ...(state.friend ? [[t('them'), 'var(--primary)', 'dotted']] : []),
     [t('meanPath'), 'var(--logo)', 'dotted'],
   ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
 

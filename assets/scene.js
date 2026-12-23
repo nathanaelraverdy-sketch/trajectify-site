@@ -4,7 +4,7 @@
 window.TRJ_SCENE = (function () {
   'use strict';
 
-  const { N, V_MAX, V_MIN, monthOf, clamp, GROUPS, SHOWN_SET, displaySet } = window.TRJ_COURBE;
+  const { N, V_MAX, V_MIN, monthOf, clamp, GROUPS, SHOWN_SET, MEAN_12, displaySet } = window.TRJ_COURBE;
   // 10 of the model's 100 lines, about one in ten once sorted by 12-month value, so they keep the spread of the full
   // set and its five groups (4, 2, 2, 1, 1). Without week-to-week variations: the study does not observe them
   // (audit of 2026-12-22). The model's monthly points and end points are unchanged.
@@ -106,12 +106,12 @@ window.TRJ_SCENE = (function () {
   // ---------------------------------------------------------------- Chart geometry, sized to the screen
 
   // Plot inside an element (CSS pixels). The plot is never taller than 1.3 × its width, and is centred.
-  // `labels` keeps room on the right for the name of the average; the heights do not change
+  // `labels` keeps room on the right for the names of the two lines; the heights do not change
   function geometry(svg, labels = false) {
     const r = svg.getBoundingClientRect();
     const w = r.width, h = r.height;
     const m = { l: 38, r: 14, t: 14, b: 26 };
-    const plotW = w - m.l - (labels ? 58 : m.r);
+    const plotW = w - m.l - (labels ? 72 : m.r);
     const plotH = Math.min(h - m.t - m.b, (w - m.l - m.r) * 1.3);
     const y0 = m.t + (h - m.t - m.b - plotH) / 2;
     const g = { labels, w, h, left: r.left, top: r.top, x0: m.l, x1: m.l + plotW, y0, y1: y0 + plotH };
@@ -218,6 +218,28 @@ window.TRJ_SCENE = (function () {
     [words, signed(values.at(-1)) + percent()].forEach((text, i) => {
       el('text', { x: g.x1 + 9, y: g.Y(values.at(-1)) - 2 + i * 13, class: 'mean-label' }, L.mean).textContent = text;
     });
+  }
+
+  // The reader's own line is named wherever it shows (asked for on 2026-12-23). On the results, at its end, clear of
+  // the name of the average
+  function ownLabel(layer, g, words, value) {
+    const flat = g.y1 - g.y0 < 160, gap = 29;   // phone held sideways
+    const top = g.y0 + (flat ? -14 : 28), bottom = g.y1 - 8, mean = g.Y(-MEAN_12);
+    let y = clamp(g.Y(Math.max(value, V_MIN)), top, bottom);
+    if (Math.abs(y - mean) < gap) {
+      const above = mean - gap >= top, below = mean + gap <= bottom;
+      y = above && (y < mean || !below) ? mean - gap : mean + gap;
+    }
+    words.split(' ').forEach((word, i) => {
+      el('text', { x: g.x1 + 9, y: y - 2 + i * 13, class: 'own-label' }, layer).textContent = word;
+    });
+  }
+  // While it is being drawn, near its start, on the side it leaves free
+  function placeOwnLabel(text, g, values, last) {
+    const near = values.slice(0, Math.min(last, 18) + 1).filter(v => v != null);
+    const high = Math.max(0, ...near), low = Math.min(0, ...near), above = high <= -low;
+    text.setAttribute('x', g.x0 + 12);
+    text.setAttribute('y', above ? g.Y(high) - 14 : g.Y(low) + 25);
   }
 
   // ---------------------------------------------------------------- Points to break apart / to re-form
@@ -605,6 +627,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, population, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, note, examples, averageLine, makeRoom, scatterToEdges, detectLanguage, saveLanguage,
+    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, note, examples, averageLine, ownLabel, placeOwnLabel, makeRoom, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();
