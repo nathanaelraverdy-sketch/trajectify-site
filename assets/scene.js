@@ -4,16 +4,28 @@
 window.TRJ_SCENE = (function () {
   'use strict';
 
-  const { N, V_MAX, V_MIN, monthOf, clamp, GROUPS } = window.TRJ_COURBE;
-  const { chartData } = window.TRJ_COURBE;
+  const { N, V_MAX, V_MIN, monthOf, clamp, GROUPS, SHOWN_SET, displaySet } = window.TRJ_COURBE;
+  // 10 of the model's 100 lines, about one in ten once sorted by 12-month value, so they keep the spread of the full
+  // set and its five groups (4, 2, 2, 1, 1). Without week-to-week variations: the study does not observe them
+  // (audit of 2026-12-22). The model's monthly points and end points are unchanged.
+  // Two are pointed out, by rank: one ends above the starting weight (+5.7 %); one goes down to -7.8 % at month 6,
+  // then back up to -4 %. Only one of each, so that regain does not look frequent: the study does not measure it.
+  // The line at rank 81 (stable weight) stands for 85, which would end just above the starting weight: a second, unnamed gain.
+  const RANKS = [5, 15, 25, 35, 45, 55, 65, 75, 81, 95];
+  const EXAMPLES = { 95: 'gain', 65: 'regain' };
+  const chartData = {
+    ...window.TRJ_COURBE.chartData,
+    sims: displaySet(SHOWN_SET, false).map(row => row.map(loss => -loss)).sort((p, q) => p.at(-1) - q.at(-1))
+      .map((values, rank) => ({ values, kind: EXAMPLES[rank] || '', rank })).filter(({ rank }) => RANKS.includes(rank)),
+  };
   const [a, b, c, d, e] = GROUPS;
   const study = {
     fr: [
-      ['Ce que montre Trajectify', 'Une étude publiée, en chiffres. Seul le point à 12 mois de la moyenne (−8,7 %) a été observé dans l’étude : le trajet moyen en pointillé est une estimation à partir des courbes publiées. Une position à 3 ou 6 mois n’est pas un résultat attendu.'],
+      ['Ce que montre Trajectify', 'Les 10 lignes sont des exemples illustratifs, pas de vrais parcours de patients. Leurs points d’arrivée sont construits à partir des résultats publiés à un an ; leur forme entre le départ et un an est simulée. Elles représentent les cinq groupes de résultats. Un exemple de prise de poids et un exemple de reprise de poids sont mis en évidence. Trajectoires fictives à visée pédagogique : les formes des courbes et la fréquence des reprises de poids ne sont pas issues de données individuelles observées. Seul le point à 12 mois de la moyenne (−8,7 %) a été observé dans l’étude : le trajet moyen en pointillé est une estimation à partir des courbes publiées. Une position à 3 ou 6 mois n’est pas un résultat attendu.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris) → ${a}. De 5 à moins de 10 % → ${b}. De 10 à moins de 15 % → ${c}. De 15 à moins de 20 % → ${d}. Au moins 20 % → ${e}.`],
     ],
     en: [
-      ['What Trajectify shows', 'A published study, in figures. Only the 12-month point of the average (−8.7%) was observed in the study: the dotted average path is an estimate from published curves. A position at 3 or 6 months is not an expected result.'],
+      ['What Trajectify shows', 'The 10 lines are illustrative examples, not real patient journeys. Their end points are built from the published one-year results; their shape between the start and one year is simulated. They represent the five groups of results. One example of weight gain and one of weight regain are highlighted. These are fictional journeys for education: the shapes of the curves and the frequency of weight regain do not come from observed individual data. Only the 12-month point of the average (−8.7%) was observed in the study: the dotted average path is an estimate from published curves. A position at 3 or 6 months is not an expected result.'],
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
     ],
   };
@@ -22,16 +34,34 @@ window.TRJ_SCENE = (function () {
     fr: 'Une étude en vie réelle portant sur 6 477 adultes sans diabète de type 2 qui avaient commencé un médicament pour perdre du poids et dont le poids a été réévalué environ un an plus tard, y compris les participants qui avaient arrêté le traitement.',
     en: 'A real-world study involving 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight reassessed approximately one year later, including participants who had discontinued treatment.',
   };
-  // One caption per step of the reveal, as [title, text, last line]. The study, then its average:
-  // they stay until the reader presses "Continue", however long it takes.
+  // Shown on the chart as long as the simulated lines are
+  const chartNote = {
+    fr: 'Simulations — pas de vrais parcours de patients.',
+    en: 'Simulated paths — not actual patient journeys.',
+  };
+  // Drawn on the chart while an example is pointed out
+  const marks = {
+    fr: { start: 'Poids initial', gain: 'Poids supérieur au poids initial', regain: 'Le poids diminue, puis remonte' },
+    en: { start: 'Starting weight', gain: 'Weight above starting weight', regain: 'Weight decreases, then increases again' },
+  };
+  // One caption per step of the reveal, as [title, text, last line]. The study, its average,
+  // the lines, an example of weight gain, an example of regain, then all the lines again: they stay until the reader presses "Continue", however long it takes.
   const stages = {
     fr: [
       ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
       ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
+      ['Des évolutions très différentes', 'Exemples de trajectoires simulées. La ligne 0 % est le poids initial.'],
+      ['Prise de poids', 'Dans cet exemple, le poids dépasse le poids initial.'],
+      ['Reprise de poids', 'Dans cet exemple, le poids diminue, puis remonte. Il reste ici inférieur au poids initial.'],
+      ['Des évolutions très différentes', 'Trajectoires fictives à visée pédagogique. Les formes des courbes et la fréquence des reprises de poids ne sont pas issues de données individuelles observées.'],
     ],
     en: [
       ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
       ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
+      ['Very different journeys', 'Examples of simulated weight journeys. The 0% line is the starting weight.'],
+      ['Weight gain', 'In this example, weight rises above the starting weight.'],
+      ['Weight regain', 'In this example, weight decreases, then increases again. Here it stays below the starting weight.'],
+      ['Very different journeys', 'Fictional journeys for education. The shapes of the curves and the frequency of weight regain do not come from observed individual data.'],
     ],
   };
   const continueLabel = { fr: 'Continuer', en: 'Continue' };
@@ -114,7 +144,7 @@ window.TRJ_SCENE = (function () {
         .textContent = mo === 12 ? `12 ${monthsLabel}` : mo;
     }
     const L = { grid };
-    for (const name of ['band', 'others', 'mean', 'user', 'tags', 'top']) L[name] = el('g', {}, svg);
+    for (const name of ['band', 'sims', 'others', 'mean', 'user', 'tags', 'top', 'note']) L[name] = el('g', {}, svg);
     return L;
   }
 
@@ -131,6 +161,32 @@ window.TRJ_SCENE = (function () {
     const e = el('text', { x: g.x1 - 2, y: g.Y(clamp(v, V_MIN, V_MAX)) + dy, 'text-anchor': 'end', class: 'tag ' + cls }, layer);
     e.textContent = text;
     return e;
+  }
+
+  // On narrow screens it starts further left, clear of the top line
+  const note = (layer, g) => {
+    const e = el('text', { x: clamp(g.x1 - 285, 0, g.x0), y: g.y0 + 6, class: 'chart-note' }, layer);
+    e.textContent = chartNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
+    return e.textContent;   // for the chart's label: screen readers do not read text drawn in it
+  };
+
+  // The simulated lines, each with its dot at 12 months
+  function examples(L, g, sims) {
+    for (const { values, kind } of sims) {
+      const cls = kind && ` example ${kind}`;
+      el('path', { d: g.modelPath(values), class: 'sim' + cls }, L.sims);
+      el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 2.5, class: 'end' + cls }, L.sims);
+    }
+  }
+
+  // The words that go with each example: its label, and the starting weight on the side the line leaves free
+  function drawMarks(layer, g, sims) {
+    const mark = (name, step, x, y, anchor) => el('text', { x, y, 'text-anchor': anchor, class: `mark ${step}`, 'data-mark': name }, layer);
+    const line = kind => sims.find(sim => sim.kind === kind).values;
+    mark('start', 'gain', g.x1, g.Y(0) + 15, 'end');
+    mark('gain', 'gain', g.x1, g.Y(line('gain').at(-1)) - 11, 'end');
+    mark('start', 'regain', g.x1, g.Y(0) - 8, 'end');
+    mark('regain', 'regain', g.X(6), g.Y(Math.min(...line('regain'))) + 20, 'middle');
   }
 
   // The average: a dotted path (estimated), then a solid dot at 12 months (observed in the study)
@@ -289,10 +345,11 @@ window.TRJ_SCENE = (function () {
     });
   }
 
-  // The study, then its average, each with its caption above the chart
-  async function reveal({ g, clip }) {
+  // Step by step, each with its caption above the chart: the study, its average, the simulated lines, one
+  // example of weight gain and one of regain, each alone in full colour, then all the lines
+  async function reveal({ L, g, clip, sims }) {
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
-    const langButton = document.getElementById('lang');
+    const langButton = document.getElementById('lang'), chart = L.sims.ownerSVGElement;
     let step = 0;
     const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
@@ -300,6 +357,8 @@ window.TRJ_SCENE = (function () {
       caption.innerHTML = (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
         + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '');
       button.textContent = continueLabel[lang];
+      L.note.querySelector('.chart-note').textContent = chartNote[lang];
+      L.note.querySelectorAll('.mark').forEach(mark => { mark.textContent = marks[lang][mark.dataset.mark]; });
     };
     const clear = async () => { caption.classList.add('out'); await wait(500); };
     const say = async i => {
@@ -321,10 +380,35 @@ window.TRJ_SCENE = (function () {
     });
     langButton.addEventListener('click', write);   // after the page's own listener: the language is already changed
 
+    drawMarks(L.note, g, sims);
+    L.sims.style.visibility = 'hidden';
+    L.note.style.opacity = 0;   // they come together, after the average
     await say(0);
     await read();
     await say(1);
     await Promise.all([sweep(clip, g, 1200), read()]);
+    chart.classList.add('plain');   // at first the lines all look the same
+    await say(2);
+    const dots = L.sims.querySelectorAll('.end');
+    dots.forEach(dot => { dot.style.opacity = 0; });   // each comes once its line is drawn
+    await wait(650);   // the dots' own fade, still out of sight
+    L.sims.style.visibility = L.note.style.opacity = '';
+    L.note.classList.add('fade-in');
+    await Promise.all(Array.from(L.sims.querySelectorAll('.sim'), path => drawIn(path, 1400)));
+    dots.forEach(dot => { dot.style.opacity = ''; });
+    await read();
+    await say(3);
+    chart.classList.remove('plain');
+    chart.dataset.example = 'gain';
+    await read();
+    await say(4);
+    chart.dataset.example = 'regain';
+    await read();
+    await say(5);
+    delete chart.dataset.example;
+    L.note.querySelector('.chart-note').style.opacity = 0;   // the caption already says it
+    await read();
+    L.note.querySelector('.chart-note').style.opacity = '';
     langButton.removeEventListener('click', write);
     await clear();
     caption.textContent = '';   // no longer read by screen readers
@@ -439,6 +523,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, population, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip, tag,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, averageLine, scatterToEdges, detectLanguage, saveLanguage,
+    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, note, examples, averageLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

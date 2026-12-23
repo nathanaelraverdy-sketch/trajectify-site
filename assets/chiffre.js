@@ -2,7 +2,7 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, then the average. Nothing is sent or stored.
+// as a line, then the average and the simulated lines. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
       months: 'mois',
       resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
       resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
-      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
+      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: 'Autres exemples', examples: 'Exemples de prise ou de reprise de poids',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -44,7 +44,7 @@
       months: 'months',
       resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
       resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
-      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path',
+      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: 'Other examples', examples: 'Examples of weight gain or regain',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -171,12 +171,12 @@
     document.querySelector('.pad-unit').style.opacity = 0;
     const leaving = S.scatterToEdges(sources);
     await S.wait(650);
-    // Then, without dots: the estimate, then the average
+    // Then, without dots: the estimate, then the average and the simulated lines
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
     const { clip, estimate } = renderResult(true);
     await S.drawIn(estimate(), 700);
     await S.wait(150);
-    await S.reveal({ g, clip });
+    await S.reveal({ L, g, clip, sims: SIM.sims });
     await leaving;
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
@@ -190,31 +190,29 @@
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
     L.mean.setAttribute('clip-path', 'url(#sweep)');
+    S.examples(L, g, SIM.sims);
     S.averageLine(L, g, SIM.mean);
+    const note = S.note(L.note, g);
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
-    const below = e < SIM.mean.at(-1);
-    S.tag(L.tags, g, t('mean'), SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
-    const lab = S.el('text', { x: g.x0 + 4, y: ye + (below ? 15 : -8), class: 'tag user-tag' }, L.tags);
-    lab.textContent = `${t('you')} · ${S.signed(e)} %`;
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %.`);
+    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('examples')}, ${t('sims')}. ${note}`);
     if (!animated) {
       estimateLine();
       clip.full();
       return { clip };
     }
     L.grid.classList.add('fade-in');
-    L.tags.style.opacity = 0; L.top.style.opacity = 0;
+    L.top.style.opacity = 0;
     return { clip, estimate: estimateLine };
   }
 
   function showResultTexts() {
     state.phase = 'result';
-    for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
+    L.top.style.opacity = ''; L.top.classList.add('fade-in');
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
     $('result').innerHTML = `${t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) })}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
     $('result').classList.remove('out');
-    $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted']]
+    $('legend').innerHTML = [[`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'], [t('examples'), 'var(--primary)', 'thick']]
       .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
     $('actions').classList.remove('out');

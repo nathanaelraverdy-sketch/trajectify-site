@@ -83,7 +83,21 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome h2 { margin: 0; max-width: 420px; font-size: 28px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); text-wrap: balance; }
 .welcome p { margin: 14px 0 0; max-width: 380px; font-size: 17px; line-height: 1.4; text-wrap: balance; }
 .welcome .act { flex: none; width: 100%; max-width: 400px; height: 50px; margin-top: 28px; justify-content: center; font-size: 17px; font-weight: 600; }
+.welcome .welcome-kicker { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.welcome .welcome-invite { font-size: 15px; }
 .welcome .welcome-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.welcome .welcome-note + .welcome-note { margin-top: 4px; }
+/* Short or narrow phones: everything stays on one screen, button included */
+@media (max-height: 700px), (max-width: 359px) {
+  .welcome { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .welcome-logo { width: 44px; height: 38px; margin-bottom: 14px; }
+  .welcome .welcome-kicker { margin-bottom: 8px; font-size: 11px; }
+  .welcome h2 { font-size: 23px; }
+  .welcome p { margin-top: 10px; font-size: 15px; line-height: 1.35; }
+  .welcome .welcome-invite { font-size: 14px; }
+  .welcome .act { margin-top: 18px; }
+  .welcome .welcome-note { margin-top: 12px; font-size: 12px; }
+}
 
 /* Where you draw / write, then where the chart forms */
 .area { position: relative; min-height: 0; touch-action: none; }
@@ -106,6 +120,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; background: currentColor; }
+.legend i.thick { height: 4px; }
 .legend i.dotted { width: 16px; background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 0 / 5.33px 3px; }
 @media (max-width: 389px) { .legend { font-size: 11px; column-gap: 9px; } }
 .actions { display: flex; justify-content: center; gap: 10px; }
@@ -121,18 +136,33 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .chart .axis-text { transition: opacity .6s; }
 .chart .user { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.chart .sim { fill: none; stroke: var(--sim-strong); stroke-width: 1.5; opacity: .7; stroke-linecap: round; stroke-linejoin: round; }
+.chart .end { fill: var(--sim-strong); }
+.chart .sim, .chart .end, .chart .mean, .chart .user, .chart .friend, .chart .estimate, .chart .mean-dot, .chart .estimate-dot, .chart .start { transition: opacity .6s, stroke-width .6s, stroke .6s, fill .6s; }
+/* The two examples, weight gain and weight regain: stronger, in the app's blue, never in a warning colour.
+   .plain: all the lines look the same. [data-example]: that example alone in full colour, with its words. */
+.chart:not(.plain) .sim { opacity: .5; }
+.chart:not(.plain) .sim.example { stroke: var(--primary); stroke-width: 2.4; opacity: 1; }
+.chart:not(.plain) .end.example { fill: var(--primary); }
+.chart[data-example] :is(.mean, .user, .friend, .estimate, .mean-dot, .estimate-dot, .start, .end),
+.chart[data-example]:not(.plain) .sim, .chart[data-example]:not(.plain) .sim.example { opacity: .13; }
+.chart[data-example=gain]:not(.plain) .sim.gain, .chart[data-example=regain]:not(.plain) .sim.regain { opacity: 1; stroke-width: 3.4; }
+.chart[data-example=gain] .end.gain, .chart[data-example=regain] .end.regain { opacity: 1; }
+.chart[data-example] .zero { stroke: var(--primary); }
+.chart .mark { font-size: 12px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; opacity: 0; transition: opacity .6s; }
+.chart[data-example=gain] .mark.gain, .chart[data-example=regain] .mark.regain { opacity: 1; }
+.chart .chart-note { font-size: 11px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
+@media (max-width: 359px) { .chart .chart-note { font-size: 10px; } }
 .chart .mean, .chart .user, .chart .estimate {
   filter: drop-shadow(0 0 1px var(--bg));
 }
 .chart .mean { fill: none; stroke: var(--logo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .chart path.mean { stroke-dasharray: .1 5.5; stroke-width: 3; }
 .chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
-.chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-dasharray: 1 6; stroke-linecap: round; stroke-linejoin: round; }
 .chart .estimate { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }
 .chart .estimate-dot, .chart .start { fill: var(--accent); }
 .chart .tag { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
-.chart .tag.user-tag { fill: var(--accent); }
-.chart .tag.mean-tag { fill: var(--logo); }
 .chart .tag.friend-tag { fill: var(--primary); }
 .chart .pulse { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.8); opacity: 0; } }
