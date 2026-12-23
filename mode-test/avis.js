@@ -1,11 +1,10 @@
 // Test version only ("npm run build:test"); the public build does not contain this file.
-// Three optional questions before the final one, then, after the closing message, a button that lets the tester
-// copy or share their own answers. The answers live in this page's memory: nothing is sent, nothing is stored.
+// Three optional questions before the final one, then, after it, a screen that lets the tester
+// send their own answers. The answers live in this page's memory: nothing is sent, nothing is stored.
 window.TRJ_AVIS = (function () {
   'use strict';
 
   const { escapeHTML: esc } = window.TRJ_SCENE;
-  const ALONE = 2500;   // the closing message first stays alone on the screen
   const STRINGS = {
     fr: {
       title: 'Votre avis compte.',
@@ -18,14 +17,15 @@ window.TRJ_AVIS = (function () {
       why: 'Pourquoi ?',
       note: 'Le site n’envoie pas vos réponses. À la fin, vous pourrez les transmettre vous-même.',
       invite: 'Donner mon avis', next: 'Continuer',
-      open: 'Copier ou partager mes réponses',
-      shareTitle: 'Vos réponses',
-      shareIntro: 'Le site ne les a pas envoyées. Copiez-les ou partagez-les avec la personne qui vous a invité.',
-      copy: 'Copier mes réponses', share: 'Partager', close: 'Fermer',
-      copied: 'Réponses copiées. Collez-les dans un message à la personne qui vous a invité.',
-      select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
+      step: 'Dernière étape', send: 'Envoyez vos réponses',
+      toShare: 'Choisissez un message ou un e-mail, puis la personne qui vous a envoyé le lien.',
+      toCopy: 'Copiez-les, puis collez-les dans un message à la personne qui vous a envoyé le lien.',
+      share: 'Envoyer mes réponses', copy: 'Copier mes réponses',
+      view: 'Voir mes réponses', skip: 'Passer cette étape',
+      copied: 'Réponses copiées', paste: 'Collez-les maintenant dans un message à la personne qui vous a envoyé le lien.',
+      select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'version test 3.2 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'version test 3.3 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
@@ -39,20 +39,21 @@ window.TRJ_AVIS = (function () {
       why: 'Why?',
       note: 'The site does not send your answers. At the end, you can pass them on yourself.',
       invite: 'Give my feedback', next: 'Continue',
-      open: 'Copy or share my answers',
-      shareTitle: 'Your answers',
-      shareIntro: 'The site has not sent them. Copy them or share them with the person who invited you.',
-      copy: 'Copy my answers', share: 'Share', close: 'Close',
-      copied: 'Answers copied. Paste them into a message to the person who invited you.',
+      step: 'Last step', send: 'Send your answers',
+      toShare: 'Choose a message or an email, then the person who sent you the link.',
+      toCopy: 'Copy them, then paste them into a message to the person who sent you the link.',
+      share: 'Send my answers', copy: 'Copy my answers',
+      view: 'See my answers', skip: 'Skip this step',
+      copied: 'Answers copied', paste: 'Now paste them into a message to the person who sent you the link.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'test version 3.2, 23 December 2026', curve: 'drawing', number: 'number',
+      version: 'test version 3.3, 23 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   const answers = { kept: '', useful: null, why: '', improve: '' };
-  let asked = false, timer;
+  let asked = false;
 
   // A sheet like the others. Resolves when it is closed (Escape included)
   function sheet(html, prepare) {
@@ -125,51 +126,96 @@ window.TRJ_AVIS = (function () {
     try { return document.execCommand('copy'); } catch (e) { return false; }
   }
 
-  function passOn() {
-    const S = STRINGS[language()], text = summary();
-    return sheet(`<h2 id="avis-title" tabindex="-1">${esc(S.shareTitle)}</h2>
-      <p class="avis-intro">${esc(S.shareIntro)}</p>
-      <pre class="avis-text" tabindex="0">${esc(text)}</pre>
-      <p class="avis-status" role="status"></p>
-      <div class="avis-actions">
-        <button type="button" class="act main avis-copy">${esc(S.copy)}</button>
-        ${navigator.share ? `<button type="button" class="act avis-share">${esc(S.share)}</button>` : ''}
-        <button type="button" class="act close">${esc(S.close)}</button>
-      </div>`, dlg => {
-      const copyText = async () => {
-        dlg.querySelector('.avis-status').textContent = await copy(text, dlg.querySelector('.avis-text')) ? S.copied : S.select;
+  const nothing = () => !answers.kept.trim() && !answers.improve.trim() && answers.useful === null && window.TRJ_QUIZ.final('fr').answer === undefined;
+
+  // A screen of its own after the last question: one thing to do, sending one's own answers. `write` rewrites it when the
+  // language changes. Once per visit, unless `again`. Resolves when the answers are passed on, or the step is skipped
+  let offered = false, skipped = false, write = () => {};
+  function send(again) {
+    if (nothing() || (offered && !again)) return;
+    offered = true;
+    const screen = document.createElement('section');
+    screen.className = 'welcome send';
+    screen.setAttribute('aria-labelledby', 'send-title');
+    document.getElementById('closing').before(screen);
+    return new Promise(ok => {
+      let copied = false, failed = false, canceled = false, busy = false, shown;
+      const leave = sent => {
+        skipped = !sent;
+        write = () => {};
+        screen.inert = true;
+        setTimeout(() => { screen.remove(); ok(); }, 400);   // a second click does not reach the next screen
       };
-      dlg.querySelector('.avis-copy').addEventListener('click', copyText);
-      dlg.querySelector('.avis-share')?.addEventListener('click', async () => {
-        try { await navigator.share({ text }); } catch (e) { if (e.name !== 'AbortError') copyText(); }   // not allowed here: copy instead
-      });
+      // A second click of a double click does not press the button that has just come
+      const on = (selector, action) => screen.querySelector(selector)?.addEventListener('click', () => { if (performance.now() - shown > 400) action(); });
+      write = () => {
+        const S = STRINGS[language()], text = summary(), open = failed || screen.querySelector('details')?.open;
+        screen.innerHTML = `<p class="welcome-kicker">${esc(S.step)}</p>
+          <h2 id="send-title" tabindex="-1">${esc(copied ? S.copied : S.send)}</h2>
+          <p role="status">${esc(copied ? S.paste : failed ? S.select : navigator.share ? S.toShare : S.toCopy)}</p>
+          <button type="button" class="act main">${esc(copied || failed ? S.next : navigator.share ? S.share : S.copy)}</button>
+          ${canceled && !copied && !failed ? `<button type="button" class="send-link send-copy">${esc(S.copy)}</button>` : ''}
+          <details class="send-text"${open ? ' open' : ''}><summary>${esc(S.view)}</summary><pre tabindex="0">${esc(text)}</pre></details>
+          ${copied || failed ? '' : `<button type="button" class="send-link send-skip">${esc(S.skip)}</button>`}`;
+        const copyText = async () => {
+          const shownText = screen.querySelector('pre');
+          screen.querySelector('details').open = true;   // the older way needs the text on screen
+          copied = await copy(text, shownText);
+          failed = !copied;
+          if (copied) screen.querySelector('details').open = false;
+          write();
+        };
+        on('.main', async () => {
+          if (busy) return;   // the system's own sheet is open
+          if (copied || failed) return leave(copied);
+          if (!navigator.share) return copyText();
+          busy = true;
+          try {
+            await navigator.share({ text });
+            leave(true);
+          } catch (e) {
+            if (e.name !== 'AbortError') return copyText();   // not allowed here: copy instead
+            canceled = true;   // offer to copy too
+            write();
+          } finally { busy = false; }
+        });
+        on('.send-copy', copyText);
+        on('.send-skip', () => leave(false));
+        shown = performance.now();
+        screen.querySelector('h2').focus();
+        if (failed) getSelection().selectAllChildren(screen.querySelector('pre'));
+      };
+      write();
     });
   }
 
-  // Under the closing message, after a moment
+  // On the closing screen, a way back for those who skipped that step
   function closing() {
     const screen = document.getElementById('closing');
-    clearTimeout(timer);
-    screen.querySelector('.avis-open')?.remove();
-    const nothing = !answers.kept.trim() && !answers.improve.trim() && answers.useful === null && window.TRJ_QUIZ.final('fr').answer === undefined;
-    if (nothing) return;
-    timer = setTimeout(() => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'act main avis-open fade-in';
-      button.textContent = STRINGS[language()].open;
-      button.addEventListener('click', passOn);
-      screen.insertBefore(button, document.getElementById('learn-more'));
-    }, ALONE);
+    screen.querySelector('.send-link')?.remove();
+    if (!skipped) return;
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'send-link';
+    link.textContent = STRINGS[language()].share;
+    link.addEventListener('click', async () => {
+      screen.hidden = true;
+      await send(true);
+      screen.hidden = false;
+      closing();
+      document.getElementById('closing-title').focus();
+    });
+    document.getElementById('learn-more').after(link);
   }
   // After the page's own listener: the language is already changed
   document.getElementById('lang').addEventListener('click', () => {
-    const button = document.querySelector('.avis-open');
-    if (button) button.textContent = STRINGS[language()].open;
+    write();
+    const link = document.querySelector('#closing .send-link');
+    if (link) link.textContent = STRINGS[language()].share;
   });
 
   // On the screen before the feedback: what comes next, unless it has already been asked
   const invite = () => (asked ? '' : STRINGS[language()].invite);
 
-  return { feedback, invite, closing, privacy: () => STRINGS[language()].privacy };
+  return { feedback, invite, send, closing, privacy: () => STRINGS[language()].privacy };
 })();

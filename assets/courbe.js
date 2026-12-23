@@ -25,7 +25,7 @@
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
-      closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
       you: 'Votre estimation', them: 'Votre proche',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -57,7 +57,7 @@
       start: 'Start from the dot and draw to 12 months.',
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
-      closingAverage: 'One average.', closingMany: 'Many realities.',
+      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
       you: 'Your expectation', them: 'Your friend',
       sourceTitle: 'About and method',
       sections: [
@@ -224,9 +224,10 @@
     await window.TRJ_RETENIR.remember();
     await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
+    await window.TRJ_AVIS?.send();   // test version only (mode-test/)
     state.phase = 'done';
     covered.forEach(e => { e.inert = true; });
-    $('closing').hidden = false;   // the message, alone on the screen
+    $('closing').hidden = false;
     $('closing-title').focus();
     window.TRJ_AVIS?.closing();
     window.TRJ_RETENIR.offer(window.TRJ_QUIZ.groups);

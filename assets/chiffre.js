@@ -18,8 +18,7 @@
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
-      closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
-      comparison: 'Votre estimation : <b class="you">{v} %</b>. La moyenne de l’étude : <b>{m} %</b>.',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
       you: 'Votre estimation',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
@@ -43,8 +42,7 @@
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
-      closingAverage: 'One average.', closingMany: 'Many realities.',
-      comparison: 'Your expectation: <b class="you">{v}%</b>. The study average: <b>{m}%</b>.',
+      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
       you: 'Your expectation',
       replay: 'Play again',
       sourceTitle: 'About and method',
@@ -183,10 +181,10 @@
     await window.TRJ_RETENIR.remember();
     await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
+    await window.TRJ_AVIS?.send();   // test version only (mode-test/)
     state.phase = 'done';
     covered.forEach(e => { e.inert = true; });
-    setComparison();
-    $('closing').hidden = false;   // the message, alone on the screen
+    $('closing').hidden = false;
     $('closing-title').focus();
     window.TRJ_AVIS?.closing();
     window.TRJ_RETENIR.offer(window.TRJ_QUIZ.groups);
@@ -213,7 +211,6 @@
     return { clip, estimate: estimateLine };
   }
 
-  const setComparison = () => { $('comparison').innerHTML = t('comparison', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) }); };
   const covered = document.querySelectorAll('.slot, .area, .foot');   // by the closing message
 
   // ---------------------------------------------------------------- Buttons, language, start
@@ -254,7 +251,6 @@
     lang = lang === 'fr' ? 'en' : 'fr';
     S.saveLanguage(lang);
     applyTexts();
-    if (state.phase === 'done') setComparison();
   });
   let resizeTimer;
   addEventListener('resize', () => {

@@ -140,7 +140,6 @@ window.TRJ_RETENIR = (function () {
   const screen = document.getElementById('remember');
   const status = screen.querySelector('.status'), next = screen.querySelector('.next'), button = next.querySelector('button');
   const learn = document.getElementById('learn-more');
-  const ALONE = 2500;   // the closing message first stays alone on the screen, as in avis.js
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(ok => setTimeout(ok, reducedMotion ? 0 : ms));
   let panel = '';   // what is on screen: 'explore', 'more', 'average', 'why' or 'status'
@@ -205,14 +204,11 @@ window.TRJ_RETENIR = (function () {
     panel = '';
   }
 
-  // Once the closing message has had its moment alone. `groups()`: the sheet of the five groups (quiz.js)
-  let timer, groups;
+  // On the closing screen. `groups()`: the sheet of the five groups (quiz.js)
+  let groups;
   function offer(sheet) {
     groups = sheet;
-    learn.hidden = true;
     writeCard();
-    clearTimeout(timer);
-    timer = setTimeout(() => { learn.hidden = false; }, ALONE);
   }
   learn.addEventListener('click', async () => {
     const closing = document.getElementById('closing');

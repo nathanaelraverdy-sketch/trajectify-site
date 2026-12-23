@@ -101,14 +101,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .welcome .welcome-note { margin-top: 12px; font-size: 12px; }
 }
 
-/* The closing message, alone on the screen */
+/* The closing screen */
 .closing { animation: fadein .6s ease-out both; }
-.welcome.closing h2 { font-size: 34px; font-weight: 500; }
-.closing h2 b { font-weight: 600; }
-.closing h2 > * { display: block; }
+.welcome.closing h2 { font-size: 34px; }
 .closing h2:focus { outline: none; }
-.closing p b { font-weight: 600; }
-.closing .you { color: var(--accent); }
 .closing .act { width: auto; height: 44px; font-size: 15px; }
 
 @media (max-height: 480px) { .stage .kicker { display: none; } .stage .mean-key, .stage .lines-sub { font-size: 14px; line-height: 1.3; } .mean-key small { margin-top: 2px; font-size: 12px; } }
