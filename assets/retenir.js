@@ -1,5 +1,5 @@
 // "Le test de la courbe": after the 100 lines, a few lines named in words and what to remember, before the feedback and the final question. A link,
-// "Learn more", opens four optional subjects: what 8.7 % means, the five groups, why results differ, stopping treatment. So that nobody
+// "Explore the study results", opens four optional subjects: what 8.7 % means, the five groups, why results differ, stopping treatment. So that nobody
 // loses the way to the questions, the main button leads straight to them from every one of these screens (2026-12-23).
 window.TRJ_RETENIR = (function () {
   'use strict';
@@ -86,10 +86,10 @@ window.TRJ_RETENIR = (function () {
   };
   // Behind "Learn more", the optional subjects. `groups` is the sheet of the five groups (quiz.js)
   const moreText = {
-    fr: { title: ['En savoir plus'], back: 'Retour', cards: [
+    fr: { title: 'En savoir plus', back: 'Retour', cards: [
       ['average', 'average', 'Que représentent les 8,7\u00a0%\u00a0?'], ['groups', 'people', 'Combien de personnes ont perdu combien\u00a0?'],
       ['why', 'bulb', 'Pourquoi les résultats sont\u2011ils différents\u00a0?'], ['status', 'pill', 'Et si le traitement est arrêté\u00a0?']] },
-    en: { title: ['Learn more'], back: 'Back', cards: [
+    en: { title: 'Learn more', back: 'Back', cards: [
       ['average', 'average', 'What does 8.7% mean?'], ['groups', 'people', 'How many people lost how much?'],
       ['why', 'bulb', 'Why do results differ?'], ['status', 'pill', 'What about stopping treatment?']] },
   };
@@ -99,17 +99,21 @@ window.TRJ_RETENIR = (function () {
   // lines named in words against the average, drawn one after the other, then the average as a point. A drawing of its
   // own: it does not use the study's values, apart from the average
   const pathsText = {
-    fr: { title: 'Derrière cette moyenne, des parcours très différents.', gain: 'Prise de poids', loss: 'Perte de poids', start: 'Départ', end: '1 an',
-      names: [['Prend du poids'], ['Reste stable'], ['Perd moins'], ['Perd plus'], ['Perd beaucoup', 'plus']], average: ['Moyenne', '8,7 % de perte'],
-      sum: ['Une moyenne.', 'Des réalités multiples.'], real: 'Ces résultats reflètent ce qui a été observé dans la vie réelle, chez des personnes ayant poursuivi ou arrêté leur traitement.', note: 'Exemples illustratifs, pas de vrais parcours de patients.', more: 'En savoir plus' },
-    en: { title: 'Behind this average, many different journeys.', gain: 'Weight gain', loss: 'Weight loss', start: 'Start', end: '1 year',
-      names: [['Gain weight'], ['Stay stable'], ['Lose less'], ['Lose more'], ['Lose much', 'more']], average: ['Average', '8.7% loss'],
-      sum: ['One average.', 'Many realities.'], real: 'These results reflect what happened in real life, including people who continued treatment and those who stopped.', note: 'Illustrative paths, not actual patient journeys.', more: 'Learn more' },
+    fr: { title: 'Tout le monde ne perd pas la même quantité de\u00a0poids.', studied: 'L’étude a inclus des personnes qui ont poursuivi ou arrêté leur médicament pour perdre du poids.',
+      start: 'Départ', end: '1\u00a0an', average: ['Moyenne de l’étude', '8,7\u00a0% de perte'],
+      names: [['Prennent du poids'], ['Restent stables'], ['Perdent moins', 'que la moyenne'], ['Perdent plus'], ['Perdent', 'beaucoup plus']],
+      note: 'Exemples d’évolution possible du poids, pas de vrais parcours de patients.', sum: ['Une moyenne.', 'Des réalités multiples.'],
+      keep: 'La moyenne ne peut pas vous dire quel sera votre propre résultat.', more: 'Explorer les résultats de l’étude' },
+    en: { title: 'People don’t all lose the same amount of\u00a0weight.', studied: 'The study included people who continued weight\u2011loss medication and those who stopped.',
+      start: 'Start', end: '1\u00a0year', average: ['Study average', '8.7% loss'],
+      names: [['Gain weight'], ['Stay stable'], ['Lose less', 'than average'], ['Lose more'], ['Lose much more']],
+      note: 'Examples of how weight might change, not actual patient journeys.', sum: ['One average.', 'Many realities.'],
+      keep: 'The average cannot tell you what your own result will be.', more: 'Explore the study results' },
   };
-  const ENDS = [40, 96, 131, 214, 262], AVERAGE = 169, STEP = 550, DRAWN = ENDS.length * STEP + 900;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
+  const START = 75, ENDS = [28, START, 107, 199, 238], AVERAGE = 155, STEP = 550, DRAWN = ENDS.length * STEP + 900;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
 
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-  const menu = ({ title, cards }) => `<h2 tabindex="-1">${title.map(words => `<span>${escapeHTML(words)}</span>`).join(' ')}</h2>
+  const menu = ({ title, cards }) => `<h2 tabindex="-1">${escapeHTML(title)}</h2>
         ${cards.map(([name, picture, heading]) => `<button type="button" class="card" data-panel="${name}">${icon(picture)}<span><b>${escapeHTML(heading)}</b></span>${icon('next')}</button>`).join('')}`;
   const PANELS = {
     average(lang) {
@@ -120,21 +124,21 @@ window.TRJ_RETENIR = (function () {
         <div class="mean-who"><p>${escapeHTML(who)}</p></div>`;
     },
     paths(lang) {
-      const { title, gain, loss, start, end, names, average, real, sum, note, more } = pathsText[lang];
-      const words = (lines, y, type = '') => `<text x="222" y="${y + 5 - (lines.length > 1 ? 4 : 0)}"${type}>${lines.map((line, i) => `<tspan x="222"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
-      const line = (y, i) => `<g class="path" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 96C100 96 122 ${y} 206 ${y}"/><g><circle cx="206" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
+      const { title, studied, start, end, names, average, note, sum, keep, more } = pathsText[lang];
+      const words = (lines, y, type = '') => `<text x="194" y="${y + 5 - (lines.length > 1 ? 8.5 : 0)}"${type}>${lines.map((line, i) => `<tspan x="194"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
+      const line = (y, i) => `<g class="path" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 ${START}C90 ${START} 106 ${y} 180 ${y}"/><g><circle cx="180" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
       const spoken = [...names, average].map(lines => lines.join(' ')).join(', ');
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2>
-        <p class="paths-real">${escapeHTML(real)}</p>
-        <svg class="paths-chart" viewBox="0 0 348 318" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
-          <rect class="zone" width="348" height="87" rx="14"/><rect class="zone" y="105" width="348" height="189" rx="14"/>
-          <text x="10" y="20">${escapeHTML(gain)}</text><text x="10" y="284">${escapeHTML(loss)}</text>
-          <text x="10" y="312">${escapeHTML(start)}</text><text x="206" y="312" text-anchor="middle">${escapeHTML(end)}</text>
+        <p class="paths-text">${escapeHTML(studied)}</p>
+        <svg class="paths-chart" viewBox="0 0 356 286" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
+          <rect class="zone" width="356" height="66" rx="14"/><rect class="zone" y="84" width="356" height="178" rx="14"/>
+          <text x="10" y="280">${escapeHTML(start)}</text><text x="180" y="280" text-anchor="middle">${escapeHTML(end)}</text>
           ${ENDS.map((y, i) => line(y, i)).join('')}
-          <g class="path average-point" style="--at:${ENDS.length * STEP}ms"><g><circle cx="206" cy="${AVERAGE}" r="8"/>${words(average, AVERAGE, ' class="strong"')}</g></g>
+          <g class="path average-point" style="--at:${ENDS.length * STEP}ms"><g><circle cx="180" cy="${AVERAGE}" r="8"/>${words(average, AVERAGE, ' class="strong"')}</g></g>
         </svg>
         <p class="paths-note">${escapeHTML(note)}</p>
         <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p>
+        <p class="paths-text paths-keep">${escapeHTML(keep)}</p>
         <button type="button" class="learn-link" data-panel="more" style="--at:${DRAWN}ms">${escapeHTML(more)}${icon('next')}</button>`;
     },
     more: lang => menu(moreText[lang]),
