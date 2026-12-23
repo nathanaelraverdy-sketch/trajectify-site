@@ -69,6 +69,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
 .stage b { font-size: 24px; font-weight: 600; line-height: 1; }
 .stage .result-sub { font-weight: 400; text-wrap: pretty; }
+/* What the figures are about, on every result screen */
+.context { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--muted); }
+/* The average: the figure and its meaning side by side, then an example in kilograms */
+.stage.average { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; }
+.stage.average > * { grid-column: 1 / -1; }
+.stage.average b { grid-column: 1; font-size: 44px; letter-spacing: -.03em; color: var(--logo); }
+.stage.average b + .result-sub { grid-column: 2; margin: 0; font-size: 17px; line-height: 1.25; color: var(--primary); }
+.stage.average .example { margin-top: 10px; font-size: 20px; font-weight: 600; }
+.stage .example small { margin-right: 6px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.stage.average .strong { font-size: 15px; }
 .stage .result-sub.strong { font-weight: 600; color: var(--primary); }
 .prompt-sub { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-wrap: balance; }
 .result-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
@@ -119,6 +129,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .status b { grid-row: span 2; font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--logo); font-variant-numeric: tabular-nums; }
 .status li span { font-size: 18px; line-height: 1.25; text-wrap: balance; }
 /* One scale for the three bars, from zero; black like the study's average */
+.status .context { flex: none; margin-bottom: auto; padding-bottom: 8px; }   /* stays at the top; the rest is centred */
+.status h3 { margin: 18px 0 0; font-size: 15px; font-weight: 600; color: var(--primary); }
 .status i { display: block; height: 8px; border-radius: 2px; background: var(--logo); }
 .status .status-text { margin: 0; font-size: 17px; color: var(--text); text-wrap: pretty; }
 .status .status-text + .status-text { margin-top: 10px; }
@@ -134,14 +146,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .status .status-text { font-size: 15px; line-height: 1.3; }
   .status .status-text + .status-text { margin-top: 6px; }
 }
-@media (max-height: 600px) { .status li { padding: 4px 0; } .status ul { margin: 7px 0; } }
+@media (max-height: 600px) { .status .context { padding-bottom: 0; } .status li { padding: 2px 0; } .status ul { margin: 7px 0; } }
+/* The reasons: two short lists, without figures or bars. After the sizes above, which are those of the averages */
+.status .reasons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; margin: 6px 0 0; }
+.status .reasons li { display: block; padding: 11px 0; border: 0; border-top: 1px solid var(--grid); font-size: 17px; line-height: 1.25; }
+.status .reasons + .status-text { margin-top: 18px; }
+@media (max-height: 700px) { .status h3 { margin-top: 12px; } .status .reasons li { padding: 7px 0; font-size: 16px; } .status .reasons + .status-text { margin-top: 10px; } }
+.status > .status-text:last-child { margin-bottom: auto; }
 /* Phone held sideways: the three averages side by side */
 @media (max-height: 480px) {
+  .status .context { position: absolute; top: 5px; right: 16px; margin: 0; }
+  .status:has(.averages) .context { display: none; }   /* no room beside the title, and the line below it says the same */
+  .status h2 { margin-top: auto; }
   .status h2 { font-size: 19px; }
   .status p, .status .status-text { margin-top: 2px; font-size: 14px; }
   .status .status-text + .status-text { margin-top: 4px; }
-  .status ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0; }
-  .status li { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-content: stretch; border-bottom: 1px solid var(--grid); }
+  .status .averages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0; }
+  .status h3 { margin-top: 6px; }
+  .status .reasons { grid-template-columns: repeat(4, auto); margin-top: 2px; }
+  .status .reasons li { padding: 4px 0; }
+  .status .averages li { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-content: stretch; border-bottom: 1px solid var(--grid); }
   .status b { grid-row: auto; font-size: 32px; }
   .status li span { font-size: 14px; }
 }
@@ -169,6 +193,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; background: currentColor; }
 .legend i.dotted { width: 16px; background: radial-gradient(circle, currentColor 1.4px, transparent 1.6px) 0 0 / 5.33px 3px; }
 @media (max-width: 389px) { .legend { font-size: 12.5px; gap: 2px 9px; } .legend span { gap: 4px; } }
+@media (max-width: 359px), (max-height: 600px) { .stage.average b { font-size: 36px; } .stage.average b + .result-sub { font-size: 15px; } .stage.average .example { margin-top: 6px; font-size: 18px; } .stage.average .strong { font-size: 14px; } .context { margin-bottom: 4px; } }
 @media (max-width: 359px) { .legend { font-size: 12px; column-gap: 7px; } .stage .result-sub { font-size: 13px; line-height: 1.3; margin-top: 4px; } }
 .act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; font: inherit;
   font-size: 14px; font-weight: 500; color: var(--primary); background: var(--bg); box-shadow: var(--raised-sm); cursor: pointer; text-decoration: none; }
@@ -242,7 +267,7 @@ dialog:focus, dialog:focus-visible { outline: none; }
 dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .quiz h2 { line-height: 1.25; }
 /* Small screens: the button stays visible, the text scrolls under it */
-.quiz .groups ~ .close { position: sticky; bottom: 0;
+.quiz .groups ~ .close, .quiz .quiz-feedback ~ .close { position: sticky; bottom: 0;
   box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 .quiz h2:focus, .quiz-feedback:focus { outline: none; }
 .groups { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -260,6 +285,9 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   padding: 11px 14px; box-shadow: var(--raised-sm); cursor: pointer; }
 .quiz-option:disabled { cursor: default; }
 .quiz-option.chosen { box-shadow: var(--inset); color: var(--primary); font-weight: 600; }
-.quiz-feedback p { margin-top: 14px; }
+.quiz-feedback p { margin-top: 10px; font-size: 16px; line-height: 1.4; }
+.quiz-feedback p:first-child { margin-top: 14px; font-weight: 600; color: var(--primary); }
+/* Small screens: once answered, only the chosen answer stays, to leave room for its explanation */
+@media (max-height: 700px) { .quiz-option:disabled:not(.chosen) { display: none; } }
 .quiz-feedback .quiz-keep { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--primary); }
 .quiz .quiz-privacy { margin-top: 16px; font-size: 13px; color: var(--muted); }

@@ -61,17 +61,37 @@ window.TRJ_SCENE = (function () {
       cause: 'These observed differences do not prove that stopping treatment is the cause.',
     },
   };
-  // One caption per step on the chart, as [title, text, last line]: the study, its average, the lines.
+  // Kept in view on every result screen, so that nobody has to remember what the figures are about (2026-12-23)
+  const context = { fr: ['Médicaments', '1\u00a0an', '6\u00a0477\u00a0adultes'], en: ['Medications', '1\u00a0year', '6,477\u00a0adults'] };
+  // Before the averages by treatment status. The study examined the first two factors; the others are general, and
+  // it did not record diet or exercise: the two lists stay apart, and none is given a weight.
+  const reasons = {
+    fr: {
+      title: 'Pourquoi des résultats différents ?',
+      studied: ['Associés aux résultats dans l’étude', ['Médicament et dose', 'Durée du traitement']],
+      general: ['Peuvent aussi jouer, en général', ['Alimentation', 'Activité physique', 'Biologie individuelle', 'État de santé']],
+      limit: 'L’étude n’a pas mesuré l’alimentation ni l’activité physique.',
+      text: 'Elle ne permet pas de dire pourquoi une personne a obtenu un résultat particulier.',
+    },
+    en: {
+      title: 'Why do results differ?',
+      studied: ['Associated with results in the study', ['Medication and dose', 'Length of treatment']],
+      general: ['Can also play a part, in general', ['Diet', 'Physical activity', 'Individual biology', 'State of health']],
+      limit: 'The study did not measure diet or physical activity.',
+      text: 'It cannot tell us why a person got a particular result.',
+    },
+  };
+  // One caption per step on the chart, as [title, text, last line, example]: the study, its average, the lines.
   // Each stays until the reader presses "Continue", however long it takes.
   const stages = {
     fr: [
-      ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
-      ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
+      ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard. Les médicaments, les doses et les durées de traitement variaient.'],
+      ['8,7 %', 'du poids initial perdu en moyenne après un an, arrêts de traitement compris.', 'Une moyenne observée dans une étude, pas une prédiction individuelle.', ['Exemple illustratif', '100 kg → 91,3 kg']],
       ['Des évolutions très différentes', 'Le poids peut diminuer, rester stable ou augmenter. Les résultats varient aussi bien chez les personnes qui poursuivent leur traitement que chez celles qui l’arrêtent.'],
     ],
     en: [
-      ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
-      ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
+      ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later. Medications, doses and treatment durations varied.'],
+      ['8.7%', 'of starting weight lost on average after one year, including people who stopped treatment.', 'An average observed in a study, not an individual prediction.', ['Illustrative example', '100 kg → 91.3 kg']],
       ['Very different journeys', 'Weight can decrease, remain stable or increase. Outcomes vary among people who continue treatment and those who discontinue it.'],
     ],
   };
@@ -80,6 +100,8 @@ window.TRJ_SCENE = (function () {
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const signed = (v, lang = document.documentElement.lang, digits = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString(lang, { maximumFractionDigits: digits });
+
+  const percent = () => (document.documentElement.lang === 'fr' ? ' %' : '%');
 
   // ---------------------------------------------------------------- Chart geometry, sized to the screen
 
@@ -150,7 +172,7 @@ window.TRJ_SCENE = (function () {
     for (const v of [10, 0, -10, -20, -30, -40]) {
       // No line at 0 %: the label and the starting point are enough (asked for on 2026-12-23)
       if (v !== 0) el('line', { x1: g.x0, x2: g.x1, y1: g.Y(v), y2: g.Y(v), class: 'gridline' }, grid);
-      el('text', { x: g.x0 - 6, y: g.Y(v) + 3.5, 'text-anchor': 'end', class: 'axis-text' }, grid).textContent = signed(v) + ' %';
+      el('text', { x: g.x0 - 6, y: g.Y(v) + 3.5, 'text-anchor': 'end', class: 'axis-text' }, grid).textContent = signed(v) + percent();
     }
     for (const mo of [0, 3, 6, 9, 12]) {
       el('text', { x: g.X(mo), y: g.y1 + 18, 'text-anchor': mo === 12 && !g.labels ? 'end' : 'middle', class: 'axis-text' }, grid)
@@ -193,7 +215,7 @@ window.TRJ_SCENE = (function () {
     el('path', { d: g.modelPath(values), class: 'mean' }, L.mean);
     el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 5, class: 'mean-dot' }, L.mean);
     const words = meanNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
-    [words, `${signed(values.at(-1))} %`].forEach((text, i) => {
+    [words, signed(values.at(-1)) + percent()].forEach((text, i) => {
       el('text', { x: g.x1 + 9, y: g.Y(values.at(-1)) - 2 + i * 13, class: 'mean-label' }, L.mean).textContent = text;
     });
   }
@@ -355,15 +377,26 @@ window.TRJ_SCENE = (function () {
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
     const status = document.getElementById('status'), langButton = document.getElementById('lang');
     let step = 0, lines = false, charted = false;   // the lines are on the chart; the chart's part is over
+    let why = false;   // the reasons are on screen, before the averages by treatment status
     const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-      const [title, text, last] = stages[lang][step];
-      caption.innerHTML = charted ? '' : (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
+      const [title, text, last, example] = stages[lang][step];
+      const reminder = `<span class="context">${context[lang].map(escapeHTML).join(' · ')}</span>`;
+      caption.classList.toggle('average', !charted && step === 1);
+      caption.innerHTML = charted ? '' : (step ? reminder + ' ' : '') + (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
+        + (example ? ` <span class="example"><small>${escapeHTML(example[0])}</small> ${escapeHTML(example[1])}</span>` : '')
         + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '') + (step === 2 ? `<span class="legend">${legend()}</span>` : '');
       button.textContent = continueLabel[lang];
+      if (why) {
+        const { title: question, studied, general, limit, text: words } = reasons[lang];
+        const list = ([name, items]) => `<h3>${escapeHTML(name)}</h3><ul class="reasons">${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
+        status.innerHTML = `${reminder}<h2 tabindex="-1">${escapeHTML(question)}</h2>${list(studied)}${list(general)}
+          <p class="status-text">${escapeHTML(limit)} <strong>${escapeHTML(words)}</strong></p>`;
+        return;
+      }
       const { title: heading, heading: unit, labels, text: words, cause } = statusText[lang];
-      status.innerHTML = `<h2 tabindex="-1">${escapeHTML(heading)}</h2><p>${escapeHTML(unit)}</p>
-        <ul>${STATUS.map((v, i) => `<li><b>${v.toLocaleString(lang)}${lang === 'fr' ? '\u00a0' : ''}%</b> <span>${escapeHTML(labels[i])}</span><i style="width:${v / Math.max(...STATUS) * 100}%" aria-hidden="true"></i></li>`).join('')}</ul>
+      status.innerHTML = `${reminder}<h2 tabindex="-1">${escapeHTML(heading)}</h2><p>${escapeHTML(unit)}</p>
+        <ul class="averages">${STATUS.map((v, i) => `<li><b>${v.toLocaleString(lang)}${lang === 'fr' ? '\u00a0' : ''}%</b> <span>${escapeHTML(labels[i])}</span><i style="width:${v / Math.max(...STATUS) * 100}%" aria-hidden="true"></i></li>`).join('')}</ul>
         <p class="status-text">${escapeHTML(words)}</p>
         <p class="status-text"><strong>${escapeHTML(cause)}</strong> <small>Gasoyan et\u00a0al.,\u00a02025</small></p>`;
     };
@@ -372,7 +405,7 @@ window.TRJ_SCENE = (function () {
       if (!caption.classList.contains('out')) await clear();
       step = i;
       write();
-      if (i === 2) fit();
+      if (i) fit();
       caption.classList.remove('out');
     };
     const read = () => new Promise(ok => {
@@ -393,7 +426,7 @@ window.TRJ_SCENE = (function () {
       if (step) clip.full();
       hideLines();
     };
-    // The caption of the lines is the longest: on a small screen, the chart gives it the room it lacks
+    // The captions of the average and of the lines are the longest: the chart gives them the room they lack
     const slot = caption.parentElement;
     const fit = () => {
       for (let i = 0; i < 4; i++) {
@@ -407,7 +440,7 @@ window.TRJ_SCENE = (function () {
       slot.style.height = '';
       if (!charted) rebuild();
       write();
-      if (!charted && step === 2) fit();
+      if (!charted && step) fit();
     };
     let resizeTimer;
     const resized = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(refresh, 120); };
@@ -418,6 +451,7 @@ window.TRJ_SCENE = (function () {
     await say(0);
     await read();
     await say(1);
+    clip.set(0);   // fitting the caption may have drawn the chart again, average included
     await Promise.all([sweep(clip, g, 1200), read()]);
     await say(2);
     const dots = L.sims.querySelectorAll('.end');
@@ -436,10 +470,15 @@ window.TRJ_SCENE = (function () {
     L.grid.ownerSVGElement.classList.add('away');   // no line left beside the averages
     await wait(500);
     slot.style.height = '';
-    status.classList.remove('out');
-    await new Promise(ok => setTimeout(ok, 80));   // it can only take the focus once visible
-    status.querySelector('h2').focus();
-    await read();
+    for (why of [true, false]) {
+      write();
+      status.scrollTop = 0;
+      status.classList.remove('out');
+      await new Promise(ok => setTimeout(ok, 80));   // it can only take the focus once visible
+      status.querySelector('h2').focus();
+      await read();
+      if (why) { status.classList.add('out'); await wait(500); }
+    }
     langButton.removeEventListener('click', refresh);
     removeEventListener('resize', resized);
     status.classList.add('out');

@@ -1,5 +1,5 @@
 // The two sheets of "Le test de la courbe": the five groups of the study, after the simulated lines, then a
-// single question, before the closing message. Every answer gets the same text: no score, no right or wrong.
+// single question, before the closing message. Each answer gets its own explanation: no score, nobody is told they are wrong.
 // The answer stays on this page.
 window.TRJ_QUIZ = (function () {
   'use strict';
@@ -7,6 +7,16 @@ window.TRJ_QUIZ = (function () {
   const { GROUPS } = window.TRJ_COURBE;
   const { escapeHTML: esc } = window.TRJ_SCENE;
 
+  // What an average is, for those who answered "Yes" or "I'm not sure"
+  const [few, , , more, most] = GROUPS;
+  const explainFr = [
+    'Imaginons deux personnes. L’une perd 2 % de son poids, l’autre 16 %. Leur moyenne est de 9 %. Pourtant, aucune des deux n’a perdu 9 %.',
+    `Dans l’étude aussi, les résultats variaient beaucoup. Sur 100 personnes, environ ${few} ont perdu moins de 5 % de leur poids, sont restées stables ou ont pris du poids. Environ ${more + most} ont perdu 15 % ou plus.`,
+  ];
+  const explainEn = [
+    'Imagine two people. One loses 2% of their body weight, the other 16%. Their average is 9%. Yet neither of them lost 9%.',
+    `Results varied widely in the study too. Out of 100 people, about ${few} lost less than 5% of their body weight, stayed stable or gained weight. About ${more + most} lost 15% or more.`,
+  ];
   const STRINGS = {
     fr: {
       groupsTitle: 'Après un an, sur 100 personnes de l’étude, environ :',
@@ -14,9 +24,14 @@ window.TRJ_QUIZ = (function () {
       base: 'Les pourcentages sont calculés sur le poids de départ.',
       next: 'Continuer',
       title: 'Une dernière question…',
-      question: 'Dans cette étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
+      question: 'Dans cette étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est‑ce que cela veut dire que vous perdrez aussi 8,7 % ?',
       answers: ['Oui', 'Non', 'Je ne sais pas'],
-      feedback: '8,7 % est la moyenne d’un groupe : certaines personnes ont perdu plus, d’autres moins, et certaines ont pris du poids.',
+      // In the order of the answers
+      feedback: [
+        ['Pas forcément : 8,7 % est la moyenne d’un groupe, pas le résultat de chacun.', ...explainFr],
+        ['C’est bien cela : 8,7 % est la moyenne d’un groupe, pas le résultat de chacun.', 'C’est ce que Trajectify voulait vous montrer : derrière une même moyenne, il y a des résultats très différents. Certaines personnes ont perdu plus, d’autres moins, et certaines ont pris du poids.'],
+        ['C’est normal d’hésiter : une moyenne parle d’un groupe, pas d’une personne.', ...explainFr],
+      ],
       keep: 'La moyenne ne prédit pas votre résultat.',
       privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
     },
@@ -28,7 +43,11 @@ window.TRJ_QUIZ = (function () {
       title: 'One last question…',
       question: 'In this study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
       answers: ['Yes', 'No', 'I’m not sure'],
-      feedback: '8.7% is the average for a group: some people lost more, others less, and some gained weight.',
+      feedback: [
+        ['Not necessarily: 8.7% is the average for a group, not everyone’s result.', ...explainEn],
+        ['That’s right: 8.7% is the average for a group, not everyone’s result.', 'This is what Trajectify set out to show you: behind a single average, there are very different results. Some people lost more, others less, and some gained weight.'],
+        ['It’s normal to hesitate: an average describes a group, not one person.', ...explainEn],
+      ],
       keep: 'The average does not predict your result.',
       privacy: 'Your answers stay on your device: they are neither sent nor kept.',
     },
@@ -71,7 +90,7 @@ window.TRJ_QUIZ = (function () {
       option.setAttribute('aria-pressed', 'true');
       options.forEach(o => { o.disabled = true; });
       const feedback = dlg.querySelector('.quiz-feedback');
-      feedback.innerHTML = `<p>${esc(S.feedback)}</p><p class="quiz-keep">${esc(S.keep)}</p>`;
+      feedback.innerHTML = `${S.feedback[i].map(text => `<p>${esc(text)}</p>`).join('')}<p class="quiz-keep">${esc(S.keep)}</p>`;
       dlg.querySelector('.close').hidden = false;
       feedback.focus({ preventScroll: true });   // read aloud; not the button, so a held Enter key cannot close the sheet
       feedback.scrollIntoView({ block: 'nearest' });
