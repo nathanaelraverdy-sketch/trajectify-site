@@ -21,6 +21,7 @@ window.TRJ_QUIZ = (function () {
     fr: {
       groupsTitle: 'Après un an, sur 100 personnes de l’étude, environ :',
       groups: ['ont perdu moins de 5 % de leur poids, sont restées stables ou ont pris du poids', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
+      average: `La moyenne est de 8,7 %, mais seules ${GROUPS[1]} personnes sur 100 environ ont perdu entre 5 et 10 %.`,
       base: 'Les pourcentages sont calculés sur le poids de départ.',
       next: 'Continuer',
       title: 'Une dernière question…',
@@ -38,6 +39,7 @@ window.TRJ_QUIZ = (function () {
     en: {
       groupsTitle: 'After one year, out of 100 people in the study, about:',
       groups: ['lost less than 5% of their body weight, stayed stable or gained weight', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
+      average: `The average is 8.7%, but only about ${GROUPS[1]} people in 100 lost between 5% and 10%.`,
       base: 'Percentages are based on starting body weight.',
       next: 'Continue',
       title: 'One last question…',
@@ -65,6 +67,7 @@ window.TRJ_QUIZ = (function () {
     await open();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
       <ul class="groups">${GROUPS.map((n, i) => `<li><b>${n}</b> <span>${esc(S.groups[i])}</span><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
+      <p class="groups-average">${esc(S.average)}</p>
       <p class="quiz-note">${esc(S.base)}</p>
       <button type="button" class="act main close">${esc(S.next)}</button>`);
     dlg.querySelector('.close').addEventListener('click', () => dlg.close());

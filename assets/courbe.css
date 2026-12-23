@@ -319,7 +319,10 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .groups .track i { display: block; height: 100%; border-radius: 3px; background: var(--sim-strong); }
 /* Phone held sideways: the five groups in two columns, all in view */
 @media (max-height: 480px) { .groups { grid-template-columns: 1fr 1fr; gap: 8px 20px; } .groups li { font-size: 14px; } }
-.quiz .quiz-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.quiz .groups-average { margin-top: 14px; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--primary); text-wrap: balance; }
+.quiz .quiz-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+@media (max-height: 600px) { .quiz .groups-average { margin-top: 18px; font-size: 16px; } .quiz .quiz-note { display: none; } }   /* the 8.7 % screen has just said it */
+@media (max-height: 480px) { .quiz .groups-average { margin-top: 6px; } }
 .quiz .quiz-q { font-size: 16px; font-weight: 500; color: var(--primary); margin: 8px 0 14px; text-wrap: balance; }
 .quiz-options { display: grid; gap: 8px; }
 .quiz-option { font: inherit; font-size: 16px; text-align: left; color: var(--text); background: var(--bg); border: 0; border-radius: 12px;
