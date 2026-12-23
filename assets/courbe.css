@@ -63,6 +63,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .slot .out { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 .prompt { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); }
 @media (max-width: 359px) { .prompt { font-size: 18px; } }
+.prompt:focus { outline: none; }
 .prompt .w { display: inline-block; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
 .stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
@@ -74,6 +75,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .result-title b { font-weight: 600; }
 .result-title .you { color: var(--accent); }
 .result-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
+
+/* The welcome screen, in place of everything under the header */
+.welcome { position: absolute; z-index: 2; inset: 60px 0 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; overflow-y: auto; }
+.welcome-logo { width: 72px; height: 62px; flex: none; color: var(--logo); margin-bottom: 24px; }
+.welcome h2 { margin: 0; max-width: 420px; font-size: 28px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); text-wrap: balance; }
+.welcome p { margin: 14px 0 0; max-width: 380px; font-size: 17px; line-height: 1.4; text-wrap: balance; }
+.welcome .act { flex: none; width: 100%; max-width: 400px; height: 50px; margin-top: 28px; justify-content: center; font-size: 17px; font-weight: 600; }
+.welcome .welcome-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
 
 /* Where you draw / write, then where the chart forms */
 .area { position: relative; min-height: 0; touch-action: none; }
