@@ -1,7 +1,7 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
 // the chart builds around the drawing: the study, its average, ten
-// simulated lines with two examples pointed out, each step with a caption.
+// simulated lines and the five groups; then the averages by treatment status, one question and the closing message.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -25,9 +25,8 @@
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
-      resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
-      resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
-      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: 'Autres exemples', examples: 'Exemples de prise ou de reprise de poids',
+      closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
+      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: 'Exemples simulés',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -58,9 +57,8 @@
       start: 'Start from the dot and draw to 12 months.',
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
-      resultTitle: '<b>One average.</b> Many realities.',
-      resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
-      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: 'Other examples', examples: 'Examples of weight gain or regain',
+      closingAverage: 'One average.', closingMany: 'Many realities.',
+      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: 'Simulated examples',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -213,21 +211,22 @@
 
   async function buildResult() {
     state.phase = 'build';
-    const view = () => `${lang} ${innerWidth}x${innerHeight}`, builtIn = view();
     setHint('');
     $('prompt').classList.add('out');
-    const { clip } = renderResult(true);
+    const clip = renderResult();
     await S.wait(300);
-    await S.reveal({ L, g, clip, sims: SIM.sims, redraw: side => { renderResult(false, side); if (!side) L.tags.style.opacity = 0; return { L, g }; } });
-    if (state.phase !== 'build') return;
-    if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
-    showResultTexts();
+    await S.reveal({ L, g, clip, legend, groups: window.TRJ_QUIZ.groups,
+      redraw: () => { const clip = renderResult(); return { L, g, clip }; } });
+    await window.TRJ_QUIZ.question();
+    state.phase = 'done';
+    covered.forEach(e => { e.inert = true; });
+    $('closing').hidden = false;   // the message, alone on the screen
+    $('closing-title').focus();
   }
 
-  // The result chart. With `animated`, the average is hidden until the reveal sweeps it in.
-  // With `side`, it leaves room for the averages by treatment status.
-  function renderResult(animated, side = false) {
-    g = S.geometry(svg, side);
+  // The result chart. The average is hidden until the reveal sweeps it in.
+  function renderResult() {
+    g = S.geometry(svg);
     L = S.axes(svg, g, t('months'));
     const user = userCurve();
     const clip = S.sweepClip(svg, g, 'sweep');
@@ -238,31 +237,15 @@
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
-    if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < user[N - 1] ? 15 : -8);
-    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('examples')}, ${t('sims')}, ${t('you')}. ${note}`);
-    if (!animated) {
-      if (side) svg.setAttribute('aria-label', `${svg.getAttribute('aria-label')} ${S.drawStatus(L.status, g)}`);
-      clip.full();
-      return { clip };
-    }
-    L.tags.style.opacity = 0;
-    return { clip };
+    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('sims')}, ${t('you')}. ${note}`);
+    return clip;
   }
 
-  function showResultTexts() {
-    state.phase = 'result';
-    L.tags.style.opacity = ''; L.tags.classList.add('fade-in');
-    $('prompt').classList.add('out');
-    const sub = t('resultSub');
-    $('result').innerHTML = `${t('resultTitle')}<span class="result-sub">${S.escapeHTML(sub)}</span>`;
-    $('result').classList.remove('out');
-    $('legend').innerHTML = [
-      [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)', 'dotted']] : []),
-      [`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'], [t('examples'), 'var(--primary)', 'thick'], [t('sims'), 'var(--sim-strong)'],
-    ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
-    $('legend').classList.remove('out');
-    window.TRJ_QUIZ.openAfterReveal();
-  }
+  // The chart's key, under the caption of the simulated lines
+  const legend = () => [
+    [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)', 'dotted']] : []),
+    [`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
+  ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
 
   // ---------------------------------------------------------------- Challenge links
 
@@ -301,7 +284,6 @@
 
   function rerender() {
     if (state.phase === 'draw') renderDraw();
-    else if (state.phase === 'result') { renderResult(false); showResultTexts(); }
   }
 
   $('lang').addEventListener('click', () => {

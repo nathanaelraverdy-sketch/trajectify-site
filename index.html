@@ -71,10 +71,16 @@
     <p class="welcome-note" data-t="welcomePurpose"></p>
   </section>
 
+  <section class="status out" id="status"></section>
+
+  <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
+    <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
+    <h2 id="closing-title" tabindex="-1"><b data-t="closingAverage"></b> <span data-t="closingMany"></span></h2>
+  </section>
+
   <div class="slot">
     <h1 class="prompt" id="prompt" tabindex="-1"></h1>
     <p class="stage out" id="stage" aria-live="polite"></p>
-    <p class="result-title out" id="result" aria-live="polite"></p>
   </div>
 
   <div class="area" id="area">
@@ -83,7 +89,6 @@
 
   <div class="foot">
     <p class="hint" id="hint" aria-live="polite"></p>
-    <div class="legend out" id="legend"></div>
     <div class="next out" id="next"><button class="act main" type="button"></button></div>
   </div>
 </div>

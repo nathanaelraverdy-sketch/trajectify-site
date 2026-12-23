@@ -2,7 +2,8 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, then the average and the simulated lines. Nothing is sent or stored.
+// as a line, then the average, the simulated lines and the five groups. The averages by treatment status, one
+// question and the closing message follow. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -17,9 +18,9 @@
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
-      resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
-      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: 'Autres exemples', examples: 'Exemples de prise ou de reprise de poids',
+      closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
+      comparison: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
+      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: 'Exemples simulés',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -42,9 +43,9 @@
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
-      resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
-      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: 'Other examples', examples: 'Examples of weight gain or regain',
+      closingAverage: 'One average.', closingMany: 'Many realities.',
+      comparison: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
+      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: 'Simulated examples',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -162,7 +163,6 @@
   let g, L;
   async function buildResult() {
     state.phase = 'build';
-    const view = () => `${lang} ${innerWidth}x${innerHeight}`, builtIn = view();
     // The number breaks into dots that leave evenly by the four edges of the screen
     const sources = S.textPoints($('big-number'), 2).map(([x, y]) => ({ x, y }));
     $('big-number').classList.add('gone');
@@ -173,19 +173,25 @@
     await S.wait(650);
     // Then, without dots: the estimate, then the average and the simulated lines
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
-    const { clip, estimate } = renderResult(true);
+    const { clip, estimate } = renderResult();
     await S.drawIn(estimate(), 700);
+    L.top.style.opacity = ''; L.top.classList.add('fade-in');
     await S.wait(150);
-    await S.reveal({ L, g, clip, sims: SIM.sims, redraw: side => { renderResult(false, side); if (!side) L.top.style.opacity = 0; return { L, g }; } });
+    await S.reveal({ L, g, clip, legend, groups: window.TRJ_QUIZ.groups,
+      redraw: () => { const { clip, estimate } = renderResult(); estimate(); L.top.style.opacity = ''; return { L, g, clip }; } });
     await leaving;
-    if (state.phase !== 'build') return;
-    if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
-    showResultTexts();
+    await window.TRJ_QUIZ.question();
+    state.phase = 'done';
+    covered.forEach(e => { e.inert = true; });
+    setComparison();
+    $('closing').hidden = false;   // the message, alone on the screen
+    $('closing-title').focus();
   }
 
-  function renderResult(animated, side = false) {
+  function renderResult() {
     const svg = $('chart');
-    g = S.geometry(svg, side);
+    svg.classList.remove('away');
+    g = S.geometry(svg);
     L = S.axes(svg, g, t('months'));
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
@@ -195,38 +201,29 @@
     const note = S.note(L.note, g);
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('examples')}, ${t('sims')}. ${note}`);
-    if (!animated) {
-      if (side) svg.setAttribute('aria-label', `${svg.getAttribute('aria-label')} ${S.drawStatus(L.status, g)}`);
-      estimateLine();
-      clip.full();
-      return { clip };
-    }
+    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('sims')}. ${note}`);
     L.grid.classList.add('fade-in');
     L.top.style.opacity = 0;
     return { clip, estimate: estimateLine };
   }
 
-  function showResultTexts() {
-    state.phase = 'result';
-    L.top.style.opacity = ''; L.top.classList.add('fade-in');
-    $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
-    $('result').innerHTML = `${t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) })}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
-    $('result').classList.remove('out');
-    $('legend').innerHTML = [[`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'], [t('examples'), 'var(--primary)', 'thick']]
-      .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
-    $('legend').classList.remove('out');
-    $('actions').classList.remove('out');
-    window.TRJ_QUIZ.openAfterReveal();
-  }
+  // The chart's key, under the caption of the simulated lines
+  const legend = () => [
+    [t('you'), 'var(--accent)'],
+    [`${t('meanPath')} (${S.signed(SIM.mean.at(-1))} %)`, 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
+  ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
+
+  const setComparison = () => { $('comparison').innerHTML = t('comparison', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) }); };
+  const covered = document.querySelectorAll('.slot, .area, .foot');   // by the closing message
 
   // ---------------------------------------------------------------- Buttons, language, start
 
   $('replay').addEventListener('click', () => {
-    window.TRJ_QUIZ.cancel();
     state.phase = 'write'; state.value = null; state.strokes = [];
-    $('result').classList.add('out'); $('legend').classList.add('out'); $('actions').classList.add('out');
-    $('prompt').classList.remove('out');
+    $('closing').hidden = true;
+    covered.forEach(e => { e.inert = false; });
+    $('prompt').focus();
+    $('prompt').classList.remove('out', 'gone');
     $('chart').setAttribute('hidden', '');
     pad.classList.remove('gone');
     document.querySelector('.pad-unit').style.opacity = '';
@@ -256,14 +253,13 @@
     lang = lang === 'fr' ? 'en' : 'fr';
     S.saveLanguage(lang);
     applyTexts();
-    if (state.phase === 'result') { renderResult(false); showResultTexts(); }
+    if (state.phase === 'done') setComparison();
   });
   let resizeTimer;
   addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (state.phase === 'write') sizePad();
-      else if (state.phase === 'result') { renderResult(false); showResultTexts(); }
     }, 120);
   });
   window.addEventListener('trajectify:theme', redrawInk);
