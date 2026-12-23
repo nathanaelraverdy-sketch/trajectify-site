@@ -5,32 +5,32 @@ window.TRJ_QUIZ = (function () {
   'use strict';
 
   const { GROUPS } = window.TRJ_COURBE;
-  const { escapeHTML: esc, population } = window.TRJ_SCENE;
-  const OPEN_DELAY = 4000;   // time to look at the chart before the sheet opens
+  const { escapeHTML: esc } = window.TRJ_SCENE;
+  const OPEN_DELAY = 6000;   // time to look at the chart before the sheet opens
 
   const STRINGS = {
     fr: {
-      groupsTitle: 'Après un an, pour 100 personnes de l’étude, environ :',
-      groups: ['ont perdu moins de 5 %*', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
-      stable: '*Poids stable ou en hausse compris.',
+      groupsTitle: 'Après un an, sur 100 personnes de l’étude, environ :',
+      groups: ['ont perdu moins de 5 % de leur poids, sont restées stables ou ont pris du poids', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
+      base: 'Les pourcentages sont calculés sur le poids de départ.',
       next: 'Continuer',
       title: 'Une dernière question…',
-      question: 'Dans une étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
+      question: 'Dans cette étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
       answers: ['Oui', 'Non', 'Je ne sais pas'],
-      feedback: '8,7 % est la moyenne d’un groupe de personnes. Votre propre résultat peut être différent.',
+      feedback: '8,7 % est la moyenne d’un groupe : certaines personnes ont perdu plus, d’autres moins, et certaines ont pris du poids.',
       keep: 'La moyenne ne prédit pas votre résultat.',
       privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
       close: 'Fermer',
     },
     en: {
       groupsTitle: 'After one year, out of 100 people in the study, about:',
-      groups: ['lost less than 5%*', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
-      stable: '*Including stable weight or weight gain.',
+      groups: ['lost less than 5% of their body weight, stayed stable or gained weight', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
+      base: 'Percentages are based on starting body weight.',
       next: 'Continue',
       title: 'One last question…',
-      question: 'In a study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
+      question: 'In this study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
       answers: ['Yes', 'No', 'I’m not sure'],
-      feedback: '8.7% is the average for a group of people. Your own result may be different.',
+      feedback: '8.7% is the average for a group: some people lost more, others less, and some gained weight.',
       keep: 'The average does not predict your result.',
       privacy: 'Your answers stay on your device: they are neither sent nor kept.',
       close: 'Close',
@@ -47,9 +47,8 @@ window.TRJ_QUIZ = (function () {
 
   function showGroups() {
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
-      <ul class="groups">${GROUPS.map((n, i) => `<li><span>${esc(S.groups[i])}</span><b>${n}</b><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
-      <p class="quiz-note">${esc(S.stable)}</p>
-      <p class="quiz-note">${esc(population[S === STRINGS.fr ? 'fr' : 'en'])}</p>
+      <ul class="groups">${GROUPS.map((n, i) => `<li><b>${n}</b> <span>${esc(S.groups[i])}</span><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
+      <p class="quiz-note">${esc(S.base)}</p>
       <button type="button" class="act main close">${esc(S.next)}</button>`);
     dlg.querySelector('.close').addEventListener('click', showQuestion);
   }

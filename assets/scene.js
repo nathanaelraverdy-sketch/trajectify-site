@@ -19,16 +19,35 @@ window.TRJ_SCENE = (function () {
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
     ],
   };
-  // Who was studied (wording of V0-RC5)
+  // Who was studied
   const population = {
-    fr: 'Étude en vie réelle de 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et avaient un poids mesuré après environ un an, y compris ceux qui ont arrêté le traitement.',
-    en: 'Real-world study of 6,477 adults without type 2 diabetes who started a medicine to lose weight and had a weight measured after about one year, including those who stopped treatment.',
+    fr: 'Une étude en vie réelle portant sur 6 477 adultes sans diabète de type 2 qui avaient commencé un médicament pour perdre du poids et dont le poids a été réévalué environ un an plus tard, y compris les participants qui avaient arrêté le traitement.',
+    en: 'A real-world study involving 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight reassessed approximately one year later, including participants who had discontinued treatment.',
   };
   // Shown on the chart from the moment the lines start to appear
   const chartNote = {
-    fr: 'Trajectoires illustratives. Résultats à un an publiés.',
-    en: 'Illustrative paths. Published one-year outcomes.',
+    fr: 'Simulations — pas de vrais parcours de patients.',
+    en: 'Simulated paths — not actual patient journeys.',
   };
+  // One caption per step of the reveal, as [title, text, last line]. The first two hold the study and its
+  // average: they stay until the reader presses "Continue", however long it takes.
+  const stages = {
+    fr: [
+      ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
+      ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
+      ['Derrière cette moyenne, les résultats varient beaucoup d’une personne à l’autre.'],
+      ['Voici quelques exemples. Une ligne n’est pas une vraie personne.'],
+      ['Voici 100 exemples, construits à partir des résultats de l’étude.'],
+    ],
+    en: [
+      ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
+      ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
+      ['Behind this average, results vary widely from person to person.'],
+      ['Here are a few examples. A line is not a real person.'],
+      ['Here are 100 examples, built from the study’s results.'],
+    ],
+  };
+  const continueLabel = { fr: 'Continuer', en: 'Continue' };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -290,26 +309,99 @@ window.TRJ_SCENE = (function () {
     });
   }
 
-  // The initial clip hides the simulations while the extremes draw. Then each
-  // path advances independently, with reproducible delays in golden-ratio order.
-  async function drawSimulations(layer) {
-    if (reducedMotion) return;
-    const paths = Array.from(layer.children);
+  // Draws a group of paths; each one starts at its own moment, with reproducible delays in golden-ratio order
+  async function drawSimulations(paths, spread) {
     const lengths = paths.map(path => Math.ceil(path.getTotalLength()));
-    const animations = paths.map((path, i) => {
+    await Promise.all(paths.map((path, i) => {
       const dash = String(lengths[i]);
+      path.style.visibility = '';
       return path.animate([
         { strokeDasharray: dash, strokeDashoffset: dash },
         { strokeDasharray: dash, strokeDashoffset: '0' },
       ], {
         duration: 750,
-        delay: (i * 0.61803398875 % 1) * 950,
+        delay: (i * 0.61803398875 % 1) * spread,
         easing: 'ease-in-out',
         fill: 'backwards',
-      });
+      }).finished;
+    }));
+  }
+
+  // The result, step by step, each step with its caption above the chart: the study, its average, the
+  // lowest and highest lines, a few examples, then all of them. Each group is spread evenly over the end
+  // points, so a partial chart already has the shape of the full one. Reduced motion keeps the study and
+  // its average, then goes straight to the end.
+  async function reveal({ L, g, clip, sims, lowest, highest }) {
+    const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
+    const langButton = document.getElementById('lang');
+    let step = 0;
+    const write = () => {
+      const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+      const [title, text, last] = stages[lang][step];
+      caption.innerHTML = (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
+        + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '');
+      button.textContent = continueLabel[lang];
+      L.note.querySelector('text').textContent = chartNote[lang];
+    };
+    const clear = async () => { caption.classList.add('out'); await wait(500); };
+    const say = async i => {
+      if (!caption.classList.contains('out')) await clear();
+      step = i;
+      write();
+      caption.classList.remove('out');
+    };
+    const read = () => new Promise(ok => {
+      next.classList.remove('out');
+      const shown = performance.now();
+      const press = () => {
+        if (performance.now() - shown < 400) return;   // second half of a double click on the previous step
+        button.removeEventListener('click', press);
+        next.classList.add('out');
+        ok();
+      };
+      button.addEventListener('click', press);
     });
-    layer.removeAttribute('clip-path');
-    await Promise.all(animations.map(animation => animation.finished));
+    langButton.addEventListener('click', write);   // after the page's own listener: the language is already changed
+
+    const { lo, hi } = extremes(sims);
+    const ends = sims.map(s => s.at(-1)).filter((_, k) => k !== lo && k !== hi);   // same order as the layer's paths
+    const paths = Array.from(L.sims.children)
+      .map((path, k) => ({ path, end: ends[k] })).sort((a, b) => a.end - b.end).map(p => p.path);
+    const group = (...digits) => paths.filter((_, rank) => digits.includes(rank % 10));
+    paths.forEach(path => { path.style.visibility = 'hidden'; });
+    L.sims.removeAttribute('clip-path');
+    L.others.style.opacity = 0;   // the end dots come with the last lines
+    L.note.style.opacity = 0;     // it is about the simulated paths: it comes with them, and stays
+
+    await say(0);
+    await read();
+    await say(1);
+    await Promise.all([sweep(clip, g, 1200), read()]);
+    if (reducedMotion) {
+      lowest(); highest();
+      paths.forEach(path => { path.style.visibility = ''; });
+      L.others.style.opacity = L.note.style.opacity = '';
+    } else {
+      await say(2);
+      L.note.style.opacity = '';
+      L.note.classList.add('fade-in');
+      await drawIn(lowest(), 800);
+      await drawIn(highest(), 800);
+      await wait(700);
+      await say(3);
+      await drawSimulations(group(4), 500);
+      await wait(2000);
+      await say(4);
+      await drawSimulations(group(1, 7), 600);
+      await wait(200);
+      L.others.style.opacity = '';
+      L.others.classList.add('fade-in');
+      await drawSimulations(group(0, 2, 3, 5, 6, 8, 9), 800);
+      await wait(700);
+    }
+    langButton.removeEventListener('click', write);
+    await clear();
+    caption.textContent = '';   // no longer read by screen readers
   }
 
   // Uncovers a clipped part of the chart from left to right
@@ -441,6 +533,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, population, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip, tag,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, drawSimulations, sweep, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
+    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

@@ -1,7 +1,7 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
-// the chart builds around the drawing: the lowest trajectory, the highest, then the rest from left
-// to right (the other 98 and the estimated average).
+// the chart builds around the drawing: the average, the lowest and highest trajectories, then the
+// other examples a few at a time, each step with a caption.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -9,17 +9,18 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
-      metaDescription: 'Dessinez la perte de poids que vous imaginez sous traitement, puis découvrez ce qu\'une moyenne ne montre pas. Aucune donnée de santé demandée.',
+      metaDescription: 'Dessinez la perte de poids que vous attendriez d’un médicament pour maigrir, puis découvrez ce qu\'une moyenne ne montre pas. Aucune donnée de santé demandée.',
       versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
-      prompt: 'Dessinez la perte de poids que vous imaginez sous traitement.',
+      prompt: 'Quelle perte de poids attendriez-vous après avoir commencé un médicament pour maigrir ?',
+      promptSub: 'Dessinez comment, selon vous, le poids évoluerait en un an.',
       challenged: 'Défi reçu',
       chartLabel: 'Zone de dessin : variation du poids en %, de +15 % à −40 %, sur 12 mois. Partez du point, à gauche.',
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
-      resultSub: 'Une moyenne décrit une population. Elle ne prédit pas votre résultat.',
-      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 exemples',
+      resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
+      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -34,17 +35,18 @@
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
-      metaDescription: 'Draw the weight loss you imagine under treatment, then see what an average does not show. No health data asked.',
+      metaDescription: 'Draw the weight loss you would expect from weight-loss medication, then see what an average does not show. No health data asked.',
       versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
-      prompt: 'Draw the weight loss you imagine under treatment.',
+      prompt: 'What weight loss would you expect after starting weight-loss medication?',
+      promptSub: 'Draw how you think weight might change over one year.',
       challenged: 'Challenge received',
       chartLabel: 'Drawing area: weight change in %, from +15% to −40%, over 12 months. Start from the dot, on the left.',
       start: 'Start from the dot and draw to 12 months.',
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       resultTitle: '<b>One average.</b> Many realities.',
-      resultSub: 'An average describes a population. It does not predict your outcome.',
-      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 examples',
+      resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
+      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -192,23 +194,19 @@
   function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
 
   // ---------------------------------------------------------------- Building the chart
-  // No dots here: the drawing stays, then the lowest trajectory is drawn, then the highest,
-  // then the rest of the chart uncovers from left to right.
+  // No dots here: the drawing stays, then the average and the examples come step by step
+  // (`reveal`, in scene.js).
 
   async function buildResult() {
     state.phase = 'build';
-    const builtIn = lang;
+    const view = () => `${lang} ${innerWidth}x${innerHeight}`, builtIn = view();
     setHint('');
     $('prompt').classList.add('out');
     const { clip, lowest, highest } = renderResult(true);
     await S.wait(300);
-    await S.drawIn(lowest(), 1000);
-    await S.wait(150);
-    await S.drawIn(highest(), 1000);
-    await S.wait(150);
-    await Promise.all([S.sweep(clip, g, 1500), S.drawSimulations(L.sims)]);
+    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
     if (state.phase !== 'build') return;
-    if (lang !== builtIn) renderResult(false);   // the language was changed meanwhile
+    if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
   }
 
@@ -274,7 +272,9 @@
 
   function setPrompt() {
     S.setWords($('prompt'), t('prompt'));
-    if (state.friend && state.phase === 'draw') $('prompt').insertAdjacentHTML('afterbegin', `<span class="chip">${S.escapeHTML(t('challenged'))}</span><br>`);
+    const challenged = state.friend && state.phase === 'draw';   // the chip takes the place of the second line
+    if (challenged) $('prompt').insertAdjacentHTML('afterbegin', `<span class="chip">${S.escapeHTML(t('challenged'))}</span><br>`);
+    else $('prompt').insertAdjacentHTML('beforeend', ` <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`);
   }
 
   function applyTexts() {
