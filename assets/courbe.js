@@ -1,7 +1,7 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
-// the chart builds around the drawing: the lowest trajectory, the highest, then the rest from left
-// to right (the other 98 and the estimated average).
+// the chart builds around the drawing: the average, the lowest and highest trajectories, then the
+// other examples a few at a time, each step with a caption.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -18,7 +18,7 @@
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
-      resultSub: 'Une moyenne décrit une population. Elle ne prédit pas votre résultat.',
+      resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
       you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 exemples',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -43,7 +43,7 @@
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       resultTitle: '<b>One average.</b> Many realities.',
-      resultSub: 'An average describes a population. It does not predict your outcome.',
+      resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
       you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 examples',
       sourceTitle: 'About and method',
       sections: [
@@ -192,23 +192,19 @@
   function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
 
   // ---------------------------------------------------------------- Building the chart
-  // No dots here: the drawing stays, then the lowest trajectory is drawn, then the highest,
-  // then the rest of the chart uncovers from left to right.
+  // No dots here: the drawing stays, then the average and the examples come step by step
+  // (`reveal`, in scene.js).
 
   async function buildResult() {
     state.phase = 'build';
-    const builtIn = lang;
+    const view = () => `${lang} ${innerWidth}x${innerHeight}`, builtIn = view();
     setHint('');
     $('prompt').classList.add('out');
     const { clip, lowest, highest } = renderResult(true);
     await S.wait(300);
-    await S.drawIn(lowest(), 1000);
-    await S.wait(150);
-    await S.drawIn(highest(), 1000);
-    await S.wait(150);
-    await Promise.all([S.sweep(clip, g, 1500), S.drawSimulations(L.sims)]);
+    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
     if (state.phase !== 'build') return;
-    if (lang !== builtIn) renderResult(false);   // the language was changed meanwhile
+    if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
   }
 

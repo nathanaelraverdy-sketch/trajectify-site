@@ -64,6 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .prompt { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); }
 .prompt .w { display: inline-block; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
 .result-title { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); }
 .result-title b { font-weight: 600; }
 .result-title .you { color: var(--accent); }
@@ -74,8 +75,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .area > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
 .foot { height: 72px; display: grid; align-content: center; gap: 8px; position: relative; }
-.foot > * { transition: opacity .5s, transform .5s; }
-.foot .out { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.foot > * { transition: opacity .5s, transform .5s, visibility .5s; }
+.foot .out { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }   /* hidden: out of keyboard reach too */
 .hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--muted); text-align: center;
   pointer-events: none; } /* the hint sits over the buttons: let taps reach them */
 .hint.strong { color: var(--accent); font-size: 16px; font-weight: 600; line-height: 1.3; text-wrap: balance; }

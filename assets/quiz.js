@@ -6,7 +6,7 @@ window.TRJ_QUIZ = (function () {
 
   const { GROUPS } = window.TRJ_COURBE;
   const { escapeHTML: esc, population } = window.TRJ_SCENE;
-  const OPEN_DELAY = 4000;   // time to look at the chart before the sheet opens
+  const OPEN_DELAY = 6000;   // time to look at the chart before the sheet opens
 
   const STRINGS = {
     fr: {
@@ -15,9 +15,9 @@ window.TRJ_QUIZ = (function () {
       stable: '*Poids stable ou en hausse compris.',
       next: 'Continuer',
       title: 'Une dernière question…',
-      question: 'Dans une étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
+      question: 'Dans cette étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
       answers: ['Oui', 'Non', 'Je ne sais pas'],
-      feedback: '8,7 % est la moyenne d’un groupe de personnes. Votre propre résultat peut être différent.',
+      feedback: 'Ce site ne peut pas vous dire combien vous perdrez. 8,7 % est la moyenne d’un groupe : certaines personnes ont perdu plus, d’autres moins, et certaines ont pris du poids.',
       keep: 'La moyenne ne prédit pas votre résultat.',
       privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
       close: 'Fermer',
@@ -28,9 +28,9 @@ window.TRJ_QUIZ = (function () {
       stable: '*Including stable weight or weight gain.',
       next: 'Continue',
       title: 'One last question…',
-      question: 'In a study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
+      question: 'In this study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
       answers: ['Yes', 'No', 'I’m not sure'],
-      feedback: '8.7% is the average for a group of people. Your own result may be different.',
+      feedback: 'This site cannot tell you how much you will lose. 8.7% is the average for a group: some people lost more, others less, and some gained weight.',
       keep: 'The average does not predict your result.',
       privacy: 'Your answers stay on your device: they are neither sent nor kept.',
       close: 'Close',

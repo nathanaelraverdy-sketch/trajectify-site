@@ -2,7 +2,7 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, the lowest trajectory, the highest, then the rest from left to right. Nothing is sent or stored.
+// as a line, then the average and the examples step by step. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -18,7 +18,7 @@
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
       resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      resultSub: 'Une moyenne décrit une population. Elle ne prédit pas votre résultat.',
+      resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
       you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 exemples',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
@@ -43,7 +43,7 @@
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
       resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      resultSub: 'An average describes a population. It does not predict your outcome.',
+      resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
       you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 examples',
       replay: 'Play again',
       sourceTitle: 'About and method',
@@ -162,7 +162,7 @@
   let g, L;
   async function buildResult() {
     state.phase = 'build';
-    const builtIn = lang;
+    const view = () => `${lang} ${innerWidth}x${innerHeight}`, builtIn = view();
     // The number breaks into dots that leave evenly by the four edges of the screen
     const sources = S.textPoints($('big-number'), 2).map(([x, y]) => ({ x, y }));
     $('big-number').classList.add('gone');
@@ -171,19 +171,15 @@
     document.querySelector('.pad-unit').style.opacity = 0;
     const leaving = S.scatterToEdges(sources);
     await S.wait(650);
-    // Then, without dots: the estimate, the lowest trajectory, the highest, the rest from left to right
+    // Then, without dots: the estimate, then the average and the examples step by step
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
     const { clip, estimate, lowest, highest } = renderResult(true);
     await S.drawIn(estimate(), 700);
     await S.wait(150);
-    await S.drawIn(lowest(), 1000);
-    await S.wait(150);
-    await S.drawIn(highest(), 1000);
-    await S.wait(150);
-    await Promise.all([S.sweep(clip, g, 1500), S.drawSimulations(L.sims)]);
+    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
     await leaving;
     if (state.phase !== 'build') return;
-    if (lang !== builtIn) renderResult(false);   // the language was changed meanwhile
+    if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
   }
 

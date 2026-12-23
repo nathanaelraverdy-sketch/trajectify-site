@@ -21,13 +21,28 @@ window.TRJ_SCENE = (function () {
   };
   // Who was studied (wording of V0-RC5)
   const population = {
-    fr: 'Étude en vie réelle de 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et avaient un poids mesuré après environ un an, y compris ceux qui ont arrêté le traitement.',
-    en: 'Real-world study of 6,477 adults without type 2 diabetes who started a medicine to lose weight and had a weight measured after about one year, including those who stopped treatment.',
+    fr: 'L’étude porte sur 6 477 adultes sans diabète de type 2, suivis dans la vie courante. Tous avaient commencé un médicament pour perdre du poids et ont été pesés de nouveau environ un an plus tard, y compris ceux qui avaient arrêté le traitement.',
+    en: 'The study covers 6,477 adults without type 2 diabetes, in everyday care. All had started a medicine to lose weight and were weighed again about one year later, including those who had stopped the treatment.',
   };
   // Shown on the chart from the moment the lines start to appear
   const chartNote = {
-    fr: 'Trajectoires illustratives. Résultats à un an publiés.',
-    en: 'Illustrative paths. Published one-year outcomes.',
+    fr: 'Exemples illustratifs, pas de vraies personnes.',
+    en: 'Illustrative examples, not real people.',
+  };
+  // One caption per step of the reveal
+  const stages = {
+    fr: [
+      'Dans une étude de 6 477 adultes, la perte de poids moyenne était de 8,7 % après un an.',
+      'Derrière cette moyenne, les résultats varient beaucoup d’une personne à l’autre.',
+      'Voici quelques exemples. Une ligne n’est pas une vraie personne.',
+      'Voici 100 exemples, construits à partir des résultats de l’étude.',
+    ],
+    en: [
+      'In a study of 6,477 adults, the average weight loss was 8.7% after one year.',
+      'Behind this average, results vary widely from person to person.',
+      'Here are a few examples. A line is not a real person.',
+      'Here are 100 examples, built from the study’s results.',
+    ],
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -290,26 +305,67 @@ window.TRJ_SCENE = (function () {
     });
   }
 
-  // The initial clip hides the simulations while the extremes draw. Then each
-  // path advances independently, with reproducible delays in golden-ratio order.
-  async function drawSimulations(layer) {
-    if (reducedMotion) return;
-    const paths = Array.from(layer.children);
+  // Draws a group of paths; each one starts at its own moment, with reproducible delays in golden-ratio order
+  async function drawSimulations(paths, spread) {
     const lengths = paths.map(path => Math.ceil(path.getTotalLength()));
-    const animations = paths.map((path, i) => {
+    await Promise.all(paths.map((path, i) => {
       const dash = String(lengths[i]);
+      path.style.visibility = '';
       return path.animate([
         { strokeDasharray: dash, strokeDashoffset: dash },
         { strokeDasharray: dash, strokeDashoffset: '0' },
       ], {
         duration: 750,
-        delay: (i * 0.61803398875 % 1) * 950,
+        delay: (i * 0.61803398875 % 1) * spread,
         easing: 'ease-in-out',
         fill: 'backwards',
-      });
-    });
-    layer.removeAttribute('clip-path');
-    await Promise.all(animations.map(animation => animation.finished));
+      }).finished;
+    }));
+  }
+
+  // The result, step by step, each step with its caption above the chart: the average, the lowest and
+  // highest lines, a few examples, then all of them. Each group is spread evenly over the end points,
+  // so a partial chart already has the shape of the full one. Reduced motion goes straight to the end.
+  async function reveal({ L, g, clip, sims, lowest, highest }) {
+    if (reducedMotion) { lowest(); highest(); clip.full(); return; }
+    const caption = document.getElementById('stage');
+    const say = async step => {
+      if (!caption.classList.contains('out')) { caption.classList.add('out'); await wait(500); }
+      caption.textContent = stages[document.documentElement.lang === 'fr' ? 'fr' : 'en'][step];
+      caption.classList.remove('out');
+    };
+    const { lo, hi } = extremes(sims);
+    const ends = sims.map(s => s.at(-1)).filter((_, k) => k !== lo && k !== hi);   // same order as the layer's paths
+    const paths = Array.from(L.sims.children)
+      .map((path, k) => ({ path, end: ends[k] })).sort((a, b) => a.end - b.end).map(p => p.path);
+    const group = (...digits) => paths.filter((_, rank) => digits.includes(rank % 10));
+    paths.forEach(path => { path.style.visibility = 'hidden'; });
+    L.sims.removeAttribute('clip-path');
+    L.others.style.opacity = 0;   // the end dots come with the last lines
+    L.note.style.opacity = 0;     // it is about the examples: it comes with them
+
+    await say(0);
+    await sweep(clip, g, 1200);
+    await wait(2700);
+    await say(1);
+    L.note.style.opacity = '';
+    L.note.classList.add('fade-in');
+    await drawIn(lowest(), 800);
+    await drawIn(highest(), 800);
+    await wait(700);
+    await say(2);
+    await drawSimulations(group(4), 500);
+    await wait(2300);
+    await say(3);
+    await drawSimulations(group(1, 7), 600);
+    await wait(200);
+    L.others.style.opacity = '';
+    L.others.classList.add('fade-in');
+    await drawSimulations(group(0, 2, 3, 5, 6, 8, 9), 800);
+    await wait(700);
+    caption.classList.add('out');
+    await wait(500);
+    caption.textContent = '';   // no longer read by screen readers
   }
 
   // Uncovers a clipped part of the chart from left to right
@@ -441,6 +497,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, population, reducedMotion, css, escapeHTML, signed, geometry, el, axes, sweepClip, tag,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, drawSimulations, sweep, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
+    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();
