@@ -1,7 +1,7 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
-// come the study's average, then ten simulated lines around the drawing, what to remember, one question,
-// then the closing message and, behind "Learn more", the optional subjects (retenir.js).
+// come the study's average, then ten simulated lines around the drawing, what to remember with, behind
+// "Learn more", the optional subjects (retenir.js), one question and the closing screen.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
-      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
       you: 'Votre estimation', them: 'Votre proche',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -57,7 +57,7 @@
       start: 'Start from the dot and draw to 12 months.',
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
-      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
+      thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
       you: 'Your expectation', them: 'Your friend',
       sourceTitle: 'About and method',
       sections: [
@@ -221,7 +221,7 @@
     await S.wait(600);
     await S.reveal({ L, g, clip, legend,
       redraw: () => { const clip = renderResult(); return { L, g, clip }; } });
-    await window.TRJ_RETENIR.remember();
+    await window.TRJ_RETENIR.remember(window.TRJ_QUIZ.groups);
     await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
     await window.TRJ_AVIS?.send();   // test version only (mode-test/)
@@ -230,7 +230,6 @@
     $('closing').hidden = false;
     $('closing-title').focus();
     window.TRJ_AVIS?.closing();
-    window.TRJ_RETENIR.offer(window.TRJ_QUIZ.groups);
   }
 
   // The result chart. The average is hidden until the reveal sweeps it in.

@@ -2,8 +2,8 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, then the average and the simulated lines. What to remember, one question, then the
-// closing message and, behind "Learn more", the optional subjects (retenir.js) follow. Nothing is sent or stored.
+// as a line, then the average and the simulated lines. What to remember with, behind
+// "Learn more", the optional subjects (retenir.js), one question and the closing screen follow. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -18,7 +18,7 @@
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
-      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
       you: 'Votre estimation',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
@@ -42,7 +42,7 @@
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
-      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
+      thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
       you: 'Your expectation',
       replay: 'Play again',
       sourceTitle: 'About and method',
@@ -178,7 +178,7 @@
     await S.reveal({ L, g, clip,
       redraw: () => { const { clip, estimate } = renderResult(); estimate(); L.top.style.opacity = ''; return { L, g, clip }; } });
     await leaving;
-    await window.TRJ_RETENIR.remember();
+    await window.TRJ_RETENIR.remember(window.TRJ_QUIZ.groups);
     await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
     await window.TRJ_QUIZ.question();
     await window.TRJ_AVIS?.send();   // test version only (mode-test/)
@@ -187,7 +187,6 @@
     $('closing').hidden = false;
     $('closing-title').focus();
     window.TRJ_AVIS?.closing();
-    window.TRJ_RETENIR.offer(window.TRJ_QUIZ.groups);
   }
 
   function renderResult() {
@@ -205,7 +204,7 @@
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     S.ownLabel(L.top, g, t('you'), e);
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${average}. ${note}`);
+    svg.setAttribute('aria-label', `${t('you')} ${Math.abs(e).toLocaleString(lang)}${lang === 'fr' ? '\u00a0%' : '%'}. ${average}. ${note}`);
     L.grid.classList.add('fade-in');
     L.top.style.opacity = 0;
     return { clip, estimate: estimateLine };

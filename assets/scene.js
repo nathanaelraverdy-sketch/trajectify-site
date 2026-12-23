@@ -42,21 +42,21 @@ window.TRJ_SCENE = (function () {
   const startNote = { fr: 'Poids initial', en: 'Starting weight' };
   // At 12 months, beside the end of the average, without a minus sign to decode. Only this value is written: it was
   // observed in the study, while the ends of the simulated lines were not (asked for on 2026-12-23)
-  const meanNote = { fr: ['Moyenne\u00a0:', '8,7\u00a0% de', 'poids perdu'], en: ['Average:', '8.7%', 'weight loss'] };
+  const meanNote = { fr: ['Perte de', 'poids', 'moyenne\u00a0:', '8,7\u00a0%'], en: ['Average', 'weight loss:', '8.7%'] };
   // The main path says three things, after a proposal of 2026-12-23: the average, that people differ, and what to
   // remember (retenir.js, with the optional subjects).
   // Above the average, alone on the chart: `sub` says in plain words what the dotted line stands for, `who` in small
   // print whom it is about
   const lineText = {
-    fr: { kicker: 'Découvrir', title: 'Cette ligne montre la moyenne.', sub: 'En un an, les personnes de l’étude ont perdu en moyenne 8,7\u00a0% de leur poids. Par\u00a0exemple\u00a0: 100\u00a0kg\u00a0→\u00a091,3\u00a0kg.',
-      who: 'Étude\u00a0: 6\u00a0477\u00a0adultes en surpoids ou en situation d’obésité ayant commencé un médicament pour maigrir, poursuivi ou non. Tracé\u00a0estimé.' },
-    en: { kicker: 'Discover', title: 'This line shows the average.', sub: 'Over one year, people in the study lost an average of 8.7% of their body weight. For\u00a0example: 100\u00a0kg\u00a0→\u00a091.3\u00a0kg.',
-      who: 'Study: 6,477\u00a0adults with overweight or obesity who started weight-loss medication, whether or not they continued it. Estimated\u00a0path.' },
+    fr: { kicker: 'Découvrir', title: 'Cette ligne montre la moyenne.', sub: 'En un an, les personnes de l’étude ont perdu en moyenne 8,7\u00a0% de leur poids.',
+      who: 'Étude\u00a0: adultes en surpoids ou en situation d’obésité ayant commencé un médicament pour maigrir, poursuivi ou non. Tracé\u00a0estimé.' },
+    en: { kicker: 'Discover', title: 'This line shows the average.', sub: 'Over one year, people in the study lost an average of 8.7% of their body weight.',
+      who: 'Study: adults with overweight or obesity who started weight-loss medication, whether or not they continued it. Estimated\u00a0path.' },
   };
-  // Above the simulated lines: the one observed figure on the main path about how results differ
+  // Above the simulated lines, in words only: 8.7 % is the one figure of the main path
   const linesText = {
-    fr: { kicker: 'Comprendre', title: 'Chacun réagit différemment.', sub: 'Dans l’étude, seules 21\u00a0personnes sur\u00a0100 environ ont perdu entre 5\u00a0et\u00a010\u00a0% de leur poids.' },
-    en: { kicker: 'Understand', title: 'People respond differently.', sub: 'In the study, only about 21\u00a0people in\u00a0100 lost between 5%\u00a0and\u00a010% of their body weight.' },
+    fr: { kicker: 'Comprendre', title: 'Chacun réagit différemment.', sub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris\u00a0du\u00a0poids.' },
+    en: { kicker: 'Understand', title: 'People respond differently.', sub: 'Some people lost much more than the average. Others lost less, or gained weight.' },
   };
   const continueLabel = { fr: 'Continuer', en: 'Continue' };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -137,7 +137,7 @@ window.TRJ_SCENE = (function () {
       if (v !== 0) el('line', { x1: g.x0, x2: g.x1, y1: g.Y(v), y2: g.Y(v), class: 'gridline' }, grid);
       el('text', { x: g.x0 - 8, y: g.Y(v) + 4, 'text-anchor': 'end', class: 'axis-text' }, grid).textContent = signed(v) + percent();
     }
-    for (const mo of [0, 3, 6, 9, 12]) {
+    for (const mo of [0, 6, 12]) {
       el('text', { x: g.X(mo), y: g.y1 + 18, 'text-anchor': mo === 12 && !g.labels ? 'end' : 'middle', class: 'axis-text' }, grid)
         .textContent = mo === 12 ? `12 ${monthsLabel}` : mo;
     }
@@ -179,7 +179,7 @@ window.TRJ_SCENE = (function () {
     el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 5, class: 'mean-dot' }, L.mean);
     const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
     meanNote[lang].forEach((text, i) => {
-      el('text', { x: g.x1 + 9, y: g.Y(values.at(-1)) - 9 + i * 13, class: 'mean-label' }, L.mean).textContent = text;
+      el('text', { x: g.x1 + 9, y: g.Y(values.at(-1)) + 17 - (meanNote[lang].length - 1 - i) * 13, class: 'mean-label' }, L.mean).textContent = text;
     });
     return `${meanNote[lang].join(' ')}`;   // for the chart's label
   }
@@ -190,7 +190,8 @@ window.TRJ_SCENE = (function () {
     const flat = g.y1 - g.y0 < 160;   // phone held sideways
     const top = g.y0 + (flat ? -14 : 28), bottom = g.y1 - 8, mean = g.Y(-MEAN_12);
     let y = clamp(g.Y(Math.max(value, V_MIN)), top, bottom);
-    const over = mean - 38, under = mean + 37;   // clear of the lines written beside the average
+    const lines = meanNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'].length;
+    const over = mean + 1 - lines * 13, under = mean + 37;   // clear of the lines written beside the average
     if (y > over && y < under) y = over >= top && (y < mean || under > bottom) ? over : under;
     words.split(' ').forEach((word, i) => {
       el('text', { x: g.x1 + 9, y: y - 2 + i * 13, class: 'own-label' }, layer).textContent = word;

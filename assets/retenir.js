@@ -1,6 +1,6 @@
-// "Le test de la courbe": what to remember, one message before the feedback and the final question. Then, on the closing
-// screen, "Learn more" opens four optional subjects: what 8.7 % means, the five groups, why results differ, stopping
-// treatment. They come last so that nobody loses the way to the questions, nor reads them before answering (2026-12-23).
+// "Le test de la courbe": what to remember, one message before the feedback and the final question. A card, "Learn more",
+// opens four optional subjects: what 8.7 % means, the five groups, why results differ, stopping treatment. So that nobody
+// loses the way to the questions, the main button leads straight to them from every one of these screens (2026-12-23).
 window.TRJ_RETENIR = (function () {
   'use strict';
 
@@ -85,15 +85,12 @@ window.TRJ_RETENIR = (function () {
       who: 'Among 6,477\u00a0adults with overweight or obesity who started weight-loss medication, whether or not they continued it.',
     },
   };
-  // Before the questions
+  // Before the questions, with one card for the readers who want more
   const exploreText = {
-    fr: { kicker: 'Retenir', title: ['Une moyenne.', 'Des réalités multiples.'], sub: 'L’expérience de chacun peut être différente.' },
-    en: { kicker: 'Remember', title: ['One average.', 'Many realities.'], sub: 'Every person’s experience can be different.' },
-  };
-  // On the closing screen, for the readers who want more
-  const learnText = {
-    fr: ['En savoir plus', 'Les résultats de l’étude, et ce qui peut les expliquer.'],
-    en: ['Learn more', 'The study’s results, and what may explain them.'],
+    fr: { kicker: 'Retenir', title: ['Une moyenne.', 'Des réalités multiples.'], sub: 'L’expérience de chacun peut être différente.',
+      cards: [['more', 'book', 'En savoir plus', 'Les résultats de l’étude, et ce qui peut les expliquer.']] },
+    en: { kicker: 'Remember', title: ['One average.', 'Many realities.'], sub: 'Every person’s experience can be different.',
+      cards: [['more', 'book', 'Learn more', 'The study’s results, and what may explain them.']] },
   };
   // Behind it, the optional subjects. `groups` is the sheet of the five groups (quiz.js)
   const moreText = {
@@ -108,7 +105,7 @@ window.TRJ_RETENIR = (function () {
 
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
   const kicker = words => `<span class="kicker">${escapeHTML(words)}</span>`;
-  const menu = ({ kicker: label, title, sub, cards = [] }) => `${label ? kicker(label) : ''}<h2 tabindex="-1">${title.map(words => `<span>${escapeHTML(words)}</span>`).join(' ')}</h2>${sub ? `<p>${escapeHTML(sub)}</p>` : ''}
+  const menu = ({ kicker: label, title, sub, cards }) => `${label ? kicker(label) : ''}<h2 tabindex="-1">${title.map(words => `<span>${escapeHTML(words)}</span>`).join(' ')}</h2>${sub ? `<p>${escapeHTML(sub)}</p>` : ''}
         ${cards.map(([name, picture, heading, text]) => `<button type="button" class="card" data-panel="${name}">${icon(picture)}<span><b>${escapeHTML(heading)}</b>${text ? ` <small>${escapeHTML(text)}</small>` : ''}</span>${icon('next')}</button>`).join('')}`;
   const PANELS = {
     average(lang) {
@@ -138,47 +135,43 @@ window.TRJ_RETENIR = (function () {
 
 
   const screen = document.getElementById('remember');
-  const status = screen.querySelector('.status'), next = screen.querySelector('.next'), button = next.querySelector('button');
-  const learn = document.getElementById('learn-more');
+  const status = screen.querySelector('.status'), next = screen.querySelector('.next'), button = next.querySelector('.main'), back = next.querySelector('.back');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(ok => setTimeout(ok, reducedMotion ? 0 : ms));
   let panel = '';   // what is on screen: 'explore', 'more', 'average', 'why' or 'status'
 
+  let learned = false;   // whether the optional subjects were opened before the feedback
+
+  // The main button, the same on all these screens: the feedback, unless it has already been given or is left out
+  const goLabel = lang => window.TRJ_AVIS?.invite() || continueLabel[lang];
+
   function write() {
     const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-    button.textContent = panel === 'explore' ? window.TRJ_AVIS?.invite() || continueLabel[lang] : moreText[lang].back;
+    button.textContent = goLabel(lang);
+    back.textContent = moreText[lang].back;
+    back.hidden = panel === 'explore';
     for (const name of ['average', 'why']) status.classList.toggle(name, name === panel);
     status.classList.toggle('explore', panel === 'explore' || panel === 'more');
     status.innerHTML = PANELS[panel](lang);
   }
 
-  // Resolves with the card pressed, or nothing for the button at the bottom
+  // Resolves with the card pressed, 'back', or 'go' for the main button
   const read = () => new Promise(ok => {
     next.classList.remove('out');
     const shown = performance.now();
     const press = event => {
-      const card = event.currentTarget === status && event.target.closest('[data-panel]');
-      if (event.currentTarget === status && !card) return;
-      if (performance.now() - shown < 400) return;   // second half of a double click on the previous step
-      button.removeEventListener('click', press);
-      status.removeEventListener('click', press);
+      const pressed = event.target.closest('button');
+      if (!pressed || performance.now() - shown < 400) return;   // second half of a double click on the previous step
+      screen.removeEventListener('click', press);
       next.classList.add('out');
-      ok(card ? card.dataset.panel : '');
+      ok(pressed === button ? 'go' : pressed === back ? 'back' : pressed.dataset.panel);
     };
-    button.addEventListener('click', press);
-    status.addEventListener('click', press);
+    screen.addEventListener('click', press);
   });
   // A held Enter key does not open again the card it has just closed
   status.addEventListener('keydown', event => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
-  const writeCard = () => {
-    const [title, text] = learnText[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
-    learn.innerHTML = `${icon('book')}<span><b>${escapeHTML(title)}</b> <small>${escapeHTML(text)}</small></span>${icon('next')}`;
-  };
   // After the page's own listener: the language is already changed
-  document.getElementById('lang').addEventListener('click', () => {
-    if (panel) write();
-    writeCard();
-  });
+  document.getElementById('lang').addEventListener('click', () => { if (panel) write(); });
 
   // Back from a subject, its card (`from`) has the focus
   async function show(name, from) {
@@ -196,32 +189,27 @@ window.TRJ_RETENIR = (function () {
     return choice;
   }
 
-  // Resolves when the reader goes on. The screen stays, empty, behind the sheets of the questions
-  async function remember() {
+  // Resolves when the reader goes on, from any of these screens. `groups(label)`: the sheet of the five groups (quiz.js).
+  // The screen stays, empty, behind the sheets of the questions
+  async function remember(groups) {
     screen.hidden = false;
     document.querySelectorAll('.slot, .area, .foot').forEach(e => { e.inert = true; });
-    await show('explore');
+    let choice = await show('explore');
+    while (choice === 'more') {
+      if (window.TRJ_AVIS?.invite()) learned = true;
+      let subject;   // the card last opened, to put the focus back on it
+      do {
+        choice = await show('more', subject);
+        if (choice === 'back' || choice === 'go') break;
+        subject = choice;
+        choice = await (subject === 'groups' ? groups(goLabel) : show(subject)) === 'go' ? 'go' : 'more';
+      } while (choice === 'more');
+      if (choice === 'back') choice = await show('explore', 'more');
+    }
     panel = '';
   }
-
-  // On the closing screen. `groups()`: the sheet of the five groups (quiz.js)
-  let groups;
-  function offer(sheet) {
-    groups = sheet;
-    writeCard();
-  }
-  learn.addEventListener('click', async () => {
-    const closing = document.getElementById('closing');
-    closing.hidden = true;
-    let subject;   // the card last opened, to put the focus back on it
-    while ((subject = await show('more', subject))) await (subject === 'groups' ? groups() : show(subject));
-    panel = '';
-    closing.hidden = false;
-    learn.focus();
-  });
-  learn.addEventListener('keydown', event => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
   // "Play again"
   const leave = () => { screen.hidden = true; };
 
-  return { remember, offer, leave };
+  return { remember, leave, learned: () => learned };
 })();

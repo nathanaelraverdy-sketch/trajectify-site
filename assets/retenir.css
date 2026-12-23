@@ -1,7 +1,14 @@
 /* What to remember, and the optional subjects behind "Learn more" (retenir.js) */
 .remember { position: absolute; z-index: 2; inset: calc(60px + env(safe-area-inset-top)) 0 0; background: var(--bg); animation: fadein .5s ease-out both; }
-.remember .next { inset: auto 16px calc(20px + env(safe-area-inset-bottom)); transition: opacity .25s, visibility .25s; }
+.remember .next { inset: auto 16px calc(20px + env(safe-area-inset-bottom)); max-width: 400px; margin: 0 auto; transition: opacity .25s, visibility .25s; }
 .remember .next.out { opacity: 0; visibility: hidden; pointer-events: none; }
+.remember .next, .groups-next { display: flex; gap: 12px; }
+/* "Back", beside the main button that leads to the questions */
+.remember .next:not(.out) .back { animation: none; }
+.remember .next .back, .groups-next .back { flex: none; width: auto; height: 50px; margin: 0; padding: 0 20px; font-size: 17px; font-weight: 500; }
+.groups-next .close { flex: 1; width: auto; margin: 0; }
+.groups-next { position: sticky; bottom: 0; margin-top: 16px; padding-top: 10px; background: var(--bg); box-shadow: 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+@media (max-height: 480px) { .groups-next { margin-top: 8px; padding-top: 0; } .groups-next .back, .groups-next .close { height: 44px; font-size: 15px; } }
 .kicker { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 /* What the figures are about, on the screens "why" and "stopping treatment" */
 .context { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--muted); }
@@ -129,7 +136,7 @@
   .average > .mean-who { grid-column: 1 / -1; }
 }
 
-/* What to remember; then the optional subjects, one card each */
+/* What to remember, then one card; behind it, the optional subjects */
 .status.explore h2 { font-size: 34px; font-weight: 600; line-height: 1.1; }
 .explore h2 span { display: block; }
 .status.explore > p { margin: 14px 0 12px; font-size: 17px; }
@@ -156,5 +163,3 @@
   .card { grid-template-columns: 24px 1fr 18px; gap: 10px; padding: 10px 12px; }
   .card b { font-size: 16px; } .card small { font-size: 14px; }
 }
-/* "Learn more", on the closing screen */
-.closing .card { max-width: 400px; margin-top: 28px; }

@@ -21,11 +21,13 @@ window.TRJ_AVIS = (function () {
       toShare: 'Choisissez un message ou un e-mail, puis la personne qui vous a envoyé le lien.',
       toCopy: 'Copiez-les, puis collez-les dans un message à la personne qui vous a envoyé le lien.',
       share: 'Envoyer mes réponses', copy: 'Copier mes réponses',
+      learned: '« En savoir plus » ouvert avant de répondre', yes: 'oui', no: 'non',
+      includes: 'Vos réponses indiquent aussi si vous avez ouvert « En savoir plus ».',
       view: 'Voir mes réponses', skip: 'Passer cette étape',
       copied: 'Réponses copiées', paste: 'Collez-les maintenant dans un message à la personne qui vous a envoyé le lien.',
       select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'version test 3.3 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'version test 3.4 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
@@ -43,11 +45,13 @@ window.TRJ_AVIS = (function () {
       toShare: 'Choose a message or an email, then the person who sent you the link.',
       toCopy: 'Copy them, then paste them into a message to the person who sent you the link.',
       share: 'Send my answers', copy: 'Copy my answers',
+      learned: '“Learn more” opened before answering', yes: 'yes', no: 'no',
+      includes: 'Your answers also say whether you opened “Learn more”.',
       view: 'See my answers', skip: 'Skip this step',
       copied: 'Answers copied', paste: 'Now paste them into a message to the person who sent you the link.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'test version 3.3, 23 December 2026', curve: 'drawing', number: 'number',
+      version: 'test version 3.4, 23 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };
@@ -106,7 +110,7 @@ window.TRJ_AVIS = (function () {
     });
   }
 
-  // Everything the tester answered, and nothing else, with the name of this version to sort the answers
+  // Whether "Learn more" was opened before answering, which changes how the answers read, and everything the tester answered, and nothing else, with the name of this version to sort the answers
   function summary() {
     const lang = language(), S = STRINGS[lang], final = window.TRJ_QUIZ.final(lang);
     const page = document.getElementById('pad') ? S.number : S.curve;
@@ -117,6 +121,7 @@ window.TRJ_AVIS = (function () {
       ...(answers.why.trim() ? [`${S.why}\n${answers.why.trim()}`] : []),
       `3. ${S.improve}\n${answers.improve.trim() || S.none}`,
       `4. ${final.question}\n${final.answer ?? S.none}`,
+      `${S.learned}${lang === 'fr' ? '\u00a0' : ''}: ${window.TRJ_RETENIR.learned() ? S.yes : S.no}`,
     ].join('\n\n');
   }
 
@@ -156,6 +161,7 @@ window.TRJ_AVIS = (function () {
           <button type="button" class="act main">${esc(copied || failed ? S.next : navigator.share ? S.share : S.copy)}</button>
           ${canceled && !copied && !failed ? `<button type="button" class="send-link send-copy">${esc(S.copy)}</button>` : ''}
           <details class="send-text"${open ? ' open' : ''}><summary>${esc(S.view)}</summary><pre tabindex="0">${esc(text)}</pre></details>
+          ${copied ? '' : `<p class="welcome-note">${esc(S.includes)}</p>`}
           ${copied || failed ? '' : `<button type="button" class="send-link send-skip">${esc(S.skip)}</button>`}`;
         const copyText = async () => {
           const shownText = screen.querySelector('pre');
@@ -205,7 +211,7 @@ window.TRJ_AVIS = (function () {
       closing();
       document.getElementById('closing-title').focus();
     });
-    document.getElementById('learn-more').after(link);
+    screen.querySelector('p').after(link);
   }
   // After the page's own listener: the language is already changed
   document.getElementById('lang').addEventListener('click', () => {
