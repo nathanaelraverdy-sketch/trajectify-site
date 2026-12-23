@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Le test de la courbe - Trajectify</title>
+<title>Trajectify</title>
 <meta name="description" content="Dessinez la perte de poids que vous attendriez d’un médicament pour maigrir, puis découvrez ce qu’une moyenne ne montre pas. Aucune donnée de santé demandée.">
 <!-- Link preview (Instagram, WhatsApp, Messenger…): read by the apps without running JavaScript, so it must be written here -->
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://trajectify.org/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Une moyenne, des réalités multiples : 100 trajectoires de poids simulées sur 12 mois autour d’une moyenne. Le test de la courbe, Trajectify.">
+<meta property="og:image:alt" content="Trajectify">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://trajectify.org/">
 <meta name="color-scheme" content="light dark">
@@ -59,8 +59,16 @@
     </div>
   </header>
 
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+    <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
+    <h2 id="welcome-title" data-t="welcomeTitle"></h2>
+    <p data-t="welcomeText"></p>
+    <button class="act main" type="button" id="welcome-start" data-t="welcomeStart"></button>
+    <p class="welcome-note" data-t="welcomeNote"></p>
+  </section>
+
   <div class="slot">
-    <h1 class="prompt" id="prompt"></h1>
+    <h1 class="prompt" id="prompt" tabindex="-1"></h1>
     <p class="stage out" id="stage" aria-live="polite"></p>
     <p class="result-title out" id="result" aria-live="polite"></p>
   </div>

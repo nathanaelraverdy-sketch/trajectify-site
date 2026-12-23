@@ -2,16 +2,16 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, then the average and the examples step by step. Nothing is sent or stored.
+// as a line, then the average. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
 
   const STRINGS = {
     fr: {
-      metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
+      metaTitle: 'Trajectify',
       metaDescription: 'Écrivez au doigt la perte de poids moyenne que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez ce qu\'une moyenne ne montre pas.',
-      versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
+      versions: 'Version', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
       prompt: 'Quelle perte de poids moyenne, en %, attendriez-vous un an après le début d’un médicament pour maigrir ?',
       padLabel: 'Zone d\'écriture : écrivez un nombre au doigt.',
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
@@ -19,7 +19,7 @@
       months: 'mois',
       resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
       resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
-      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
+      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -28,15 +28,15 @@
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre estimation est comparée à la moyenne d\'un groupe, jamais à une personne.'],
         ['Votre écriture', 'Le nombre est lu directement sur votre téléphone. Ni votre écriture ni votre estimation ne sont envoyées ou enregistrées.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
-        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
+        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Les facteurs cités (traitement et dose reçus, arrêt ou poursuite, caractéristiques des personnes) y sont associés à la perte de poids. Étude observationnelle : elle ne prouve pas qu’ils en sont la cause.'],
       ],
       footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
     },
     en: {
-      metaTitle: 'The curve test, number version - Trajectify',
+      metaTitle: 'Trajectify',
       metaDescription: 'Write with your finger the average weight loss you would expect one year after starting weight-loss medication, then see what an average does not show.',
-      versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
+      versions: 'Version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
       prompt: 'What average weight loss, in %, would you expect one year after starting weight-loss medication?',
       padLabel: 'Writing area: write a number with your finger.',
       unreadable: 'Could not read that. Try again, bigger.',
@@ -44,7 +44,7 @@
       months: 'months',
       resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
       resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
-      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
+      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -53,7 +53,7 @@
         ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your estimate is compared with a group average, never with a person.'],
         ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your estimate is sent or stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
-        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%.'],
+        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%. The factors mentioned (treatment and dose received, stopping or not, personal characteristics) are associated with weight loss in this study. It is observational: it does not prove that they cause it.'],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
@@ -171,12 +171,12 @@
     document.querySelector('.pad-unit').style.opacity = 0;
     const leaving = S.scatterToEdges(sources);
     await S.wait(650);
-    // Then, without dots: the estimate, then the average and the examples step by step
+    // Then, without dots: the estimate, then the average
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
-    const { clip, estimate, lowest, highest } = renderResult(true);
+    const { clip, estimate } = renderResult(true);
     await S.drawIn(estimate(), 700);
     await S.wait(150);
-    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
+    await S.reveal({ g, clip });
     await leaving;
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
@@ -189,43 +189,32 @@
     L = S.axes(svg, g, t('months'));
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
-    for (const layer of [L.sims, L.mean, L.others]) layer.setAttribute('clip-path', 'url(#sweep)');
-    const { lo, hi } = S.extremes(SIM.sims);
-    SIM.sims.forEach((s, k) => {
-      if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims);
-      const [x, y] = g.pt(N - 1, s.at(-1));
-      S.el('circle', { cx: x, cy: y, r: 2, class: 'end' }, L.others);
-    });
+    L.mean.setAttribute('clip-path', 'url(#sweep)');
     S.averageLine(L, g, SIM.mean);
-    const note = S.note(L.note, g);
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     const below = e < SIM.mean.at(-1);
     S.tag(L.tags, g, t('mean'), SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
     const lab = S.el('text', { x: g.x0 + 4, y: ye + (below ? 15 : -8), class: 'tag user-tag' }, L.tags);
     lab.textContent = `${t('you')} · ${S.signed(e)} %`;
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
+    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %.`);
     if (!animated) {
       estimateLine();
-      S.extremeLine(L, g, SIM.sims[lo], true, false);
-      S.extremeLine(L, g, SIM.sims[hi], false, false);
       clip.full();
       return { clip };
     }
     L.grid.classList.add('fade-in');
     L.tags.style.opacity = 0; L.top.style.opacity = 0;
-    return { clip, estimate: estimateLine,
-      lowest: () => S.extremeLine(L, g, SIM.sims[lo], true, true), highest: () => S.extremeLine(L, g, SIM.sims[hi], false, true) };
+    return { clip, estimate: estimateLine };
   }
 
   function showResultTexts() {
     state.phase = 'result';
     for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
-    L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
     $('result').innerHTML = `${t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) })}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
     $('result').classList.remove('out');
-    $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)']]
+    $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted']]
       .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
     $('actions').classList.remove('out');

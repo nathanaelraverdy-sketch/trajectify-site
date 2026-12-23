@@ -1,16 +1,18 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
-// the chart builds around the drawing: the average, the lowest and highest trajectories, then the
-// other examples a few at a time, each step with a caption.
+// the chart builds around the drawing: the study, then its average,
+// each step with a caption.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
 
   const STRINGS = {
     fr: {
-      metaTitle: 'Le test de la courbe - Trajectify',
+      metaTitle: 'Trajectify',
       metaDescription: 'Dessinez la perte de poids que vous attendriez d’un médicament pour maigrir, puis découvrez ce qu\'une moyenne ne montre pas. Aucune donnée de santé demandée.',
-      versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
+      versions: 'Version', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
+      welcomeTitle: 'Comment évolue le poids avec un médicament pour maigrir ?', welcomeText: 'Donnez d’abord votre idée. Vous verrez ensuite ce qu’une étude a observé.',
+      welcomeNote: 'Environ deux minutes. Aucune donnée de santé demandée. Ce site ne remplace pas un avis médical.', welcomeStart: 'Commencer',
       prompt: 'Quelle perte de poids attendriez-vous après avoir commencé un médicament pour maigrir ?',
       promptSub: 'Dessinez comment, selon vous, le poids évoluerait en un an.',
       challenged: 'Défi reçu',
@@ -20,23 +22,25 @@
       months: 'mois',
       resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
       resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
-      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
+      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
-        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne, ne compare jamais votre dessin aux simulations et ne dit rien de l\'efficacité d\'un traitement.'],
+        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement.'],
         ['Votre dessin', 'Il reste sur votre téléphone.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
-        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %.'],
+        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Les facteurs cités (traitement et dose reçus, arrêt ou poursuite, caractéristiques des personnes) y sont associés à la perte de poids. Étude observationnelle : elle ne prouve pas qu’ils en sont la cause.'],
       ],
       footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
     },
     en: {
-      metaTitle: 'The curve test - Trajectify',
+      metaTitle: 'Trajectify',
       metaDescription: 'Draw the weight loss you would expect from weight-loss medication, then see what an average does not show. No health data asked.',
-      versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
+      versions: 'Version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
+      welcomeTitle: 'How does weight change with weight-\u2060loss medication?', welcomeText: 'First, make your guess. Then see what a study observed.',
+      welcomeNote: 'About two minutes. No health data asked. This site does not replace medical advice.', welcomeStart: 'Start',
       prompt: 'What weight loss would you expect after starting weight-loss medication?',
       promptSub: 'Draw how you think weight might change over one year.',
       challenged: 'Challenge received',
@@ -46,15 +50,15 @@
       months: 'months',
       resultTitle: '<b>One average.</b> Many realities.',
       resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
-      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
+      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['What the visualisation does not show', 'It does not predict anyone\'s journey, never compares your drawing with the simulations, and says nothing about how well a treatment works.'],
+        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works.'],
         ['Your drawing', 'It stays on your phone.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
-        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%.'],
+        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%. The factors mentioned (treatment and dose received, stopping or not, personal characteristics) are associated with weight loss in this study. It is observational: it does not prove that they cause it.'],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
@@ -194,7 +198,7 @@
   function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
 
   // ---------------------------------------------------------------- Building the chart
-  // No dots here: the drawing stays, then the average and the examples come step by step
+  // No dots here: the drawing stays, then the average comes
   // (`reveal`, in scene.js).
 
   async function buildResult() {
@@ -202,55 +206,48 @@
     const view = () => `${lang} ${innerWidth}x${innerHeight}`, builtIn = view();
     setHint('');
     $('prompt').classList.add('out');
-    const { clip, lowest, highest } = renderResult(true);
+    const { clip } = renderResult(true);
     await S.wait(300);
-    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
+    await S.reveal({ g, clip });
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
   }
 
-  // The result chart. With `animated`, the extremes are drawn later and the simulations wait for their staggered starts.
+  // The result chart. With `animated`, the average is hidden until the reveal sweeps it in.
   function renderResult(animated) {
     g = S.geometry(svg);
     L = S.axes(svg, g, t('months'));
     const user = userCurve();
     const clip = S.sweepClip(svg, g, 'sweep');
-    for (const layer of [L.sims, L.mean]) layer.setAttribute('clip-path', 'url(#sweep)');
-    const { lo, hi } = S.extremes(SIM.sims);
-    SIM.sims.forEach((s, k) => { if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims); });
+    L.mean.setAttribute('clip-path', 'url(#sweep)');
     S.averageLine(L, g, SIM.mean);
-    const note = S.note(L.note, g);
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
-    // Labels at the right end, kept apart
+    // The label at the right end, on the side away from the drawing
     const below = user[N - 1] < SIM.mean.at(-1);
-    S.tag(L.tags, g, t('mean') + ' · ' + S.signed(SIM.mean.at(-1)) + ' %', SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
-    S.tag(L.tags, g, t('you'), user[N - 1], 'user-tag', below || user[N - 1] > 8 ? 15 : -8);
+    S.tag(L.tags, g, S.signed(SIM.mean.at(-1)) + ' %', SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
     if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < user[N - 1] ? 15 : -8);
-    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('sims')}, ${t('you')}. ${note}`);
+    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('you')}.`);
     if (!animated) {
-      S.extremeLine(L, g, SIM.sims[lo], true, false);
-      S.extremeLine(L, g, SIM.sims[hi], false, false);
       clip.full();
       return { clip };
     }
     L.tags.style.opacity = 0;
-    return { clip, lowest: () => S.extremeLine(L, g, SIM.sims[lo], true, true), highest: () => S.extremeLine(L, g, SIM.sims[hi], false, true) };
+    return { clip };
   }
 
   function showResultTexts() {
     state.phase = 'result';
     L.tags.style.opacity = ''; L.tags.classList.add('fade-in');
-    L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out');
     const sub = t('resultSub');
     $('result').innerHTML = `${t('resultTitle')}<span class="result-sub">${S.escapeHTML(sub)}</span>`;
     $('result').classList.remove('out');
     $('legend').innerHTML = [
       [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)']] : []),
-      [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
+      [t('meanPath'), 'var(--logo)', 'dotted'],
     ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
     $('legend').classList.remove('out');
     window.TRJ_QUIZ.openAfterReveal();
@@ -302,11 +299,20 @@
     applyTexts();
     rerender();
   });
+  // The welcome screen covers the drawing until "Start"; a challenge link goes straight to the drawing
+  const covered = document.querySelectorAll('.slot, .area, .foot');
+  function closeWelcome() {
+    $('welcome').remove();
+    covered.forEach(e => { e.inert = false; });
+  }
+  $('welcome-start').addEventListener('click', () => { closeWelcome(); $('prompt').focus(); });
+
   let resizeTimer;
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(rerender, 120); });
 
   // #defi=… (current links) or ?defi=… (older links)
   state.friend = decode(new URLSearchParams(location.hash.slice(1)).get('defi') || new URLSearchParams(location.search).get('defi'));
+  if (state.friend) closeWelcome(); else covered.forEach(e => { e.inert = true; });
   lang = S.detectLanguage();
   applyTexts();
   // Wait for the font, so the question breaks into dots exactly where its letters are
