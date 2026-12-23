@@ -37,7 +37,7 @@ window.TRJ_SCENE = (function () {
     fr: 'Exemples simulés — pas de vrais parcours de patients.',
     en: 'Simulated examples — not actual patient journeys.',
   };
-  // Beside the starting point, above the 0 % line
+  // Above the starting point, level with the 0 % label
   const startNote = { fr: 'Poids initial', en: 'Starting weight' };
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // On a screen of their own, away from the simulated lines: none of those shows who stopped treatment.
@@ -144,7 +144,8 @@ window.TRJ_SCENE = (function () {
     svg.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`);
     const grid = el('g', { class: 'grid' }, svg);
     for (const v of [10, 0, -10, -20, -30, -40]) {
-      el('line', { x1: g.x0, x2: g.x1, y1: g.Y(v), y2: g.Y(v), class: v === 0 ? 'zero' : 'gridline' }, grid);
+      // No line at 0 %: the label and the starting point are enough (asked for on 2026-12-23)
+      if (v !== 0) el('line', { x1: g.x0, x2: g.x1, y1: g.Y(v), y2: g.Y(v), class: 'gridline' }, grid);
       el('text', { x: g.x0 - 6, y: g.Y(v) + 3.5, 'text-anchor': 'end', class: 'axis-text' }, grid).textContent = signed(v) + ' %';
     }
     for (const mo of [0, 3, 6, 9, 12]) {

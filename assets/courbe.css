@@ -179,7 +179,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* Chart */
 .chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 10px; }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
-.chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .chart .axis-text { transition: opacity .6s; }
 .chart .user { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .chart .sim { fill: none; stroke: var(--sim-strong); stroke-width: 1.5; opacity: .7; stroke-linecap: round; stroke-linejoin: round; }
@@ -187,7 +186,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .sim, .chart .end, .chart .mean, .chart .user, .chart .friend, .chart .estimate, .chart .mean-dot, .chart .estimate-dot, .chart .start { transition: opacity .6s, stroke-width .6s, stroke .6s, fill .6s; }
 .chart { transition: opacity .5s, visibility .5s; }
 .chart.away { opacity: 0; visibility: hidden; }
-.chart:has(.chart-note) .zero { stroke: var(--muted); }   /* the starting weight, named on the chart */
 .chart .chart-note { font-size: 12px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
 @media (max-width: 359px) { .chart .chart-note { font-size: 11px; } }
 .chart .mean, .chart .user, .chart .estimate {
