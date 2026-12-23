@@ -1,7 +1,11 @@
 // Builds dist/: the only folder that is published (GitHub Pages, .github/workflows/pages.yml).
 // Only the public pages and assets listed here are copied. E-mail tools, the Google script, archives
 // and notes are never published.
-import { cpSync, mkdirSync, readFileSync, rmSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync } from 'node:fs';
+
+// The optional feedback before the final question, and the button to copy or share one's own answers (avis/).
+// false: the site goes without them and its privacy policy says so, for a presentation such as Pitchfest.
+const FEEDBACK = true;
 
 const FILES = [
   'index.html', 'chiffre.html', 'courbe.html',
@@ -14,6 +18,7 @@ const FILES = [
   'assets/fonts/InterTight-var.woff2', 'assets/fonts/OFL-InterTight.txt',
   'public-extra/_headers:_headers', 'public-extra/robots.txt:robots.txt',
 ];
+if (FEEDBACK) FILES.push('avis/avis.js:assets/avis.js', 'avis/avis.css:assets/avis.css');
 
 // The public site names no medicine, collects nothing and sends nothing.
 const FORBIDDEN = [
@@ -33,15 +38,24 @@ for (const entry of FILES) {
   if (/\.(html|js|css|svg)$/.test(src)) {
     const text = readFileSync(src, 'utf8');
     for (const [pattern, reason] of FORBIDDEN) {
-      const found = text.match(pattern);
+      // The feedback screen may have text fields; every other rule applies to it
+      const found = (src === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '') : text).match(pattern);
       if (found) problems.push(`${src}: ${reason} (${found[0]})`);
     }
+    if (src.endsWith('.css') && text.split('{').length !== text.split('}').length) problems.push(`${src}: a brace is missing`);
     if (src.endsWith('.html')) for (const [, target] of text.matchAll(/\s(?:href|src)=["']([^"'#?:]+)(?:[?#][^"']*)?["']/g)) {
       if (!published.has(target)) problems.push(`${src}: link to ${target}, which is not published`);
     }
   }
   mkdirSync(`dist/${dest}`.replace(/\/[^/]*$/, ''), { recursive: true });
   cpSync(src, `dist/${dest}`);
+}
+if (FEEDBACK && !problems.length) {
+  const { adapt } = await import('./avis/pages.mjs');
+  try { adapt(path => readFileSync(`dist/${path}`, 'utf8'), (path, text) => {
+    for (const [pattern, reason] of FORBIDDEN) if (pattern.test(text)) problems.push(`${path} with the feedback: ${reason}`);
+    writeFileSync(`dist/${path}`, text);
+  }); } catch (e) { problems.push(e.message); }
 }
 if (problems.length) {
   rmSync('dist', { recursive: true, force: true });

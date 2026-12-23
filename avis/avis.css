@@ -1,0 +1,25 @@
+/* The feedback sheet and the sharing of one's own answers (avis/avis.js) */
+.avis p.avis-intro { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.avis .avis-label { display: block; margin: 18px 0 8px; font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--primary); }
+.avis .avis-optional { font-weight: 400; color: var(--muted); }
+.avis textarea { display: block; width: 100%; min-height: 72px; padding: 11px 14px; border: 0; border-radius: 12px; resize: vertical;
+  font: inherit; font-size: 16px; line-height: 1.35; color: var(--text); background: var(--bg); box-shadow: var(--inset); }
+.avis textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.avis .avis-hint { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.avis .quiz-options { grid-template-columns: 1fr 1fr; }
+.avis .quiz-option { min-height: 48px; padding: 10px 12px; }
+.avis .avis-why { scroll-margin-bottom: 90px; }
+.avis .avis-note { margin-top: 16px; font-size: 15px; color: var(--muted); }
+.avis .close { min-height: 44px; font-size: 16px; font-weight: 600; }
+/* The button stays in view, the questions scroll under it; on the shortest screens it would hide them */
+.avis .avis-next { position: sticky; bottom: 0; box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+@media (max-height: 600px) { .avis .avis-next { position: static; box-shadow: var(--raised-sm); } }
+.avis .avis-actions .close { margin-top: 0; }
+.avis .avis-text { margin: 12px 0 0; padding: 12px 14px; max-height: 38dvh; overflow-y: auto; border-radius: 12px; box-shadow: var(--inset);
+  font: inherit; font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.avis .avis-status { min-height: 20px; margin: 12px 0; font-size: 14px; font-weight: 600; color: var(--primary); }
+.avis .avis-actions { display: grid; gap: 10px; }
+.avis .avis-actions .act { height: 48px; justify-content: center; font-size: 16px; }
+.avis .avis-actions .act.main { font-weight: 600; }
+/* Under the closing message, once it has had its moment alone */
+.welcome .avis-open { margin-top: 32px; }

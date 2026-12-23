@@ -17,6 +17,7 @@
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
+      closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
       resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
       resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
       you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
@@ -42,6 +43,7 @@
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
+      closingAverage: 'One average.', closingMany: 'Many realities.',
       resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
       resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
       you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
@@ -223,7 +225,9 @@
     for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
-    $('result').innerHTML = `${t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) })}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
+    const comparison = t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) });
+    $('comparison').innerHTML = comparison;   // on the closing screen
+    $('result').innerHTML = `${comparison}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
     $('result').classList.remove('out');
     $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)']]
       .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
@@ -234,8 +238,8 @@
 
   // ---------------------------------------------------------------- Buttons, language, start
 
-  $('replay').addEventListener('click', () => {
-    window.TRJ_QUIZ.cancel();
+  document.querySelectorAll('.replay').forEach(button => button.addEventListener('click', () => {
+    window.TRJ_QUIZ.reset();
     state.phase = 'write'; state.value = null; state.strokes = [];
     $('result').classList.add('out'); $('legend').classList.add('out'); $('actions').classList.add('out');
     $('prompt').classList.remove('out');
@@ -245,7 +249,8 @@
     const big = $('big-number'); big.classList.remove('show', 'gone'); big.textContent = '';
     setHint('');
     sizePad();
-  });
+    $('prompt').focus();
+  }));
   $('about').addEventListener('click', () => { $('source').showModal(); });
 
   function applyTexts() {
