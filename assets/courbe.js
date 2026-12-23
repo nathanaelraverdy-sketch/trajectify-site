@@ -9,7 +9,7 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
-      metaDescription: 'Dessinez la perte de poids que vous imaginez sous traitement, puis découvrez ce qu\'une moyenne ne montre pas. Aucune donnée de santé demandée.',
+      metaDescription: 'Dessinez la perte de poids que vous attendriez d’un médicament pour maigrir, puis découvrez ce qu\'une moyenne ne montre pas. Aucune donnée de santé demandée.',
       versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
       prompt: 'Quelle perte de poids attendriez-vous après avoir commencé un médicament pour maigrir ?',
       promptSub: 'Dessinez comment, selon vous, le poids évoluerait en un an.',
@@ -35,7 +35,7 @@
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
-      metaDescription: 'Draw the weight loss you imagine under treatment, then see what an average does not show. No health data asked.',
+      metaDescription: 'Draw the weight loss you would expect from weight-loss medication, then see what an average does not show. No health data asked.',
       versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
       prompt: 'What weight loss would you expect after starting weight-loss medication?',
       promptSub: 'Draw how you think weight might change over one year.',

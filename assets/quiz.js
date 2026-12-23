@@ -5,14 +5,14 @@ window.TRJ_QUIZ = (function () {
   'use strict';
 
   const { GROUPS } = window.TRJ_COURBE;
-  const { escapeHTML: esc, population } = window.TRJ_SCENE;
+  const { escapeHTML: esc } = window.TRJ_SCENE;
   const OPEN_DELAY = 6000;   // time to look at the chart before the sheet opens
 
   const STRINGS = {
     fr: {
-      groupsTitle: 'Après un an, dans l’étude, environ :',
-      people: 'personnes sur 100',
-      groups: ['ont perdu moins de 5 % de leur poids, ont gardé un poids stable ou ont pris du poids.', 'ont perdu de 5 à moins de 10 % de leur poids.', 'ont perdu de 10 à moins de 15 % de leur poids.', 'ont perdu de 15 à moins de 20 % de leur poids.', 'ont perdu 20 % ou plus de leur poids.'],
+      groupsTitle: 'Après un an, sur 100 personnes de l’étude, environ :',
+      groups: ['ont perdu moins de 5 % de leur poids, sont restées stables ou ont pris du poids', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
+      base: 'Les pourcentages sont calculés sur le poids de départ.',
       next: 'Continuer',
       title: 'Une dernière question…',
       question: 'Dans cette étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
@@ -23,9 +23,9 @@ window.TRJ_QUIZ = (function () {
       close: 'Fermer',
     },
     en: {
-      groupsTitle: 'After one year, in the study, about:',
-      people: 'people out of 100',
-      groups: ['lost less than 5% of their body weight, stayed at a stable weight or gained weight.', 'lost 5% to under 10% of their body weight.', 'lost 10% to under 15% of their body weight.', 'lost 15% to under 20% of their body weight.', 'lost 20% or more of their body weight.'],
+      groupsTitle: 'After one year, out of 100 people in the study, about:',
+      groups: ['lost less than 5% of their body weight, stayed stable or gained weight', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
+      base: 'Percentages are based on starting body weight.',
       next: 'Continue',
       title: 'One last question…',
       question: 'In this study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
@@ -47,8 +47,8 @@ window.TRJ_QUIZ = (function () {
 
   function showGroups() {
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
-      <ul class="groups">${GROUPS.map((n, i) => `<li><b>${n} ${esc(S.people)}</b> ${esc(S.groups[i])}</li>`).join('')}</ul>
-      <p class="quiz-note">${esc(population[S === STRINGS.fr ? 'fr' : 'en'])}</p>
+      <ul class="groups">${GROUPS.map((n, i) => `<li><b>${n}</b> <span>${esc(S.groups[i])}</span><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
+      <p class="quiz-note">${esc(S.base)}</p>
       <button type="button" class="act main close">${esc(S.next)}</button>`);
     dlg.querySelector('.close').addEventListener('click', showQuestion);
   }

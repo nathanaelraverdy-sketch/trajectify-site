@@ -10,7 +10,7 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
-      metaDescription: 'Écrivez au doigt la perte de poids moyenne que vous imaginez après 12 mois de traitement, puis découvrez ce qu\'une moyenne ne montre pas.',
+      metaDescription: 'Écrivez au doigt la perte de poids moyenne que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez ce qu\'une moyenne ne montre pas.',
       versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
       prompt: 'Quelle perte de poids moyenne, en %, attendriez-vous un an après le début d’un médicament pour maigrir ?',
       padLabel: 'Zone d\'écriture : écrivez un nombre au doigt.',
@@ -35,7 +35,7 @@
     },
     en: {
       metaTitle: 'The curve test, number version - Trajectify',
-      metaDescription: 'Write with your finger the average weight loss you imagine after 12 months of treatment, then see what an average does not show.',
+      metaDescription: 'Write with your finger the average weight loss you would expect one year after starting weight-loss medication, then see what an average does not show.',
       versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
       prompt: 'What average weight loss, in %, would you expect one year after starting weight-loss medication?',
       padLabel: 'Writing area: write a number with your finger.',
