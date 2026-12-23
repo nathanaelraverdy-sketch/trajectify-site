@@ -1,7 +1,7 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
-// the chart builds around the drawing: the study, its average, ten
-// simulated lines and the five groups; then the averages by treatment status, one question and the closing message.
+// come the study's average, then ten simulated lines around the drawing, the five groups, what to remember (with two
+// optional screens), one question and the closing message.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -16,7 +16,7 @@
       welcomeText: 'Imaginez comment le poids pourrait évoluer. Découvrez ensuite les résultats d’une étude en vie réelle.',
       welcomeTestInvite: 'Essayez cette expérience interactive et partagez votre avis avec nous.',
       welcomeStart: 'Commencer l’expérience',
-      welcomeNote: 'Environ 4\u00a0minutes. Aucune donnée personnelle de santé demandée.',
+      welcomeNote: 'Environ 3\u00a0minutes. Aucune donnée personnelle de santé demandée.',
       welcomePurpose: 'À visée éducative uniquement. Sans\u00a0prédiction individuelle ni conseil médical.',
       prompt: 'Quelle perte de poids attendriez-vous après avoir commencé un médicament pour maigrir ?',
       promptSub: 'Dessinez comment, selon vous, le poids évoluerait en un an.',
@@ -26,7 +26,7 @@
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
-      you: 'Votre estimation', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
+      you: 'Votre estimation', them: 'Votre proche', mean: 'Moyenne observée',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -48,7 +48,7 @@
       welcomeText: 'Imagine how weight might change. Then discover the findings of a real-world study.',
       welcomeTestInvite: 'Try this interactive experience and share your feedback with us.',
       welcomeStart: 'Start the experience',
-      welcomeNote: 'About 4\u00a0minutes. No personal health information required.',
+      welcomeNote: 'About 3\u00a0minutes. No personal health information required.',
       welcomePurpose: 'For educational purposes only. No\u00a0individual predictions or medical advice.',
       prompt: 'What weight loss would you expect after starting weight-loss medication?',
       promptSub: 'Draw how you think weight might change over one year.',
@@ -58,7 +58,7 @@
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       closingAverage: 'One average.', closingMany: 'Many realities.',
-      you: 'Your expectation', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path',
+      you: 'Your expectation', them: 'Your friend', mean: 'Observed average',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -250,11 +250,8 @@
     return clip;
   }
 
-  // The chart's key, under the caption of the simulated lines
-  const legend = () => [
-    ...(state.friend ? [[t('them'), 'var(--primary)', 'dotted']] : []),
-    [t('meanPath'), 'var(--logo)', 'dotted'],
-  ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
+  // The friend's line, if there is one, under the caption of the simulated lines
+  const legend = () => (state.friend ? `<span><i class="dotted" style="color:var(--primary)"></i>${S.escapeHTML(t('them'))}</span>` : '');
 
   // ---------------------------------------------------------------- Challenge links
 

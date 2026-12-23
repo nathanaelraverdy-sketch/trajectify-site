@@ -43,6 +43,7 @@ for (const entry of FILES) {
       const found = text.match(pattern);
       if (found) problems.push(`${src}: ${reason} (${found[0]})`);
     }
+    if (src.endsWith('.css') && text.split('{').length !== text.split('}').length) problems.push(`${src}: a brace is missing`);
     if (src.endsWith('.html')) for (const [, target] of text.matchAll(/\s(?:href|src)=["']([^"'#?:]+)(?:[?#][^"']*)?["']/g)) {
       if (!published.has(target)) problems.push(`${src}: link to ${target}, which is not published`);
     }

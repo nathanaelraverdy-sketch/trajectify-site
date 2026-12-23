@@ -2,8 +2,8 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, then the average, the simulated lines and the five groups. The averages by treatment status, one
-// question and the closing message follow. Nothing is sent or stored.
+// as a line, then the average, the simulated lines and the five groups. What to remember, with two
+// optional screens, one question and the closing message follow. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -20,7 +20,7 @@
       months: 'mois',
       closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
       comparison: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé',
+      you: 'Votre estimation', mean: 'Moyenne observée',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -45,7 +45,7 @@
       months: 'months',
       closingAverage: 'One average.', closingMany: 'Many realities.',
       comparison: 'Your expectation: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      you: 'Your expectation', mean: 'Observed average', meanPath: 'Estimated average path',
+      you: 'Your expectation', mean: 'Observed average',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -177,7 +177,7 @@
     await S.drawIn(estimate(), 700);
     L.top.style.opacity = ''; L.top.classList.add('fade-in');
     await S.wait(150);
-    await S.reveal({ L, g, clip, legend, groups: window.TRJ_QUIZ.groups,
+    await S.reveal({ L, g, clip, groups: window.TRJ_QUIZ.groups,
       redraw: () => { const { clip, estimate } = renderResult(); estimate(); L.top.style.opacity = ''; return { L, g, clip }; } });
     await leaving;
     await window.TRJ_AVIS?.feedback();   // test version only (mode-test/)
@@ -211,11 +211,6 @@
     L.top.style.opacity = 0;
     return { clip, estimate: estimateLine };
   }
-
-  // The chart's key, under the caption of the simulated lines
-  const legend = () => [
-    [t('meanPath'), 'var(--logo)', 'dotted'],
-  ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
 
   const setComparison = () => { $('comparison').innerHTML = t('comparison', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) }); };
   const covered = document.querySelectorAll('.slot, .area, .foot');   // by the closing message
