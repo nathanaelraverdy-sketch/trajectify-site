@@ -17,10 +17,10 @@
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
-      thanks: 'Merci !', thanksText: 'Vous avez terminé. La suite est facultative.',
-      resultTitle: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      resultSub: 'Dans l’étude, seules 21\u00a0personnes sur\u00a0100 environ ont perdu entre 5\u00a0et\u00a010\u00a0% de leur poids.',
-      you: 'Votre estimation', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
+      thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
+      resultTitle: '<span class="part">Votre estimation : <b class="you">{v}</b>.</span> <span class="part">Perte de poids moyenne : <b>{m}</b>.</span>',
+      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris\u00a0du\u00a0poids.',
+      you: 'Votre estimation', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -43,10 +43,10 @@
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
-      thanks: 'Thank you!', thanksText: 'You have finished. The rest is optional.',
-      resultTitle: 'Your estimate: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      resultSub: 'In the study, only about 21\u00a0people in\u00a0100 lost between 5%\u00a0and\u00a010% of their body weight.',
-      you: 'Your estimate', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
+      thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
+      resultTitle: '<span class="part">Your estimate: <b class="you">{v}</b>.</span> <span class="part">Average weight loss: <b>{m}</b>.</span>',
+      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight.',
+      you: 'Your estimate', meanPath: 'Estimated average path', sims: 'Simulations',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -191,33 +191,31 @@
     L = S.axes(svg, g, t('months'));
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
-    for (const layer of [L.sims, L.mean, L.others]) layer.setAttribute('clip-path', 'url(#sweep)');
+    for (const layer of [L.sims, L.mean, L.average, L.others]) layer.setAttribute('clip-path', 'url(#sweep)');
     const { lo, hi } = S.extremes(SIM.sims);
     SIM.sims.forEach((s, k) => {
       if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims);
       const [x, y] = g.pt(N - 1, s.at(-1));
       S.el('circle', { cx: x, cy: y, r: 2, class: 'end' }, L.others);
     });
-    S.averageLine(L, g, SIM.mean);
     const note = S.note(L.note, g);
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     const below = e < SIM.mean.at(-1);
-    S.tag(L.tags, g, t('mean'), SIM.mean.at(-1), 'mean-tag', below ? -14 : 16);
-    const lab = S.el('text', { x: g.x0 + 4, y: ye + (below ? 15 : -8), class: 'tag user-tag' }, L.tags);
-    lab.textContent = `${t('you')} · ${S.signed(e)} %`;
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
+    const average = S.averageLine(L, g, SIM.mean, [e, e]);
+    S.endName(L.tags, g, t('you'), 'user-tag', !below || e < V_MIN + 4, Math.max(e, V_MIN));
+    svg.setAttribute('aria-label', `${t('you')} ${S.loss(e)}. ${average}. ${note}`);
     if (!animated) {
       estimateLine();
-      S.extremeLine(L, g, SIM.sims[lo], true, false);
-      S.extremeLine(L, g, SIM.sims[hi], false, false);
+      S.extremeLine(L, g, SIM.sims[lo], false);
+      S.extremeLine(L, g, SIM.sims[hi], false);
       clip.full();
       return { clip };
     }
     L.grid.classList.add('fade-in');
     L.tags.style.opacity = 0; L.top.style.opacity = 0;
     return { clip, estimate: estimateLine,
-      lowest: () => S.extremeLine(L, g, SIM.sims[lo], true, true), highest: () => S.extremeLine(L, g, SIM.sims[hi], false, true) };
+      lowest: () => S.extremeLine(L, g, SIM.sims[lo], true), highest: () => S.extremeLine(L, g, SIM.sims[hi], true) };
   }
 
   function showResultTexts() {
@@ -225,7 +223,7 @@
     for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
-    const comparison = t('resultTitle', { v: S.signed(est()), m: S.signed(SIM.mean.at(-1)) });
+    const comparison = t('resultTitle', { v: S.loss(est()), m: S.loss(SIM.mean.at(-1)) });
     $('result').innerHTML = `${comparison}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
     $('result').classList.remove('out');
     $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)']]

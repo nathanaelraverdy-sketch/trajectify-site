@@ -1,5 +1,5 @@
 // "Le test de la courbe": what follows the 100 lines. What to remember (retenir.js),
-// the optional feedback (avis/), a single question, sending one's answers, then "Thank you" and "Learn more". Each answer
+// the optional feedback (avis/), a single question, sending one's answers, then "Thank you". Each answer
 // gets its own explanation: no score, nobody is told they are wrong. The answer stays on this page.
 window.TRJ_QUIZ = (function () {
   'use strict';
@@ -8,14 +8,14 @@ window.TRJ_QUIZ = (function () {
   const { escapeHTML: esc } = window.TRJ_SCENE;
 
   // What an average is, for those who answered "Yes" or "I'm not sure"
-  const [few, , , more, most] = GROUPS;
+  // (a made-up example, then the study in words: 8.7 % is its one figure on the main path)
   const explainFr = [
     'Imaginons deux personnes. L’une perd 2 % de son poids, l’autre 16 %. Leur moyenne est de 9 %. Pourtant, aucune des deux n’a perdu 9 %.',
-    `Dans l’étude aussi, les résultats variaient beaucoup. Sur 100 personnes, environ ${few} ont perdu moins de 5 % de leur poids, sont restées stables ou ont pris du poids. Environ ${more + most} ont perdu 15 % ou plus.`,
+    'Dans l’étude aussi, les résultats variaient beaucoup. Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris du poids.',
   ];
   const explainEn = [
     'Imagine two people. One loses 2% of their body weight, the other 16%. Their average is 9%. Yet neither of them lost 9%.',
-    `Results varied widely in the study too. Out of 100 people, about ${few} lost less than 5% of their body weight, stayed stable or gained weight. About ${more + most} lost 15% or more.`,
+    'Results varied widely in the study too. Some people lost much more than the average. Others lost less, or gained weight.',
   ];
   const STRINGS = {
     fr: {
@@ -62,15 +62,20 @@ window.TRJ_QUIZ = (function () {
     dlg.querySelector('h2').focus();
   }
 
-  // The five groups of the study as bars, behind "Learn more" (retenir.js). Resolves when the reader goes back
-  async function groups() {
+  // The five groups of the study as bars, behind "Learn more" (retenir.js). Resolves with 'back', or 'go' for the
+  // main button, whose words come from `label(lang)`
+  async function groups(label) {
     await openSheet();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
       <p class="groups-heads" aria-hidden="true"><span>${esc(S.heads[0])}</span><span>${esc(S.heads[1])}</span></p>
       <ul class="groups" role="list">${GROUPS.map((n, i) => `<li><span>${esc(S.groups[i][0])}${S.groups[i][1] ? ` <small>${esc(S.groups[i][1])}</small>` : ''}</span> <span class="track" aria-hidden="true"><i style="width:${n / Math.max(...GROUPS) * 100}%"></i></span> <b>${n}</b></li>`).join('')}</ul>
       <p class="groups-average">${esc(S.average)}</p>
-      <button type="button" class="act main close">${esc(S.back)}</button>`);
-    return closed();
+      <div class="groups-next"><button type="button" class="act back">${esc(S.back)}</button><button type="button" class="act main close">${esc(label(document.documentElement.lang === 'fr' ? 'fr' : 'en'))}</button></div>`);
+    let choice = 'back';   // Escape included
+    dlg.querySelector('.back').addEventListener('click', () => dlg.close());
+    dlg.querySelector('.close').addEventListener('click', () => { choice = 'go'; });
+    await closed();
+    return choice;
   }
 
   // Asked once per visit. Resolves when the sheet is closed
@@ -126,11 +131,10 @@ window.TRJ_QUIZ = (function () {
     if (!shown) return;
     document.getElementById('closing-title').focus();
     window.TRJ_AVIS?.closing();
-    window.TRJ_RETENIR.offer(groups);
   }
 
   async function run() {
-    await window.TRJ_RETENIR.remember();
+    await window.TRJ_RETENIR.remember(groups);
     await window.TRJ_AVIS?.feedback();   // optional feedback, only when build.mjs adds it
     await question();
     await window.TRJ_AVIS?.send();   // the reader's own answers
