@@ -1,5 +1,5 @@
-// "Le test de la courbe": what to remember, one message before the feedback and the final question. A card, "Learn more",
-// opens four optional subjects: what 8.7 % means, the five groups, why results differ, stopping treatment. So that nobody
+// "Le test de la courbe": after the 100 lines, a few lines named in words and what to remember, before the feedback and the final question. A link,
+// "Learn more", opens four optional subjects: what 8.7 % means, the five groups, why results differ, stopping treatment. So that nobody
 // loses the way to the questions, the main button leads straight to them from every one of these screens (2026-12-23).
 window.TRJ_RETENIR = (function () {
   'use strict';
@@ -58,7 +58,6 @@ window.TRJ_RETENIR = (function () {
   const ICONS = {
     bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
     next: '<path d="m9 18 6-6-6-6"/>',
-    book: '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
     average: '<path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/>',
     people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
     pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/>',
@@ -85,14 +84,7 @@ window.TRJ_RETENIR = (function () {
       who: 'Among 6,477\u00a0adults with overweight or obesity who started weight-loss medication, whether or not they continued it.',
     },
   };
-  // Before the questions, with one card for the readers who want more
-  const exploreText = {
-    fr: { kicker: 'Retenir', title: ['Une moyenne.', 'Des réalités multiples.'], sub: 'L’expérience de chacun peut être différente.',
-      cards: [['more', 'book', 'En savoir plus', 'Les résultats de l’étude, et ce qui peut les expliquer.']] },
-    en: { kicker: 'Remember', title: ['One average.', 'Many realities.'], sub: 'Every person’s experience can be different.',
-      cards: [['more', 'book', 'Learn more', 'The study’s results, and what may explain them.']] },
-  };
-  // Behind it, the optional subjects. `groups` is the sheet of the five groups (quiz.js)
+  // Behind "Learn more", the optional subjects. `groups` is the sheet of the five groups (quiz.js)
   const moreText = {
     fr: { title: ['En savoir plus'], back: 'Retour', cards: [
       ['average', 'average', 'Que représentent les 8,7\u00a0%\u00a0?'], ['groups', 'people', 'Combien de personnes ont perdu combien\u00a0?'],
@@ -101,12 +93,24 @@ window.TRJ_RETENIR = (function () {
       ['average', 'average', 'What does 8.7% mean?'], ['groups', 'people', 'How many people lost how much?'],
       ['why', 'bulb', 'Why do results differ?'], ['status', 'pill', 'What about stopping treatment?']] },
   };
-  const continueLabel = { fr: 'Continuer', en: 'Continue' };
+  // Without the feedback, or once it has been given
+  const goText = { fr: ['Dernière question', 'Terminer'], en: ['Last question', 'Finish'] };
+  // Right after the 100 lines, an aid to understanding and the message to remember, after a mock-up of 2026-12-23: a few
+  // lines named in words against the average, drawn one after the other, then the average as a point. A drawing of its
+  // own: it does not use the study's values, apart from the average
+  const pathsText = {
+    fr: { title: 'Derrière cette moyenne, des parcours très différents.', gain: 'Prise de poids', loss: 'Perte de poids', start: 'Départ', end: '1 an',
+      names: [['Prend du poids'], ['Reste stable'], ['Perd moins'], ['Perd plus'], ['Perd beaucoup', 'plus']], average: ['Moyenne', '8,7 % de perte'],
+      sum: ['Une moyenne.', 'Des réalités multiples.'], note: 'Exemples illustratifs, pas de vrais parcours de patients.', more: 'En savoir plus' },
+    en: { title: 'Behind this average, many different journeys.', gain: 'Weight gain', loss: 'Weight loss', start: 'Start', end: '1 year',
+      names: [['Gain weight'], ['Stay stable'], ['Lose less'], ['Lose more'], ['Lose much', 'more']], average: ['Average', '8.7% loss'],
+      sum: ['One average.', 'Many realities.'], note: 'Illustrative paths, not actual patient journeys.', more: 'Learn more' },
+  };
+  const ENDS = [40, 96, 131, 214, 262], AVERAGE = 169, STEP = 550, DRAWN = ENDS.length * STEP + 900;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
 
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-  const kicker = words => `<span class="kicker">${escapeHTML(words)}</span>`;
-  const menu = ({ kicker: label, title, sub, cards }) => `${label ? kicker(label) : ''}<h2 tabindex="-1">${title.map(words => `<span>${escapeHTML(words)}</span>`).join(' ')}</h2>${sub ? `<p>${escapeHTML(sub)}</p>` : ''}
-        ${cards.map(([name, picture, heading, text]) => `<button type="button" class="card" data-panel="${name}">${icon(picture)}<span><b>${escapeHTML(heading)}</b>${text ? ` <small>${escapeHTML(text)}</small>` : ''}</span>${icon('next')}</button>`).join('')}`;
+  const menu = ({ title, cards }) => `<h2 tabindex="-1">${title.map(words => `<span>${escapeHTML(words)}</span>`).join(' ')}</h2>
+        ${cards.map(([name, picture, heading]) => `<button type="button" class="card" data-panel="${name}">${icon(picture)}<span><b>${escapeHTML(heading)}</b></span>${icon('next')}</button>`).join('')}`;
   const PANELS = {
     average(lang) {
       const { title, figure, unit, question, example, who } = averageText[lang];
@@ -115,7 +119,22 @@ window.TRJ_RETENIR = (function () {
         <div class="mean-example"><p>${escapeHTML(question)}</p><p>${before} <i aria-hidden="true">→</i> ${after}</p></div>
         <div class="mean-who"><p>${escapeHTML(who)}</p></div>`;
     },
-    explore: lang => menu(exploreText[lang]),
+    paths(lang) {
+      const { title, gain, loss, start, end, names, average, sum, note, more } = pathsText[lang];
+      const words = (lines, y, type = '') => `<text x="222" y="${y + 5 - (lines.length > 1 ? 4 : 0)}"${type}>${lines.map((line, i) => `<tspan x="222"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
+      const line = (y, i) => `<g class="${i < 2 ? 'path' : 'path loss'}" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 96C100 96 122 ${y} 206 ${y}"/><g><circle cx="206" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
+      const spoken = [...names, average].map(lines => lines.join(' ')).join(', ');
+      return `<h2 tabindex="-1">${escapeHTML(title)}</h2>
+        <svg class="paths-chart" viewBox="0 0 340 318" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
+          <rect class="zone" width="340" height="87" rx="14"/><rect class="zone loss" y="105" width="340" height="189" rx="14"/>
+          <text x="10" y="20">${escapeHTML(gain)}</text><text x="10" y="284">${escapeHTML(loss)}</text>
+          <text x="10" y="312">${escapeHTML(start)}</text><text x="206" y="312" text-anchor="middle">${escapeHTML(end)}</text>
+          ${ENDS.map((y, i) => line(y, i)).join('')}
+          <g class="path average-point" style="--at:${ENDS.length * STEP}ms"><g><circle cx="206" cy="${AVERAGE}" r="8"/>${words(average, AVERAGE, ' class="strong"')}</g></g>
+        </svg>
+        <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p><p class="paths-note">${escapeHTML(note)}</p>
+        <button type="button" class="learn-link" data-panel="more" style="--at:${DRAWN}ms">${escapeHTML(more)}${icon('next')}</button>`;
+    },
     more: lang => menu(moreText[lang]),
     why(lang) {
       const { title, sub, studied, general, end, limit } = reasons[lang];
@@ -138,20 +157,21 @@ window.TRJ_RETENIR = (function () {
   const status = screen.querySelector('.status'), next = screen.querySelector('.next'), button = next.querySelector('.main'), back = next.querySelector('.back');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(ok => setTimeout(ok, reducedMotion ? 0 : ms));
-  let panel = '';   // what is on screen: 'explore', 'more', 'average', 'why' or 'status'
+  let panel = '';   // what is on screen: 'paths', 'more', 'average', 'why' or 'status'
 
+  let drawn;        // ends the wait for the drawing of the lines
   let learned = false;   // whether the optional subjects were opened before the feedback
 
   // The main button, the same on all these screens: the feedback, unless it has already been given or is left out
-  const goLabel = lang => window.TRJ_AVIS?.invite() || continueLabel[lang];
+  const goLabel = lang => window.TRJ_AVIS?.invite() || goText[lang][window.TRJ_QUIZ.asked() ? 1 : 0];
 
   function write() {
     const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
     button.textContent = goLabel(lang);
     back.textContent = moreText[lang].back;
-    back.hidden = panel === 'explore';
-    for (const name of ['average', 'why']) status.classList.toggle(name, name === panel);
-    status.classList.toggle('explore', panel === 'explore' || panel === 'more');
+    back.hidden = panel === 'paths';
+    for (const name of ['average', 'why', 'paths']) status.classList.toggle(name, name === panel);
+    status.classList.toggle('explore', panel === 'more');
     status.innerHTML = PANELS[panel](lang);
   }
 
@@ -171,11 +191,17 @@ window.TRJ_RETENIR = (function () {
   // A held Enter key does not open again the card it has just closed
   status.addEventListener('keydown', event => { if (event.repeat && event.key === 'Enter') event.preventDefault(); });
   // After the page's own listener: the language is already changed
-  document.getElementById('lang').addEventListener('click', () => { if (panel) write(); });
+  document.getElementById('lang').addEventListener('click', () => {
+    if (!panel) return;
+    status.classList.add('still');   // all the lines at once, and the button
+    drawn?.();
+    write();
+  });
 
   // Back from a subject, its card (`from`) has the focus
   async function show(name, from) {
     panel = name;
+    status.classList.toggle('still', !!from);   // the lines are drawn once
     write();
     status.scrollTop = 0;
     status.classList.remove('out');
@@ -183,6 +209,7 @@ window.TRJ_RETENIR = (function () {
       await new Promise(ok => setTimeout(ok, 50));
       status.querySelector(from ? `[data-panel="${from}"]` : 'h2').focus();
     }
+    if (name === 'paths' && !from) await Promise.race([wait(DRAWN), new Promise(ok => { drawn = ok; })]);   // the button comes after the average
     const choice = await read();
     status.classList.add('out');
     await wait(500);
@@ -194,7 +221,7 @@ window.TRJ_RETENIR = (function () {
   async function remember(groups) {
     screen.hidden = false;
     document.querySelectorAll('.slot, .area, .foot').forEach(e => { e.inert = true; });
-    let choice = await show('explore');
+    let choice = await show('paths');
     while (choice === 'more') {
       if (window.TRJ_AVIS?.invite()) learned = true;
       let subject;   // the card last opened, to put the focus back on it
@@ -204,7 +231,7 @@ window.TRJ_RETENIR = (function () {
         subject = choice;
         choice = await (subject === 'groups' ? groups(goLabel) : show(subject)) === 'go' ? 'go' : 'more';
       } while (choice === 'more');
-      if (choice === 'back') choice = await show('explore', 'more');
+      if (choice === 'back') choice = await show('paths', 'more');
     }
     panel = '';
   }

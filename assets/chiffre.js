@@ -16,11 +16,10 @@
       padLabel: 'Zone d\'écriture : écrivez un nombre au doigt.',
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
-      months: 'mois',
       thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
       resultTitle: '<span class="part">Votre estimation : <b class="you">{v}</b>.</span> <span class="part">Perte de poids moyenne : <b>{m}</b>.</span>',
-      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris\u00a0du\u00a0poids.',
-      you: 'Votre estimation', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
+      resultSub: 'Chacun réagit différemment.',
+      you: 'Votre estimation',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -42,11 +41,10 @@
       padLabel: 'Writing area: write a number with your finger.',
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
-      months: 'months',
       thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
       resultTitle: '<span class="part">Your estimate: <b class="you">{v}</b>.</span> <span class="part">Average weight loss: <b>{m}</b>.</span>',
-      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight.',
-      you: 'Your estimate', meanPath: 'Estimated average path', sims: 'Simulations',
+      resultSub: 'People respond differently.',
+      you: 'Your estimate',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -177,8 +175,9 @@
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
     const { clip, estimate, lowest, highest } = renderResult(true);
     await S.drawIn(estimate(), 700);
+    for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }   // named from the first step on
     await S.wait(150);
-    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
+    await S.reveal({ L, g, clip, sims: SIM.sims, you: () => t('you'), lowest, highest });
     await leaving;
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
@@ -188,7 +187,7 @@
   function renderResult(animated) {
     const svg = $('chart');
     g = S.geometry(svg);
-    L = S.axes(svg, g, t('months'));
+    L = S.axes(svg, g);
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
     const clip = S.sweepClip(svg, g, 'sweep');
     for (const layer of [L.sims, L.mean, L.average, L.others]) layer.setAttribute('clip-path', 'url(#sweep)');
@@ -202,7 +201,7 @@
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     const below = e < SIM.mean.at(-1);
-    const average = S.averageLine(L, g, SIM.mean, [e, e]);
+    const average = S.averagePoint(L, g, SIM.mean, [e, e]);
     S.endName(L.tags, g, t('you'), 'user-tag', !below || e < V_MIN + 4, Math.max(e, V_MIN));
     svg.setAttribute('aria-label', `${t('you')} ${S.loss(e)}. ${average}. ${note}`);
     if (!animated) {
@@ -220,15 +219,11 @@
 
   function showResultTexts() {
     state.phase = 'result';
-    for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
     const comparison = t('resultTitle', { v: S.loss(est()), m: S.loss(SIM.mean.at(-1)) });
     $('result').innerHTML = `${comparison}<span class="result-sub">${S.escapeHTML(t('resultSub'))}</span>`;
     $('result').classList.remove('out');
-    $('legend').innerHTML = [[t('you'), 'var(--accent)'], [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)']]
-      .map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
-    $('legend').classList.remove('out');
     window.TRJ_QUIZ.start();
   }
 
@@ -237,7 +232,7 @@
   document.querySelectorAll('.replay').forEach(button => button.addEventListener('click', () => {
     window.TRJ_QUIZ.reset();
     state.phase = 'write'; state.value = null; state.strokes = [];
-    $('result').classList.add('out'); $('legend').classList.add('out');
+    $('result').classList.add('out');
     $('prompt').classList.remove('out');
     $('chart').setAttribute('hidden', '');
     pad.classList.remove('gone');

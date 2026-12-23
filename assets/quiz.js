@@ -23,7 +23,7 @@ window.TRJ_QUIZ = (function () {
       groups: [['Moins de 5\u00a0%', 'ou prise de poids'], ['5 à 10\u00a0%'], ['10 à 15\u00a0%'], ['15 à 20\u00a0%'], ['20\u00a0% ou plus']],
       heads: ['Perte de poids', 'Personnes'],
       average: `La perte moyenne dans l’étude est de 8,7 %, mais seules ${GROUPS[1]} personnes sur 100 environ ont perdu entre 5 et 10 %.`,
-      next: 'Continuer', back: 'Retour',
+      next: 'Comprendre la moyenne', last: 'Voir la dernière étape', finish: 'Terminer', back: 'Retour',
       title: 'Une dernière question…',
       question: 'Dans cette étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est‑ce que cela veut dire que vous perdrez aussi 8,7 % ?',
       answers: ['Oui', 'Non', 'Je ne sais pas'],
@@ -41,7 +41,7 @@ window.TRJ_QUIZ = (function () {
       groups: [['Less than 5%', 'or weight gain'], ['5% to 10%'], ['10% to 15%'], ['15% to 20%'], ['20% or more']],
       heads: ['Weight loss', 'People'],
       average: `The average loss in the study is 8.7%, but only about ${GROUPS[1]} people in 100 lost between 5% and 10%.`,
-      next: 'Continue', back: 'Back',
+      next: 'Understand the average', last: 'Go to the last step', finish: 'Finish', back: 'Back',
       title: 'One last question…',
       question: 'In this study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
       answers: ['Yes', 'No', 'I’m not sure'],
@@ -88,7 +88,7 @@ window.TRJ_QUIZ = (function () {
       <div class="quiz-options" role="group" aria-labelledby="quiz-question">${S.answers.map(a => `<button type="button" class="quiz-option" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
       <div class="quiz-feedback" tabindex="-1"></div>
       <p class="quiz-privacy">${esc(window.TRJ_AVIS?.privacy() ?? S.privacy)}</p>
-      <button type="button" class="act main close" hidden>${esc(S.next)}</button>`);
+      <button type="button" class="act main close" hidden>${esc(window.TRJ_AVIS ? S.last : S.finish)}</button>`);
     const options = dlg.querySelectorAll('.quiz-option');
     options.forEach((option, i) => option.addEventListener('click', event => {
       if (event.detail > 1) return;   // second half of a double click on the previous step
@@ -142,7 +142,7 @@ window.TRJ_QUIZ = (function () {
   }
 
   // Called each time the result is shown (also after a resize or a language change): the reader looks at the chart as
-  // long as they like, then presses "Continue"
+  // long as they like, then presses the button
   const next = document.getElementById('next'), button = next.querySelector('button');
   let waiting = false, opened = false, shown;
   function start() {
@@ -172,5 +172,5 @@ window.TRJ_QUIZ = (function () {
   // For the readers who pass on their own answers
   const final = lang => ({ question: STRINGS[lang].question, answer: STRINGS[lang].answers[chosen] });
 
-  return { start, reset, final };
+  return { start, reset, final, asked: () => asked };
 })();
