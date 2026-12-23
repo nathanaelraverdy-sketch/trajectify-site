@@ -26,6 +26,7 @@
 <link rel="preload" href="assets/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/courbe.css">
+<link rel="stylesheet" href="assets/retenir.css">
 <style>
   /* The writing area: the whole middle of the screen, a soft hollow */
   #pad { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24px; box-shadow: var(--inset); touch-action: none;
@@ -77,11 +78,17 @@
     </div>
   </header>
 
+  <section class="remember" id="remember" hidden>
+    <div class="status out"></div>
+    <div class="next out"><button class="act main" type="button"></button></div>
+  </section>
+
   <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
     <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
     <h2 id="closing-title" tabindex="-1"><b data-t="closingAverage"></b> <span data-t="closingMany"></span></h2>
     <p id="comparison"></p>
     <button class="act replay" type="button"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span data-t="replay"></span></button>
+    <button class="card fade-in" type="button" id="learn-more" hidden></button>
   </section>
 
   <div class="slot">
@@ -125,6 +132,7 @@
 <script src="assets/scene.js"></script>
 <script src="assets/chiffres-reco.js"></script>
 <script src="assets/chiffre.js"></script>
+<script src="assets/retenir.js"></script>
 <script src="assets/quiz.js"></script>
 </body>
 </html>

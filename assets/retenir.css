@@ -1,0 +1,163 @@
+/* What to remember, and the optional subjects behind "Learn more" (retenir.js) */
+.remember { position: absolute; z-index: 2; inset: calc(60px + env(safe-area-inset-top)) 0 0; background: var(--bg); animation: fadein .5s ease-out both; }
+.remember .next { inset: auto 16px calc(20px + env(safe-area-inset-bottom)); transition: opacity .25s, visibility .25s; }
+.remember .next.out { opacity: 0; visibility: hidden; pointer-events: none; }
+.kicker { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+/* What the figures are about, on the screens "why" and "stopping treatment" */
+.context { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--muted); }
+@media (max-width: 374px) { .context .wide { display: none; } }
+
+/* The averages by treatment status, alone on the screen: the largest figures of the site */
+.status { position: absolute; inset: 0 0 calc(82px + env(safe-area-inset-bottom)); padding: 2px 16px;
+  display: flex; flex-direction: column; justify-content: safe center; overflow-y: auto; transition: opacity .5s, visibility .5s; }
+.status.out { opacity: 0; visibility: hidden; pointer-events: none; }
+.status h2:focus { outline: none; }
+.status h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); text-wrap: balance; }
+.status p { margin: 8px 0 0; font-size: 16px; line-height: 1.35; color: var(--muted); text-wrap: balance; }
+.status ul { list-style: none; margin: 14px 0; padding: 0; }
+.status li { display: grid; grid-template-columns: 144px 1fr; align-items: center; gap: 6px 12px; padding: 14px 0; border-top: 1px solid var(--grid); }
+.status li:last-child { border-bottom: 1px solid var(--grid); }
+.status b { grid-row: span 2; font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--logo); font-variant-numeric: tabular-nums; }
+.status li span { font-size: 18px; line-height: 1.25; text-wrap: balance; }
+/* One scale for the three bars, from zero; black like the study's average */
+.status .context { flex: none; margin-bottom: auto; padding-bottom: 8px; }   /* stays at the top; the rest is centred */
+.status i { display: block; height: 8px; border-radius: 2px; background: var(--logo); }
+.status .status-text { margin: 0; font-size: 17px; color: var(--text); text-wrap: pretty; }
+.status .status-text + .status-text { margin-top: 10px; }
+.status strong { font-weight: 600; color: var(--primary); }
+.status small { font-size: 13px; color: var(--muted); white-space: nowrap; }
+@media (max-height: 700px) {
+  .status h2 { font-size: 21px; }
+  .status p { margin-top: 4px; font-size: 15px; }
+  .status ul { margin: 10px 0; }
+  .status li { grid-template-columns: 106px 1fr; padding: 7px 0; gap: 4px 10px; }
+  .status b { font-size: 34px; }
+  .status li span { font-size: 16px; }
+  .status .status-text { font-size: 15px; line-height: 1.3; }
+  .status .status-text + .status-text { margin-top: 6px; }
+}
+@media (max-height: 600px) { .status .context { padding-bottom: 0; } .status li { padding: 2px 0; } .status ul { margin: 7px 0; } }
+.status > :is(.status-text, .factors-end):last-child { margin-bottom: auto; }
+/* Phone held sideways: the three averages side by side */
+@media (max-height: 480px) {
+  .status .context { display: none; }   /* no room beside the title */
+  .status h2 { margin-top: auto; }
+  .status h2 { font-size: 19px; }
+  .status p, .status .status-text { margin-top: 2px; font-size: 14px; }
+  .status .status-text + .status-text { margin-top: 4px; }
+  .status .averages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0; }
+  .status .averages li { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-content: stretch; border-bottom: 1px solid var(--grid); }
+  .status b { grid-row: auto; font-size: 32px; }
+  .status li span { font-size: 14px; }
+}
+
+/* Why results differ: tiles for what the study found, plain icons for the general factors */
+.why { text-align: center; }
+.status.why h2 { font-weight: 600; font-size: 26px; }
+.status.why > p { font-size: 17px; }
+.factors { margin-top: 18px; }
+.factors + .factors { padding-top: 16px; border-top: 1px solid var(--grid); }
+.factors h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; line-height: 1.25; text-align: left; color: var(--primary); text-wrap: balance; }
+.why .factors ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.why .factors li, .why .factors li:last-child { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 4px; border: 0; border-radius: 16px; background: var(--band); }
+.why .factors li span { font-size: 16px; font-weight: 500; line-height: 1.2; color: var(--primary); }
+.why .factors .icon { width: 32px; height: 32px; color: var(--primary); }
+.why .factors + .factors ul { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.why .factors + .factors li, .why .factors + .factors li:last-child { gap: 6px; padding: 0; background: none; }
+.why .factors + .factors li span { font-size: 15px; font-weight: 400; color: var(--text); }
+.why .factors + .factors .icon { width: 26px; height: 26px; color: var(--muted); }
+.factors-end { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--grid); }
+.status .factors-end p { margin: 0; font-size: 15px; text-wrap: balance; }
+.status .factors-end p:first-child { margin-bottom: 4px; font-size: 20px; line-height: 1.2; }
+@media (max-width: 359px) { .why .factors + .factors li span { font-size: 14px; letter-spacing: -.02em; } .why .factors + .factors ul { gap: 2px; } }
+@media (max-height: 700px) {
+  .status.why h2 { font-size: 21px; } .status.why > p { font-size: 15px; margin-top: 2px; }
+  .factors, .factors-end { margin-top: 10px; } .factors + .factors, .factors-end { padding-top: 9px; }
+  .factors h3 { margin-bottom: 6px; font-size: 15px; }
+  .why .factors li, .why .factors li:last-child { padding: 9px 6px; gap: 4px; } .why .factors li span { font-size: 16px; } .why .factors .icon { width: 26px; height: 26px; }
+  .why .factors + .factors .icon { width: 22px; height: 22px; } .why .factors + .factors li, .why .factors + .factors li:last-child { gap: 3px; }
+  .status .factors-end p { font-size: 15px; line-height: 1.3; } .status .factors-end p:first-child { margin-bottom: 2px; font-size: 17px; }
+}
+@media (max-height: 600px) {
+  .status.why h2 { font-size: 20px; }
+  .factors, .factors-end { margin-top: 7px; } .factors + .factors, .factors-end { padding-top: 6px; }
+  .factors h3 { margin-bottom: 4px; font-size: 14px; }
+  .why .factors li, .why .factors li:last-child { flex-direction: row; justify-content: center; padding: 8px 6px; gap: 7px; } .why .factors li span { font-size: 15px; }
+  .why .factors + .factors li, .why .factors + .factors li:last-child { flex-direction: column; justify-content: flex-start; gap: 1px; padding: 0; }
+  .why .factors + .factors li span { font-size: 14px; line-height: 1.15; }
+  .status .factors-end p { line-height: 1.2; } .status .factors-end p:first-child { margin-bottom: 0; font-size: 15px; }
+}
+/* Phone held sideways: the two levels side by side */
+@media (max-height: 480px) {
+  .status.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-content: safe center; column-gap: 16px; }
+  .status.why > h2, .status.why > p, .factors-end { grid-column: 1 / -1; }
+  .factors { min-width: 0; }
+  .why .factors ul { gap: 8px; }
+  .why .factors li, .why .factors li:last-child { gap: 5px; padding: 8px 4px; } .why .factors li span { font-size: 14px; letter-spacing: -.01em; } .why .factors .icon { width: 24px; }
+  .why .factors + .factors ul { grid-template-columns: repeat(4, auto); gap: 6px; }
+  .why .factors + .factors li span { letter-spacing: -.02em; }
+  .factors + .factors { border: 0; border-left: 1px solid var(--grid); padding: 0 0 0 16px; }
+  .factors-end { padding-top: 6px; }
+}
+
+/* The average: the figure, an example in kilograms, then who it is about */
+.average, .explore { text-align: center; }
+.average > div + div { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--grid); }
+.status.average p { margin: 0; }
+.status.average h2 { font-size: 19px; font-weight: 600; }
+.average b { display: block; color: var(--primary); }
+.status.average .mean-figure p { margin-top: 12px; }
+.mean-figure b { font-size: 60px; }
+.average .mean-figure strong { display: block; margin-top: 10px; font-size: 19px; line-height: 1.2; }
+.status .mean-example p + p { display: flex; justify-content: center; gap: 18px; margin-top: 16px; }
+.status .mean-example b { font-size: 34px; }
+.mean-example small { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; }
+.status .mean-example i { height: auto; background: none; font-size: 24px; font-style: normal; line-height: 38px; }
+.status.average .mean-who p { max-width: 440px; margin: 0 auto; font-size: 17px; line-height: 1.4; color: var(--text); }
+@media (max-height: 700px) {
+  .average > div + div { margin-top: 14px; padding-top: 13px; }
+  .status.average h2, .average .mean-figure strong { font-size: 17px; }
+  .mean-figure b { font-size: 46px; } .status.average .mean-figure p { margin-top: 4px; } .average .mean-figure strong { margin-top: 2px; }
+  .status .mean-example p + p { gap: 12px; margin-top: 6px; } .status .mean-example b { font-size: 28px; } .mean-example small { margin-top: 2px; } .status .mean-example i { line-height: 30px; }
+  .status.average .mean-who p { font-size: 16px; line-height: 1.35; }
+}
+/* Phone held sideways: the figure and the example side by side */
+@media (max-height: 480px) {
+  .mean-example small { font-size: 15px; }
+  .status.average { display: grid; grid-template-columns: 5fr 6fr; align-content: safe center; column-gap: 16px; }
+  .average > .mean-example { margin: 0; padding: 0 0 0 12px; border: 0; border-left: 1px solid var(--grid); align-self: center; }
+  .average > .mean-who { grid-column: 1 / -1; }
+}
+
+/* What to remember; then the optional subjects, one card each */
+.status.explore h2 { font-size: 34px; font-weight: 600; line-height: 1.1; }
+.explore h2 span { display: block; }
+.status.explore > p { margin: 14px 0 12px; font-size: 17px; }
+.card { flex: none; display: grid; grid-template-columns: 28px 1fr 20px; align-items: center; gap: 14px; width: 100%; margin-top: 14px; padding: 18px 16px;
+  border: 1px solid color-mix(in srgb, var(--icon-secondary) 55%, transparent); border-radius: 16px; background: none; font: inherit; color: var(--muted); text-align: left; cursor: pointer; }
+.card .icon:first-child { width: 28px; height: 28px; }
+.card b { display: block; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; color: var(--primary); text-wrap: balance; }
+.card small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.3; white-space: normal; text-wrap: balance; }
+@media (hover: hover) { .card:hover { background: var(--band); } }
+@media (max-height: 700px) {
+  .status.explore h2 { font-size: 28px; }
+  .status.explore > p { margin: 8px 0 4px; }
+  .card { margin-top: 10px; padding: 12px 14px; }
+  .card b { font-size: 17px; } .card small { margin-top: 2px; font-size: 15px; }
+}
+/* Phone held sideways: the cards side by side */
+@media (max-height: 480px) {
+  .status.explore { display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; column-gap: 12px; }
+  .explore > :not(.card), .card:only-of-type { grid-column: 1 / -1; }
+  .explore .kicker { display: none; }
+  .status.explore h2 { margin: 0; font-size: 26px; }
+  .explore h2 span { display: inline; }
+  .status.explore > p { margin: 4px 0 0; }
+  .card { grid-template-columns: 24px 1fr 18px; gap: 10px; padding: 10px 12px; }
+  .card b { font-size: 16px; } .card small { font-size: 14px; }
+}
+/* "Learn more", on the closing screen, under the button to pass on the answers */
+.welcome.closing .avis-open { width: 100%; height: 50px; font-size: 17px; }
+@media (max-width: 359px) { .welcome.closing h2 { font-size: 29px; } }
+.closing .card { max-width: 400px; margin-top: 28px; }
+.closing .avis-open ~ .card { margin-top: 14px; }
