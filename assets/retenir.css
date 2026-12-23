@@ -156,8 +156,5 @@
   .card { grid-template-columns: 24px 1fr 18px; gap: 10px; padding: 10px 12px; }
   .card b { font-size: 16px; } .card small { font-size: 14px; }
 }
-/* "Learn more", on the closing screen, under the button to pass on the answers */
-.welcome.closing .avis-open { width: 100%; height: 50px; font-size: 17px; }
-@media (max-width: 359px) { .welcome.closing h2 { font-size: 29px; } }
+/* "Learn more", on the closing screen */
 .closing .card { max-width: 400px; margin-top: 28px; }
-.closing .avis-open ~ .card { margin-top: 14px; }
