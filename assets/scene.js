@@ -102,17 +102,36 @@ window.TRJ_SCENE = (function () {
     dna: '<path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>',
     heart: '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
   };
-  // One caption per step on the chart, as [title, text, last line, example]: the study, its average, the lines.
+  // The average, alone on the screen, after a mock-up of 2026-12-23: a tester took it for what most people lose
+  const averageText = {
+    fr: {
+      title: 'La perte de poids moyenne après un an',
+      figure: '8,7\u00a0%', unit: 'du poids de départ',
+      question: 'Que représente une perte de 8,7\u00a0%\u00a0?',
+      example: [['100\u00a0kg', 'Poids de départ'], ['91,3\u00a0kg', 'Exemple illustratif']],
+      end: 'Une moyenne n’est pas forcément ce que vivent la plupart des gens.',
+      text: 'Certaines personnes ont perdu beaucoup plus. D’autres ont perdu moins, ont gardé le même poids ou en ont pris.',
+      next: 'Découvrir les différences',
+    },
+    en: {
+      title: 'The average weight loss after one year',
+      figure: '8.7%', unit: 'of starting body weight',
+      question: 'What does 8.7% weight loss mean?',
+      example: [['100\u00a0kg', 'Starting weight'], ['91.3\u00a0kg', 'Illustrative example']],
+      end: 'An average is not necessarily what most people experience.',
+      text: 'Some lost much more weight. Others lost less, stayed at the same weight or gained weight.',
+      next: 'Discover the differences',
+    },
+  };
+  // One caption per step on the chart, as [title, text]: the study, then the average and the lines.
   // Each stays until the reader presses "Continue", however long it takes.
   const stages = {
     fr: [
-      ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard. Les médicaments, les doses et les durées de traitement variaient.'],
-      ['8,7 %', 'du poids initial perdu en moyenne après un an, arrêts de traitement compris.', 'Une moyenne observée dans une étude, pas une prédiction individuelle.', ['Exemple illustratif', '100 kg → 91,3 kg']],
+      ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard. Les médicaments, les doses et les durées de traitement variaient, et certaines personnes ont arrêté leur traitement.'],
       ['Des évolutions très différentes', 'Le poids peut diminuer, rester stable ou augmenter. Les résultats varient aussi bien chez les personnes qui poursuivent leur traitement que chez celles qui l’arrêtent.'],
     ],
     en: [
-      ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later. Medications, doses and treatment durations varied.'],
-      ['8.7%', 'of starting weight lost on average after one year, including people who stopped treatment.', 'An average observed in a study, not an individual prediction.', ['Illustrative example', '100 kg → 91.3 kg']],
+      ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later. Medications, doses and treatment durations varied, and some people stopped treatment.'],
       ['Very different journeys', 'Weight can decrease, remain stable or increase. Outcomes vary among people who continue treatment and those who discontinue it.'],
     ],
   };
@@ -413,25 +432,31 @@ window.TRJ_SCENE = (function () {
     });
   }
 
-  // Step by step: on the chart, the study, its average and the simulated lines, each with its caption; then
-  // `groups()`, the panel of the five groups; then the averages by treatment status, alone. `legend()`: the chart's key.
+  // Step by step: the study, beside the chart; its average, alone on the screen; the simulated lines around it, on the
+  // chart; `groups()`, the panel of the five groups; the reasons, then the averages by treatment status, each alone.
+  // `legend()`: the chart's key.
   // `redraw()` draws the chart again, in the current language and at the current screen size.
   async function reveal({ L, g, clip, legend, groups, redraw }) {
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
     const status = document.getElementById('status'), langButton = document.getElementById('lang');
-    let step = 0, lines = false, charted = false;   // the lines are on the chart; the chart's part is over
-    let why = false;   // the reasons are on screen, before the averages by treatment status
+    let step = 0, average = false, lines = false;   // what the chart shows so far, after the reader's own line
+    let panel = '';   // what is on screen in place of the chart: 'average', then 'why' and 'status'
     const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-      const [title, text, last, example] = stages[lang][step];
+      const [title, text] = stages[lang][step];
       const reminder = `<span class="context">${context[lang].map(escapeHTML).join(' · ').replace(/\|([^·]*) ·/, '<span class="wide">$1</span> ·')}</span>`;
-      caption.classList.toggle('average', !charted && step === 1);
-      caption.innerHTML = charted ? '' : (step ? reminder + ' ' : '') + (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
-        + (example ? ` <span class="example"><small>${escapeHTML(example[0])}</small> ${escapeHTML(example[1])}</span>` : '')
-        + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '') + (step === 2 ? `<span class="legend">${legend()}</span>` : '');
-      button.textContent = continueLabel[lang];
-      status.classList.toggle('why', why);
-      if (why) {
+      caption.innerHTML = panel ? '' : (step ? reminder + ' ' : '') + escapeHTML(title) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '') + (step ? `<span class="legend">${legend()}</span>` : '');
+      button.textContent = panel === 'average' ? averageText[lang].next : continueLabel[lang];
+      status.className = status.className.replace(/ (average|why)\b/g, '') + (panel === 'average' || panel === 'why' ? ` ${panel}` : '');
+      if (panel === 'average') {
+        const { title: heading, figure, unit, question, example, end, text: words } = averageText[lang];
+        const [before, after] = example.map(([weight, name]) => `<span><b>${escapeHTML(weight)}</b> <small>${escapeHTML(name)}</small></span>`);
+        status.innerHTML = `${reminder}<div class="mean-figure"><h2 tabindex="-1">${escapeHTML(heading)}</h2><p><b>${escapeHTML(figure)}</b> <strong>${escapeHTML(unit)}</strong></p></div>
+          <div class="mean-example"><p>${escapeHTML(question)}</p><p>${before} <i aria-hidden="true">→</i> ${after}</p></div>
+          <div class="mean-end"><p><strong>${escapeHTML(end)}</strong></p><p>${escapeHTML(words)}</p></div>`;
+        return;
+      }
+      if (panel === 'why') {
         const { title: question, sub, studied, general, end, limit } = reasons[lang];
         const list = ([name, items]) => `<div class="factors"><h3>${escapeHTML(name)}</h3><ul role="list">${items.map(([icon, item]) => `<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg><span>${escapeHTML(item)}</span></li>`).join('')}</ul></div>`;
         status.innerHTML = `${reminder}<h2 tabindex="-1">${escapeHTML(question)}</h2><p>${escapeHTML(sub)}</p>${list(studied)}${list(general)}
@@ -449,7 +474,7 @@ window.TRJ_SCENE = (function () {
       if (!caption.classList.contains('out')) await clear();
       step = i;
       write();
-      if (i) fit();
+      fit();
       caption.classList.remove('out');
     };
     const read = () => new Promise(ok => {
@@ -467,10 +492,11 @@ window.TRJ_SCENE = (function () {
     const hideLines = () => { L.sims.style.visibility = lines ? '' : 'hidden'; L.note.style.opacity = lines ? '' : 0; };
     const rebuild = () => {
       ({ L, g, clip } = redraw());
-      if (step) clip.full();
+      if (average) clip.full();
       hideLines();
+      L.grid.ownerSVGElement.classList.toggle('away', !!panel);
     };
-    // The captions of the average and of the lines are the longest: the chart gives them the room they lack
+    // On a small screen, the chart gives a long caption the room it lacks
     const slot = caption.parentElement;
     const fit = () => {
       for (let i = 0; i < 4; i++) {
@@ -482,22 +508,43 @@ window.TRJ_SCENE = (function () {
     };
     const refresh = () => {
       slot.style.height = '';
-      if (!charted) rebuild();
+      rebuild();
+      const held = status.contains(document.activeElement);
       write();
-      if (!charted && step) fit();
+      if (held) status.querySelector('h2').focus();   // written again, the title had lost the focus
+      if (!panel) fit();
     };
     let resizeTimer;
     const resized = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(refresh, 120); };
     langButton.addEventListener('click', refresh);   // after the page's own listener: the language is already changed
     addEventListener('resize', resized);
 
+    // A screen of its own, without any line beside its figures
+    const show = async name => {
+      panel = name;
+      caption.textContent = '';
+      L.grid.ownerSVGElement.classList.add('away');
+      await wait(500);
+      slot.style.height = '';
+      write();
+      status.scrollTop = 0;
+      status.classList.remove('out');
+      await new Promise(ok => setTimeout(ok, 80));   // it can only take the focus once visible
+      status.querySelector('h2').focus();
+      await read();
+    };
+    const hide = async () => { status.classList.add('out'); await wait(500); panel = ''; };
+
     hideLines();
     await say(0);
     await read();
+    await clear();
+    await show('average');
+    await hide();
+    L.grid.ownerSVGElement.classList.remove('away');
     await say(1);
-    clip.set(0);   // fitting the caption may have drawn the chart again, average included
-    await Promise.all([sweep(clip, g, 1200), read()]);
-    await say(2);
+    average = true;
+    await sweep(clip, g, 1200);
     const dots = L.sims.querySelectorAll('.end');
     dots.forEach(dot => { dot.style.opacity = 0; });   // each comes once its line is drawn
     await wait(650);   // the dots' own fade, still out of sight
@@ -508,25 +555,15 @@ window.TRJ_SCENE = (function () {
     dots.forEach(dot => { dot.style.opacity = ''; });
     await read();
     await clear();
-    charted = true;
     caption.textContent = '';   // no longer read by screen readers
     await groups();
-    L.grid.ownerSVGElement.classList.add('away');   // no line left beside the averages
-    await wait(500);
-    slot.style.height = '';
-    for (why of [true, false]) {
-      write();
-      status.scrollTop = 0;
-      status.classList.remove('out');
-      await new Promise(ok => setTimeout(ok, 80));   // it can only take the focus once visible
-      status.querySelector('h2').focus();
-      await read();
-      if (why) { status.classList.add('out'); await wait(500); }
-    }
+    await show('why');
+    await hide();
+    await show('status');
     langButton.removeEventListener('click', refresh);
     removeEventListener('resize', resized);
-    status.classList.add('out');
-    await wait(500);
+    clearTimeout(resizeTimer);
+    await hide();
   }
 
   // After the drawing, the chart narrows to make room for the name of the average: it slides from its former width
