@@ -1,7 +1,7 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over 12 months; as soon as it reaches 12 months,
-// come the study's average, then ten simulated lines around the drawing, the five groups, what to remember (with two
-// optional screens), one question and the closing message.
+// come the study's average, then ten simulated lines around the drawing, what to remember (with the
+// optional screens behind "Learn more"), one question and the closing message.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -26,7 +26,7 @@
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
-      you: 'Votre estimation', them: 'Votre proche', mean: 'Moyenne observée',
+      you: 'Votre estimation', them: 'Votre proche',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -58,7 +58,7 @@
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       closingAverage: 'One average.', closingMany: 'Many realities.',
-      you: 'Your expectation', them: 'Your friend', mean: 'Observed average',
+      you: 'Your expectation', them: 'Your friend',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -239,14 +239,14 @@
     L.mean.setAttribute('clip-path', 'url(#sweep)');
     S.examples(L, g, SIM.sims);
     L.sims.style.visibility = 'hidden';   // until `reveal` shows them
-    S.averageLine(L, g, SIM.mean);
+    const average = S.averageLine(L, g, SIM.mean);
     const note = S.note(L.note, g);
     L.note.style.opacity = 0;
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.ownLabel(L.top, g, t('you'), user.at(-1));
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
-    svg.setAttribute('aria-label', `${t('mean')} ${S.signed(SIM.mean.at(-1))} %, ${t('you')}. ${note}`);
+    svg.setAttribute('aria-label', `${average}. ${t('you')}. ${note}`);
     return clip;
   }
 

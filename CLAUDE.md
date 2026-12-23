@@ -17,6 +17,7 @@ Violeta demande ses changements dans la conversation. Répondre en français, sa
 - Les deux écrans de lecture (étude, puis 8,7 %) n'avancent qu'avec « Continuer » : pas d'avance automatique.
 - Pas de courbe d'exemple sur l'écran de dessin, ni de variations hebdomadaires sur les 100 lignes (audit du 22 décembre 2026).
 - Version chiffre : ne pas compter ni colorer les lignes « près de votre estimation » (risque d'être lu comme une prédiction, vérification du 22 décembre 2026).
+- Version de test 3.1 (23 décembre 2026, demandes de Violeta) : la ligne de la moyenne s'explique seule avant les dix lignes ; le 8,7 % en grand, les cinq groupes, le pourquoi et l'arrêt du traitement sont facultatifs, derrière « En savoir plus ».
 - Version de test avec l'écran « Votre avis compte. » : `npm run build:test`, fichiers dans `mode-test/`. Le site n'envoie ni ne garde aucune réponse : le testeur les copie ou les partage lui-même. `npm run build` (site public) ne contient rien de cet écran.
 
 ## À chaque changement

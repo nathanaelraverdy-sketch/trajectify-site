@@ -40,32 +40,32 @@ window.TRJ_SCENE = (function () {
   };
   // Above the starting point, level with the 0 % label
   const startNote = { fr: 'Poids initial', en: 'Starting weight' };
-  // At 12 months, beside the end of the average. Only this value is written: it was observed in the study, while the
-  // ends of the simulated lines were not (asked for on 2026-12-23)
-  const meanNote = { fr: 'Moyenne', en: 'Average' };
+  // At 12 months, beside the end of the average, without a minus sign to decode. Only this value is written: it was
+  // observed in the study, while the ends of the simulated lines were not (asked for on 2026-12-23)
+  const meanNote = { fr: ['Moyenne\u00a0:', '8,7\u00a0% de', 'poids perdu'], en: ['Average:', '8.7%', 'weight loss'] };
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // On a screen of their own, away from the simulated lines: none of those shows who stopped treatment.
   const STATUS = [3.6, 6.8, 11.9];
   const statusText = {
     fr: {
       title: 'Et si le traitement est arrêté\u00a0?',
-      heading: 'Perte de poids moyenne observée après un an. Dans toute l’étude : 8,7 %.',
+      heading: 'Perte de poids moyenne observée après un an. Moyenne de toute l’étude : 8,7 %.',
       labels: ['Arrêt dans les 3 premiers mois', 'Arrêt entre 3 et 12 mois', 'Traitement poursuivi'],
       text: 'Dans cette étude, les personnes ayant arrêté leur traitement avaient, en moyenne, perdu moins de poids. Mais les résultats variaient aussi au sein de chaque groupe.',
       cause: 'Ces différences observées ne prouvent pas que l’arrêt du traitement en est la cause.',
     },
     en: {
       title: 'What about stopping treatment?',
-      heading: 'Average weight loss observed after one year. In the whole study: 8.7%.',
+      heading: 'Average weight loss observed after one year. Average for the whole study: 8.7%.',
       labels: ['Stopped within the first 3 months', 'Stopped between 3 and 12 months', 'Treatment continued'],
       text: 'In this study, people who discontinued treatment lost less weight on average. However, outcomes also varied widely within each group.',
       cause: 'These observed differences do not prove that stopping treatment is the cause.',
     },
   };
-  // Kept in view on the two optional screens, so that nobody has to remember what the figures are about (2026-12-23)
+  // Kept in view on the screens `why` and `status`, so that nobody has to remember what the figures are about (2026-12-23)
   // What follows "|" is left out on the narrowest screens
   const context = { fr: ['Médicaments| pour perdre du poids', '1\u00a0an', '6\u00a0477\u00a0adultes'], en: ['Weight-loss medication', '1\u00a0year', '6,477\u00a0adults'] };
-  // The first optional screen, after a mock-up of 2026-12-23. Two levels that must not be confused: tiles
+  // The screen `why`, after a mock-up of 2026-12-23. Two levels that must not be confused: tiles
   // for what the study found associated with weight loss, plain icons for general factors, which it does not weigh.
   const reasons = {
     fr: {
@@ -96,6 +96,9 @@ window.TRJ_SCENE = (function () {
   const ICONS = {
     bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
     next: '<path d="m9 18 6-6-6-6"/>',
+    book: '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+    average: '<path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/>',
+    people: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
     pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/>',
     calendar: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 2v3"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>',
     food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
@@ -104,42 +107,51 @@ window.TRJ_SCENE = (function () {
     heart: '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
   };
   // The main path says three things, after a proposal of 2026-12-23: the average, that people differ, and what to
-  // remember. Everything else is optional, one press away from the last screen.
+  // remember. Everything else is optional, behind "Learn more" on the last screen; `averageText` is one of its subjects.
   const averageText = {
     fr: {
-      kicker: 'Découvrir', title: 'La perte de poids moyenne après un an',
-      figure: '8,7\u00a0%', unit: 'du poids de départ',
+      title: 'Perte de poids moyenne dans l’étude',
+      figure: '8,7\u00a0%', unit: 'du poids de départ, après un an',
       question: 'Que représente une perte de 8,7\u00a0%\u00a0?',
       example: [['100\u00a0kg', 'Poids de départ'], ['91,3\u00a0kg', 'Exemple illustratif']],
-      who: 'Chez 6\u00a0477\u00a0adultes ayant commencé un médicament pour perdre du poids, qu’ils l’aient continué ou non.',
-      next: 'Découvrir les différences',
+      who: 'Chez 6\u00a0477\u00a0adultes en surpoids ou en situation d’obésité ayant commencé un médicament pour perdre du poids, qu’ils l’aient continué ou non.',
     },
     en: {
-      kicker: 'Discover', title: 'The average weight loss after one year',
-      figure: '8.7%', unit: 'of starting body weight',
+      title: 'Average weight loss in the study',
+      figure: '8.7%', unit: 'of starting body weight, after one year',
       question: 'What does 8.7% weight loss mean?',
       example: [['100\u00a0kg', 'Starting weight'], ['91.3\u00a0kg', 'Illustrative example']],
-      who: 'Among 6,477\u00a0adults who started weight-loss medication, whether or not they continued it.',
-      next: 'Discover the differences',
+      who: 'Among 6,477\u00a0adults with overweight or obesity who started weight-loss medication, whether or not they continued it.',
     },
   };
-  // Above the simulated lines; `mean` says in plain words what the dotted line and its dot stand for
+  // Above the average, alone on the chart: `sub` says in plain words what the dotted line stands for, `who` in small
+  // print whom it is about
+  const lineText = {
+    fr: { kicker: 'Découvrir', title: 'Cette ligne montre la moyenne.', sub: 'En un an, les personnes de l’étude ont perdu en moyenne 8,7\u00a0% de leur poids. Par\u00a0exemple\u00a0: 100\u00a0kg\u00a0→\u00a091,3\u00a0kg.',
+      who: 'Étude\u00a0: 6\u00a0477\u00a0adultes en surpoids ou en situation d’obésité ayant commencé un médicament pour maigrir, poursuivi ou non. Tracé\u00a0estimé.' },
+    en: { kicker: 'Discover', title: 'This line shows the average.', sub: 'Over one year, people in the study lost an average of 8.7% of their body weight. For\u00a0example: 100\u00a0kg\u00a0→\u00a091.3\u00a0kg.',
+      who: 'Study: 6,477\u00a0adults with overweight or obesity who started weight-loss medication, whether or not they continued it. Estimated\u00a0path.' },
+  };
+  // Above the simulated lines: the one observed figure on the main path about how results differ
   const linesText = {
-    fr: { kicker: 'Comprendre', title: 'Chacun réagit différemment.', mean: 'En pointillé (tracé estimé)\u00a0: la moyenne de 6\u00a0477\u00a0adultes en surpoids ou en situation d’obésité, un an après le début d’un médicament pour perdre du poids.' },
-    en: { kicker: 'Understand', title: 'People respond differently.', mean: 'Dotted line (estimated path): the average for 6,477\u00a0adults with overweight or obesity, one year after starting weight-loss medication.' },
+    fr: { kicker: 'Comprendre', title: 'Chacun réagit différemment.', sub: 'Dans l’étude, seules 21\u00a0personnes sur\u00a0100 environ ont perdu entre 5\u00a0et\u00a010\u00a0% de leur poids.' },
+    en: { kicker: 'Understand', title: 'People respond differently.', sub: 'In the study, only about 21\u00a0people in\u00a0100 lost between 5%\u00a0and\u00a010% of their body weight.' },
   };
-  // The last screen, with its two optional cards
+  // The last screen, with one card for the readers who want more
   const exploreText = {
-    fr: {
-      kicker: 'Retenir', title: ['Une moyenne.', 'Des réalités multiples.'], sub: 'L’expérience de chacun peut être différente.',
-      cards: [['why', 'bulb', 'Pourquoi les résultats sont\u2011ils différents\u00a0?', 'Explorez les facteurs qui peuvent jouer un rôle.'], ['status', 'pill', 'Et si le traitement est arrêté\u00a0?', 'Découvrez ce que l’étude a observé.']],
-      back: 'Retour',
-    },
-    en: {
-      kicker: 'Remember', title: ['One average.', 'Many realities.'], sub: 'Every person’s experience can be different.',
-      cards: [['why', 'bulb', 'Why do results differ?', 'Explore the factors that may play a role.'], ['status', 'pill', 'What about stopping treatment?', 'Discover what the study observed.']],
-      back: 'Back',
-    },
+    fr: { kicker: 'Retenir', title: ['Une moyenne.', 'Des réalités multiples.'], sub: 'L’expérience de chacun peut être différente.',
+      cards: [['more', 'book', 'En savoir plus', 'Les résultats de l’étude, et ce qui peut les expliquer.']] },
+    en: { kicker: 'Remember', title: ['One average.', 'Many realities.'], sub: 'Every person’s experience can be different.',
+      cards: [['more', 'book', 'Learn more', 'The study’s results, and what may explain them.']] },
+  };
+  // Behind it, the optional subjects. `groups` is the sheet of the five groups (quiz.js)
+  const moreText = {
+    fr: { title: ['En savoir plus'], back: 'Retour', cards: [
+      ['average', 'average', 'Que représentent les 8,7\u00a0%\u00a0?'], ['groups', 'people', 'Combien de personnes ont perdu combien\u00a0?'],
+      ['why', 'bulb', 'Pourquoi les résultats sont\u2011ils différents\u00a0?'], ['status', 'pill', 'Et si le traitement est arrêté\u00a0?']] },
+    en: { title: ['Learn more'], back: 'Back', cards: [
+      ['average', 'average', 'What does 8.7% mean?'], ['groups', 'people', 'How many people lost how much?'],
+      ['why', 'bulb', 'Why do results differ?'], ['status', 'pill', 'What about stopping treatment?']] },
   };
   const continueLabel = { fr: 'Continuer', en: 'Continue' };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -157,7 +169,7 @@ window.TRJ_SCENE = (function () {
     const r = svg.getBoundingClientRect();
     const w = r.width, h = r.height;
     const m = { l: 42, r: 14, t: 14, b: 26 };
-    const plotW = w - m.l - (labels ? 72 : m.r);
+    const plotW = w - m.l - (labels ? 82 : m.r);
     const plotH = Math.min(h - m.t - m.b, (w - m.l - m.r) * 1.3);
     const y0 = m.t + (h - m.t - m.b - plotH) / 2;
     const g = { labels, w, h, left: r.left, top: r.top, x0: m.l, x1: m.l + plotW, y0, y1: y0 + plotH };
@@ -260,22 +272,21 @@ window.TRJ_SCENE = (function () {
   function averageLine(L, g, values) {
     el('path', { d: g.modelPath(values), class: 'mean' }, L.mean);
     el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 5, class: 'mean-dot' }, L.mean);
-    const words = meanNote[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
-    [words, signed(values.at(-1)) + percent()].forEach((text, i) => {
-      el('text', { x: g.x1 + 9, y: g.Y(values.at(-1)) - 2 + i * 13, class: 'mean-label' }, L.mean).textContent = text;
+    const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+    meanNote[lang].forEach((text, i) => {
+      el('text', { x: g.x1 + 9, y: g.Y(values.at(-1)) - 9 + i * 13, class: 'mean-label' }, L.mean).textContent = text;
     });
+    return `${meanNote[lang].join(' ')}`;   // for the chart's label
   }
 
   // The reader's own line is named wherever it shows (asked for on 2026-12-23). On the results, at its end, clear of
   // the name of the average
   function ownLabel(layer, g, words, value) {
-    const flat = g.y1 - g.y0 < 160, gap = 29;   // phone held sideways
+    const flat = g.y1 - g.y0 < 160;   // phone held sideways
     const top = g.y0 + (flat ? -14 : 28), bottom = g.y1 - 8, mean = g.Y(-MEAN_12);
     let y = clamp(g.Y(Math.max(value, V_MIN)), top, bottom);
-    if (Math.abs(y - mean) < gap) {
-      const above = mean - gap >= top, below = mean + gap <= bottom;
-      y = above && (y < mean || !below) ? mean - gap : mean + gap;
-    }
+    const over = mean - 38, under = mean + 37;   // clear of the lines written beside the average
+    if (y > over && y < under) y = over >= top && (y < mean || under > bottom) ? over : under;
     words.split(' ').forEach((word, i) => {
       el('text', { x: g.x1 + 9, y: y - 2 + i * 13, class: 'own-label' }, layer).textContent = word;
     });
@@ -438,30 +449,30 @@ window.TRJ_SCENE = (function () {
     });
   }
 
-  // Step by step: the average, alone on the screen; its line, then the simulated lines around it, on the chart;
-  // `groups()`, the panel of the five groups; what to remember, with two optional screens. `legend()`: the friend's
+  // Step by step: the average's line on the chart, then the simulated lines around it; what to remember, with the
+  // optional screens behind it, `groups()` among them (the sheet of the five groups). `legend()`: the friend's
   // line, if there is one. `redraw()` draws the chart again, in the current language and at the current screen size.
   async function reveal({ L, g, clip, legend = () => '', groups, redraw }) {
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
     const status = document.getElementById('status'), langButton = document.getElementById('lang');
     let average = false, lines = false;   // what the chart shows so far, after the reader's own line
-    let panel = '';   // what is on screen in place of the chart: 'average', 'explore', 'why' or 'status'
+    let text = lineText;   // above the chart
+    let panel = '';   // what is on screen in place of the chart: 'explore', 'more', 'average', 'why' or 'status'
 
     const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
     const kicker = words => `<span class="kicker">${escapeHTML(words)}</span>`;
+    const menu = ({ kicker: label, title, sub, cards }) => `${label ? kicker(label) : ''}<h2 tabindex="-1">${title.map(words => `<span>${escapeHTML(words)}</span>`).join(' ')}</h2>${sub ? `<p>${escapeHTML(sub)}</p>` : ''}
+          ${cards.map(([name, picture, heading, text]) => `<button type="button" class="card" data-panel="${name}">${icon(picture)}<span><b>${escapeHTML(heading)}</b>${text ? ` <small>${escapeHTML(text)}</small>` : ''}</span>${icon('next')}</button>`).join('')}`;
     const PANELS = {
       average(lang) {
-        const { kicker: label, title, figure, unit, question, example, who } = averageText[lang];
+        const { title, figure, unit, question, example, who } = averageText[lang];
         const [before, after] = example.map(([weight, name]) => `<span><b>${escapeHTML(weight)}</b> <small>${escapeHTML(name)}</small></span>`);
-        return `<div class="mean-figure">${kicker(label)}<h2 tabindex="-1">${escapeHTML(title)}</h2><p><b>${escapeHTML(figure)}</b> <strong>${escapeHTML(unit)}</strong></p></div>
+        return `<div class="mean-figure"><h2 tabindex="-1">${escapeHTML(title)}</h2><p><b>${escapeHTML(figure)}</b> <strong>${escapeHTML(unit)}</strong></p></div>
           <div class="mean-example"><p>${escapeHTML(question)}</p><p>${before} <i aria-hidden="true">→</i> ${after}</p></div>
           <div class="mean-who"><p>${escapeHTML(who)}</p></div>`;
       },
-      explore(lang) {
-        const { kicker: label, title, sub, cards } = exploreText[lang];
-        return `${kicker(label)}<h2 tabindex="-1">${title.map(words => `<span>${escapeHTML(words)}</span>`).join(' ')}</h2><p>${escapeHTML(sub)}</p>
-          ${cards.map(([name, picture, heading, text]) => `<button type="button" class="card" data-panel="${name}">${icon(picture)}<span><b>${escapeHTML(heading)}</b> <small>${escapeHTML(text)}</small></span>${icon('next')}</button>`).join('')}`;
-      },
+      explore: lang => menu(exploreText[lang]),
+      more: lang => menu(moreText[lang]),
       why(lang) {
         const { title, sub, studied, general, end, limit } = reasons[lang];
         const list = ([name, items]) => `<div class="factors"><h3>${escapeHTML(name)}</h3><ul role="list">${items.map(([picture, item]) => `<li>${icon(picture)}<span>${escapeHTML(item)}</span></li>`).join('')}</ul></div>`;
@@ -480,15 +491,17 @@ window.TRJ_SCENE = (function () {
 
     const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-      button.textContent = panel === 'average' ? averageText[lang].next : panel === 'why' || panel === 'status' ? exploreText[lang].back : continueLabel[lang];
-      for (const name of ['average', 'explore', 'why']) status.classList.toggle(name, name === panel);
+      button.textContent = panel && panel !== 'explore' ? moreText[lang].back : continueLabel[lang];
+      for (const name of ['average', 'why']) status.classList.toggle(name, name === panel);
+      status.classList.toggle('explore', panel === 'explore' || panel === 'more');
       if (panel) {
         caption.textContent = '';   // not read by screen readers behind a panel
         status.innerHTML = PANELS[panel](lang);
         return;
       }
-      const { kicker: label, title, mean } = linesText[lang], key = legend();
-      caption.innerHTML = `${kicker(label)} ${escapeHTML(title)} <span class="result-sub mean-key"><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M2 5h18"/><circle cx="25" cy="5" r="4"/></svg><span>${escapeHTML(mean)}</span></span>${key ? `<span class="legend">${key}</span>` : ''}`;
+      const { kicker: label, title, sub, who } = text[lang], key = legend();
+      const dotted = '<svg viewBox="0 0 30 10" aria-hidden="true"><path d="M2 5h18"/><circle cx="25" cy="5" r="4"/></svg>';
+      caption.innerHTML = `${kicker(label)} ${escapeHTML(title)} ${who ? `<span class="result-sub mean-key">${dotted}<span>${escapeHTML(sub)} <small>${escapeHTML(who)}</small></span></span>` : `<span class="result-sub lines-sub">${escapeHTML(sub)}</span>`}${key ? `<span class="legend">${key}</span>` : ''}`;
     };
     // Resolves with the card pressed, or nothing for the button at the bottom
     const read = () => new Promise(ok => {
@@ -506,8 +519,11 @@ window.TRJ_SCENE = (function () {
       button.addEventListener('click', press);
       status.addEventListener('click', press);
     });
-    // Until the lines come, together with their note, they are out of sight
-    const hideLines = () => { L.sims.style.visibility = lines ? '' : 'hidden'; L.note.style.opacity = lines ? '' : 0; };
+    // First the average alone, in front of the reader's own line; until the lines come, together with their note, they are out of sight
+    const hideLines = () => {
+      L.sims.style.visibility = lines ? '' : 'hidden'; L.note.style.opacity = lines ? '' : 0;
+      L.grid.ownerSVGElement.classList.toggle('average-only', text === lineText);
+    };
     const rebuild = () => {
       ({ L, g, clip } = redraw());
       if (average) clip.full();
@@ -563,14 +579,19 @@ window.TRJ_SCENE = (function () {
     };
 
     hideLines();
-    await show('average');
-    panel = '';
-    L.grid.ownerSVGElement.classList.remove('away');
     write();
     fit();
     caption.classList.remove('out');
     average = true;
     await sweep(clip, g, 1200);
+    await read();
+    caption.classList.add('out');
+    text = linesText;
+    hideLines();
+    await wait(500);
+    write();
+    fit();   // the chart keeps the height it had: it does not move between the two steps
+    caption.classList.remove('out');
     const hideDots = () => {   // each comes once its line is drawn
       const all = L.sims.querySelectorAll('.end');
       all.forEach(dot => { dot.style.opacity = 0; });
@@ -588,9 +609,10 @@ window.TRJ_SCENE = (function () {
     caption.classList.add('out');
     await wait(500);
     caption.textContent = '';   // no longer read by screen readers
-    await groups();
-    let from;
-    while ((from = await show('explore', from))) await show(from);
+    let more, subject;   // the cards last opened, to put the focus back on them
+    while ((more = await show('explore', more))) {
+      while ((subject = await show(more, subject))) await (subject === 'groups' ? groups() : show(subject));
+    }
     langButton.removeEventListener('click', refresh);
     removeEventListener('resize', resized);
     clearTimeout(resizeTimer);

@@ -2,8 +2,8 @@
 // The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
-// as a line, then the average, the simulated lines and the five groups. What to remember, with two
-// optional screens, one question and the closing message follow. Nothing is sent or stored.
+// as a line, then the average and the simulated lines. What to remember, with the optional screens
+// behind "Learn more", one question and the closing message follow. Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -19,8 +19,8 @@
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
       closingAverage: 'Une moyenne.', closingMany: 'Des réalités multiples.',
-      comparison: 'Votre estimation : <b class="you">{v} %</b>. La moyenne : <b>{m} %</b>.',
-      you: 'Votre estimation', mean: 'Moyenne observée',
+      comparison: 'Votre estimation : <b class="you">{v} %</b>. La moyenne de l’étude : <b>{m} %</b>.',
+      you: 'Votre estimation',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -44,8 +44,8 @@
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
       closingAverage: 'One average.', closingMany: 'Many realities.',
-      comparison: 'Your expectation: <b class="you">{v}%</b>. The average: <b>{m}%</b>.',
-      you: 'Your expectation', mean: 'Observed average',
+      comparison: 'Your expectation: <b class="you">{v}%</b>. The study average: <b>{m}%</b>.',
+      you: 'Your expectation',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
@@ -200,13 +200,13 @@
     L.mean.setAttribute('clip-path', 'url(#sweep)');
     S.examples(L, g, SIM.sims);
     L.sims.style.visibility = 'hidden';   // until `reveal` shows them
-    S.averageLine(L, g, SIM.mean);
+    const average = S.averageLine(L, g, SIM.mean);
     const note = S.note(L.note, g);
     L.note.style.opacity = 0;
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
     S.ownLabel(L.top, g, t('you'), e);
-    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${t('mean')} ${S.signed(SIM.mean.at(-1))} %. ${note}`);
+    svg.setAttribute('aria-label', `${t('you')} ${S.signed(e)} %, ${average}. ${note}`);
     L.grid.classList.add('fade-in');
     L.top.style.opacity = 0;
     return { clip, estimate: estimateLine };

@@ -24,7 +24,7 @@ window.TRJ_AVIS = (function () {
       copied: 'Réponses copiées. Collez-les dans un message à la personne qui vous a invité.',
       select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'version test 3 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'version test 3.1 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie et ne conserve pas vos réponses.',
     },
     en: {
@@ -44,7 +44,7 @@ window.TRJ_AVIS = (function () {
       copied: 'Answers copied. Paste them into a message to the person who invited you.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'test version 3, 23 December 2026', curve: 'drawing', number: 'number',
+      version: 'test version 3.1, 23 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };
