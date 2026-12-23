@@ -26,28 +26,29 @@ window.TRJ_SCENE = (function () {
   };
   // Shown on the chart from the moment the lines start to appear
   const chartNote = {
-    fr: 'Exemples illustratifs, pas de vraies personnes.',
-    en: 'Illustrative examples, not real people.',
+    fr: 'Simulations — pas de vrais parcours de patients.',
+    en: 'Simulated paths — not actual patient journeys.',
   };
-  // One caption per step of the reveal; the first also has a smaller line, for the question everyone asks
-  const stagesAside = {
-    fr: 'Et vous ? Ce site ne vous connaît pas : il ne peut pas le savoir.',
-    en: 'What about you? This site does not know you, so it cannot say.',
-  };
+  // One caption per step of the reveal, as [title, text, last line]. The first two hold the study and its
+  // average: they stay until "Continue", or READING_TIME when it is not used.
+  const READING_TIME = [16000, 13000];
   const stages = {
     fr: [
-      'Dans une étude de 6 477 adultes, la perte de poids moyenne était de 8,7 % après un an.',
-      'Derrière cette moyenne, les résultats varient beaucoup d’une personne à l’autre.',
-      'Voici quelques exemples. Une ligne n’est pas une vraie personne.',
-      'Voici 100 exemples, construits à partir des résultats de l’étude.',
+      ['Et dans la vraie vie ?', 'Une étude a suivi 6 477 adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
+      ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
+      ['Derrière cette moyenne, les résultats varient beaucoup d’une personne à l’autre.'],
+      ['Voici quelques exemples. Une ligne n’est pas une vraie personne.'],
+      ['Voici 100 exemples, construits à partir des résultats de l’étude.'],
     ],
     en: [
-      'In a study of 6,477 adults, the average weight loss was 8.7% after one year.',
-      'Behind this average, results vary widely from person to person.',
-      'Here are a few examples. A line is not a real person.',
-      'Here are 100 examples, built from the study’s results.',
+      ['What happened in real life?', 'A study followed 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
+      ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
+      ['Behind this average, results vary widely from person to person.'],
+      ['Here are a few examples. A line is not a real person.'],
+      ['Here are 100 examples, built from the study’s results.'],
     ],
   };
+  const continueLabel = { fr: 'Continuer', en: 'Continue' };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -327,19 +328,47 @@ window.TRJ_SCENE = (function () {
     }));
   }
 
-  // The result, step by step, each step with its caption above the chart: the average, the lowest and
-  // highest lines, a few examples, then all of them. Each group is spread evenly over the end points,
-  // so a partial chart already has the shape of the full one. Reduced motion goes straight to the end.
+  // The result, step by step, each step with its caption above the chart: the study, its average, the
+  // lowest and highest lines, a few examples, then all of them. Each group is spread evenly over the end
+  // points, so a partial chart already has the shape of the full one. Reduced motion keeps the study and
+  // its average, then goes straight to the end.
   async function reveal({ L, g, clip, sims, lowest, highest }) {
-    if (reducedMotion) { lowest(); highest(); clip.full(); return; }
-    const caption = document.getElementById('stage');
-    const say = async step => {
-      if (!caption.classList.contains('out')) { caption.classList.add('out'); await wait(500); }
+    const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
+    const langButton = document.getElementById('lang');
+    let step = 0;
+    const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-      caption.textContent = stages[lang][step];
-      if (step === 0) caption.insertAdjacentHTML('beforeend', ` <span class="result-sub">${escapeHTML(stagesAside[lang])}</span>`);
+      const [title, text, last] = stages[lang][step];
+      caption.innerHTML = (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
+        + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '');
+      button.textContent = continueLabel[lang];
+      L.note.querySelector('text').textContent = chartNote[lang];
+    };
+    const clear = async () => { caption.classList.add('out'); await wait(500); };
+    const say = async i => {
+      if (!caption.classList.contains('out')) await clear();
+      step = i;
+      write();
       caption.classList.remove('out');
     };
+    const read = () => new Promise(ok => {
+      next.classList.remove('out');
+      let timer;
+      const done = () => {
+        clearTimeout(timer);
+        button.removeEventListener('click', press);
+        next.classList.add('out');
+        ok();
+      };
+      const press = event => { if (event.detail <= 1) done(); };   // not the second half of a double click
+      const start = () => { timer = setTimeout(timeUp, READING_TIME[step]); };
+      // "About" is open or the tab is hidden: the caption is not being read, start again
+      const timeUp = () => { if (document.hidden || document.getElementById('source').open) start(); else done(); };
+      button.addEventListener('click', press);
+      start();
+    });
+    langButton.addEventListener('click', write);   // after the page's own listener: the language is already changed
+
     const { lo, hi } = extremes(sims);
     const ends = sims.map(s => s.at(-1)).filter((_, k) => k !== lo && k !== hi);   // same order as the layer's paths
     const paths = Array.from(L.sims.children)
@@ -348,29 +377,36 @@ window.TRJ_SCENE = (function () {
     paths.forEach(path => { path.style.visibility = 'hidden'; });
     L.sims.removeAttribute('clip-path');
     L.others.style.opacity = 0;   // the end dots come with the last lines
-    L.note.style.opacity = 0;     // it is about the examples: it comes with them
+    L.note.style.opacity = 0;     // it is about the simulated paths: it comes with them, and stays
 
     await say(0);
-    await sweep(clip, g, 1200);
-    await wait(4600);
+    await read();
     await say(1);
-    L.note.style.opacity = '';
-    L.note.classList.add('fade-in');
-    await drawIn(lowest(), 800);
-    await drawIn(highest(), 800);
-    await wait(700);
-    await say(2);
-    await drawSimulations(group(4), 500);
-    await wait(2000);
-    await say(3);
-    await drawSimulations(group(1, 7), 600);
-    await wait(200);
-    L.others.style.opacity = '';
-    L.others.classList.add('fade-in');
-    await drawSimulations(group(0, 2, 3, 5, 6, 8, 9), 800);
-    await wait(700);
-    caption.classList.add('out');
-    await wait(500);
+    await Promise.all([sweep(clip, g, 1200), read()]);
+    if (reducedMotion) {
+      lowest(); highest();
+      paths.forEach(path => { path.style.visibility = ''; });
+      L.others.style.opacity = L.note.style.opacity = '';
+    } else {
+      await say(2);
+      L.note.style.opacity = '';
+      L.note.classList.add('fade-in');
+      await drawIn(lowest(), 800);
+      await drawIn(highest(), 800);
+      await wait(700);
+      await say(3);
+      await drawSimulations(group(4), 500);
+      await wait(2000);
+      await say(4);
+      await drawSimulations(group(1, 7), 600);
+      await wait(200);
+      L.others.style.opacity = '';
+      L.others.classList.add('fade-in');
+      await drawSimulations(group(0, 2, 3, 5, 6, 8, 9), 800);
+      await wait(700);
+    }
+    langButton.removeEventListener('click', write);
+    await clear();
     caption.textContent = '';   // no longer read by screen readers
   }
 

@@ -61,10 +61,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .slot { position: relative; height: 92px; margin-top: 6px; }
 .slot > * { position: absolute; left: 0; right: 0; top: 0; margin: 0; transition: opacity .5s, transform .5s; }
 .slot .out { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-.prompt { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); }
+.prompt { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); }
+@media (max-width: 359px) { .prompt { font-size: 18px; } }
 .prompt .w { display: inline-block; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
 .stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
+.stage b { font-size: 24px; font-weight: 600; line-height: 1; }
+.stage .result-sub { font-weight: 400; text-wrap: pretty; }
+.stage .result-sub.strong { font-weight: 600; color: var(--primary); }
+.prompt-sub { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-wrap: balance; }
 .result-title { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); }
 .result-title b { font-weight: 600; }
 .result-title .you { color: var(--accent); }
@@ -81,6 +86,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   pointer-events: none; } /* the hint sits over the buttons: let taps reach them */
 .hint.strong { color: var(--accent); font-size: 16px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .hint.warn { color: var(--accent); }
+.next { position: absolute; inset: 0; display: grid; place-items: center; }
 .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; background: currentColor; }
@@ -112,7 +118,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .mean { fill: none; stroke: var(--logo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .chart path.mean { stroke-dasharray: .1 5.5; stroke-width: 3; }
 .chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
-.chart .chart-note { font-size: 11px; font-weight: 500; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.chart .chart-note { font-size: 11px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
 @media (max-width: 359px) { .chart .chart-note { font-size: 10px; } }
 .chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .chart .estimate { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }

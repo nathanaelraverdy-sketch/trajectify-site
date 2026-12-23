@@ -11,7 +11,8 @@
       metaTitle: 'Le test de la courbe - Trajectify',
       metaDescription: 'Dessinez la perte de poids que vous imaginez sous traitement, puis découvrez ce qu\'une moyenne ne montre pas. Aucune donnée de santé demandée.',
       versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
-      prompt: 'Dessinez la perte de poids que vous imaginez sous traitement.',
+      prompt: 'Quelle perte de poids attendriez-vous après avoir commencé un médicament pour maigrir ?',
+      promptSub: 'Dessinez comment, selon vous, le poids évoluerait en un an.',
       challenged: 'Défi reçu',
       chartLabel: 'Zone de dessin : variation du poids en %, de +15 % à −40 %, sur 12 mois. Partez du point, à gauche.',
       start: 'Partez du point et tracez jusqu\'à 12 mois.',
@@ -19,7 +20,7 @@
       months: 'mois',
       resultTitle: '<b>Une moyenne.</b> Des réalités multiples.',
       resultSub: 'La moyenne vient d\'une étude de 6 477 adultes. Elle ne prédit pas votre résultat.',
-      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 exemples',
+      you: 'Votre intuition', them: 'Votre proche', mean: 'Moyenne observée', meanPath: 'Trajet moyen estimé', sims: '100 simulations',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -36,7 +37,8 @@
       metaTitle: 'The curve test - Trajectify',
       metaDescription: 'Draw the weight loss you imagine under treatment, then see what an average does not show. No health data asked.',
       versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
-      prompt: 'Draw the weight loss you imagine under treatment.',
+      prompt: 'What weight loss would you expect after starting weight-loss medication?',
+      promptSub: 'Draw how you think weight might change over one year.',
       challenged: 'Challenge received',
       chartLabel: 'Drawing area: weight change in %, from +15% to −40%, over 12 months. Start from the dot, on the left.',
       start: 'Start from the dot and draw to 12 months.',
@@ -44,7 +46,7 @@
       months: 'months',
       resultTitle: '<b>One average.</b> Many realities.',
       resultSub: 'The average comes from a study of 6,477 adults. It does not predict your outcome.',
-      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 examples',
+      you: 'Your guess', them: 'Your friend', mean: 'Observed average', meanPath: 'Estimated average path', sims: '100 simulations',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -270,7 +272,9 @@
 
   function setPrompt() {
     S.setWords($('prompt'), t('prompt'));
-    if (state.friend && state.phase === 'draw') $('prompt').insertAdjacentHTML('afterbegin', `<span class="chip">${S.escapeHTML(t('challenged'))}</span><br>`);
+    const challenged = state.friend && state.phase === 'draw';   // the chip takes the place of the second line
+    if (challenged) $('prompt').insertAdjacentHTML('afterbegin', `<span class="chip">${S.escapeHTML(t('challenged'))}</span><br>`);
+    else $('prompt').insertAdjacentHTML('beforeend', ` <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`);
   }
 
   function applyTexts() {
