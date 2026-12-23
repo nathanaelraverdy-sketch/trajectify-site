@@ -10,9 +10,9 @@ window.TRJ_QUIZ = (function () {
 
   const STRINGS = {
     fr: {
-      groupsTitle: 'Après un an, pour 100 personnes de l’étude, environ :',
-      groups: ['ont perdu moins de 5 %*', 'ont perdu de 5 à moins de 10 %', 'ont perdu de 10 à moins de 15 %', 'ont perdu de 15 à moins de 20 %', 'ont perdu 20 % ou plus'],
-      stable: '*Poids stable ou en hausse compris.',
+      groupsTitle: 'Après un an, dans l’étude, environ :',
+      people: 'personnes sur 100',
+      groups: ['ont perdu moins de 5 % de leur poids, ont gardé un poids stable ou ont pris du poids.', 'ont perdu de 5 à moins de 10 % de leur poids.', 'ont perdu de 10 à moins de 15 % de leur poids.', 'ont perdu de 15 à moins de 20 % de leur poids.', 'ont perdu 20 % ou plus de leur poids.'],
       next: 'Continuer',
       title: 'Une dernière question…',
       question: 'Dans cette étude, les personnes ont perdu en moyenne 8,7 % de leur poids après un an. Est-ce que cela veut dire que vous perdrez aussi 8,7 % ?',
@@ -23,9 +23,9 @@ window.TRJ_QUIZ = (function () {
       close: 'Fermer',
     },
     en: {
-      groupsTitle: 'After one year, out of 100 people in the study, about:',
-      groups: ['lost less than 5%*', 'lost 5% to under 10%', 'lost 10% to under 15%', 'lost 15% to under 20%', 'lost 20% or more'],
-      stable: '*Including stable weight or weight gain.',
+      groupsTitle: 'After one year, in the study, about:',
+      people: 'people out of 100',
+      groups: ['lost less than 5% of their body weight, stayed at a stable weight or gained weight.', 'lost 5% to under 10% of their body weight.', 'lost 10% to under 15% of their body weight.', 'lost 15% to under 20% of their body weight.', 'lost 20% or more of their body weight.'],
       next: 'Continue',
       title: 'One last question…',
       question: 'In this study, people lost an average of 8.7% of their body weight after one year. Does this mean you will also lose 8.7%?',
@@ -47,8 +47,7 @@ window.TRJ_QUIZ = (function () {
 
   function showGroups() {
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
-      <ul class="groups">${GROUPS.map((n, i) => `<li><span>${esc(S.groups[i])}</span><b>${n}</b><span class="track" aria-hidden="true"><i style="width:${n}%"></i></span></li>`).join('')}</ul>
-      <p class="quiz-note">${esc(S.stable)}</p>
+      <ul class="groups">${GROUPS.map((n, i) => `<li><b>${n} ${esc(S.people)}</b> ${esc(S.groups[i])}</li>`).join('')}</ul>
       <p class="quiz-note">${esc(population[S === STRINGS.fr ? 'fr' : 'en'])}</p>
       <button type="button" class="act main close">${esc(S.next)}</button>`);
     dlg.querySelector('.close').addEventListener('click', showQuestion);

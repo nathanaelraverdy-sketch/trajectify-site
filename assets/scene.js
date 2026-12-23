@@ -19,17 +19,21 @@ window.TRJ_SCENE = (function () {
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
     ],
   };
-  // Who was studied (wording of V0-RC5)
+  // Who was studied
   const population = {
-    fr: 'L’étude porte sur 6 477 adultes sans diabète de type 2, suivis dans la vie courante. Tous avaient commencé un médicament pour perdre du poids et ont été pesés de nouveau environ un an plus tard, y compris ceux qui avaient arrêté le traitement.',
-    en: 'The study covers 6,477 adults without type 2 diabetes, in everyday care. All had started a medicine to lose weight and were weighed again about one year later, including those who had stopped the treatment.',
+    fr: 'Une étude en vie réelle portant sur 6 477 adultes sans diabète de type 2 qui avaient commencé un médicament pour perdre du poids et dont le poids a été réévalué environ un an plus tard, y compris les participants qui avaient arrêté le traitement.',
+    en: 'A real-world study involving 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight reassessed approximately one year later, including participants who had discontinued treatment.',
   };
   // Shown on the chart from the moment the lines start to appear
   const chartNote = {
     fr: 'Exemples illustratifs, pas de vraies personnes.',
     en: 'Illustrative examples, not real people.',
   };
-  // One caption per step of the reveal
+  // One caption per step of the reveal; the first also has a smaller line, for the question everyone asks
+  const stagesAside = {
+    fr: 'Et vous ? Ce site ne vous connaît pas : il ne peut pas le savoir.',
+    en: 'What about you? This site does not know you, so it cannot say.',
+  };
   const stages = {
     fr: [
       'Dans une étude de 6 477 adultes, la perte de poids moyenne était de 8,7 % après un an.',
@@ -331,7 +335,9 @@ window.TRJ_SCENE = (function () {
     const caption = document.getElementById('stage');
     const say = async step => {
       if (!caption.classList.contains('out')) { caption.classList.add('out'); await wait(500); }
-      caption.textContent = stages[document.documentElement.lang === 'fr' ? 'fr' : 'en'][step];
+      const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+      caption.textContent = stages[lang][step];
+      if (step === 0) caption.insertAdjacentHTML('beforeend', ` <span class="result-sub">${escapeHTML(stagesAside[lang])}</span>`);
       caption.classList.remove('out');
     };
     const { lo, hi } = extremes(sims);
@@ -346,7 +352,7 @@ window.TRJ_SCENE = (function () {
 
     await say(0);
     await sweep(clip, g, 1200);
-    await wait(2700);
+    await wait(4600);
     await say(1);
     L.note.style.opacity = '';
     L.note.classList.add('fade-in');
@@ -355,7 +361,7 @@ window.TRJ_SCENE = (function () {
     await wait(700);
     await say(2);
     await drawSimulations(group(4), 500);
-    await wait(2300);
+    await wait(2000);
     await say(3);
     await drawSimulations(group(1, 7), 600);
     await wait(200);

@@ -168,11 +168,9 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .quiz .groups ~ .close { position: sticky; bottom: 0;
   box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 .quiz h2:focus, .quiz-feedback:focus { outline: none; }
-.groups { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-.groups li { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; align-items: baseline; font-size: 14px; }
-.groups b { font-size: 18px; font-weight: 600; line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
-.groups .track { grid-column: 1 / -1; height: 8px; border-radius: 4px; box-shadow: var(--inset); overflow: hidden; }
-.groups .track i { display: block; height: 100%; border-radius: 4px; background: var(--sim-strong); }
+.groups { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.groups li { font-size: 14px; line-height: 1.35; text-wrap: pretty; }
+.groups b { display: block; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--primary); }
 .quiz .quiz-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
 .quiz .quiz-q { font-size: 16px; font-weight: 500; color: var(--primary); margin: 8px 0 14px; text-wrap: balance; }
 .quiz-options { display: grid; gap: 8px; }
