@@ -1,6 +1,6 @@
 // Added to the site by build.mjs, as long as FEEDBACK is on.
-// Three optional questions before the final one, then, on the closing screen, a way for the reader
-// to share their own answers. The answers live in this page's memory: nothing is sent, nothing is stored.
+// A few optional questions, for the readers who choose to give their opinion on the last screen, then a way
+// to share their own answers. With the test link (?test), they come before the closing message and start with what the reader took away. The answers live in this page's memory: nothing is sent, nothing is stored.
 window.TRJ_AVIS = (function () {
   'use strict';
 
@@ -16,22 +16,21 @@ window.TRJ_AVIS = (function () {
       improve: 'Que pourrions-nous améliorer ?',
       why: 'Pourquoi ?',
       note: 'Le site n’envoie pas vos réponses. À la fin, vous pourrez les transmettre vous-même.',
-      invite: 'Donner mon avis', next: 'Dernière question', stop: 'Terminer sans répondre',
+      invite: 'Donner mon avis', next: 'Continuer', stop: 'Passer sans répondre',
       thankYou: 'Merci pour votre participation\u00a0!',
       thanks: 'Votre avis nous aide à rendre Trajectify plus simple, plus clair et plus utile pour\u00a0tous.',
       auto: 'Rien n’est envoyé automatiquement.',
       toShare: 'Partagez\u2011le par message ou par e\u2011mail, avec la personne qui vous a envoyé le lien.',
       toCopy: 'Copiez vos réponses, puis collez\u2011les dans un message ou un e\u2011mail à la personne qui vous a envoyé le lien.',
       share: 'Partager mon avis', copy: 'Copier mes réponses',
-      learned: 'Partie facultative (chiffres de l’étude) ouverte avant de répondre', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
+      learned: 'Partie facultative («\u00a0En savoir plus\u00a0») ouverte avant de répondre', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
       includes: 'Le texte indique aussi la version du site et du test, et les rubriques facultatives ouvertes avant de répondre.',
       view: 'Voir mes réponses', skip: 'Terminer sans partager',
       copied: 'Réponses copiées.', paste: 'Collez-les maintenant dans un message ou un e-mail à la personne qui vous a envoyé le lien.',
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.7.1 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
-      privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
+      version: 'site public, version 5.8 du 24 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your feedback matters.',
@@ -43,27 +42,26 @@ window.TRJ_AVIS = (function () {
       improve: 'What could we improve?',
       why: 'Why?',
       note: 'The site does not send your answers. At the end, you can pass them on yourself.',
-      invite: 'Give my feedback', next: 'Last question', stop: 'Finish without answering',
+      invite: 'Give my feedback', next: 'Continue', stop: 'Skip without answering',
       thankYou: 'Thank you for taking\u00a0part!',
       thanks: 'Your feedback helps us make Trajectify simpler, clearer and more useful for\u00a0everyone.',
       auto: 'Nothing is sent automatically.',
       toShare: 'Share it by message or email with the person who sent you the link.',
       toCopy: 'Copy your responses, then paste them into a message or email to the person who sent you the link.',
       share: 'Share my feedback', copy: 'Copy my responses',
-      learned: 'Optional part (figures from the study) opened before answering', yes: 'yes', unread: 'yes, no topic read', no: 'no',
+      learned: 'Optional part (“Learn more”) opened before answering', yes: 'yes', unread: 'yes, no topic read', no: 'no',
       includes: 'The text also gives the version of the site and of the test, and the optional topics opened before answering.',
       view: 'Review my responses', skip: 'Finish without sharing',
       copied: 'Responses copied.', paste: 'Now paste them into a message or email to the person who sent you the link.',
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.7.1 of 24 December 2026', curve: 'drawing', number: 'number',
-      privacy: 'The site does not send or keep your answers.',
+      version: 'public site, version 5.8 of 24 December 2026', test: 'test link', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   const answers = { kept: '', useful: null, why: '', improve: '' };
-  let asked = false;
+  const testing = window.TRJ_SCENE.testing;
 
   // A sheet like the others. Resolves when it is closed (Escape included)
   function sheet(html, prepare) {
@@ -79,19 +77,18 @@ window.TRJ_AVIS = (function () {
     return new Promise(ok => dlg.addEventListener('close', () => { dlg.remove(); ok(); }));
   }
 
-  // The three questions, once per visit
+  // The questions. Opened again, they show what was already answered
   async function feedback() {
-    if (asked) return;
-    asked = true;
+    if (document.querySelector('dialog.quiz')) return;
     const about = document.getElementById('source');   // being read: wait until it is closed
     if (about.open) await new Promise(ok => about.addEventListener('close', ok, { once: true }));
     const S = STRINGS[language()];
-    let finished = false;
+    let way;   // how the sheet was closed: 'next', 'finish', or nothing for "Back" and Escape
     await sheet(`<h2 id="avis-title" tabindex="-1">${esc(S.title)}</h2>
       <p class="avis-intro">${esc(S.intro)}</p>
       <p class="avis-hint" id="avis-hint">${esc(S.hint)}</p>
-      <label class="avis-label" for="avis-kept">${esc(S.kept)}</label>
-      <textarea id="avis-kept" rows="1" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
+      ${testing ? `<label class="avis-label" for="avis-kept">${esc(S.kept)}</label>
+      <textarea id="avis-kept" rows="1" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>` : ''}
       <p class="avis-label" id="avis-useful">${esc(S.useful)}</p>
       <div class="quiz-options" role="group" aria-labelledby="avis-useful">${S.choices.map(c => `<button type="button" class="quiz-option" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
       <div class="avis-why" hidden>
@@ -104,42 +101,51 @@ window.TRJ_AVIS = (function () {
       <button type="button" class="act main close avis-next">${esc(S.next)}</button>
       <button type="button" class="send-link avis-stop">${esc(S.stop)}</button>`, dlg => {
       // Without any answer, straight to the end. Hidden once something has been answered: the last question then follows
+      dlg.querySelector('.avis-next').addEventListener('click', () => { way = 'next'; });
       const stop = dlg.querySelector('.avis-stop');
-      stop.addEventListener('click', event => { if (event.detail < 2) { finished = true; dlg.close(); } });
-      dlg.addEventListener('input', event => {
+      stop.addEventListener('click', event => { if (event.detail < 2) { way = 'finish'; dlg.close(); } });
+      dlg.addEventListener('input', event => {   // after the field's own listener
         stop.hidden = !nothing();
         event.target.style.height = 'auto';   // the field grows with the text, borders included
         event.target.style.height = `${event.target.scrollHeight + 2}px`;
       });
-      dlg.querySelector('#avis-kept').addEventListener('input', event => { answers.kept = event.target.value; });
-      dlg.querySelector('#avis-why').addEventListener('input', event => { answers.why = event.target.value; });
-      dlg.querySelector('#avis-improve').addEventListener('input', event => { answers.improve = event.target.value; });
+      for (const name of ['kept', 'why', 'improve']) {
+        const field = dlg.querySelector(`#avis-${name}`);
+        if (!field) continue;
+        field.value = answers[name];
+        field.addEventListener('input', () => { answers[name] = field.value; });
+      }
+      stop.hidden = !nothing();
       dlg.querySelectorAll('textarea').forEach(field => field.addEventListener('focus', () => field.scrollIntoView({ block: 'nearest' })));   // clear of the button, see avis.css
       const options = dlg.querySelectorAll('.quiz-option');
+      const choose = i => options.forEach((o, k) => { o.classList.toggle('chosen', k === i); o.setAttribute('aria-pressed', String(k === i)); });
+      if (answers.useful !== null) { choose(answers.useful); dlg.querySelector('.avis-why').hidden = false; }
       options.forEach((option, i) => option.addEventListener('click', event => {
         if (event.detail > 1 && answers.useful === null) return;
         answers.useful = i;
         stop.hidden = true;
-        options.forEach((o, k) => { o.classList.toggle('chosen', k === i); o.setAttribute('aria-pressed', String(k === i)); });
+        choose(i);
         const why = dlg.querySelector('.avis-why');
         if (why.hidden) { why.hidden = false; why.scrollIntoView({ block: 'nearest' }); }
       }));
     });
-    if (finished) asked = false;   // offered again after "Play again"
-    return finished ? 'finish' : 'next';
+    if (!nothing()) state = 'ask';
+    return way;
   }
 
   // Which optional subjects were opened before answering, which changes how the answers read, and everything the reader answered, and nothing else, with the name of this version to sort the answers
   function summary() {
     const lang = language(), S = STRINGS[lang], final = window.TRJ_QUIZ.final(lang), read = window.TRJ_RETENIR.learned(lang);
-    const page = document.getElementById('pad') ? S.number : S.curve;
+    const page = document.getElementById('number') ? S.number : S.curve;
+    const parts = [
+      ...(testing ? [`${S.kept}\n${answers.kept.trim() || S.none}`] : []),
+      `${S.useful}\n${S.choices[answers.useful] ?? S.none}${answers.why.trim() ? `\n\n${S.why}\n${answers.why.trim()}` : ''}`,
+      `${S.improve}\n${answers.improve.trim() || S.none}`,
+      ...(testing || final.answer ? [`${final.question}\n${final.answer ?? S.none}`] : []),
+    ];
     return [
-      `Trajectify, ${S.version} (${page})`,
-      `1. ${S.kept}\n${answers.kept.trim() || S.none}`,
-      `2. ${S.useful}\n${S.choices[answers.useful] ?? S.none}`,
-      ...(answers.why.trim() ? [`${S.why}\n${answers.why.trim()}`] : []),
-      `3. ${S.improve}\n${answers.improve.trim() || S.none}`,
-      `4. ${final.question}\n${final.answer ?? S.none}`,
+      `Trajectify, ${S.version} (${[page, ...(testing ? [S.test] : [])].join(', ')})`,
+      ...parts.map((part, i) => `${i + 1}. ${part}`),
       `${S.learned}${lang === 'fr' ? '\u00a0' : ''}: ${read ? (read.length ? `${S.yes} (${read.join(', ')})` : S.unread) : S.no}`,
     ].join('\n\n');
   }
@@ -150,7 +156,8 @@ window.TRJ_AVIS = (function () {
     try { return document.execCommand('copy'); } catch (e) { return false; }
   }
 
-  const nothing = () => !answers.kept.trim() && !answers.why.trim() && !answers.improve.trim() && answers.useful === null && window.TRJ_QUIZ.final('fr').answer === undefined;
+  // The answer to the last question alone is not an opinion to share, except with the test link
+  const nothing = () => !answers.kept.trim() && !answers.why.trim() && !answers.improve.trim() && answers.useful === null && (!testing || window.TRJ_QUIZ.final('fr').answer === undefined);
 
   // The closing screen has two faces: `asking`, with one's own answers to share, then the plain goodbye, which is all there is
   // for those who gave none. `state`: 'ask' or 'failed' (the text is selected), then 'copied', 'shared' or 'skipped'
@@ -164,14 +171,14 @@ window.TRJ_AVIS = (function () {
   screen.querySelector('.closing-text').after(sending);
   screen.append(again);   // last on the goodbye, after "Play again"
   let state = 'ask', canceled = false, busy = false, shown = 0;
-  // While there are answers to share, nothing in the header leaves the page: a stray press would erase them. The switch between
-  // the two versions is hidden, the logo stays but does nothing, and the legal pages open in another tab
-  const brand = document.querySelector('.brand'), versions = document.querySelectorAll('.seg, .other-way'), pages = document.querySelectorAll('#source .legal a');
-  function protect(unsent) {
-    brand.inert = unsent;
-    versions.forEach(e => { e.hidden = unsent; });
-    pages.forEach(a => { if (unsent) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); } });
-  }
+  // Two links leave the page, which would erase the answers: the logo of the number version and the way to the other version.
+  // As long as there are answers not yet shared, they lead to the screen that offers to share them
+  document.addEventListener('click', event => {
+    const link = event.target.closest(document.getElementById('number') ? '.brand, .other-way' : '.other-way');
+    if (!link || nothing() || (state !== 'ask' && state !== 'failed')) return;
+    event.preventDefault();
+    window.TRJ_SCENE.visit('bye');
+  });
   function write() {
     const S = STRINGS[language()], native = !!navigator.share, asking = state === 'ask' || state === 'failed';
     const open = state === 'failed' || sending.querySelector('details')?.open;
@@ -186,7 +193,6 @@ window.TRJ_AVIS = (function () {
       <p class="welcome-note">${esc(S.includes)}</p>
       <button type="button" class="send-link send-skip">${esc(S.skip)}</button>`
       : `${state === 'skipped' ? '' : `<p class="send-done" role="status" tabindex="-1">${state === 'copied' ? `<strong>${esc(S.copied)}</strong> ${esc(S.paste)}` : esc(S.shared)}</p>`}`;
-    protect(asking && !nothing());
     again.textContent = S.share;
     again.hidden = asking || nothing();
     screen.scrollTop = 0;
@@ -230,8 +236,13 @@ window.TRJ_AVIS = (function () {
   // After the page's own listener: the language is already changed
   document.getElementById('lang').addEventListener('click', () => { if (!screen.hidden) write(); });
 
-  // On the screen before the feedback: what comes next, unless it has already been asked
-  const invite = () => (asked ? '' : STRINGS[language()].invite);
+  const invite = () => STRINGS[language()].invite;
+  // "Start again": nothing is left of the visit before
+  function reset() {
+    Object.assign(answers, { kept: '', useful: null, why: '', improve: '' });
+    state = 'ask';
+    canceled = false;
+  }
 
-  return { feedback, invite, nothing, closing: write, privacy: () => STRINGS[language()].privacy };
+  return { feedback, invite, nothing, reset, closing: write };
 })();
