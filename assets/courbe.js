@@ -228,7 +228,6 @@
   async function buildResult() {
     state.phase = 'result';
     setHint('');
-    S.own = userCurve();   // drawn again among the examples (parcours.js)
     for (const id of ['ask', 'draw-foot']) $(id).classList.add('out');
     renderResult();
     await S.wait(300);

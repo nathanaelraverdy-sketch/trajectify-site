@@ -175,7 +175,6 @@
     if (state.phase !== 'write') return;
     clearTimeout(readTimer);
     state.phase = 'read';
-    S.own = [est(), est()];   // drawn again among the examples (parcours.js)
     field.blur();
     const big = $('big-number');
     big.innerHTML = `<span class="w">${S.escapeHTML(S.loss(typed()).replace(/\s?%/, ''))}</span><small class="w">%</small>`;
