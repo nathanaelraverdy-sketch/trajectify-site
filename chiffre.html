@@ -9,8 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trajectify">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="À votre avis, comment évolue le poids après le début d’un traitement pour perdre du poids ?">
-<meta property="og:description" content="Imaginer. Découvrir. Comprendre. Explorez un an d’évolution du poids à travers les résultats d’une étude en vie réelle.">
+<meta property="og:title" content="Et si le poids n’évoluait pas de la même façon pour tout le monde ?">
+<meta property="og:description" content="Imaginer. Découvrir. Comprendre. Une expérience éducative. Aucune donnée de santé demandée.">
 <meta property="og:url" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/chiffre.html">
 <meta property="og:image" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/assets/apercu-lien.png">
 <meta property="og:image:width" content="1200">
@@ -27,42 +27,6 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/courbe.css">
 <link rel="stylesheet" href="assets/retenir.css">
-<style>
-  /* Loss or gain, the number, then the writing area: a plain area in what is left of the screen */
-  .entry { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); gap: 12px; transition: opacity .3s; }
-  .entry-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--band); }
-  .entry-ways button { height: 44px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); cursor: pointer; }
-  .entry-ways [aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
-  .entry-number { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; font-weight: 600; color: var(--own); }
-  .entry-number input { width: 132px; height: 60px; padding: 0; border: 2px solid var(--icon-secondary); border-radius: 14px; background: var(--surface); font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
-    -webkit-user-select: text; user-select: text; }
-  .entry-number input:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .entry .prompt-do { margin: 0; font-size: 15px; text-align: center; }
-  .entry-pad { position: relative; min-height: 0; }
-  #pad { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px; background: var(--surface); border: 1px solid var(--grid); touch-action: none; cursor: crosshair; }
-  .pad-mark { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 8px; font-size: 15px; color: var(--muted); pointer-events: none; transition: opacity .3s; }
-  .pad-mark .icon { width: 30px; height: 30px; stroke-width: 1.4; }
-  @media (max-height: 700px) { .entry { gap: 8px; } .entry-number input { height: 50px; } .entry-number { font-size: 30px; } .pad-mark { gap: 4px; } }
-  @media (max-height: 480px) and (orientation: landscape) {
-    .entry { grid-template-columns: 1fr 1.2fr; grid-template-rows: auto auto 1fr; gap: 6px 16px; }
-    .entry-pad { grid-area: 1 / 2 / 4 / 3; }
-    .entry-ways button { height: 36px; padding: 0; font-size: 14px; white-space: nowrap; }
-    .entry-number input { height: 42px; }
-    #number-foot { flex-direction: row; align-items: flex-end; justify-content: center; gap: 20px; }
-    #number-foot .draw-next { flex: 1; max-width: 300px; }
-  }
-  /* While a phone's keyboard takes half of the page: the choice, the number and the button only */
-  @media (max-height: 520px) and (orientation: portrait) {
-    .entry-pad, #number-foot .other-way, .prompt-sub { display: none; }
-    .slot { height: 64px; }
-    .foot { height: 62px; }
-  }
-  /* The number, briefly, before it breaks into dots */
-  .big-number { position: absolute; margin: 0; left: 0; right: 0; top: calc(50% - 60px); text-align: center; font-size: 120px; font-weight: 600; letter-spacing: -.05em;
-    line-height: 1; color: var(--own); pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .3s, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
-  .big-number.show { opacity: 1; transform: none; }
-  .big-number small { font-size: .4em; font-weight: 500; margin-left: 4px; }
-</style>
 </head>
 <body>
 
@@ -78,10 +42,6 @@
       <circle cx="645" cy="450" r="48"/><circle cx="900" cy="260" r="48"/>
     </g>
   </symbol>
-  <symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 5c4 0 5 9 9 11s6 1 9 1"/><circle cx="3" cy="5" r="1.2" fill="currentColor"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
-  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
-  <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 4l9 9M4 4h4M4 4v4"/><path d="M20 4l-9 9M20 4h-4M20 4v4"/><path d="M7 17l-3 3M17 17l3 3M9 15l-2 2M15 15l2 2"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
 </svg>
 
@@ -89,32 +49,25 @@
   <header class="top">
     <a class="brand" href="index.html" aria-label="Trajectify"><svg aria-hidden="true"><use href="#logo"/></svg><span>Trajectify</span></a>
     <div class="top-end">
-      <nav class="seg" data-aria="versions">
-        <a href="index.html#dessin" data-aria="versionCurve"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg></a>
-        <a href="chiffre.html" aria-current="page" data-aria="versionNumber"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></a>
-      </nav>
-      <button class="lang-btn info-btn" type="button" id="about" data-aria="sourceTitle"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+      <button class="lang-btn info-btn" type="button" id="about" data-aria="about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
       <button class="lang-btn" type="button" id="lang"></button>
     </div>
   </header>
 
   <section class="remember" id="remember" hidden>
     <div class="status out"></div>
-    <div class="next out"><button class="act back" type="button"></button><button class="act main" type="button"></button></div>
+    <div class="next out"><button class="act back" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span></span></button><button class="act main" type="button"></button></div>
   </section>
 
   <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
     <svg class="welcome-logo closing-bye" aria-hidden="true"><use href="#logo"/></svg>
     <h2 id="closing-title" tabindex="-1"><span class="closing-bye" data-t="thanks"></span></h2>
     <p class="closing-text closing-bye" data-t="thanksText"></p>
-    <p class="closing-sum" data-t="thanksSum"></p>
-    <svg class="closing-drawing" viewBox="0 0 156 126" aria-hidden="true"><path d="M4 37C62 37 76 14 148 14M4 37H148M4 37C62 37 76 53 148 53M4 37C62 37 76 99 148 99M4 37C62 37 76 119 148 119"/><g><circle cx="148" cy="14" r="4"/><circle cx="148" cy="37" r="4"/><circle cx="148" cy="53" r="4"/><circle cx="148" cy="99" r="4"/><circle cx="148" cy="119" r="4"/></g><circle class="average" cx="148" cy="76" r="5.5"/></svg>
-    <button class="act replay" type="button"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span data-t="replay"></span></button>
+    <button class="act replay closing-bye" type="button" data-t="replay"></button>
   </section>
 
   <div class="slot">
     <h1 class="prompt" id="prompt" tabindex="-1"></h1>
-    <p class="stage out" id="stage" tabindex="-1"></p>
   </div>
 
   <div class="area" id="area">
@@ -125,13 +78,7 @@
       </div>
       <div class="entry-number"><input id="number" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" aria-describedby="hint"><span aria-hidden="true">%</span></div>
       <p class="prompt-do" id="hint" aria-live="polite"></p>
-      <div class="entry-pad">
-        <canvas id="pad"></canvas>
-        <p class="pad-mark" id="pad-mark" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg><span data-t="orWrite"></span></p>
-      </div>
     </div>
-    <p class="big-number" id="big-number" aria-hidden="true"></p>
-    <svg class="chart" id="chart" role="img" hidden></svg>
   </div>
 
   <div class="foot">
@@ -139,19 +86,16 @@
       <div class="draw-next"><button class="act main" type="button" id="number-done" data-t="confirm" disabled></button></div>
       <a class="other-way" href="index.html#dessin" data-t="draw"></a>
     </div>
-    <p class="next-question out" id="next-question"></p>
-    <div class="next out" id="next"><button class="act main" type="button"></button></div>
   </div>
 </div>
 
-<canvas id="fx" aria-hidden="true" hidden></canvas>
-<div class="toast" id="toast" role="status"></div>
 
 <dialog class="sheet" id="source" aria-labelledby="source-title">
   <form method="dialog" class="sheet-body">
     <div class="grabber"></div>
-    <h2 id="source-title" data-t="sourceTitle" tabindex="-1" autofocus></h2>
-    <div id="source-body"></div>
+    <h2 id="source-title" tabindex="-1" autofocus></h2>
+    <div id="source-context"></div>
+    <details id="source-method"><summary data-t="method"></summary><div id="source-body"></div></details>
     <div class="legal"><p data-t="footerNote"></p><p><a id="legal-link" href="mentions-legales.html" data-t="legal"></a> · <a id="privacy-link" href="confidentialite.html" data-t="privacy"></a> · © 2026 Trajectify</p></div>
     <button class="act close" value="close" data-t="close"></button>
   </form>
@@ -159,7 +103,6 @@
 
 <script src="assets/courbe-commun.js"></script>
 <script src="assets/scene.js"></script>
-<script src="assets/chiffres-reco.js"></script>
 <script src="assets/chiffre.js"></script>
 <script src="assets/retenir.js"></script>
 <script src="assets/quiz.js"></script>

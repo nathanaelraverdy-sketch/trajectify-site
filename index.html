@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le test de la courbe - Trajectify</title>
-<meta name="description" content="Explorez un an d’évolution du poids à travers les résultats d’une étude en vie réelle. Aucune information de santé demandée.">
+<meta name="description" content="Explorez les différentes évolutions du poids après le début d’un traitement médicamenteux. Aucune donnée de santé demandée.">
 <!-- Link preview (Instagram, WhatsApp, Messenger…): read by the apps without running JavaScript, so it must be written here -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trajectify">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="À votre avis, comment évolue le poids après le début d’un traitement pour perdre du poids ?">
-<meta property="og:description" content="Imaginer. Découvrir. Comprendre. Explorez un an d’évolution du poids à travers les résultats d’une étude en vie réelle.">
+<meta property="og:title" content="Et si le poids n’évoluait pas de la même façon pour tout le monde ?">
+<meta property="og:description" content="Imaginer. Découvrir. Comprendre. Une expérience éducative. Aucune donnée de santé demandée.">
 <meta property="og:url" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/">
 <meta property="og:image" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/assets/apercu-lien.png">
 <meta property="og:image:width" content="1200">
@@ -42,8 +42,6 @@
       <circle cx="645" cy="450" r="48"/><circle cx="900" cy="260" r="48"/>
     </g>
   </symbol>
-  <symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 5c4 0 5 9 9 11s6 1 9 1"/><circle cx="3" cy="5" r="1.2" fill="currentColor"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
 </svg>
 
@@ -51,47 +49,34 @@
   <header class="top">
     <a class="brand" href="index.html" aria-label="Trajectify"><svg aria-hidden="true"><use href="#logo"/></svg><span>Trajectify</span></a>
     <div class="top-end">
-      <nav class="seg" data-aria="versions">
-        <a href="index.html" aria-current="page" data-aria="versionCurve"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg></a>
-        <a href="chiffre.html" data-aria="versionNumber"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></a>
-      </nav>
-      <button class="lang-btn info-btn" type="button" id="about" data-aria="sourceTitle"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+      <button class="lang-btn info-btn" type="button" id="about" data-aria="about"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
       <button class="lang-btn" type="button" id="lang"></button>
     </div>
   </header>
 
   <section class="welcome" id="welcome" aria-labelledby="welcome-title">
-    <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
-    <h2 id="welcome-title" data-t="welcomeTitle"></h2>
+    <h2 id="welcome-title" tabindex="-1" data-t="welcomeTitle"></h2>
     <p class="welcome-signature" data-t="welcomeSignature"></p>
+    <div id="welcome-curves"></div>
     <p data-t="welcomeText"></p>
     <button class="act main" type="button" id="welcome-start" data-t="welcomeStart"></button>
     <p class="welcome-note" data-t="welcomeNote"></p>
-    <div class="welcome-end">
-      <!-- The line marked "test" only serves the user test: build.mjs leaves it out when FEEDBACK is off -->
-      <p data-t="welcomeTestInvite"></p><!-- test -->
-      <p class="welcome-note" data-t="welcomePurpose"></p>
-    </div>
   </section>
 
   <section class="remember" id="remember" hidden>
     <div class="status out"></div>
-    <div class="next out"><button class="act back" type="button"></button><button class="act main" type="button"></button></div>
+    <div class="next out"><button class="act back" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span></span></button><button class="act main" type="button"></button></div>
   </section>
 
   <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
     <svg class="welcome-logo closing-bye" aria-hidden="true"><use href="#logo"/></svg>
     <h2 id="closing-title" tabindex="-1"><span class="closing-bye" data-t="thanks"></span></h2>
     <p class="closing-text closing-bye" data-t="thanksText"></p>
-    <p class="closing-sum" data-t="thanksSum"></p>
-    <svg class="closing-drawing" viewBox="0 0 156 126" aria-hidden="true"><path d="M4 37C62 37 76 14 148 14M4 37H148M4 37C62 37 76 53 148 53M4 37C62 37 76 99 148 99M4 37C62 37 76 119 148 119"/><g><circle cx="148" cy="14" r="4"/><circle cx="148" cy="37" r="4"/><circle cx="148" cy="53" r="4"/><circle cx="148" cy="99" r="4"/><circle cx="148" cy="119" r="4"/></g><circle class="average" cx="148" cy="76" r="5.5"/></svg>
+    <button class="act replay closing-bye" type="button" data-t="replay"></button>
   </section>
 
   <div class="slot">
-    <div id="ask">
-      <h1 class="prompt" id="prompt" tabindex="-1"></h1>
-    </div>
-    <p class="stage out" id="stage" tabindex="-1"></p>
+    <h1 class="prompt" id="prompt" tabindex="-1"></h1>
   </div>
 
   <div class="area" id="area">
@@ -104,18 +89,16 @@
       <a class="other-way" id="number-link" href="chiffre.html" data-t="number"></a>
       <div class="draw-next" id="draw-next" hidden><button class="act" type="button" id="draw-again" data-t="again" disabled></button><button class="act main" type="button" id="draw-done" data-t="confirm" disabled></button></div>
     </div>
-    <p class="next-question out" id="next-question"></p>
-    <div class="next out" id="next"><button class="act main" type="button"></button></div>
   </div>
 </div>
 
-<canvas id="fx" aria-hidden="true" hidden></canvas>
 
 <dialog class="sheet" id="source" aria-labelledby="source-title">
   <form method="dialog" class="sheet-body">
     <div class="grabber"></div>
-    <h2 id="source-title" data-t="sourceTitle" tabindex="-1" autofocus></h2>
-    <div id="source-body"></div>
+    <h2 id="source-title" tabindex="-1" autofocus></h2>
+    <div id="source-context"></div>
+    <details id="source-method"><summary data-t="method"></summary><div id="source-body"></div></details>
     <div class="legal"><p data-t="footerNote"></p><p><a id="legal-link" href="mentions-legales.html" data-t="legal"></a> · <a id="privacy-link" href="confidentialite.html" data-t="privacy"></a> · © 2026 Trajectify</p></div>
     <button class="act close" value="close" data-t="close"></button>
   </form>

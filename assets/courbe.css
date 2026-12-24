@@ -46,52 +46,37 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter Tight', sy
   padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 10px); }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 56px; }
-.brand { display: flex; align-items: center; gap: 8px; color: var(--logo); text-decoration: none; font-weight: 600; font-size: 16px; }
+.brand { min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--logo); text-decoration: none; font-weight: 600; font-size: 16px; }
 .brand svg { width: 26px; height: 22px; }
 .top-end { display: flex; align-items: center; gap: 8px; }
-.seg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--band); }
-.seg a { width: 40px; height: 32px; display: grid; place-items: center; border-radius: 9px; color: var(--muted); }
-.seg a[aria-current=page] { background: var(--tab); border: 1px solid var(--field); color: var(--primary); }
-.seg .icon { width: 19px; height: 19px; }
 .lang-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--primary); background: none; border: 0; border-radius: 10px;
-  height: 38px; min-width: 40px; cursor: pointer; }
+  height: 44px; min-width: 44px; cursor: pointer; }
 .info-btn { display: grid; place-items: center; color: var(--muted); }
-.info-btn .icon { width: 19px; height: 19px; }
+.info-btn .icon { width: 21px; height: 21px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 @media (max-width: 389px) {
   .top, .top-end { gap: 4px }
   .brand { gap: 5px }
 }
-@media (max-width: 365px) { .brand span { display: none } }
+@media (max-width: 300px) { .brand span { display: none } .brand { min-width: 44px; } }
 
 /* Text slot: the question, then the result, in the same place (fixed height, so the chart never moves) */
-.slot { position: relative; height: 140px; margin-top: 6px; }
+.slot { position: relative; height: 108px; margin-top: 6px; }
 .slot > * { position: absolute; left: 0; right: 0; top: 0; margin: 0; transition: opacity .5s, transform .5s, visibility .5s; }
 .slot .out { visibility: hidden; opacity: 0; transform: translateY(-6px); pointer-events: none; }
-.prompt { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; color: var(--primary); }
+.prompt { text-align: center; font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; color: var(--primary); }
 .slot h1, .slot p { margin: 0; }
-@media (min-width: 360px) and (min-height: 781px) { .prompt { font-size: 24px; } }
+@media (min-width: 360px) { .prompt { font-size: 24px; } }
+@media (max-height: 480px) and (orientation: landscape) { .prompt { font-size: 20px; } }
 @media (max-width: 359px) { .prompt { font-size: 18px; } }
-.prompt:focus, .stage:focus { outline: none; }
-.prompt .w { display: inline-block; }
-.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--own); margin-bottom: 6px; }
-.stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
+.prompt:focus { outline: none; }
 .prompt-sub { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-wrap: pretty; }
 .prompt-do, .slot .prompt-do { display: block; margin: 7px 0 0; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: 0; color: var(--primary); text-wrap: balance; }
 .prompt-do:is(.strong, .warn) { color: var(--own); }
-/* The reader's own expectation: the figure first */
-.expect { display: block; text-align: center; }
-.expect-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.stage .expect-figure { display: block; margin: 4px 0; font-size: 64px; line-height: 1; letter-spacing: -.03em; color: var(--own); }
-.stage .expect-figure.words { font-size: 36px; margin: 12px 0 8px; }
-.expect-text { display: block; font-size: 22px; font-weight: 600; line-height: 1.15; }
-@media (max-height: 780px) { .stage .expect-figure { margin: 2px 0; font-size: 54px; } .expect-text { font-size: 19px; } }
-@media (max-height: 480px) and (orientation: landscape) { .expect-name { font-size: 11px; } .stage .expect-figure { margin: 0; font-size: 44px; } .stage .expect-figure.words { margin: 6px 0; font-size: 28px; } .expect-text { font-size: 17px; } }
-/* Short screens: smaller texts, so that the longest end above the chart */
-@media (max-height: 780px) { .slot { height: 116px; } }
-@media (max-height: 600px) { .slot { height: 128px; } }
-@media (max-height: 480px) and (orientation: landscape) { .slot { height: 92px; } }
+/* Short screens: smaller texts, so that they end above the chart */
+@media (max-width: 359px) { .slot { height: 100px; } }
+@media (max-height: 480px) and (orientation: landscape) { .slot { height: 62px; } }
 
 /* The welcome screen, in place of everything under the header */
 .welcome { position: absolute; z-index: 2; inset: 60px 0 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text);
@@ -102,73 +87,49 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome .act { flex: none; width: 100%; max-width: 400px; height: 50px; margin-top: 28px; justify-content: center; font-size: 17px; font-weight: 600; }
 .welcome .welcome-signature { font-weight: 600; }
 .welcome .welcome-signature + p { margin-top: 6px; }
-.welcome .welcome-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
-.welcome .welcome-end { width: 100%; max-width: 400px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--grid); display: grid; justify-items: center; }
-.welcome .welcome-end p { margin: 0; font-size: 13px; color: var(--muted); }
-.welcome .welcome-end .welcome-note:not(:first-child) { margin-top: 10px; }
-/* The two versions of the test mean nothing yet to someone who has not started */
-.app:has(#welcome) .seg { display: none; }
+.welcome .welcome-note { margin-top: 18px; font-size: 14px; color: var(--muted); white-space: pre-line; }
+.welcome h2:focus { outline: none; }
+#welcome-curves { width: 100%; max-width: 420px; margin: 26px 0 14px; }
+/* The journeys without a scale, on the welcome and last screens */
+.curves { display: block; width: 100%; overflow: visible; fill: var(--sim-strong); }
+.curves path { fill: none; stroke: var(--sim-strong); stroke-width: 2.4; stroke-linecap: round; }
+.curves .curves-grid { stroke: var(--grid); stroke-width: 1; }
 /* Short or narrow phones: everything stays on one screen, button included */
 @media (max-height: 700px), (max-width: 359px) {
   .welcome { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .welcome-logo { width: 44px; height: 38px; margin-bottom: 14px; }
   .welcome h2 { font-size: 23px; }
   .welcome p { margin-top: 10px; font-size: 15px; line-height: 1.35; }
-  .welcome .welcome-end { margin-top: 12px; padding-top: 10px; }
-  .welcome .welcome-end p { font-size: 12px; }
   .welcome .act { margin-top: 18px; }
   .welcome .welcome-note { margin-top: 12px; font-size: 12px; }
 }
-@media (min-width: 360px) and (min-height: 600px) { .welcome .welcome-note, .welcome .welcome-end p { font-size: 13px; } }
+@media (min-width: 360px) and (min-height: 600px) { .welcome .welcome-note { font-size: 14px; } }
 
-/* The closing screen: the goodbye, or, while there are answers to share (`asking`, avis/), the drawing first and the sharing */
-.closing-drawing { flex: none; width: 200px; height: 161px; margin-top: 14px; fill: var(--sim-strong); }
-.closing-drawing path { fill: none; stroke: var(--sim-strong); stroke-width: 2.4; stroke-linecap: round; }
-.closing-drawing .average { fill: var(--logo); }
-.welcome .closing-sum { margin-top: 32px; font-size: 27px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; color: var(--primary); }
+/* The closing screen: the goodbye, or, while there are answers to share (`asking`, avis/), the sharing */
 .welcome.closing h2 { font-size: 38px; }
 .closing-ask, .asking .closing-bye { display: none; }
 .asking .closing-ask { display: inline; }
-.asking .closing-drawing { order: -1; width: 128px; height: 103px; margin: 0 0 14px; }
 .welcome.closing.asking h2 { font-size: 30px; }
-.asking .closing-sum { width: 100%; max-width: 400px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--grid); font-size: 21px; white-space: normal; }
-@media (max-height: 700px), (max-width: 359px) {
-  .closing-drawing { width: 130px; height: 105px; }
-  .welcome.closing h2 { font-size: 30px; }
-  .welcome .closing-sum { margin-top: 18px; font-size: 23px; }
-  .welcome.closing.asking h2 { font-size: 24px; }
-  .asking .closing-drawing { width: 84px; height: 68px; margin-bottom: 8px; }
-  .asking .closing-sum { margin-top: 10px; padding-top: 10px; font-size: 18px; }
-}
-@media (max-height: 780px) { .welcome.closing { padding-bottom: calc(12px + env(safe-area-inset-bottom)); } .closing:not(.asking) .closing-drawing { width: 140px; height: 113px; } }
-@media (max-height: 700px) { .closing:not(.asking) .closing-drawing { width: 130px; height: 105px; } }
-.closing:has(.send-done) .welcome-logo { display: none; }
-@media (max-height: 480px) and (orientation: landscape) {
-  .closing .welcome-logo, .asking .closing-drawing { display: none; }
-  .closing:not(.asking) .closing-sum { margin-top: 10px; white-space: normal; }
-  .closing:not(.asking) .closing-drawing { width: 96px; height: 78px; margin-top: 8px; }
-}
+@media (max-height: 700px), (max-width: 359px) { .welcome.closing h2 { font-size: 30px; } .welcome.closing.asking h2 { font-size: 24px; } }
 .closing { animation: fadein .6s ease-out both; }
 .closing h2:focus { outline: none; }
 .closing p { white-space: pre-line; }   /* one sentence per line */
-.closing .act { width: auto; height: 44px; font-size: 15px; }
+.closing .act { width: auto; height: 48px; font-size: 16px; }
 
 /* Where you draw / write, then where the chart forms */
 .area { position: relative; min-height: 0; touch-action: none; }
 .area > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-.foot { height: 140px; display: grid; align-content: center; gap: 8px; position: relative; }
+.foot { height: 150px; display: grid; align-content: center; gap: 8px; position: relative; }
 .foot > * { transition: opacity .5s, transform .5s, visibility .5s; }
 .foot .out { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }   /* hidden: out of keyboard reach too */
 .next { position: absolute; inset: 0; display: grid; place-items: end center; }
-.next-question { position: absolute; left: 0; right: 0; bottom: 60px; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--primary); }
-@media (max-width: 359px) { .next-question { font-size: 15.5px; } }
 @media (max-height: 480px) and (orientation: landscape) { .foot { height: 84px; } }
 /* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
 .draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
-.draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 15px; }
+.draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 16px; }
 .other-way { padding: 14px 8px; border-top: 1px solid var(--grid); font-size: 15px; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.draw-next + .other-way { margin-top: 8px; padding: 10px 8px 4px; border: 0; }
+.draw-next + .other-way { margin-top: 4px; padding: 12px 8px; border: 0; }
 .draw-next { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
 .draw-next .act.main { flex: 1; max-width: 300px; font-size: 17px; font-weight: 600; }
@@ -196,28 +157,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .chart .axis-text { transition: opacity .6s; }
 .chart .user { fill: none; stroke: var(--own); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.chart .sim { fill: none; stroke: var(--sim); stroke-width: .72; opacity: .54; stroke-linejoin: round; }
 /* Told apart by their form as much as their colour: the published average is a black point (light in dark mode), the reader's expectation is night blue,
    dashed with a hollow point once it is confirmed, the examples are plain soft-blue lines */
 .chart .user.told { stroke-dasharray: 7 7; }
 .chart .hollow { fill: var(--bg); stroke: var(--own); stroke-width: 3; }
-.chart .leader { stroke: var(--logo); stroke-width: 1.2; }
 .chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
-.chart .friend { fill: none; stroke: var(--sim-strong); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .chart .start { fill: var(--own); }
 @media (min-width: 900px) { .chart text { font-size: 14px; } }
 .chart .tag { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
-.chart .tag.user-tag { fill: var(--own); font-size: 13px; stroke-width: 4px; }
-.chart .tag.mean-tag { fill: var(--logo); font-size: 13px; stroke-width: 4px; }
-.chart .tag.friend-tag { fill: var(--muted); }
 .chart .pulse { fill: none; stroke: var(--own); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.3); opacity: 0; } }
-.fade-in { animation: fadein .6s ease-out both; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chart .pulse { animation: none; opacity: 0; } }
-
-/* The particle layer, over everything */
-#fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 30; }
 
 /* Bottom sheet (data source and method) */
 dialog.sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 86dvh; background: var(--bg); color: var(--text);
@@ -228,10 +179,19 @@ dialog:focus, dialog:focus-visible { outline: none; }
 @keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 .sheet-body { padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; max-height: 86dvh; overscroll-behavior: contain; }
 .grabber { width: 40px; height: 5px; border-radius: 3px; background: var(--grid); margin: 0 auto 14px; }
-.sheet h2 { font-size: 20px; font-weight: 500; color: var(--primary); margin: 0 0 4px; }
+.sheet h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--primary); margin: 0 0 4px; }
 .sheet h3 { font-size: 14px; color: var(--primary); margin: 16px 0 2px; }
 .sheet p { margin: 0; font-size: 14px; }
 #source-body p + p { margin-top: 6px; }
+/* What the sheet says first, for the screen it is opened from; the whole method in a closed panel below */
+#source-context p { margin-top: 10px; font-size: 16px; line-height: 1.4; text-wrap: pretty; }
+#source-method { margin-top: 18px; border-block: 1px solid var(--grid); }
+#source-method summary { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 500; color: var(--primary); cursor: pointer; list-style: none; }
+#source-method summary::-webkit-details-marker { display: none; }
+#source-method summary::after { content: ''; width: 8px; height: 8px; margin: -4px 6px 0 auto; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+#source-method[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+#source-method summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+#source-body { padding-bottom: 16px; }
 .sheet h4 { margin: 18px 0 0; font-size: 14px; font-weight: 600; color: var(--primary); }
 .studies { margin: 4px 0 10px; padding-left: 20px; font-size: 14px; }
 .studies li + li { margin-top: 10px; }
@@ -248,11 +208,6 @@ dialog:focus, dialog:focus-visible { outline: none; }
 #source a { scroll-margin-bottom: 80px; }
 #source h2:focus { outline: none; }
 
-.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; z-index: 40;
-  background: var(--logo); color: var(--bg); padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 500;
-  transition: opacity .25s, transform .25s; pointer-events: none; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-.gone { opacity: 0 !important; transition: none !important; }
 .chart .goal { stroke: var(--own); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .45; }
 .chart .goal.wait { stroke-width: 2.4; opacity: 1; }
 .chart .go-on { fill: var(--own); font-size: 15px; }
@@ -294,10 +249,9 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 
 /* Once answered, on a phone, the other answers leave room for the example and the sentence to remember */
 @media (max-height: 700px), (max-width: 600px) { .quiz-option:disabled:not(.chosen) { display: none; } }
-/* On a short screen, so do the lines above the question: the sentence to remember stays in view */
+/* On a short screen, so do the lines above the question */
 @media (max-height: 700px) { .quiz:not(.avis):has(.quiz-feedback:not(:empty)) :is(h2, .quiz-q span) { display: none; } .quiz:not(.avis):has(.quiz-feedback:not(:empty)) .quiz-q strong { margin-top: 0; } }
 .quiz .quiz-feedback:not(:empty) ~ .quiz-privacy { display: none; }
-.quiz-feedback .quiz-keep { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--primary); }
 .quiz .quiz-privacy { margin-top: 16px; font-size: 13px; color: var(--muted); }
 
 /* The last question: its title leads in quietly, the question itself stands out */
@@ -316,10 +270,37 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   .prompt { font-size: 16px; }
   .prompt-sub { margin-top: 3px; font-size: 12.5px; line-height: 1.2; }
   .prompt-do, .slot .prompt-do { margin-top: 4px; font-size: 14px; line-height: 1.2; }
-  .closing:not(.asking) .closing-sum { font-size: 21px; }
   .draw-next { gap: 6px; }
   .draw-next .act { padding: 0 6px; font-size: 13px; }
   .draw-next .act.main { font-size: 14px; }
   .next .act { font-size: 15px; }
-  .next-question { bottom: 56px; font-size: 13px; line-height: 1.2; letter-spacing: -.02em; }
+}
+
+/* The number version (chiffre.html): loss or gain, then the number. Nothing else to do */
+.entry { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; max-width: 400px; margin: 0 auto; }
+.entry-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--band); }
+.entry-ways button { height: 48px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 17px; font-weight: 500; color: var(--text); cursor: pointer; }
+.entry-ways [aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.entry-number { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 52px; font-weight: 600; color: var(--own); }
+.entry-number input { width: 176px; height: 88px; padding: 0; border: 2px solid var(--field); border-radius: 20px; background: var(--surface); font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
+  -webkit-user-select: text; user-select: text; }
+.entry-number input:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+.entry .prompt-do { margin: -8px 0 0; font-weight: 400; text-align: center; color: var(--muted); }
+.entry .prompt-do.warn { font-weight: 600; color: var(--own); }
+/* While a phone's keyboard takes half of the page: the choice, the number and the button only */
+@media (max-height: 520px) {
+  .entry { gap: 10px; }
+  .entry-number { font-size: 34px; }
+  .entry-number input { height: 54px; width: 130px; }
+  .entry .prompt-do { margin-top: 0; }
+  #number-foot .other-way { display: none; }
+  .foot:has(#number-foot) { height: 62px; }
+}
+@media (max-height: 520px) and (orientation: portrait) { .slot:has(~ .area .entry) { height: 62px; } .slot:has(~ .area .entry) .prompt-sub { display: none; } }
+@media (max-height: 480px) and (orientation: landscape) { .entry-ways button { height: 44px; } }
+/* The welcome screen on a phone held sideways: its button first, the picture beside the words */
+@media (max-height: 480px) and (orientation: landscape) {
+  #welcome:not([hidden]) { display: grid; grid-template-columns: 1fr 1.3fr; align-content: safe center; column-gap: 28px; }
+  #welcome > * { grid-column: 2; justify-self: center; }
+  #welcome-curves { grid-area: 1 / 1 / 6 / 2; align-self: center; margin: 0; }
 }

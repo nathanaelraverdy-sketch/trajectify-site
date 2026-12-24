@@ -1,6 +1,6 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
-// The visitor draws the weight curve they imagine over one year and confirms it. What it says at one year appears in
-// large type; the average of the study joins it on the next screen (retenir.js).
+// The visitor draws the weight curve they imagine over one year and goes on. The average of the study joins it on the
+// next screen (retenir.js); "Back" leads here again, with the drawing as it was left.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -8,29 +8,25 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
-      metaDescription: 'Explorez un an d’évolution du poids à travers les résultats d’une étude en vie réelle. Aucune information de santé demandée.',
-      versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Indiquer un chiffre', langSwitch: 'English version', langCode: 'EN',
-      welcomeTitle: 'À votre avis, comment évolue le poids après le début d’un traitement pour perdre du\u00a0poids\u00a0?',
+      metaDescription: 'Explorez les différentes évolutions du poids après le début d’un traitement médicamenteux. Aucune donnée de santé demandée.',
+      about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
+      welcomeTitle: 'Et si le poids n’évoluait pas de la même façon pour tout le\u00a0monde\u00a0?',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
-      welcomeText: 'Explorez un\u00a0an d’évolution du poids à travers les résultats d’une étude en vie\u00a0réelle.',
-      welcomeStart: 'Je veux découvrir',
-      welcomeNote: 'Environ 2\u00a0minutes · Aucune\u00a0information de\u00a0santé demandée',
-      welcomeTestInvite: 'Donnez votre avis à la fin pour nous aider à\u00a0progresser.',
-      welcomePurpose: 'À visée éducative uniquement. Sans\u00a0prédiction individuelle ni conseil médical.',
-      prompt: 'Comment imaginez-vous l’évolution du poids sur un\u00a0an\u00a0?',
+      welcomeText: 'Explorez les différentes évolutions du poids après le début d’un traitement\u00a0médicamenteux.',
+      welcomeStart: 'Découvrir',
+      welcomeNote: 'Une expérience éducative.\nAucune donnée de santé demandée.',
+      prompt: 'Comment imaginez-vous l’évolution de votre\u00a0poids\u00a0?',
       promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
-      challenged: 'Défi reçu',
       chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche.',
-      start: 'Partez du point et tracez votre courbe jusqu’à un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Valider mon dessin',
+      start: 'Tracez la courbe que vous imaginez sur un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
-      thanks: 'Merci\u00a0!', thanksSum: 'Une\u00a0moyenne.\nDes\u00a0parcours\u00a0différents.', thanksText: 'Merci d’avoir découvert Trajectify.',
-      you: 'Votre attente', them: 'Votre proche',
-      sourceTitle: 'À propos et méthode',
+      thanks: 'Merci\u00a0!', thanksText: 'Merci d’avoir découvert Trajectify.', replay: 'Recommencer l’expérience',
+      method: 'Méthode complète et sources',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
-        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne, ne compare jamais votre dessin aux simulations et ne dit rien de l\'efficacité d\'un traitement.'],
-        ['Votre dessin', 'Il reste sur votre téléphone.'],
+        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre dessin est affiché à côté de la moyenne d\'un groupe. Il n\'est jamais comparé aux courbes simulées ni rapproché du profil d\'une personne.'],
+        ['Votre dessin', 'Il reste sur votre appareil.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
         ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Selon l’arrêt du traitement, la perte moyenne était de 3,6 % (écart-type 8,1) après un arrêt dans les 3 premiers mois, de 6,8 % (9,1) après un arrêt entre 3 et 12 mois et de 11,9 % (9,2) sans arrêt. Étude observationnelle : elle ne permet pas de dire que l’arrêt cause ces écarts.'],
       ],
@@ -39,29 +35,25 @@
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
-      metaDescription: 'Explore one year of weight change through the findings of a real-world study. No health information required.',
-      versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Give a number', langSwitch: 'Version française', langCode: 'FR',
-      welcomeTitle: 'What do you think happens to weight after starting weight-\u2060loss medication?',
+      metaDescription: 'Explore the different ways weight can change after starting medication. No health data requested.',
+      about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
+      welcomeTitle: 'What if weight didn’t change the same way for\u00a0everyone?',
       welcomeSignature: 'Imagine. Discover. Understand.',
-      welcomeText: 'Explore one\u00a0year of weight change through the findings of a real-\u2060world study.',
-      welcomeStart: 'Let’s find out',
-      welcomeNote: 'About 2\u00a0minutes · No\u00a0health information required',
-      welcomeTestInvite: 'Share your feedback at the end to help us\u00a0improve.',
-      welcomePurpose: 'For educational purposes only. No\u00a0individual predictions or medical advice.',
-      prompt: 'How do you imagine weight changing over one\u00a0year?',
+      welcomeText: 'Explore the different ways weight can change after starting weight-\u2060loss\u00a0medication.',
+      welcomeStart: 'Discover',
+      welcomeNote: 'An educational experience.\nNo health data requested.',
+      prompt: 'How do you imagine your weight\u00a0changing?',
       promptSub: 'Imagine starting weight-\u2060loss medication.',
-      challenged: 'Challenge received',
       chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left.',
-      start: 'Start from the dot and draw your curve up to one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Confirm my drawing',
+      start: 'Draw the curve you imagine over one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
-      thanks: 'Thank you!', thanksSum: 'One\u00a0average.\nMany\u00a0journeys.', thanksText: 'Thank you for exploring Trajectify.',
-      you: 'Your expectation', them: 'Your friend',
-      sourceTitle: 'About and method',
+      thanks: 'Thank you!', thanksText: 'Thank you for exploring Trajectify.', replay: 'Start again',
+      method: 'Full method and sources',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['What the visualisation does not show', 'It does not predict anyone\'s journey, never compares your drawing with the simulations, and says nothing about how well a treatment works.'],
-        ['Your drawing', 'It stays on your phone.'],
+        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person\'s profile.'],
+        ['Your drawing', 'It stays on your device.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Mean change at 12 months −8.7%, SD 9.6%. By treatment status, mean loss was 3.6% (SD 8.1) when treatment stopped within 3 months, 6.8% (9.1) when it stopped between 3 and 12 months and 11.9% (9.2) when it did not stop. Observational study: it cannot show that stopping causes these differences.'],
       ],
@@ -72,17 +64,12 @@
 
   const { N, STEP, V_MAX, V_MIN, clamp } = window.TRJ_COURBE;
   const S = window.TRJ_SCENE;
-  const SIM = S.chartData;
   const $ = id => document.getElementById(id);
   let lang = 'fr';
-  const t = (key, vars) => {
-    let s = STRINGS[lang][key];
-    if (typeof s === 'string' && vars) for (const k in vars) s = s.replaceAll(`{${k}}`, vars[k]);
-    return s;
-  };
+  const t = key => STRINGS[lang][key];
 
   const svg = $('chart');
-  const state = { phase: 'draw', values: new Array(N).fill(null), last: -1, friend: null };
+  const state = { values: new Array(N).fill(null), last: -1 };
   const done = () => state.last === N - 1;
   // Lifting in the last month counts as finished: the line then stays level to one year.
   // Any earlier, nothing is added to the drawing: the visitor is asked to carry on from the dot.
@@ -95,9 +82,8 @@
   let g, L, userPath, endDot, goal, goOn, pulse, startName;
   function renderDraw() {
     g = S.geometry(svg);
-    L = S.axes(svg, g, { drawing: true });
+    L = S.axes(svg, g);
     svg.setAttribute('aria-label', t('chartLabel'));
-    L.names();
     // Only the starting point is animated: an example curve would suggest a shape and an amount
     goal = S.el('path', { class: 'goal', d: `M${g.x1} ${g.y0}V${g.y1}` }, L.end);   // where the drawing has to end
     userPath = S.el('path', { class: 'user', d: '' }, L.user);
@@ -170,7 +156,7 @@
   // picked: the curve was picked up again by its 'dot' or its 'label', or is finished ('whole') and stays so until the finger moves away from `from`
   let pointer = null, picked = null, from;
   svg.addEventListener('pointerdown', e => {
-    if (state.phase !== 'draw' || (pointer !== null && !e.isPrimary)) return;   // a second finger does not disturb the drawing
+    if (pointer !== null && !e.isPrimary) return;   // a second finger does not disturb the drawing
     e.preventDefault();
     pointer = e.pointerId;
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
@@ -187,7 +173,7 @@
     redrawUser();
   });
   svg.addEventListener('pointermove', e => {
-    if (pointer !== e.pointerId || state.phase !== 'draw') return;
+    if (pointer !== e.pointerId) return;
     const events = e.getCoalescedEvents?.() || [];
     for (const ev of (events.length ? events : [e])) {
       const { i, v } = toValue(ev);
@@ -201,7 +187,6 @@
   const endStroke = e => {
     if (pointer !== e.pointerId) return;
     pointer = null;
-    if (state.phase !== 'draw') return;
     if (state.last >= NEARLY && !done()) { drawTo(N - 1, state.values[state.last]); redrawUser(); }
     askForRest();
   };
@@ -209,67 +194,24 @@
   svg.addEventListener('pointercancel', endStroke);
 
   // The curve can be changed or drawn again until it is confirmed
-  $('draw-again').addEventListener('click', () => {
-    if (state.phase !== 'draw') return;
+  function clear() {
     state.values.fill(null); state.last = -1;
     redrawUser();
     askForRest();
     $('prompt').focus();   // the button has just become inactive
-  });
+  }
+  $('draw-again').addEventListener('click', clear);
   // It comes where "Start over" was: not the second half of a double click
   $('number-link').addEventListener('click', event => { if (event.detail > 1) event.preventDefault(); });
-  $('draw-done').addEventListener('click', () => { if (state.phase === 'draw' && done()) buildResult(); });
+  $('draw-done').addEventListener('click', event => {
+    if (!done() || event.detail > 1) return;
+    S.own = { expected: Math.round(userCurve()[N - 1]), values: userCurve() };   // what the drawing says at one year, to the nearest whole %
+    S.visit('average');
+  });
 
   function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
 
-  // ---------------------------------------------------------------- The drawing's answer
-
-  // The drawing stays where it is: what it says at one year (`reveal`, in scene.js)
-  async function buildResult() {
-    state.phase = 'result';
-    setHint('');
-    for (const id of ['ask', 'draw-foot']) $(id).classList.add('out');
-    renderResult();
-    await S.wait(300);
-    await S.reveal({ draw: renderResult, expected: Math.round(userCurve()[N - 1]), own: userCurve() });   // to the nearest whole %
-    window.TRJ_QUIZ.start();
-  }
-
-  function renderResult() {
-    g = S.geometry(svg);
-    L = S.axes(svg, g);
-    const user = userCurve(), end = user[N - 1];
-    if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
-    S.el('path', { d: g.path(user), class: 'user told' }, L.user);
-    S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
-    S.el('circle', { cx: g.x1, cy: g.Y(end), r: 6, class: 'hollow' }, L.end);
-    // Labels at the right end, kept apart
-    S.endName(L.tags, g, t('you'), 'user-tag', !((S.under(user) && end > V_MIN + 4) || end > 8), end, user);
-    if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < end ? 15 : -8);
-    svg.setAttribute('aria-label', t('you'));   // the captions say the rest
-    return L;
-  }
-
-  // ---------------------------------------------------------------- Challenge links
-
-  // Drawings travel in links only: 25 points (every half month), whole %, one character each
-  const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  function decode(s) {
-    if (!/^[A-Za-z0-9_-]{25}$/.test(s || '')) return null;
-    const pts = [...s].map(c => ALPHABET.indexOf(c) - 30);
-    if (pts.some(p => p > 10)) return null;
-    return Array.from({ length: N }, (_, i) => (i % 2 ? (pts[(i - 1) / 2] + pts[(i + 1) / 2]) / 2 : pts[i / 2]));
-  }
   // ---------------------------------------------------------------- Buttons, language, start
-
-  $('about').addEventListener('click', () => { $('source').showModal(); });
-
-  function setPrompt() {
-    S.setWords($('prompt'), t('prompt'));
-    const challenged = state.friend && state.phase === 'draw';   // the chip takes the place of the second line
-    if (challenged) $('prompt').insertAdjacentHTML('afterbegin', `<span class="chip">${S.escapeHTML(t('challenged'))}</span><br>`);
-    else $('prompt').insertAdjacentHTML('beforeend', ` <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`);
-  }
 
   function applyTexts() {
     document.documentElement.lang = lang;
@@ -282,37 +224,34 @@
     $('legal-link').href = lang === 'fr' ? 'mentions-legales.html' : 'legal-notice.html';
     $('privacy-link').href = lang === 'fr' ? 'confidentialite.html' : 'privacy.html';
     $('source-body').innerHTML = S.about(t('sections'), lang);
-    setPrompt();
-  }
-
-  function rerender() {
-    if (state.phase === 'draw') renderDraw();   // afterwards, `reveal` follows the language and the size
+    S.writeAbout();
+    $('prompt').innerHTML = `${S.escapeHTML(t('prompt'))} <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`;
   }
 
   $('lang').addEventListener('click', () => {
     lang = lang === 'fr' ? 'en' : 'fr';
     S.saveLanguage(lang);
     applyTexts();
-    rerender();
+    renderDraw();
   });
-  // The welcome screen covers the drawing until "Start"; a challenge link goes straight to the drawing
-  const covered = document.querySelectorAll('.slot, .area, .foot');
-  function closeWelcome() {
-    $('welcome').remove();
-    covered.forEach(e => { e.inert = false; });
-  }
-  $('welcome-start').addEventListener('click', () => { closeWelcome(); $('prompt').focus(); });
-
   let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(rerender, 120); });
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderDraw, 120); });
 
-  // #defi=… (current links) or ?defi=… (older links)
-  state.friend = decode(new URLSearchParams(location.hash.slice(1)).get('defi') || new URLSearchParams(location.search).get('defi'));
-  // #dessin: back from the number version, whose reader has already started
-  if (state.friend || location.hash === '#dessin') closeWelcome(); else covered.forEach(e => { e.inert = true; });
+  $('welcome-curves').innerHTML = S.CURVES;
+  // The welcome screen covers the drawing until "Discover"; the logo leads back to it, and the drawing stays as it is
+  $('welcome-start').addEventListener('click', () => S.visit('draw'));
+  document.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); S.visit('welcome'); });
+  S.screens.welcome = ({ first }) => { if (!first) $('welcome-title').focus(); };
+  S.screens.draw = ({ first }) => {
+    renderDraw();
+    if (!first) $('prompt').focus();
+  };
+  // "Start again", on the closing screen: an empty drawing
+  S.restart = clear;
+
   lang = S.detectLanguage();
   applyTexts();
-  // Wait for the font, so the question breaks into dots exactly where its letters are
-  (document.fonts?.ready || Promise.resolve()).then(renderDraw);
-  renderDraw();
+  document.fonts?.ready.then(renderDraw);   // the names on the chart, in their final font
+  // #dessin: from the number version, whose reader has already started
+  S.begin(location.hash === '#dessin' ? 'draw' : 'welcome');
 })();
