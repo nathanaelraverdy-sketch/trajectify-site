@@ -9,7 +9,7 @@
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
       metaDescription: 'Explorez un an d’évolution du poids à travers les résultats d’une étude en vie réelle. Aucune information de santé demandée.',
-      versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
+      versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Indiquer un chiffre', langSwitch: 'English version', langCode: 'EN',
       welcomeTitle: 'À votre avis, comment évolue le poids après le début d’un traitement pour perdre du\u00a0poids\u00a0?',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
       welcomeText: 'Explorez un\u00a0an d’évolution du poids à travers les résultats d’une étude en vie\u00a0réelle.',
@@ -17,12 +17,12 @@
       welcomeNote: 'Environ 2\u00a0minutes · Aucune\u00a0information de\u00a0santé demandée',
       welcomeTestInvite: 'Donnez votre avis à la fin pour nous aider à\u00a0progresser.',
       welcomePurpose: 'À visée éducative uniquement. Sans\u00a0prédiction individuelle ni conseil médical.',
-      prompt: 'Comment pensez-vous que votre poids évoluerait en un\u00a0an\u00a0?',
+      prompt: 'Comment imaginez-vous l’évolution du poids sur un\u00a0an\u00a0?',
       promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
       challenged: 'Défi reçu',
       chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche.',
-      start: 'Tracez votre courbe jusqu’à 1\u00a0an.', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Valider mon dessin',
-      keepGoing: 'Continuez votre courbe jusqu’à 1\u00a0an.', goOn: 'Continuez →',
+      start: 'Partez du point et tracez votre courbe jusqu’à un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Valider mon dessin',
+      keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       thanks: 'Merci\u00a0!', thanksSum: 'Une\u00a0moyenne.\nDes\u00a0parcours\u00a0différents.', thanksText: 'Merci d’avoir découvert Trajectify.',
       you: 'Votre attente', them: 'Votre proche',
       sourceTitle: 'À propos et méthode',
@@ -40,7 +40,7 @@
     en: {
       metaTitle: 'The curve test - Trajectify',
       metaDescription: 'Explore one year of weight change through the findings of a real-world study. No health information required.',
-      versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
+      versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Give a number', langSwitch: 'Version française', langCode: 'FR',
       welcomeTitle: 'What do you think happens to weight after starting weight-\u2060loss medication?',
       welcomeSignature: 'Imagine. Discover. Understand.',
       welcomeText: 'Explore one\u00a0year of weight change through the findings of a real-\u2060world study.',
@@ -48,12 +48,12 @@
       welcomeNote: 'About 2\u00a0minutes · No\u00a0health information required',
       welcomeTestInvite: 'Share your feedback at the end to help us\u00a0improve.',
       welcomePurpose: 'For educational purposes only. No\u00a0individual predictions or medical advice.',
-      prompt: 'How do you think your weight would change over one\u00a0year?',
+      prompt: 'How do you imagine weight changing over one\u00a0year?',
       promptSub: 'Imagine starting weight-\u2060loss medication.',
       challenged: 'Challenge received',
       chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left.',
-      start: 'Draw your own curve, up to 1\u00a0year.', startHere: 'Start here', again: 'Start over', confirm: 'Confirm my drawing',
-      keepGoing: 'Keep drawing, up to 1\u00a0year.', goOn: 'Keep going →',
+      start: 'Start from the dot and draw your curve up to one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Confirm my drawing',
+      keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       thanks: 'Thank you!', thanksSum: 'One\u00a0average.\nMany\u00a0journeys.', thanksText: 'Thank you for exploring Trajectify.',
       you: 'Your expectation', them: 'Your friend',
       sourceTitle: 'About and method',
@@ -95,9 +95,9 @@
   let g, L, userPath, endDot, goal, goOn, pulse, startName;
   function renderDraw() {
     g = S.geometry(svg);
-    L = S.axes(svg, g);
+    L = S.axes(svg, g, { drawing: true });
     svg.setAttribute('aria-label', t('chartLabel'));
-    L.zones();
+    L.names();
     // Only the starting point is animated: an example curve would suggest a shape and an amount
     goal = S.el('path', { class: 'goal', d: `M${g.x1} ${g.y0}V${g.y1}` }, L.end);   // where the drawing has to end
     userPath = S.el('path', { class: 'user', d: '' }, L.user);
@@ -114,7 +114,9 @@
   function redrawUser() {
     userPath.setAttribute('d', g.path(state.values, state.last));
     const started = state.last > 0;
-    pulse.style.display = startName.style.display = started ? 'none' : '';
+    pulse.style.display = startName.style.display = L.sides.style.display = started ? 'none' : '';
+    $('draw-next').hidden = !started;   // the buttons take the place of the way to the other version
+    $('number-link').hidden = started;
     $('draw-again').disabled = !started;
     $('draw-done').disabled = !done();
     if (started && !done()) {
@@ -214,6 +216,8 @@
     askForRest();
     $('prompt').focus();   // the button has just become inactive
   });
+  // It comes where "Start over" was: not the second half of a double click
+  $('number-link').addEventListener('click', event => { if (event.detail > 1) event.preventDefault(); });
   $('draw-done').addEventListener('click', () => { if (state.phase === 'draw' && done()) buildResult(); });
 
   function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
@@ -224,7 +228,7 @@
   async function buildResult() {
     state.phase = 'result';
     setHint('');
-    for (const id of ['ask', 'draw-next']) $(id).classList.add('out');
+    for (const id of ['ask', 'draw-foot']) $(id).classList.add('out');
     renderResult();
     await S.wait(300);
     await S.reveal({ draw: renderResult, expected: Math.round(userCurve()[N - 1]) });   // to the nearest whole %
@@ -234,7 +238,6 @@
   function renderResult() {
     g = S.geometry(svg);
     L = S.axes(svg, g);
-    L.zones();
     const user = userCurve(), end = user[N - 1];
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
@@ -307,7 +310,8 @@
 
   // #defi=… (current links) or ?defi=… (older links)
   state.friend = decode(new URLSearchParams(location.hash.slice(1)).get('defi') || new URLSearchParams(location.search).get('defi'));
-  if (state.friend) closeWelcome(); else covered.forEach(e => { e.inert = true; });
+  // #dessin: back from the number version, whose reader has already started
+  if (state.friend || location.hash === '#dessin') closeWelcome(); else covered.forEach(e => { e.inert = true; });
   lang = S.detectLanguage();
   applyTexts();
   // Wait for the font, so the question breaks into dots exactly where its letters are

@@ -29,6 +29,16 @@ const FORBIDDEN = [
   [/<(?:script|img|iframe|source)\b[^>]*\ssrc=["']?(?:https?:)?\/\/|<link rel=["']?(?:stylesheet|preload|icon)\b[^>]*href=["']?(?:https?:)?\/\/|url\(["']?(?:https?:)?\/\//i, 'file loaded from another site'],
 ];
 
+// What each rule looks at: everything, apart from three things wanted here
+const checked = (path, reason, text) => (
+  // The feedback screen may have text fields
+  path === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '')
+  // The number version has one field, for a number that stays on the page
+  : path === 'chiffre.html' && reason === 'form' ? text.replace('<input id="number" type="text" inputmode="decimal"', '')
+  // The list of studies keeps their published titles, which may name medicines
+  : path === 'assets/scene.js' && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '')
+  : text);
+
 rmSync('dist', { recursive: true, force: true });
 const published = new Set(FILES.map(entry => entry.split(':')[1] || entry));
 const problems = [];
@@ -38,10 +48,7 @@ for (const entry of FILES) {
   if (/\.(html|js|css|svg)$/.test(src)) {
     const text = readFileSync(src, 'utf8');
     for (const [pattern, reason] of FORBIDDEN) {
-      // The feedback screen may have text fields; every other rule applies to it
-      const found = (src === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '')
-        // The list of studies keeps their published titles, which may name medicines
-        : src === 'assets/scene.js' && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '') : text).match(pattern);
+      const found = checked(src, reason, text).match(pattern);
       if (found) problems.push(`${src}: ${reason} (${found[0]})`);
     }
     if (src.endsWith('.css') && text.split('{').length !== text.split('}').length) problems.push(`${src}: a brace is missing`);
@@ -57,7 +64,7 @@ if (!FEEDBACK && !problems.length) writeFileSync('dist/index.html', readFileSync
 if (FEEDBACK && !problems.length) {
   const { adapt } = await import('./avis/pages.mjs');
   try { adapt(path => readFileSync(`dist/${path}`, 'utf8'), (path, text) => {
-    for (const [pattern, reason] of FORBIDDEN) if (pattern.test(text)) problems.push(`${path} with the feedback: ${reason}`);
+    for (const [pattern, reason] of FORBIDDEN) if (pattern.test(checked(path, reason, text))) problems.push(`${path} with the feedback: ${reason}`);
     writeFileSync(`dist/${path}`, text);
   }); } catch (e) { problems.push(e.message); }
 }

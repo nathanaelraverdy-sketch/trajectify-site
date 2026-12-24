@@ -133,7 +133,12 @@ window.TRJ_DIGITS = (function () {
   }
 
   const CLOUDS = [];
-  for (const digit in TEMPLATES) for (const strokes of TEMPLATES[digit]) CLOUDS.push({ digit: Number(digit), pts: normalize(strokes) });
+  for (const digit in TEMPLATES) for (const strokes of TEMPLATES[digit]) {
+    // Most people write digits taller than wide: without a narrow copy of each, a narrow 2 or 7 is read as a 1
+    for (const width of digit === '1' ? [1] : [1, 0.6]) {
+      CLOUDS.push({ digit: Number(digit), pts: normalize(strokes.map(s => s.map(([x, y]) => [x * width, y]))) });
+    }
+  }
 
   // Best and second-best digit for one group of strokes
   function recogniseDigit(strokes) {

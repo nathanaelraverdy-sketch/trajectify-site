@@ -1,6 +1,6 @@
-// "Le test de la courbe": after the average, five labelled lines and what to remember, before the feedback and the final question. A link,
-// "Explore the study results", opens the optional part, a menu of four subjects: the average, the different results (100 people
-// by group, then 100 example lines behind a link), why results differ, stopping treatment. So that nobody loses the way to the questions, the main button leads straight to them from
+// "Le test de la courbe": after the average, five labelled lines and what to remember, before the feedback and the final question. A card,
+// "And how many people had each of these results?", opens the optional part on the results observed in the study (100 people by group);
+// from there, 100 example lines, and a menu of four subjects: the average, the different results, why results differ, stopping treatment. So that nobody loses the way to the questions, the main button leads straight to them from
 // every one of these screens (2026-12-23).
 window.TRJ_RETENIR = (function () {
   'use strict';
@@ -14,23 +14,21 @@ window.TRJ_RETENIR = (function () {
     fr: {
       title: 'Poursuite ou arrêt du traitement\u00a0: qu’a\u2011t\u2011on\u00a0observé\u00a0?',
       heading: 'Perte de poids moyenne un an après le début du traitement',
-      labels: ['Arrêt dans les 3\u00a0premiers mois', 'Arrêt entre 3 et 12\u00a0mois', 'Traitement poursuivi pendant un an'],
-      found: 'Les personnes ayant arrêté le traitement avaient, en moyenne, perdu moins de\u00a0poids.',
-      limits: ['D’autres facteurs peuvent aussi expliquer ces différences.', 'Les résultats variaient aussi beaucoup au sein de chaque groupe.'],
-      you: 'Cette étude ne permet pas de savoir ce qui arriverait à votre poids si vous arrêtiez votre traitement.',
-      doctor: 'Pour toute question sur votre traitement, parlez-en à votre médecin.', source: 'Source\u00a0: Gasoyan et\u00a0al., 2025',
+      labels: ['Arrêt dans les 3\u00a0premiers mois', 'Arrêt entre 3 et 12\u00a0mois', 'Traitement poursuivi'],
+      varied: 'Les résultats variaient aussi beaucoup au sein de chaque\u00a0groupe.',
+      cause: 'Ces différences observées ne prouvent pas que l’arrêt du traitement en est la\u00a0cause.',
+      doctor: 'Pour toute question sur votre traitement, parlez-en à votre\u00a0médecin.', source: 'Gasoyan et\u00a0al., Obesity, 2025.',
     },
     en: {
       title: 'Continuing or stopping treatment: what did the\u00a0study\u00a0find?',
       heading: 'Average weight loss one year after starting treatment',
-      labels: ['Stopped within the first 3\u00a0months', 'Stopped between 3 and 12\u00a0months', 'Continued treatment for one year'],
-      found: 'People who stopped treatment had, on average, lost less\u00a0weight.',
-      limits: ['Other factors may also explain these differences.', 'Outcomes also varied widely within each group.'],
-      you: 'This study cannot tell you what would happen to your weight if you stopped treatment.',
-      doctor: 'If you have questions about your treatment, talk to your doctor.', source: 'Source: Gasoyan et\u00a0al., 2025',
+      labels: ['Stopped within the first 3\u00a0months', 'Stopped between 3 and 12\u00a0months', 'Continued treatment'],
+      varied: 'Results also varied widely within each\u00a0group.',
+      cause: 'These observed differences do not prove that stopping treatment is the\u00a0cause.',
+      doctor: 'If you have questions about your treatment, talk to your\u00a0doctor.', source: 'Gasoyan et\u00a0al., Obesity, 2025.',
     },
   };
-  // Kept in view on the screens `why` and `status`, so that nobody has to remember what the figures are about (2026-12-23)
+  // Kept in view on the screen `why`, so that nobody has to remember what the figures are about (2026-12-23)
   // What follows "|" is left out on the narrowest screens
   const context = { fr: ['Médicaments| pour perdre du poids', '1\u00a0an', '6\u00a0477\u00a0adultes'], en: ['Weight-loss medication', '1\u00a0year', '6,477\u00a0adults'] };
   // The screen `why` (texts and mock-up of 2026-12-24). Two levels that must not be confused: tiles for what results varied with in
@@ -38,18 +36,16 @@ window.TRJ_RETENIR = (function () {
   const reasons = {
     fr: {
       title: 'Pourquoi ne perdons\u2011nous pas tous autant de\u00a0poids\u00a0?',
-      sub: 'Plusieurs facteurs peuvent jouer un rôle.',
       studied: ['Dans cette étude, les résultats variaient selon\u00a0:', [['pill', 'Le médicament et\u00a0sa\u00a0dose'], ['calendar', 'La poursuite ou\u00a0l’arrêt du\u00a0traitement']]],
       general: ['Plus généralement, d’autres facteurs peuvent aussi jouer un rôle\u00a0:', [['food', 'L’alimentation'], ['steps', 'L’activité physique'], ['dna', 'Le fonctionnement de\u00a0notre organisme'], ['heart', 'Notre état de\u00a0santé']]],
-      end: 'Chaque personne est différente.',
+      end: 'Plusieurs facteurs peuvent contribuer aux différences de résultats.',
       limit: 'L’étude ne permet pas de savoir pourquoi une personne a perdu plus ou moins de poids qu’une autre.',
     },
     en: {
       title: 'Why doesn’t everyone lose the same amount of\u00a0weight?',
-      sub: 'Many factors can play a role.',
       studied: ['In this study, outcomes varied according to:', [['pill', 'Medication and\u00a0dose'], ['calendar', 'Continuing or stopping treatment']]],
       general: ['More generally, other factors may also play a role:', [['food', 'Eating habits'], ['steps', 'Physical activity'], ['dna', 'How our bodies\u00a0work'], ['heart', 'Overall health']]],
-      end: 'Everyone is different.',
+      end: 'Several factors may contribute to differences in results.',
       limit: 'The study cannot tell us why one person lost more or less weight than another.',
     },
   };
@@ -108,38 +104,41 @@ window.TRJ_RETENIR = (function () {
   // lines named in words against the average, drawn one after the other, then the average as a point. A drawing of its
   // own: it does not use the study's values, apart from the average
   const pathsText = {
-    fr: { title: 'Derrière cette moyenne, des\u00a0résultats très\u00a0différents.', text: 'Après un an, les résultats varient d’une personne à l’autre.',
+    fr: { title: 'Derrière cette moyenne, des\u00a0résultats très\u00a0différents.', text: 'Exemples illustratifs d’évolution du poids',
       start: 'Départ', end: '1\u00a0an', average: ['Moyenne de l’étude', '8,7\u00a0% de perte'],
       names: [['Prise de poids'], ['Poids stable'], ['Perte plus faible'], ['Perte plus importante'], ['Perte beaucoup', 'plus importante']],
-      note: 'Courbes illustratives, pas de vrais parcours de patients. Elles ne représentent pas la fréquence des différents résultats.', sum: ['Une moyenne.', 'Des parcours différents.'],
-      keep: 'La moyenne résume les résultats du groupe. Elle\u00a0ne prédit pas votre propre résultat.',
-      studied: 'L’étude inclut des personnes ayant poursuivi leur traitement et d’autres l’ayant arrêté.', more: 'Explorer les résultats de l’étude' },
-    en: { title: 'Behind this average, very\u00a0different\u00a0results.', text: 'After one year, results vary from person to person.',
+      note: 'Ces courbes illustrent des possibilités, pas leur fréquence dans l’étude.', sum: ['Une moyenne.', 'Des parcours différents.'],
+      keep: 'La moyenne décrit les résultats d’un groupe. Elle\u00a0ne prédit pas votre propre\u00a0résultat.',
+      card: ['Et combien de personnes ont obtenu ces différents résultats\u00a0?', 'Découvrir les chiffres de l’étude'] },
+    en: { title: 'Behind this average, very\u00a0different\u00a0results.', text: 'Illustrative examples of weight change',
       start: 'Start', end: '1\u00a0year', average: ['Study average', '8.7% loss'],
       names: [['Weight gain'], ['Stable weight'], ['Smaller loss'], ['Larger loss'], ['Much larger loss']],
-      note: 'Illustrative curves, not actual patient journeys. They do not show how common each result is.', sum: ['One average.', 'Many journeys.'],
-      keep: 'An average describes a group. It\u00a0cannot predict your own result.',
-      studied: 'The study included people who continued their treatment and others who stopped it.', more: 'Explore the study results' },
+      note: 'These curves illustrate possibilities, not how common they were in the\u00a0study.', sum: ['One average.', 'Many journeys.'],
+      keep: 'An average describes the results of a group. It\u00a0does not predict your own\u00a0result.',
+      card: ['And how many people had each of these results?', 'Discover the figures from the study'] },
   };
-  // The second subject: 100 people, coloured by their result in the study (mock-up of 2026-12-24). The first group is the lightest blue,
-  // not grey: no group is a failure. Shares of Gasoyan et al., Table S3 (39.3, 20.4, 15.9, 11.3 and 13.2 %), rounded to make 100
+  // 100 people, coloured by their result in the study (mock-up of 2026-12-24). The first group is the lightest blue, not grey:
+  // no group is a failure. A line separates the groups, in the order of the list, so that colour is never needed to tell them apart.
+  // Shares of Gasoyan et al., Table S3 (39.3, 20.4, 15.9, 11.3 and 13.2 %), rounded to make 100
   const peopleText = {
-    fr: { title: '100\u00a0personnes. Des\u00a0résultats\u00a0différents.', text: 'Résultats après un an',
+    fr: { title: '100\u00a0personnes. Des\u00a0résultats\u00a0différents.', text: 'Résultats à un an, d’après les proportions arrondies de l’étude',
       groups: ['Moins de 5\u00a0% de perte, poids stable ou prise de poids', '5 à moins de 10\u00a0% de perte', '10 à moins de 15\u00a0% de perte', '15 à moins de 20\u00a0% de perte', '20\u00a0% ou plus de perte'],
-      note: 'Chaque silhouette représente une personne sur 100, d’après les proportions arrondies de l’étude.', more: 'Voir 100 exemples de parcours' },
-    en: { title: '100\u00a0people. Different\u00a0results.', text: 'Results after one year',
+      figures: ['{n}\u00a0sur\u00a0100', 'ont perdu moins de\u00a05\u00a0%, sont restés stables ou ont pris du\u00a0poids.', 'ont perdu 15\u00a0% de leur poids ou\u00a0davantage.'],
+      source: 'Gasoyan et\u00a0al., Obesity, 2025. Proportions arrondies.', more: 'Voir 100 exemples de parcours', other: 'Explorer d’autres questions' },
+    en: { title: '100\u00a0people. Different\u00a0results.', text: 'Results at one year, based on the study’s rounded proportions',
       groups: ['Less than 5% loss, stable weight or weight gain', '5% to less than 10% loss', '10% to less than 15% loss', '15% to less than 20% loss', '20% loss or more'],
-      note: 'Each figure represents one person in 100, based on the study’s rounded proportions.', more: 'See 100 example journeys' },
+      figures: ['{n}\u00a0in\u00a0100', 'lost less than 5%, stayed stable or gained\u00a0weight.', 'lost 15% of their weight or\u00a0more.'],
+      source: 'Gasoyan et\u00a0al., Obesity, 2025. Rounded proportions.', more: 'See 100 example journeys', other: 'Explore other questions' },
   };
   const FIGURE = '<circle cx="15" cy="5" r="3.4"/><path d="M12.6 9.4h4.8a2.6 2.6 0 0 1 2.6 2.6v4a1.8 1.8 0 0 1-1 1.6v4.8a1.5 1.5 0 0 1-3 0v-3.6h-2v3.6a1.5 1.5 0 0 1-3 0v-4.8a1.8 1.8 0 0 1-1-1.6v-4a2.6 2.6 0 0 1 2.6-2.6z"/>';
   // Behind a link of that page, away from the people: 100 lines on the chart of the main path. Their ends come from the engine, built from the
   // published results; no line stands out, and the average is a point. Five lines first, close to the five of the page before, then 25, then all
   const linesText = {
     fr: { title: 'Tout le monde ne perd pas le même poids.', text: 'Certaines personnes perdent plus que la moyenne, d’autres moins.', chart: '100 exemples d’évolution du poids sur un an',
-      note: 'Publié\u00a0: la moyenne à un\u00a0an. Estimé, donc pas dessiné\u00a0: son trajet avant un\u00a0an. Simulé\u00a0: les 100\u00a0lignes, qui ne sont pas de vrais parcours de\u00a0patients.',
+      note: 'Un ensemble d’exemples simulés parmi plusieurs possibles, pas les parcours des patients de l’étude. Seule la moyenne à un\u00a0an est publiée\u00a0; la forme des lignes avant un\u00a0an est une\u00a0hypothèse.',
       skip: 'Tout afficher', replay: 'Revoir l’animation' },
     en: { title: 'Not everyone loses the same amount of\u00a0weight.', text: 'Some people lose more than average. Others lose less.', chart: '100 examples of weight change over one year',
-      note: 'Published: the average at one\u00a0year. Estimated, so not drawn: its path before one\u00a0year. Simulated: the 100\u00a0lines, which are not real patient\u00a0journeys.',
+      note: 'One set of simulated examples among several possible ones, not the journeys of the patients in the study. Only the average at one\u00a0year is published; the shape of the lines before one\u00a0year is an\u00a0assumption.',
       skip: 'Show all', replay: 'Play again' },
   };
   const FIRST = [6, 0, -4, -16, -28];
@@ -153,8 +152,8 @@ window.TRJ_RETENIR = (function () {
   function drawLines() {
     const svg = status.querySelector('.lines-chart');
     if (!svg) return;
-    const g = S.geometry(svg), L = S.axes(svg, g);
-    L.zones();
+    const g = S.geometry(svg), L = S.axes(svg, g, { half: true });
+    L.names(true);
     order.forEach((lines, k) => lines.forEach((line, i) => {
       const at = GROUPED[k][0] + (i * 0.61803398875 % 1) * GROUPED[k][1];   // spread evenly, always in the same order
       S.el('path', { d: g.modelPath(line), class: 'sim', pathLength: 1, style: `--at:${Math.round(at)}ms` }, L.sims);
@@ -172,7 +171,7 @@ window.TRJ_RETENIR = (function () {
     control.onclick = event => { if (event.detail > 1) return; if (!moving) drawLines(); play(!moving); };
     if (moving) playing = setTimeout(() => play(false), LINES_DRAWN);
   }
-  const START = 75, ENDS = [28, START, 107, 199, 238], AVERAGE = 155, STEP = 550, DRAWN = ENDS.length * STEP + 900;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
+  const START = 64, ENDS = [24, START, 92, 170, 207], AVERAGE = 131, STEP = 400, DRAWN = ENDS.length * STEP + 700;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
 
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
   const menu = ({ title, text, study, cards }) => `<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(text)}</p>
@@ -188,23 +187,22 @@ window.TRJ_RETENIR = (function () {
         <div class="mean-who"><p>${escapeHTML(who)}</p></div>`;
     },
     paths(lang) {
-      const { title, text, studied, start, end, names, average, note, sum, keep, more } = pathsText[lang];
+      const { title, text, start, end, names, average, note, sum, keep, card } = pathsText[lang];
       const words = (lines, y, type = '') => `<text x="194" y="${y + 5 - (lines.length > 1 ? 8.5 : 0)}"${type}>${lines.map((line, i) => `<tspan x="194"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
       const line = (y, i) => `<g class="path" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 ${START}C90 ${START} 106 ${y} 180 ${y}"/><g><circle cx="180" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
       const spoken = [...names, average].map(lines => lines.join(' ')).join(', ');
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2>
         <p class="paths-text">${escapeHTML(text)}</p>
-        <svg class="paths-chart" viewBox="0 0 356 286" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
-          <rect class="zone" width="356" height="66" rx="14"/><rect class="zone" y="84" width="356" height="178" rx="14"/>
-          <text x="10" y="280">${escapeHTML(start)}</text><text x="180" y="280" text-anchor="middle">${escapeHTML(end)}</text>
+        <svg class="paths-chart" viewBox="0 0 356 250" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
+          <rect class="zone" width="356" height="51" rx="14"/><rect class="zone" y="77" width="356" height="151" rx="14"/>
+          <text x="10" y="245">${escapeHTML(start)}</text><text x="180" y="245" text-anchor="middle">${escapeHTML(end)}</text>
           ${ENDS.map((y, i) => line(y, i)).join('')}
           <g class="path average-point" style="--at:${ENDS.length * STEP}ms"><g><circle cx="180" cy="${AVERAGE}" r="8"/>${words(average, AVERAGE, ' class="strong"')}</g></g>
         </svg>
         <p class="paths-note">${escapeHTML(note)}</p>
         <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p>
         <p class="paths-text paths-keep">${escapeHTML(keep)}</p>
-        <p class="paths-text paths-studied">${escapeHTML(studied)}</p>
-        <button type="button" class="learn-link" data-panel="more" style="--at:${DRAWN}ms">${escapeHTML(more)}${icon('next')}</button>`;
+        <button type="button" class="card paths-card" data-panel="people" style="--at:${DRAWN}ms"><span class="card-icon">${icon('people')}</span><span><b>${escapeHTML(card[0])}</b> ${escapeHTML(card[1])}</span>${icon('next')}</button>`;
     },
     lines(lang) {
       const { title, text, chart, note } = linesText[lang];
@@ -214,30 +212,34 @@ window.TRJ_RETENIR = (function () {
         <p class="paths-note">${escapeHTML(note)}</p>`;
     },
     people(lang) {
-      const { title, text, groups, note, more } = peopleText[lang], shares = window.TRJ_COURBE.GROUPS;
+      const { title, text, groups, figures, source, more, other } = peopleText[lang], shares = window.TRJ_COURBE.GROUPS;
       const all = shares.flatMap((n, i) => Array(n).fill(i));   // the group of each of the 100 people
+      const ends = shares.map((_, i) => shares.slice(0, i + 1).reduce((a, b) => a + b)).slice(0, -1);
+      const edge = n => { const row = Math.floor(n / 10) * 29; return n % 10 ? `M0 ${row + 29}H${n % 10 * 30}V${row}H300` : `M0 ${row}H300`; };
+      const figure = (n, words) => `<p><b>${escapeHTML(figures[0].replace('{n}', n))}</b> <span>${escapeHTML(words)}</span></p>`;
+      const link = (name, words) => `<button type="button" class="learn-link" data-panel="${name}">${escapeHTML(words)}${icon('next')}</button>`;
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2><p class="paths-text">${escapeHTML(text)}</p>
-        <svg class="people-chart" viewBox="0 0 300 260" aria-hidden="true">${all.map((group, i) => `<g class="group-${group}" transform="translate(${i % 10 * 30} ${Math.floor(i / 10) * 26})">${FIGURE}</g>`).join('')}</svg>
+        <svg class="people-chart" viewBox="0 0 300 290" aria-hidden="true">${all.map((group, i) => `<g class="group-${group}" transform="translate(${i % 10 * 30} ${Math.floor(i / 10) * 29 + 2})">${FIGURE}</g>`).join('')}<path class="people-edges" d="${ends.map(edge).join('')}"/></svg>
         <ul class="people-key" role="list">${shares.map((n, i) => `<li class="group-${i}"><b>${n}</b> <span>${escapeHTML(groups[i])}</span></li>`).join('')}</ul>
-        <p class="paths-sum">${pathsText[lang].sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p>
-        <p class="paths-note">${escapeHTML(note)}</p>
-        <button type="button" class="learn-link" data-panel="lines">${escapeHTML(more)}${icon('next')}</button>`;
+        <div class="people-figures">${figure(shares[0], figures[1])}${figure(shares[3] + shares[4], figures[2])}</div>
+        <p class="paths-note">${escapeHTML(source)}</p>
+        ${link('more', other)}${link('lines', more)}`;
     },
     more: lang => menu(moreText[lang]),
     why(lang) {
-      const { title, sub, studied, general, end, limit } = reasons[lang];
+      const { title, studied, general, end, limit } = reasons[lang];
       const list = ([name, items]) => `<div class="factors"><h3>${escapeHTML(name)}</h3><ul role="list">${items.map(([picture, item]) => `<li>${icon(picture)}<span>${escapeHTML(item)}</span></li>`).join('')}</ul></div>`;
-      return `${reminder(lang)}<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(sub)}</p>${list(studied)}${list(general)}
+      return `${reminder(lang)}<h2 tabindex="-1">${escapeHTML(title)}</h2>${list(studied)}${list(general)}
         <div class="factors-end"><p><strong>${escapeHTML(end)}</strong></p><p>${escapeHTML(limit)}</p></div>`;
     },
     status(lang) {
-      const { title, heading, labels, found, limits, you, doctor, source } = statusText[lang];
-      return `${reminder(lang)}<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(heading)}</p>
+      const { title, heading, labels, varied, cause, doctor, source } = statusText[lang];
+      return `<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(heading)}</p>
         <ul class="averages" role="list">${STATUS.map((v, i) => `<li><b>${v.toLocaleString(lang)}${lang === 'fr' ? '\u00a0' : ''}%</b> <span>${escapeHTML(labels[i])}</span><i aria-hidden="true"><i style="width:${v / STATUS_SCALE * 100}%"></i></i></li>`).join('')}</ul>
-        <p class="stop-found">${escapeHTML(found)}</p>
-        ${limits.map(limit => `<p class="stop-limit">${escapeHTML(limit)}</p>`).join('')}
-        <p class="stop-you">${escapeHTML(you)}</p>
-        <p class="stop-end">${escapeHTML(doctor)}<br>${escapeHTML(source)}</p>`;
+        <p class="stop-varied"><strong>${escapeHTML(varied)}</strong></p>
+        <p>${escapeHTML(cause)}</p>
+        <p>${escapeHTML(doctor)}</p>
+        <p class="stop-source">${escapeHTML(source)}</p>`;
     },
   };
   const reminder = lang => `<span class="context">${context[lang].map(escapeHTML).join(' · ').replace(/\|([^·]*) ·/, '<span class="wide">$1</span> ·')}</span>`;
@@ -248,10 +250,10 @@ window.TRJ_RETENIR = (function () {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(ok => setTimeout(ok, reducedMotion ? 0 : ms));
   let panel = '';   // what is on screen: 'paths', 'more' or a subject ('lines' comes behind 'people')
-  const BEFORE = { more: 'paths', average: 'more', people: 'more', lines: 'people', why: 'more', status: 'more' };   // where "Back" leads
+  const trail = [];   // the screens gone through, where "Back" leads
 
   let drawn;        // ends the wait for the drawing of the lines
-  const opened = new Set();   // the optional part ('more') and its subjects, when they were opened before any answer
+  const opened = new Set();   // the optional screens opened before any answer
 
   // The main button, the same on all these screens: the feedback, unless it has already been given or is left out
   const goLabel = lang => window.TRJ_AVIS?.invite() || goText[lang][window.TRJ_QUIZ.asked() ? 1 : 0];
@@ -269,9 +271,8 @@ window.TRJ_RETENIR = (function () {
   }
 
   // Resolves with the card pressed, 'back', or 'go' for the main button
-  const read = () => new Promise(ok => {
+  const read = shown => new Promise(ok => {
     next.classList.remove('out');
-    const shown = performance.now();
     const press = event => {
       const pressed = event.target.closest('button');
       if (!pressed || pressed.matches('.lines-control, .study-link') || performance.now() - shown < 400) return;   // second half of a double click on the previous step
@@ -299,6 +300,7 @@ window.TRJ_RETENIR = (function () {
   // Back from a subject, its card (`from`) has the focus
   async function show(name, from) {
     panel = name;
+    const shown = performance.now();
     write();
     play(!from);   // the lines are drawn once
     status.scrollTop = 0;
@@ -308,7 +310,7 @@ window.TRJ_RETENIR = (function () {
       status.querySelector(from ? `[data-panel="${from}"]` : 'h2').focus();
     }
     if (name === 'paths' && !from) await Promise.race([wait(DRAWN), new Promise(ok => { drawn = ok; })]);   // the button comes after the average
-    const choice = await read();
+    const choice = await read(shown);
     status.classList.add('out');
     await wait(500);
     return choice;
@@ -324,14 +326,16 @@ window.TRJ_RETENIR = (function () {
       const choice = await show(at, from);
       if (choice === 'go') break;
       from = choice === 'back' ? at : undefined;
-      at = from ? BEFORE[at] : choice;
-      if (window.TRJ_AVIS?.nothing()) opened.add(at);
+      if (!from) trail.push(at);
+      at = from ? trail.pop() : choice;
+      if (at !== 'paths' && window.TRJ_AVIS?.nothing()) opened.add(at);
     }
     panel = '';
+    trail.length = 0;
     clearTimeout(playing);
   }
   // "Play again"
   const leave = () => { screen.hidden = true; };
 
-  return { remember, leave, learned: lang => opened.has('more') && moreText[lang].cards.filter(([name]) => opened.has(name)).map(card => card[2]) };
+  return { remember, leave, learned: lang => opened.size > 0 && moreText[lang].cards.filter(([name]) => opened.has(name)).map(card => card[2]) };
 })();
