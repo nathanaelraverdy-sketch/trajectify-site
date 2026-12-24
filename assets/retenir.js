@@ -1,6 +1,6 @@
 // "Le test de la courbe": after the average, five labelled lines and what to remember, before the feedback and the final question. A card,
 // "And how many people had each of these results?", opens the optional part on the results observed in the study (100 people by group);
-// from there, 100 example lines, and a menu of four subjects: the average, the different results, why results differ, stopping treatment. So that nobody loses the way to the questions, the main button leads straight to them from
+// from there, 100 example lines. A link below the card, and another after the 100 people, open the menu of four subjects: the average, the different results, why results differ, stopping treatment. So that nobody loses the way to the questions, the main button leads straight to them from
 // every one of these screens (2026-12-23).
 window.TRJ_RETENIR = (function () {
   'use strict';
@@ -109,13 +109,13 @@ window.TRJ_RETENIR = (function () {
       names: [['Prise de poids'], ['Poids stable'], ['Perte plus faible'], ['Perte plus importante'], ['Perte beaucoup', 'plus importante']],
       note: 'Ces courbes illustrent des possibilités, pas leur fréquence dans l’étude.', sum: ['Une moyenne.', 'Des parcours différents.'],
       keep: 'La moyenne décrit les résultats d’un groupe. Elle\u00a0ne prédit pas votre propre\u00a0résultat.',
-      card: ['Et combien de personnes ont obtenu ces différents résultats\u00a0?', 'Découvrir les chiffres de l’étude'] },
+      card: ['Et combien de personnes ont obtenu ces différents résultats\u00a0?', 'Découvrir les chiffres de l’étude'], more: 'Explorer les résultats de l’étude' },
     en: { title: 'Behind this average, very\u00a0different\u00a0results.', text: 'Illustrative examples of weight change',
       start: 'Start', end: '1\u00a0year', average: ['Study average', '8.7% loss'],
       names: [['Weight gain'], ['Stable weight'], ['Smaller loss'], ['Larger loss'], ['Much larger loss']],
       note: 'These curves illustrate possibilities, not how common they were in the\u00a0study.', sum: ['One average.', 'Many journeys.'],
       keep: 'An average describes the results of a group. It\u00a0does not predict your own\u00a0result.',
-      card: ['And how many people had each of these results?', 'Discover the figures from the study'] },
+      card: ['And how many people had each of these results?', 'Discover the figures from the study'], more: 'Explore the study results' },
   };
   // 100 people, coloured by their result in the study (mock-up of 2026-12-24). The first group is the lightest blue, not grey:
   // no group is a failure. A line separates the groups, in the order of the list, so that colour is never needed to tell them apart.
@@ -187,7 +187,7 @@ window.TRJ_RETENIR = (function () {
         <div class="mean-who"><p>${escapeHTML(who)}</p></div>`;
     },
     paths(lang) {
-      const { title, text, start, end, names, average, note, sum, keep, card } = pathsText[lang];
+      const { title, text, start, end, names, average, note, sum, keep, card, more } = pathsText[lang];
       const words = (lines, y, type = '') => `<text x="194" y="${y + 5 - (lines.length > 1 ? 8.5 : 0)}"${type}>${lines.map((line, i) => `<tspan x="194"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
       const line = (y, i) => `<g class="path" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 ${START}C90 ${START} 106 ${y} 180 ${y}"/><g><circle cx="180" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
       const spoken = [...names, average].map(lines => lines.join(' ')).join(', ');
@@ -202,7 +202,8 @@ window.TRJ_RETENIR = (function () {
         <p class="paths-note">${escapeHTML(note)}</p>
         <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p>
         <p class="paths-text paths-keep">${escapeHTML(keep)}</p>
-        <button type="button" class="card paths-card" data-panel="people" style="--at:${DRAWN}ms"><span class="card-icon">${icon('people')}</span><span><b>${escapeHTML(card[0])}</b> ${escapeHTML(card[1])}</span>${icon('next')}</button>`;
+        <button type="button" class="card paths-card" data-panel="people" style="--at:${DRAWN}ms"><span class="card-icon">${icon('people')}</span><span><b>${escapeHTML(card[0])}</b> ${escapeHTML(card[1])}</span>${icon('next')}</button>
+        <button type="button" class="learn-link" data-panel="more" style="--at:${DRAWN}ms">${escapeHTML(more)}${icon('next')}</button>`;
     },
     lines(lang) {
       const { title, text, chart, note } = linesText[lang];

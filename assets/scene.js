@@ -193,11 +193,11 @@ window.TRJ_SCENE = (function () {
   // What the reader expects at one year, in large type: a loss, a gain, or about the same weight. No study figure here
   const EXPECT = {
     fr: { name: 'Votre attente', loss: 'de perte de poids', gain: 'de prise de poids', time: ' en un\u00a0an', same: 'Un poids stable', over: 'sur un\u00a0an',
-      title: 'Et dans la vie réelle\u00a0?', average: 'Moyenne de l’étude', after: 'Après un an',
-      study: 'Étude en vie réelle auprès de 6\u00a0477\u00a0adultes sans diabète de type\u00a02, ayant commencé un médicament pour perdre du\u00a0poids.' },
+      title: 'Et dans la vie réelle\u00a0?', average: 'Moyenne de l’étude', after: 'Après un an, en pourcentage du poids de départ',
+      study: 'Étude américaine auprès de 6\u00a0477\u00a0adultes avec obésité, ou surpoids et problème de santé associé, sans diabète de type\u00a02. Environ la moitié ont arrêté leur médicament.' },
     en: { name: 'Your expectation', loss: 'weight loss', gain: 'weight gain', time: ' after one\u00a0year', same: 'Stable weight', over: 'over one\u00a0year',
-      title: 'And in real\u00a0life?', average: 'Study average', after: 'After one year',
-      study: 'Real-\u2060world study of 6,477\u00a0adults without type\u00a02 diabetes who started weight-\u2060loss\u00a0medication.' },
+      title: 'And in real\u00a0life?', average: 'Study average', after: 'After one year, as a percentage of starting weight',
+      study: 'US study of 6,477\u00a0adults with obesity, or overweight and a related health condition, without type\u00a02 diabetes. About half stopped their medication.' },
   };
   function expectation(change) {
     const words = EXPECT[language()];
@@ -321,7 +321,7 @@ window.TRJ_SCENE = (function () {
       button.innerHTML = `${go} <span aria-hidden="true">→</span>`;
       source.textContent = EXPECT[language()].study;
     };
-    const translate = () => { paint(); write(); };   // after the page's own listener: the language is already changed
+    const translate = () => { write(); paint(); };   // after the page's own listener: the language is already changed
     const resize = () => { clearTimeout(resizing); resizing = setTimeout(paint, 120); };
     langButton.addEventListener('click', translate);
     addEventListener('resize', resize);
@@ -357,6 +357,7 @@ window.TRJ_SCENE = (function () {
     await wait(1200);
     await read();
     source.classList.add('out');
+    caption.innerHTML = '';
     langButton.removeEventListener('click', translate);
     removeEventListener('resize', resize);
     clearTimeout(resizing);
