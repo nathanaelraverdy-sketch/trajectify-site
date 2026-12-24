@@ -47,7 +47,7 @@ window.TRJ_COURBE = (function () {
   const makeSetFine = seed => sampleSet(seed, PER_MONTH);
 
   // Display only (P1.1 amendment, 2026-12-17). Never consume the V0 random stream.
-  const OSCILLATIONS = true;
+  const OSCILLATIONS = false;   // off since 2026-12-24 (audit): the lines carry no artificial week-to-week variation
   function displaySet(seed, oscillations = OSCILLATIONS) {
     const fine = makeSetFine(seed);
     if (!oscillations) return fine;
