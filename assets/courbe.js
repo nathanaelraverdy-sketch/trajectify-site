@@ -133,6 +133,12 @@
     return { i: Math.round(mo / STEP), v };
   }
 
+  // A finger often lands a little under the first point, which it would hide, or slides down before it moves on. The line leaves from the
+  // point all the same, and joins the finger over the first three months instead of dropping at once. A fast loss that is drawn stays
+  const JOIN = 3 / STEP;
+  let gap = 0;   // how far the finger was from the starting weight when it left the first point
+  const joined = (i, v) => v - gap * Math.max(0, 1 - i / JOIN) ** 2;
+
   function drawTo(i, v) {
     S.own = null;   // changed since it was confirmed
     if (state.last < 0) { state.values[0] = 0; state.last = 0; }
@@ -170,7 +176,8 @@
     const { i, v } = toValue(e);
     picked = done() ? 'whole' : onLabel ? 'label' : onDot(e) ? 'dot' : null;
     from = [e.clientX, e.clientY];
-    if (!picked) drawTo(i, v);
+    gap = i <= 1 / STEP ? v : 0;   // further on, the line goes straight to the finger
+    if (!picked) drawTo(i, joined(i, v));
     redrawUser();
   });
   svg.addEventListener('pointermove', e => {
@@ -181,7 +188,8 @@
       if (picked === 'whole' && (i === N - 1 || Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) < GRAB)) continue;
       if (picked && picked !== 'whole' && i <= state.last && (picked === 'label' || onDot(ev))) continue;   // keep the curve whole
       picked = null;
-      drawTo(i, v);
+      if (i === 0) gap = v;
+      drawTo(i, joined(i, v));
       // At one year the curve is whole: a finger that slides along the edge, or draws back as it lifts, does not bend its end
       if (done()) { picked = 'whole'; from = [ev.clientX, ev.clientY]; }
     }

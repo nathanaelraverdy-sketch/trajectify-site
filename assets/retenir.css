@@ -169,8 +169,10 @@
 .learn-link + .learn-link { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .paths-head > *, .status.paths .paths-chart .own, .paths-chart .others { transition: none; } .paths-foot.then, .path path, .path > g, .status.paths.step-3 .others { animation: none; } }
 @media (min-height: 780px) { .chart.paths-chart { height: 384px; } }
+@media (max-height: 700px) { .status.paths h2 { font-size: 24px; } .chart.paths-chart { height: 288px; margin-top: 8px; } }
 @media (max-height: 640px) { .status.paths h2 { font-size: 22px; } .chart.paths-chart { height: 262px; margin-top: 8px; } .status .paths-note { margin-top: 6px; } .status .paths-sum { margin-top: 4px; padding-top: 10px; font-size: 18px; } }
-@media (max-height: 540px) and (orientation: portrait) { .chart.paths-chart { height: 228px; } }
+/* An iPhone with Safari's two bars: the question under the chart stays in view */
+@media (max-height: 580px) and (orientation: portrait) { .chart.paths-chart { height: 230px; } }
 
 /* The message to remember, and what may follow it */
 .end { text-align: center; }
@@ -243,7 +245,7 @@
 @media (forced-colors: active) { .level[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .status .people-chart li > i { background: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .people-mark, .level { transition: none; } }
 @media (max-height: 780px) { .people-chart { --unit: 3px; margin-top: 4px; } .status .people-ask { margin-top: 8px; } .levels { margin-top: 0; } .people-said { min-height: 98px; } .status .people-said p { font-size: 16px; } .status .people-said .people-rest { font-size: 14px; margin-top: 2px; } }
-@media (max-height: 700px) { .status.people h2 { font-size: 22px; } .people-when { margin-bottom: 2px; font-size: 12px; } .people-chart { --unit: 2.2px; --top: 30px; } .status .people-chart b { font-size: 21px; } .people-said { min-height: 88px; padding: 4px 0 0; } .chart.paths-chart { height: 288px; margin-top: 8px; } .status.paths h2 { font-size: 24px; } }
+@media (max-height: 700px) { .status.people h2 { font-size: 22px; } .people-when { margin-bottom: 2px; font-size: 12px; } .people-chart { --unit: 2.2px; --top: 30px; } .status .people-chart b { font-size: 21px; } .people-said { min-height: 88px; padding: 4px 0 0; } }
 @media (max-width: 389px) { .status .people-chart li span { padding: 0 6px; } }   /* the ranges stay apart from each other */
 @media (max-width: 359px) { .status .people-chart li span { font-size: 13px; } }
 @media (max-height: 760px) { .why .factors + .factors ul { gap: 7px 10px; } }
