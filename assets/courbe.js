@@ -26,7 +26,7 @@
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
-      resultTitle: 'Chacun réagit différemment.',
+      resultTitle: 'Les résultats varient d’une\u00a0personne\u00a0à\u00a0l’autre.',
       resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris du poids. L’étude a inclus des personnes qui ont poursuivi leur traitement et d’autres qui l’ont arrêté.',
       // The caption while the reader's own line is alone: a loss, no change, a gain
       expected: ['Vous vous attendez à perdre environ {v} de votre poids après un an de traitement.', 'Vous vous attendez à garder à peu près le même poids après un an de traitement.', 'Vous vous attendez à une prise de poids d’environ {v} après un an de traitement.'],
@@ -62,7 +62,7 @@
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
-      resultTitle: 'People respond differently.',
+      resultTitle: 'Results vary from\u00a0person\u00a0to\u00a0person.',
       resultSub: 'Some people lost much more than the average. Others lost less, or gained weight. The study included people who continued treatment and people who stopped.',
       // The caption while the reader's own line is alone: a loss, no change, a gain
       expected: ['You expect to lose about {v} of your weight after one year with medication.', 'You expect your weight to stay about the same after one year with medication.', 'You expect a weight gain of about {v} after one year with medication.'],
