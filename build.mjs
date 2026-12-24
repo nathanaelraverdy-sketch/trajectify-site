@@ -20,7 +20,7 @@ const FILES = [
 ];
 if (FEEDBACK) FILES.push('avis/avis.js:assets/avis.js', 'avis/avis.css:assets/avis.css');
 
-// Apart from the published titles of the studies, the public site names no medicine. It collects nothing and sends nothing.
+// Apart from the published titles of the studies and one sentence of "About the study", the public site names no medicine. It collects nothing and sends nothing.
 const FORBIDDEN = [
   [/s[ée]maglutide|tirz[ée]patide|liraglutide|orforglipron|wegovy|ozempic|mounjaro|zepbound|saxenda|GLP.?1|\bSTEP 1\b/i, 'medicine or trial name'],
   [/Monitra/i, 'name that must not appear'],
@@ -29,7 +29,7 @@ const FORBIDDEN = [
   [/<(?:script|img|iframe|source)\b[^>]*\ssrc=["']?(?:https?:)?\/\/|<link rel=["']?(?:stylesheet|preload|icon)\b[^>]*href=["']?(?:https?:)?\/\/|url\(["']?(?:https?:)?\/\//i, 'file loaded from another site'],
 ];
 
-// What each rule looks at: everything, apart from three things wanted here
+// What each rule looks at: everything, apart from four things wanted here
 const checked = (path, reason, text) => (
   // The feedback screen may have text fields
   path === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '')
@@ -37,6 +37,8 @@ const checked = (path, reason, text) => (
   : path === 'chiffre.html' && reason === 'form' ? text.replace('<input id="number" type="text" inputmode="decimal"', '')
   // The list of studies keeps their published titles, which may name medicines
   : path === 'assets/scene.js' && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '')
+    // and "About the study" names the two it covers, once in each language (audit of 5.8.2)
+    .replace('deux médicaments, le sémaglutide et le tirzépatide', '').replace('two medications, semaglutide and tirzepatide', '')
   : text);
 
 rmSync('dist', { recursive: true, force: true });
