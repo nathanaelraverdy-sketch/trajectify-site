@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nathanaelraverdy-sketch.github.io/trajectify-site/chiffre.html">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#e3eaf2">
+<meta name="theme-color" content="#f5f7fa">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="icon" href="assets/trajectify-logo.svg" type="image/svg+xml">
@@ -28,18 +28,18 @@
 <link rel="stylesheet" href="assets/courbe.css">
 <link rel="stylesheet" href="assets/retenir.css">
 <style>
-  /* Loss or gain, the number, then the writing area: a soft hollow in what is left of the screen */
+  /* Loss or gain, the number, then the writing area: a plain area in what is left of the screen */
   .entry { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); gap: 12px; transition: opacity .3s; }
-  .entry-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; box-shadow: var(--inset); }
+  .entry-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--band); }
   .entry-ways button { height: 44px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); cursor: pointer; }
   .entry-ways [aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
-  .entry-number { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; font-weight: 600; color: var(--accent); }
-  .entry-number input { width: 132px; height: 60px; padding: 0; border: 2px solid var(--icon-secondary); border-radius: 14px; background: none; font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
+  .entry-number { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; font-weight: 600; color: var(--own); }
+  .entry-number input { width: 132px; height: 60px; padding: 0; border: 2px solid var(--icon-secondary); border-radius: 14px; background: var(--surface); font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
     -webkit-user-select: text; user-select: text; }
   .entry-number input:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
   .entry .prompt-do { margin: 0; font-size: 15px; text-align: center; }
   .entry-pad { position: relative; min-height: 0; }
-  #pad { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px; box-shadow: var(--inset); touch-action: none; cursor: crosshair; }
+  #pad { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px; background: var(--surface); border: 1px solid var(--grid); touch-action: none; cursor: crosshair; }
   .pad-mark { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 8px; font-size: 15px; color: var(--muted); pointer-events: none; transition: opacity .3s; }
   .pad-mark .icon { width: 30px; height: 30px; stroke-width: 1.4; }
   @media (max-height: 700px) { .entry { gap: 8px; } .entry-number input { height: 50px; } .entry-number { font-size: 30px; } .pad-mark { gap: 4px; } }
@@ -59,7 +59,7 @@
   }
   /* The number, briefly, before it breaks into dots */
   .big-number { position: absolute; margin: 0; left: 0; right: 0; top: calc(50% - 60px); text-align: center; font-size: 120px; font-weight: 600; letter-spacing: -.05em;
-    line-height: 1; color: var(--accent); pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .3s, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
+    line-height: 1; color: var(--own); pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .3s, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
   .big-number.show { opacity: 1; transform: none; }
   .big-number small { font-size: .4em; font-weight: 500; margin-left: 4px; }
 </style>

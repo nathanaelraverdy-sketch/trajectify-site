@@ -1,43 +1,44 @@
-/* Shared NeumorphicStyle palette. The media query also covers disabled scripts. */
+/* The palette (2026-12-24): mineral white, night blue, soft blue, slate grey. No red, no orange, no relief: nothing may read as an alert or a clinical limit.
+   The media query also covers disabled scripts. */
 :root {
   color-scheme: light;
-  --bg: #e3eaf2;
-  --primary: #214c83;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --band: #e4eaf1;
+  --primary: #24496b;
   --on-primary: #ffffff;
-  --text: #3a5c88;
-  --muted: #436490;
+  --text: #33475c;
+  --muted: #526174;
   --logo: #111111;
-  --accent: #ad3b1e;
-  --icon-secondary: #5b7aa3;
-  --shadow-dark: #00000026;
-  --shadow-light: #fffc;
+  --own: #24496b;
+  --icon-secondary: #6a7a8f;
   background: var(--bg);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #303234;
-  --primary: #b4c5db;
-  --on-primary: #303234;
+  --bg: #0e1116;
+  --surface: #171d25;
+  --band: #1e2630;
+  --primary: #a9c8f0;
+  --on-primary: #0e1116;
   --text: #c1cfe0;
   --muted: #a3b2c5;
   --logo: #f2f4f7;
-  --accent: #ff9676;
+  --own: #a9c8f0;
   --icon-secondary: #7f8ea3;
-  --shadow-dark: #0006;
-  --shadow-light: #49494999;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #303234;
-    --primary: #b4c5db;
-    --on-primary: #303234;
+    --bg: #0e1116;
+    --surface: #171d25;
+    --band: #1e2630;
+    --primary: #a9c8f0;
+    --on-primary: #0e1116;
     --text: #c1cfe0;
     --muted: #a3b2c5;
     --logo: #f2f4f7;
-    --accent: #ff9676;
+    --own: #a9c8f0;
     --icon-secondary: #7f8ea3;
-    --shadow-dark: #0006;
-    --shadow-light: #49494999;
   }
 }

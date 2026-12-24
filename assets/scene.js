@@ -332,7 +332,7 @@ window.TRJ_SCENE = (function () {
       let blue, accent;
       function palette() {
         blue = hexToRgb(css('--primary'));
-        accent = hexToRgb(css('--accent'));
+        accent = hexToRgb(css('--own'));
       }
       palette();
       window.addEventListener('trajectify:theme', palette);

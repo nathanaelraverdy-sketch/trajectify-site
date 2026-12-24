@@ -95,7 +95,7 @@
   function redrawInk() {
     const r = pad.getBoundingClientRect();
     ctx.clearRect(0, 0, r.width, r.height);
-    ctx.strokeStyle = S.css('--accent'); ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = S.css('--own'); ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (const s of state.strokes) {
       ctx.beginPath();
       s.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
@@ -213,7 +213,7 @@
     L = S.axes(svg, g);
     const e = est(), ye = g.Y(e);
     // A point at one year, and nothing before it: a number says where the weight ends, not how it gets there
-    S.el('circle', { cx: g.x1, cy: ye, r: 7, class: 'estimate-dot' }, L.end);
+    S.el('circle', { cx: g.x1, cy: ye, r: 7, class: 'hollow' }, L.end);
     S.endName(L.tags, g, t('you'), 'user-tag', e <= 2 && (!S.under([e]) || e < V_MIN + 4), e);
     svg.setAttribute('aria-label', t('you'));   // the captions say the rest
     return L;

@@ -240,9 +240,9 @@
     L = S.axes(svg, g);
     const user = userCurve(), end = user[N - 1];
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
-    S.el('path', { d: g.path(user), class: 'user' }, L.user);
+    S.el('path', { d: g.path(user), class: 'user told' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
-    S.el('circle', { cx: g.x1, cy: g.Y(end), r: 6, class: 'start' }, L.end);
+    S.el('circle', { cx: g.x1, cy: g.Y(end), r: 6, class: 'hollow' }, L.end);
     // Labels at the right end, kept apart
     S.endName(L.tags, g, t('you'), 'user-tag', !((S.under(user) && end > V_MIN + 4) || end > 8), end, user);
     if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < end ? 15 : -8);
