@@ -39,6 +39,7 @@
 .send-link { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-height: 700px) { .closing .send .act { margin-top: 12px; height: 46px; } .closing .send p { margin-top: 6px; } .closing .send .send-how { margin-top: 8px; font-size: 13px; } .send-text { margin-top: 0; } }
 /* Both ways on stay in view: the last question, and the end without answering */
-@media (min-height: 601px) { .avis .avis-stop { position: sticky; bottom: 0; margin-top: 8px; } .avis .avis-next:has(+ .avis-stop:not([hidden])) { bottom: 48px; } }
+@media (min-height: 601px) { .avis textarea, .avis .avis-why { scroll-margin-bottom: 140px; }
+  .avis .avis-stop { position: sticky; bottom: 0; width: 100%; margin-top: 8px; background: var(--bg); box-shadow: 0 calc(20px + env(safe-area-inset-bottom)) 0 var(--bg); } .avis .avis-next:has(+ .avis-stop:not([hidden])) { bottom: 48px; } }
 .avis h2 { font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
 .avis .avis-hint, .avis .avis-note { text-wrap: balance; }

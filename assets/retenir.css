@@ -233,7 +233,7 @@
 :root[data-theme=dark] .people { --g0: #47688f; --g1: #6489b5; --g2: #86acd8; --g3: #aecbee; --g4: #dbe9fb; }
 .group-0 { --group: var(--g0); } .group-1 { --group: var(--g1); } .group-2 { --group: var(--g2); } .group-3 { --group: var(--g3); } .group-4 { --group: var(--g4); }
 .status.people h2 { text-align: center; }
-.people-chart { flex: 0 1 300px; width: 100%; min-height: 150px; margin-top: 12px; fill: var(--group); }
+.people-chart { flex: 0 1 300px; width: 100%; min-height: 150px; margin-top: 12px; }
 .people-chart g { fill: var(--group); }
 .status .people-key { align-self: center; margin: 10px 0 0; }
 .status .people-key li { grid-template-columns: 14px 34px 1fr; gap: 0 8px; padding: 2px 0; border: 0; }
@@ -270,3 +270,16 @@
 @media (max-height: 600px) { .status.stopping b { font-size: 24px; } .status.stopping li { padding: 3px 0; } .status.stopping i { height: 8px; } .status.stopping .stop-found { font-size: 15px; } .status.stopping :is(.stop-limit, .stop-you) { font-size: 13px; } .status.stopping .stop-end { font-size: 12px; } }
 @media (max-height: 480px) { .status.stopping li { grid-template-columns: 1fr; } .stopping h2 { margin-top: 0; } .status.people .paths-note { grid-area: auto; grid-column: 2; } }
 @media (max-width: 599px) and (min-height: 761px) { .status.stopping li { padding: 8px 0; } .status.stopping ul { margin: 10px 0; } .status.stopping .context { padding-bottom: 4px; } .status.stopping .stop-found { font-size: 18px; } }
+/* The first group stays light blue, with an outline so that nobody fades into the background */
+.people-chart .group-0 { stroke: var(--g2); stroke-width: .7; }
+.people-key .group-0::before { box-shadow: inset 0 0 0 1px var(--g2); }
+.factors h3 { text-align: center; }
+@media (min-height: 481px) { .status.stopping h2 { max-width: 15em; margin-inline: auto; text-wrap: wrap; } }
+@media (min-width: 360px) and (max-width: 599px) and (min-height: 481px) { .status.stopping h2 { font-size: 22px; } }
+@media (min-width: 600px) and (min-height: 601px) { .why .factors li, .why .factors li:last-child { padding-inline: 16px; } }
+/* The study line stays next to its page on a large screen */
+@media (min-width: 600px) and (min-height: 761px) { .status .context { margin-top: auto; margin-bottom: 0; padding-bottom: 14px; } }
+@media (max-height: 600px) and (min-height: 481px) { .status.stopping .context { padding-bottom: 4px; } }
+@media (max-height: 480px) { .status.people h2, .status.people .paths-note { text-align: left; } .why .factors + .factors ul { grid-template-columns: 1.25fr 1fr; } }
+/* Short screens scroll: the page fades out at the bottom instead of being cut in the middle of a line */
+@media (max-height: 600px) { .status { padding-bottom: 20px; -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); } }
