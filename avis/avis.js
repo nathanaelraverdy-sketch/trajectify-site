@@ -30,7 +30,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.4.2 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'site public, version 5.4.3 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
@@ -57,7 +57,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.4.2 of 24 December 2026', curve: 'drawing', number: 'number',
+      version: 'public site, version 5.4.3 of 24 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };
@@ -164,6 +164,13 @@ window.TRJ_AVIS = (function () {
   screen.querySelector('.closing-text').after(sending);
   screen.append(again);   // last on the goodbye, after "Play again"
   let state = 'ask', canceled = false, busy = false, shown = 0;
+  // While there are answers to share, nothing in the header leaves the page: a stray press would erase them. The switch between
+  // the two versions is hidden, the logo stays but does nothing, and the legal pages open in another tab
+  const brand = document.querySelector('.brand'), versions = document.querySelector('.seg'), pages = document.querySelectorAll('#source .legal a');
+  function protect(unsent) {
+    brand.inert = versions.hidden = unsent;
+    pages.forEach(a => { if (unsent) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); } });
+  }
   function write() {
     const S = STRINGS[language()], native = !!navigator.share, asking = state === 'ask' || state === 'failed';
     const open = state === 'failed' || sending.querySelector('details')?.open;
@@ -178,6 +185,7 @@ window.TRJ_AVIS = (function () {
       <p class="welcome-note">${esc(S.includes)}</p>
       <button type="button" class="send-link send-skip">${esc(S.skip)}</button>`
       : `${state === 'skipped' ? '' : `<p class="send-done" role="status" tabindex="-1">${state === 'copied' ? `<strong>${esc(S.copied)}</strong> ${esc(S.paste)}` : esc(S.shared)}</p>`}`;
+    protect(asking && !nothing());
     again.textContent = S.share;
     again.hidden = asking || nothing();
     screen.scrollTop = 0;

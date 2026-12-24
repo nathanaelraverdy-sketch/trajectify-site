@@ -79,7 +79,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .stage .expect-figure.words { font-size: 36px; margin: 12px 0 8px; }
 .expect-text { display: block; font-size: 22px; font-weight: 600; line-height: 1.15; }
 @media (max-height: 780px) { .stage .expect-figure { margin: 2px 0; font-size: 54px; } .expect-text { font-size: 19px; } }
-@media (max-height: 480px) { .expect-name { font-size: 11px; } .stage .expect-figure { margin: 0; font-size: 44px; } .stage .expect-figure.words { margin: 6px 0; font-size: 28px; } .expect-text { font-size: 17px; } }
+@media (max-height: 480px) and (orientation: landscape) { .expect-name { font-size: 11px; } .stage .expect-figure { margin: 0; font-size: 44px; } .stage .expect-figure.words { margin: 6px 0; font-size: 28px; } .expect-text { font-size: 17px; } }
 /* The expectation beside the average of the study */
 .compare { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; text-align: center; }
 .compare-title { grid-column: 1 / -1; font-size: 24px; font-weight: 600; line-height: 1.15; }
@@ -92,7 +92,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .compare-after { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); }
 .compare-study { display: none; }
 @media (max-height: 780px) { .compare-title { font-size: 20px; } .side { margin-top: 4px; } .stage .side b { font-size: 36px; } .stage .side b.words { font-size: 20px; line-height: 38px; } .side-name, .side-text, .compare-after { font-size: 13px; } .compare-after { margin-top: 1px; } }
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .compare { grid-template-columns: auto auto 1fr; column-gap: 28px; }
   .compare-title { font-size: 17px; }
   .side { margin-top: 1px; }
@@ -106,7 +106,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* Short screens: smaller texts, so that the longest end above the chart */
 @media (max-height: 780px) { .slot { height: 116px; } }
 @media (max-height: 600px) { .slot { height: 128px; } }
-@media (max-height: 480px) { .slot { height: 92px; } }
+@media (max-height: 480px) and (orientation: landscape) { .slot { height: 92px; } }
 
 /* The welcome screen, in place of everything under the header */
 .welcome { position: absolute; z-index: 2; inset: 60px 0 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text);
@@ -158,7 +158,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 @media (max-height: 780px) { .welcome.closing { padding-bottom: calc(12px + env(safe-area-inset-bottom)); } .closing:not(.asking) .closing-drawing { width: 140px; height: 113px; } }
 @media (max-height: 700px) { .closing:not(.asking) .closing-drawing { width: 130px; height: 105px; } }
 .closing:has(.send-done) .welcome-logo { display: none; }
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .closing .welcome-logo, .asking .closing-drawing { display: none; }
   .closing:not(.asking) .closing-sum { margin-top: 10px; white-space: normal; }
   .closing:not(.asking) .closing-drawing { width: 96px; height: 78px; margin-top: 8px; }
@@ -183,7 +183,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 @media (max-width: 359px) { .next-question { font-size: 15.5px; } }
 /* Who was studied, between the chart and the question */
 .study-line { position: absolute; left: 0; right: 0; bottom: 90px; margin: 0; font-size: 12px; line-height: 1.25; text-align: center; color: var(--muted); text-wrap: pretty; }
-@media (max-height: 480px) { .foot { height: 84px; } .study-line { display: none; } }   /* beside the figures instead: .compare-study */
+@media (max-height: 480px) and (orientation: landscape) { .foot { height: 84px; } .study-line { display: none; } }   /* beside the figures instead: .compare-study */
 /* Under the drawing: start over, or confirm once the curve reaches one year */
 .draw-next { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
@@ -288,7 +288,7 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 .quiz h2:focus, .quiz-feedback:focus { outline: none; }
 /* Phone held sideways */
-@media (min-height: 481px) { .quiz .close { height: 50px; font-size: 17px; font-weight: 600; } }
+@media (min-height: 481px), (orientation: portrait) { .quiz .close { height: 50px; font-size: 17px; font-weight: 600; } }
 .quiz .quiz-q { font-size: 16px; color: var(--muted); margin: 8px 0 16px; text-wrap: pretty; }
 .quiz .quiz-q strong { display: block; margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
 .quiz-options { display: grid; gap: 8px; }
@@ -325,4 +325,21 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   .quiz:not(.avis) .quiz-q { margin-bottom: 8px; }
   .quiz-feedback > p:first-child, .example { margin-top: 7px; }
   .example { padding-block: 8px; }
+}
+
+/* A phone with the page enlarged (about 150%): held upright, so not the sideways layout above, but with very little room */
+@media (max-width: 300px) and (orientation: portrait) {
+  .app { padding-inline: 12px; }
+  .slot { height: 112px; }
+  .prompt { font-size: 16px; }
+  .prompt-sub { margin-top: 3px; font-size: 12.5px; line-height: 1.2; }
+  .prompt-do, .slot .prompt-do { margin-top: 4px; font-size: 14px; line-height: 1.2; }
+  .side-name { font-size: 12px; letter-spacing: -.01em; }
+  .closing:not(.asking) .closing-sum { font-size: 21px; }
+  .draw-next { gap: 6px; }
+  .draw-next .act { padding: 0 6px; font-size: 13px; }
+  .draw-next .act.main { font-size: 14px; }
+  .next .act { font-size: 15px; }
+  .next-question { bottom: 56px; font-size: 13px; line-height: 1.2; letter-spacing: -.02em; }
+  .study-line { bottom: 76px; font-size: 11px; line-height: 1.15; letter-spacing: -.01em; }
 }
