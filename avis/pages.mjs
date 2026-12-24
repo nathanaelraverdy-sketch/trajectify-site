@@ -11,8 +11,8 @@ const page = [
 ];
 const PAGES = {
   'assets/courbe.js': [   // the time announced on the welcome screen
-    ['Environ 2\\u00a0minutes.', 'Environ 4\\u00a0minutes.'],
-    ['About 2\\u00a0minutes.', 'About 4\\u00a0minutes.'],
+    ['Environ 2\\u00a0minutes', 'Environ 4\\u00a0minutes'],
+    ['About 2\\u00a0minutes', 'About 4\\u00a0minutes'],
   ],
   'index.html': page,
   'chiffre.html': page,
