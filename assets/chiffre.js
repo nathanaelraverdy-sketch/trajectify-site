@@ -18,16 +18,18 @@
       outOfRange: 'Un nombre entre 0 et 60.',
       months: 'mois',
       thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
-      resultTitle: '<span class="part">Votre estimation : <b class="you">{v}</b>.</span> <span class="part">Perte de poids moyenne : <b>{m}</b>.</span>',
-      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris\u00a0du\u00a0poids.',
-      you: 'Votre estimation', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
+      resultTitle: '<span class="part">Votre attente : <b class="you">{v}</b>.</span> <span class="part">Perte de poids moyenne : <b>{m}</b>.</span>',
+      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris du poids. L’étude a inclus des personnes qui ont poursuivi leur traitement et d’autres qui l’ont arrêté.',
+      // The caption while the reader's own line is alone: a loss, or none
+      expected: ['Vous vous attendez à une perte de poids moyenne de {v} après un an de traitement.', 'Vous ne vous attendez à aucune perte de poids en moyenne après un an de traitement.'],
+      you: 'Votre attente', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
-        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre estimation est comparée à la moyenne d\'un groupe, jamais à une personne.'],
-        ['Votre écriture', 'Le nombre est lu directement sur votre téléphone. Ni votre écriture ni votre estimation ne sont envoyées ou enregistrées.'],
+        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre réponse est comparée à la moyenne d\'un groupe, jamais à une personne.'],
+        ['Votre écriture', 'Le nombre est lu directement sur votre téléphone. Ni votre écriture ni votre réponse ne sont envoyées ou enregistrées.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
         ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Selon l’arrêt du traitement, la perte moyenne était de 3,6 % (écart-type 8,1) après un arrêt dans les 3 premiers mois, de 6,8 % (9,1) après un arrêt entre 3 et 12 mois et de 11,9 % (9,2) sans arrêt. Étude observationnelle : elle ne permet pas de dire que l’arrêt cause ces écarts.'],
       ],
@@ -44,16 +46,18 @@
       outOfRange: 'A number between 0 and 60.',
       months: 'months',
       thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
-      resultTitle: '<span class="part">Your estimate: <b class="you">{v}</b>.</span> <span class="part">Average weight loss: <b>{m}</b>.</span>',
-      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight.',
-      you: 'Your estimate', meanPath: 'Estimated average path', sims: 'Simulations',
+      resultTitle: '<span class="part">Your expectation: <b class="you">{v}</b>.</span> <span class="part">Average weight loss: <b>{m}</b>.</span>',
+      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight. The study included people who continued treatment and people who stopped.',
+      // The caption while the reader's own line is alone: a loss, or none
+      expected: ['You expect an average weight loss of {v} after one year with medication.', 'You expect no weight loss on average after one year with medication.'],
+      you: 'Your expectation', meanPath: 'Estimated average path', sims: 'Simulations',
       replay: 'Play again',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your estimate is compared with a group average, never with a person.'],
-        ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your estimate is sent or stored.'],
+        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your answer is compared with a group average, never with a person.'],
+        ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your answer is sent or stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%. By treatment status, mean loss was 3.6% (SD 8.1) when treatment stopped within 3 months, 6.8% (9.1) when it stopped between 3 and 12 months and 11.9% (9.2) when it did not stop. Observational study: it cannot show that stopping causes these differences.'],
       ],
@@ -177,12 +181,17 @@
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
     const { clip, estimate, lowest, highest } = renderResult(true);
     await S.drawIn(estimate(), 700);
+    for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }   // named from the first step on
     await S.wait(150);
-    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
+    await S.reveal({ L, g, clip, sims: SIM.sims, names: () => ({ 'user-tag': t('you') }), expected, lowest, highest });
     await leaving;
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
+  }
+
+  function expected() {
+    return S.escapeHTML(t('expected')[est() ? 0 : 1]).replace('{v}', `<span class="you">${S.loss(est())}</span>`);
   }
 
   function renderResult(animated) {
@@ -201,10 +210,10 @@
     const note = S.note(L.note, g);
     const estimateLine = () => S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
     S.el('circle', { cx: g.x1, cy: ye, r: 5, class: 'estimate-dot' }, L.top);
-    const below = e < SIM.mean.at(-1);
+    const below = S.under([e, e]);
     const average = S.averageLine(L, g, SIM.mean, [e, e]);
     S.endName(L.tags, g, t('you'), 'user-tag', !below || e < V_MIN + 4, Math.max(e, V_MIN));
-    svg.setAttribute('aria-label', `${t('you')} ${S.loss(e)}. ${average}. ${note}`);
+    L.label = `${t('you')} ${S.loss(e)}. ${average}. ${note}`;
     if (!animated) {
       estimateLine();
       S.extremeLine(L, g, SIM.sims[lo], false);
@@ -220,7 +229,7 @@
 
   function showResultTexts() {
     state.phase = 'result';
-    for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
+    $('chart').setAttribute('aria-label', L.label);
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out'); $('prompt').classList.remove('gone');
     const comparison = t('resultTitle', { v: S.loss(est()), m: S.loss(SIM.mean.at(-1)) });
