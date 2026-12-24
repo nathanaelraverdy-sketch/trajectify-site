@@ -136,10 +136,10 @@ window.TRJ_RETENIR = (function () {
   // published results; no line stands out, and the average is a point. Five lines first, close to the five of the page before, then 25, then all
   const linesText = {
     fr: { title: 'Tout le monde ne perd pas le même poids.', text: 'Certaines personnes perdent plus que la moyenne, d’autres moins.', chart: '100 exemples d’évolution du poids sur un an',
-      note: 'Simulations illustratives, pas de vrais parcours de patients. Leur point d’arrivée est construit à partir des résultats publiés\u00a0; leur forme est simulée.',
+      note: 'Publié\u00a0: la moyenne à un\u00a0an. Estimé, donc pas dessiné\u00a0: son trajet avant un\u00a0an. Simulé\u00a0: les 100\u00a0lignes, qui ne sont pas de vrais parcours de\u00a0patients.',
       skip: 'Tout afficher', replay: 'Revoir l’animation' },
     en: { title: 'Not everyone loses the same amount of\u00a0weight.', text: 'Some people lose more than average. Others lose less.', chart: '100 examples of weight change over one year',
-      note: 'Illustrative simulations, not actual patient journeys. Where they end is built from the published results; their shape is simulated.',
+      note: 'Published: the average at one\u00a0year. Estimated, so not drawn: its path before one\u00a0year. Simulated: the 100\u00a0lines, which are not real patient\u00a0journeys.',
       skip: 'Show all', replay: 'Play again' },
   };
   const FIRST = [6, 0, -4, -16, -28];
