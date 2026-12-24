@@ -1,6 +1,6 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over one year and confirms it. What it says at one year appears in
-// large type, then the average of the study beside it.
+// large type; the average of the study joins it on the next screen (retenir.js).
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -224,7 +224,7 @@
 
   // ---------------------------------------------------------------- The drawing's answer
 
-  // The drawing stays where it is: what it says at one year, then the average beside it (`reveal`, in scene.js)
+  // The drawing stays where it is: what it says at one year (`reveal`, in scene.js)
   async function buildResult() {
     state.phase = 'result';
     setHint('');
@@ -243,8 +243,6 @@
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
     S.el('circle', { cx: g.x1, cy: g.Y(end), r: 6, class: 'start' }, L.end);
-    S.averagePoint(L, g, user);
-    L.average.style.opacity = 0;   // it comes on the second page
     // Labels at the right end, kept apart
     S.endName(L.tags, g, t('you'), 'user-tag', !((S.under(user) && end > V_MIN + 4) || end > 8), end, user);
     if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < end ? 15 : -8);

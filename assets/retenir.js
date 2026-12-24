@@ -229,14 +229,14 @@ window.TRJ_RETENIR = (function () {
     const tall = lines => (low ? 30 : lines * line + size);
     label(mean, Y(MEAN), wide ? [words.average.join(' ')] : words.average, S.loss(MEAN), words.lost);
     el('circle', { cx: x1, cy: Y(MEAN), r: 7, class: 'mean-dot' }, mean);
-    // The reader's drawing, or the level of their number. Its name keeps clear of the average's, which does not move
+    // The reader's drawing, or a single point at one year for a number: it says nothing about the way there. Its name keeps clear of the average's, which does not move
     if (own) {
       const values = own.values.map(v => Math.max(LOW, Math.min(TOP, v))), end = values.at(-1), y = Y(end), last = values.length - 1;
-      el('path', { d: values.map((v, i) => `${i ? 'L' : 'M'}${(x0 + i / last * (x1 - x0)).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), class: last > 1 ? 'user' : 'estimate' }, mine);
+      if (last) el('path', { d: values.map((v, i) => `${i ? 'L' : 'M'}${(x0 + i / last * (x1 - x0)).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), class: 'user' }, mine);
       el('circle', { cx: x1, cy: y, r: Math.abs(y - Y(MEAN)) < 9 ? 11 : 6, class: 'start' }, mine);
-      const apart = (tall(wide ? 2 : 3) + tall(wide ? 2 : 3)) / 2 + (h < 250 ? 1 : 4), side = end > MEAN ? -1 : 1;
+      const apart = (tall(wide ? 2 : 3) + tall(wide ? 2 : 3)) / 2 + (low ? 6 : h < 250 ? 5 : 8), side = end > MEAN ? -1 : 1;
       const at = side * (y - Y(MEAN)) < apart ? Y(MEAN) + side * apart : y;
-      if (Math.abs(at - y) > 12) el('path', { d: `M${x1 + 9} ${y}L${name - 4} ${at}`, class: 'tie' }, mine);
+      if (Math.abs(at - y) > tall(wide ? 2 : 3) / 2 - 4) el('path', { d: `M${x1 + 9} ${y}L${name - 4} ${at}`, class: 'tie' }, mine);
       if (own.expected) label(mine, Math.max(tall(wide ? 2 : 3) / 2, Math.min(at, y1 - tall(wide ? 2 : 3) / 2)), wide ? [words.own.join(' ')] : words.own, S.loss(own.expected), own.expected < 0 ? words.lost : words.gained);
       else [...(wide || low ? [words.own.join(' '), words.same] : [...words.own, ...words.same.split(' ')])].forEach((text, i, all) => write(mine, name, at + 4.5 + (i - (all.length - 1) / 2) * line, text, { class: 'name' }));
     }

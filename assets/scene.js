@@ -1,9 +1,9 @@
 // Shared by index.html (the curve test) and chiffre.html: the full-screen scene and its motion.
-// The chart, the reader's expectation, then the average of the study beside it.
+// The chart and the reader's expectation, then what the next screens share.
 window.TRJ_SCENE = (function () {
   'use strict';
 
-  const { N, V_MAX, V_MIN, monthOf, clamp, GROUPS, SHOWN_SET, MEAN_12, displaySet } = window.TRJ_COURBE;
+  const { N, V_MAX, V_MIN, monthOf, clamp, GROUPS, SHOWN_SET, displaySet } = window.TRJ_COURBE;
   // The 100 lines without week-to-week variations: the study does not observe them (audit of 2026-12-22).
   // The monthly points and the 12-month values are the model's, unchanged.
   const chartData = { ...window.TRJ_COURBE.chartData, sims: displaySet(SHOWN_SET, false).map(row => row.map(loss => -loss)) };
@@ -83,10 +83,10 @@ window.TRJ_SCENE = (function () {
   // On the chart, the average is a single point: only the one-year result was published as such, its path is an estimate
   // (asked for on 2026-12-24)
   const pointLabel = { fr: 'Moyenne', en: 'Average' };
-  // On the first two pages, the question above the button and the button
+  // Under the reader's expectation, the question above the button and the button
   const discover = {
-    fr: [['Et dans la vie réelle\u00a0?', 'Découvrir les résultats'], ['Mais tout le monde a-t-il perdu 8,7\u00a0%\u00a0?', 'Découvrir les différences']],
-    en: [['And in real\u00a0life?', 'Discover the results'], ['But did everyone lose\u00a08.7%?', 'Discover the differences']],
+    fr: ['Et dans la vie réelle\u00a0?', 'Découvrir les résultats'],
+    en: ['And in real\u00a0life?', 'Discover the results'],
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -192,25 +192,13 @@ window.TRJ_SCENE = (function () {
 
   // What the reader expects at one year, in large type: a loss, a gain, or about the same weight. No study figure here
   const EXPECT = {
-    fr: { name: 'Votre attente', loss: 'de perte de poids', gain: 'de prise de poids', time: ' en un\u00a0an', same: 'Un poids stable', over: 'sur un\u00a0an',
-      title: 'Et dans la vie réelle\u00a0?', average: 'Moyenne de l’étude', after: 'Après un an, en pourcentage du poids de départ',
-      study: 'Étude américaine auprès de 6\u00a0477\u00a0adultes avec obésité, ou surpoids et problème de santé associé, sans diabète de type\u00a02. Environ la moitié ont arrêté leur médicament.' },
-    en: { name: 'Your expectation', loss: 'weight loss', gain: 'weight gain', time: ' after one\u00a0year', same: 'Stable weight', over: 'over one\u00a0year',
-      title: 'And in real\u00a0life?', average: 'Study average', after: 'After one year, as a percentage of starting weight',
-      study: 'US study of 6,477\u00a0adults with obesity, or overweight and a related health condition, without type\u00a02 diabetes. About half stopped their medication.' },
+    fr: { name: 'Votre attente', loss: 'de perte de poids', gain: 'de prise de poids', time: ' en un\u00a0an', same: 'Un poids stable', over: 'sur un\u00a0an' },
+    en: { name: 'Your expectation', loss: 'weight loss', gain: 'weight gain', time: ' after one\u00a0year', same: 'Stable weight', over: 'over one\u00a0year' },
   };
   function expectation(change) {
     const words = EXPECT[language()];
     const [figure, text] = change ? [loss(change), (change < 0 ? words.loss : words.gain) + words.time] : [words.same, words.over];
     return `<span class="expect"><span class="expect-name" role="heading" aria-level="2">${words.name}</span> <b class="expect-figure${change ? '' : ' words'}">${figure}</b> <span class="expect-text">${text}</span></span>`;
-  }
-
-  // The same expectation beside the average observed in the study: two figures of the same size, and no comment on the gap
-  function comparison(change) {
-    const words = EXPECT[language()];
-    const side = (cls, name, v) => `<span class="side ${cls}"><span class="side-name">${name}</span> ${v
-      ? `<b>${loss(v)}</b> <span class="side-text">${v < 0 ? words.loss : words.gain}</span>` : `<b class="words">${words.same}</b>`}</span>`;
-    return `<span class="compare"><span class="compare-title" role="heading" aria-level="2">${words.title}</span> ${side('own', words.name, change)} ${side('study', words.average, -MEAN_12)} <span class="compare-after">${words.after}</span> <span class="compare-study">${words.study}</span></span>`;
   }
 
   function tag(layer, g, text, v, cls, dy) {
@@ -239,13 +227,12 @@ window.TRJ_SCENE = (function () {
     return (Math.abs(gap) < 1.5 ? late(own) - late(average) : gap) < 0;
   }
 
-  // The average observed at one year: a point, always in the colour of the published figures, with its name clear of the reader's line. `L.near`: the two almost meet
-  function averagePoint(L, g, own) {
+  // The average observed at one year: a point, always in the colour of the published figures
+  function averagePoint(L, g) {
     const end = chartData.mean.at(-1), y = g.Y(end);
     el('circle', { cx: g.x1, cy: y, r: 6, class: 'mean-dot' }, L.average);
-    const at = endName(L.average, g, pointLabel[language()] + (own ? '' : `${language() === 'fr' ? '\u00a0' : ''}: ${loss(end)}`), 'mean-tag', own ? under(own) : true, end, ...(own ? [own] : []));
+    const at = endName(L.average, g, pointLabel[language()] + `${language() === 'fr' ? '\u00a0' : ''}: ${loss(end)}`, 'mean-tag', true, end);
     if (y - at > 20) el('path', { d: `M${g.x1} ${at + 5}V${y - 8}`, class: 'leader' }, L.average);   // ties the name to its point
-    L.near = !!own && Math.abs(g.Y(own.at(-1)) - y) < 9;
   }
 
   // ---------------------------------------------------------------- A number that breaks into dots
@@ -288,56 +275,33 @@ window.TRJ_SCENE = (function () {
 
   const wait = ms => new Promise(ok => setTimeout(ok, reducedMotion ? 0 : ms));
 
-  // Draws a path from its start to its end
-  function drawIn(path, ms) {
-    return new Promise(ok => {
-      if (reducedMotion) return ok();
-      const len = path.getTotalLength();
-      path.style.strokeDasharray = `${len} ${len}`;
-      path.style.strokeDashoffset = len;
-      path.getBoundingClientRect();
-      path.style.transition = `stroke-dashoffset ${ms}ms cubic-bezier(.45, 0, .2, 1)`;
-      path.style.strokeDashoffset = 0;
-      setTimeout(() => { path.style.transition = ''; path.style.strokeDasharray = ''; path.style.strokeDashoffset = ''; ok(); }, ms + 40);
-    });
-  }
-
-  // The result in two pages on the same chart: the reader's own expectation, then the average of the study beside it.
-  // `draw` draws the chart and returns its layers. Each page stays until its button is pressed, however long it takes
+  // The reader's own expectation, alone on the chart. The average of the study joins it on the next screen (retenir.js), which needs `own`:
+  // the values of the drawing, or the single one at one year for a number. `draw` draws the chart. The page stays until its button is pressed
   async function reveal({ draw, expected, own }) {
-    scene.own = { expected, values: own };   // for the chart in three steps (retenir.js)
+    scene.own = { expected, values: own };
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
-    const question = document.getElementById('next-question'), source = document.getElementById('study-line'), langButton = document.getElementById('lang');
-    let step = 0, L, resizing, coming = false;   // coming: the average fades in the first time it is drawn
-    const paint = () => {
-      L = draw();
-      if (coming) L.average.classList.add('fade-in');
-      L.average.style.opacity = step ? '' : 0;
-      L.end.classList.toggle('near', step > 0 && L.near);   // the end of the reader's line stays visible around the average
-    };
-    const write = () => {
-      const [ask, go] = discover[language()][step];
-      caption.innerHTML = [expectation, comparison][step](expected);
+    const question = document.getElementById('next-question'), langButton = document.getElementById('lang');
+    let resizing;
+    const translate = () => {   // after the page's own listener: the language is already changed
+      const [ask, go] = discover[language()];
+      caption.innerHTML = expectation(expected);
       question.textContent = ask;
       button.innerHTML = `${go} <span aria-hidden="true">→</span>`;
-      source.textContent = EXPECT[language()].study;
+      draw();
     };
-    const translate = () => { write(); paint(); };   // after the page's own listener: the language is already changed
-    const resize = () => { clearTimeout(resizing); resizing = setTimeout(paint, 120); };
+    const resize = () => { clearTimeout(resizing); resizing = setTimeout(draw, 120); };
     langButton.addEventListener('click', translate);
     addEventListener('resize', resize);
-    const show = async () => {
-      translate();
-      caption.classList.remove('out');
-      for (let i = 0; i < 10 && document.activeElement !== caption; i++) {   // it can only take the focus once visible
-        caption.focus({ preventScroll: true });
-        await new Promise(ok => setTimeout(ok, 30));
-      }
-    };
-    const read = () => new Promise(ok => {
-      question.classList.remove('out');
-      next.classList.remove('out');
-      const shown = performance.now();
+    translate();
+    caption.classList.remove('out');
+    for (let i = 0; i < 10 && document.activeElement !== caption; i++) {   // it can only take the focus once visible
+      caption.focus({ preventScroll: true });
+      await new Promise(ok => setTimeout(ok, 30));
+    }
+    question.classList.remove('out');
+    next.classList.remove('out');
+    const shown = performance.now();
+    await new Promise(ok => {
       const press = () => {
         if (performance.now() - shown < 400) return;   // second half of a double click on the previous step
         button.removeEventListener('click', press);
@@ -346,22 +310,6 @@ window.TRJ_SCENE = (function () {
       };
       button.addEventListener('click', press);
     });
-
-    await show();
-    await read();
-    caption.innerHTML = '';
-    langButton.removeEventListener('click', translate);
-    removeEventListener('resize', resize);
-    if (scene.own) return;   // the average now comes on the chart in three steps (trial 2.5, retenir.js)
-    step = 1;   // the average joins the reader's line, then comes the question that leads to the differences
-    coming = true;
-    const shown = show();
-    coming = false;
-    await shown;
-    source.classList.remove('out');
-    await wait(1200);
-    await read();
-    source.classList.add('out');
     caption.innerHTML = '';
     langButton.removeEventListener('click', translate);
     removeEventListener('resize', resize);
@@ -462,7 +410,7 @@ window.TRJ_SCENE = (function () {
 
   const scene = {
     own: null, chartData, study, about, reducedMotion, css, escapeHTML, loss, geometry, el, axes, tag, endName, under,
-    setWords, textPoints, wait, drawIn, reveal, averagePoint, scatterToEdges, detectLanguage, saveLanguage,
+    setWords, textPoints, wait, reveal, averagePoint, scatterToEdges, detectLanguage, saveLanguage,
   };
   return scene;
 })();

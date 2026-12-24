@@ -80,30 +80,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .expect-text { display: block; font-size: 22px; font-weight: 600; line-height: 1.15; }
 @media (max-height: 780px) { .stage .expect-figure { margin: 2px 0; font-size: 54px; } .expect-text { font-size: 19px; } }
 @media (max-height: 480px) and (orientation: landscape) { .expect-name { font-size: 11px; } .stage .expect-figure { margin: 0; font-size: 44px; } .stage .expect-figure.words { margin: 6px 0; font-size: 28px; } .expect-text { font-size: 17px; } }
-/* The expectation beside the average of the study */
-.compare { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; text-align: center; }
-.compare-title { grid-column: 1 / -1; font-size: 24px; font-weight: 600; line-height: 1.15; }
-.side { display: grid; align-content: start; margin-top: 7px; }
-.side-name { font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
-.stage .side b { font-size: 44px; line-height: 1.05; letter-spacing: -.03em; }
-.stage .side b.words { font-size: 22px; line-height: 46px; letter-spacing: -.02em; }
-.side-text, .compare-after { font-size: 14px; font-weight: 400; line-height: 1.2; letter-spacing: 0; }
-.side.own { color: var(--accent); }
-.side.study { color: var(--logo); }
-.compare-after { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); }
-.compare-study { display: none; }
-@media (max-height: 780px) { .compare-title { font-size: 20px; } .side { margin-top: 4px; } .stage .side b { font-size: 36px; } .stage .side b.words { font-size: 20px; line-height: 38px; } .side-name, .side-text, .compare-after { font-size: 13px; } .compare-after { margin-top: 1px; } }
-@media (max-height: 480px) and (orientation: landscape) {
-  .compare { grid-template-columns: auto auto 1fr; column-gap: 28px; }
-  .compare-title { font-size: 17px; }
-  .side { margin-top: 1px; }
-  .stage .side b { font-size: 28px; line-height: 1; }
-  .stage .side b.words { font-size: 18px; line-height: 28px; }
-  .side-name, .side-text, .compare-after { font-size: 12px; }
-  .compare-after { grid-area: 3 / 1 / 4 / 3; }
-  .compare-study { display: block; grid-area: 2 / 3 / 4 / 4; align-self: center; font-size: 12px; font-weight: 400; line-height: 1.25; letter-spacing: 0; text-align: left; color: var(--muted); }
-}
-
 /* Short screens: smaller texts, so that the longest end above the chart */
 @media (max-height: 780px) { .slot { height: 116px; } }
 @media (max-height: 600px) { .slot { height: 128px; } }
@@ -179,10 +155,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .next { position: absolute; inset: 0; display: grid; place-items: end center; }
 .next-question { position: absolute; left: 0; right: 0; bottom: 60px; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--primary); }
 @media (max-width: 359px) { .next-question { font-size: 15.5px; } }
-/* Who was studied, between the chart and the question */
-.study-line { position: absolute; left: 0; right: 0; bottom: 90px; margin: 0; font-size: 12px; line-height: 1.25; text-align: center; color: var(--muted); text-wrap: balance; }
-@media (min-width: 390px) { .study-line { font-size: 13px; } }
-@media (max-height: 480px) and (orientation: landscape) { .foot { height: 84px; } .study-line { display: none; } }   /* beside the figures instead: .compare-study */
+@media (max-height: 480px) and (orientation: landscape) { .foot { height: 84px; } }
 /* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
 .draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 15px; }
@@ -214,16 +187,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .axis-text { transition: opacity .6s; }
 .chart .user { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .chart .sim { fill: none; stroke: var(--sim); stroke-width: .72; opacity: .54; stroke-linejoin: round; }
-.chart .user, .chart .estimate {
+.chart .user {
   filter: drop-shadow(0 0 1px var(--bg));
 }
 /* The published average: always black (light in dark mode); the reader's expectation always orange, the examples always blue */
 .chart .leader { stroke: var(--logo); stroke-width: 1.2; }
 .chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
 .chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.chart .estimate { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }
 .chart .estimate-dot, .chart .start { fill: var(--accent); }
-.chart .near circle { r: 11px; }
 @media (min-width: 900px) { .chart text { font-size: 14px; } }
 .chart .tag { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
 .chart .tag.user-tag { fill: var(--accent); font-size: 13px; stroke-width: 4px; }
@@ -336,13 +307,10 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   .prompt { font-size: 16px; }
   .prompt-sub { margin-top: 3px; font-size: 12.5px; line-height: 1.2; }
   .prompt-do, .slot .prompt-do { margin-top: 4px; font-size: 14px; line-height: 1.2; }
-  .side-name { font-size: 12px; letter-spacing: -.01em; }
   .closing:not(.asking) .closing-sum { font-size: 21px; }
   .draw-next { gap: 6px; }
   .draw-next .act { padding: 0 6px; font-size: 13px; }
   .draw-next .act.main { font-size: 14px; }
   .next .act { font-size: 15px; }
   .next-question { bottom: 56px; font-size: 13px; line-height: 1.2; letter-spacing: -.02em; }
-  .study-line { bottom: 76px; font-size: 11px; line-height: 1.15; letter-spacing: -.01em; }
-  .app:has(.compare) .area > svg.chart { top: 56px; height: calc(100% - 118px); }
 }

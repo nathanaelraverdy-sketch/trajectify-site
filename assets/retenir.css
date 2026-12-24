@@ -289,10 +289,11 @@
   .status.people { display: grid; grid-template-columns: 1fr 1.1fr; align-content: start; column-gap: 28px; }
   .status.people h2 { margin: 0; font-size: 22px; }
   .status .people-ask > p { margin-top: 4px; font-size: 14px; }
-  .levels { margin-top: 6px; }
-  .status .people-ask > .people-said { margin-top: 8px; font-size: 15px; }
+  .levels { margin-top: 5px; padding: 3px; }
+  .level { height: 36px; }
+  .status .people-ask > .people-said { margin-top: 4px; font-size: 15px; line-height: 1.2; }
   .status.people h2 .context { display: block; margin: 0 0 2px; font-size: 13px; }
-  .status .people-ask > .people-figure { margin-top: 8px; font-size: 18px; }
+  .status .people-ask > .people-figure { margin-top: 5px; font-size: 18px; }
   .status .people-figure b { font-size: 46px; }
   .people-chart { margin-top: 6px; }
 }
