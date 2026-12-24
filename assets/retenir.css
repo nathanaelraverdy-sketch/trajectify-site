@@ -40,7 +40,7 @@
 @media (max-height: 600px) { .status .context { padding-bottom: 0; } .status li { padding: 2px 0; } .status ul { margin: 7px 0; } }
 .status > :is(.stop-end, .factors-end):last-child { margin-bottom: auto; }
 /* Phone held sideways: the three averages side by side */
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .status .context { display: none; }   /* no room beside the title */
   .status h2 { margin-top: auto; }
   .status h2 { font-size: 19px; }
@@ -88,7 +88,7 @@
   .status .factors-end p { line-height: 1.2; } .status .factors-end p:first-child { margin-bottom: 0; font-size: 15px; }
 }
 /* Phone held sideways: the two levels side by side */
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .status.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-content: safe center; column-gap: 16px; }
   .status.why > h2, .status.why > p, .factors-end { grid-column: 1 / -1; }
   .factors { min-width: 0; }
@@ -124,7 +124,7 @@
   .status.average .mean-who p { font-size: 13px; line-height: 1.3; }
 }
 @media (max-height: 600px) { .average > div + div { margin-top: 8px; padding-top: 8px; } .status.average .mean-lead { font-size: 16px; } .mean-figure b { font-size: 38px; } .status .mean-kilos b { font-size: 24px; } .status.average p { font-size: 13px; } .status.average .mean-who p { font-size: 12px; } }
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .status.average { display: grid; grid-template-columns: 5fr 6fr; align-content: safe center; column-gap: 24px; }
   .average > .mean-example { margin: 0; padding: 0; border: 0; align-self: center; }
 }
@@ -154,7 +154,7 @@
 .still .lines-chart .sim { animation: none; }
 @keyframes line-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: .6; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .lines-chart .sim { animation: none; } }
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .status.lines { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: auto auto auto auto; align-content: safe center; column-gap: 20px; }
   .status.lines > * { grid-column: 1; }
   .chart.lines-chart { grid-area: 1 / 2 / 6 / 3; height: 230px; margin: 0; }
@@ -176,7 +176,7 @@
 @media (max-height: 700px) { .status.paths h2 { font-size: 22px; } .paths-chart { margin-top: 10px; } .status .paths-text { margin-top: 8px; font-size: 14px; line-height: 1.3; } .status .paths-sum { margin-top: 6px; font-size: 18px; } .learn-link { margin-top: 0; padding: 7px 12px; font-size: 15px; } .status .paths-note { margin-top: 2px; font-size: 13px; } .status .paths-keep { margin-top: 2px; } }
 @media (max-height: 600px) { .paths-chart text { font-size: 17px; } .status.paths h2 { font-size: 20px; } .status .paths-text { font-size: 13px; } .status .paths-note { font-size: 12px; } .status .paths-sum { font-size: 17px; } .learn-link { padding: 4px 12px; } }
 /* Phone held sideways: the lines beside the words */
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .status.paths { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto 1fr; align-content: safe center; column-gap: 20px; }
   .paths-chart { grid-area: 1 / 2 / 5 / 3; height: 192px; max-height: none; margin: 0; }
   .paths-chart text { font-size: 18px; } .paths-chart .strong { font-size: 17px; }
@@ -210,7 +210,7 @@
 @media (max-width: 359px) { .card { grid-template-columns: 36px 1fr 16px; } .card-icon { width: 36px; height: 36px; } }
 @media (max-height: 600px) { .status.explore h2 { font-size: 22px; } .card { margin-top: 6px; padding: 5px 8px; font-size: 13px; } .card b { font-size: 15px; } }
 /* Phone held sideways: the cards side by side */
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .status.explore { display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; column-gap: 12px; }
   .explore > :not(.card) { grid-column: 1 / -1; justify-self: center; }
   .status.explore h2 { margin: 0; }
@@ -218,8 +218,8 @@
 /* Design review of 2026-12-24 */
 .lines-control { min-height: 44px; }
 @media (min-width: 700px) and (min-height: 760px) { .paths-chart { max-height: 322px; } }
-@media (max-height: 600px) and (min-height: 481px) { .paths-chart { flex-shrink: 0; height: 180px; margin-top: 4px; } .status .paths-studied { padding-top: 6px; } }
-@media (max-height: 480px) {
+@media (max-height: 600px) and (min-height: 481px), (max-height: 480px) and (orientation: portrait) { .paths-chart { flex-shrink: 0; height: 180px; margin-top: 4px; } .status .paths-studied { padding-top: 6px; } }
+@media (max-height: 480px) and (orientation: landscape) {
   .status { bottom: calc(62px + env(safe-area-inset-bottom)); }
   .remember .next { bottom: calc(10px + env(safe-area-inset-bottom)); }
   .remember .next .act, .remember .next .back { height: 44px; }
@@ -244,7 +244,7 @@
 .status.people .paths-note { margin-top: 4px; font-size: 13px; font-weight: 400; }
 @media (max-height: 700px) { .people-chart { margin-top: 6px; } .status .people-key { margin-top: 6px; } .status .people-key li { padding: 0; } .status .people-key b { font-size: 18px; } .status .people-key span { font-size: 14px; } .status.people .paths-sum { margin-top: 6px; padding-top: 6px; } }
 @media (max-height: 600px) { .status .people-key span { font-size: 13px; } }
-@media (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   .status.people { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: repeat(6, auto); align-content: safe center; column-gap: 20px; }
   .status.people > * { grid-column: 2; }
   .status.people > .people-chart { grid-area: 1 / 1 / 7 / 2; align-self: center; height: 230px; margin: 0; }
@@ -268,18 +268,25 @@
   .status.stopping .stop-found { font-size: 17px; } .status.stopping .stop-limit { margin-top: 2px; font-size: 14px; } .status.stopping .stop-you { margin-top: 7px; padding: 7px 12px; font-size: 14px; } .status.stopping .stop-end { margin-top: 5px; line-height: 1.35; }
 }
 @media (max-height: 600px) { .status.stopping b { font-size: 24px; } .status.stopping li { padding: 3px 0; } .status.stopping i { height: 8px; } .status.stopping .stop-found { font-size: 15px; } .status.stopping :is(.stop-limit, .stop-you) { font-size: 13px; } .status.stopping .stop-end { font-size: 12px; } }
-@media (max-height: 480px) { .status.stopping li { grid-template-columns: 1fr; } .stopping h2 { margin-top: 0; } .status.people .paths-note { grid-area: auto; grid-column: 2; } }
+@media (max-height: 480px) and (orientation: landscape) { .status.stopping li { grid-template-columns: 1fr; } .stopping h2 { margin-top: 0; } .status.people .paths-note { grid-area: auto; grid-column: 2; } }
 @media (max-width: 599px) and (min-height: 761px) { .status.stopping li { padding: 8px 0; } .status.stopping ul { margin: 10px 0; } .status.stopping .context { padding-bottom: 4px; } .status.stopping .stop-found { font-size: 18px; } }
 /* The first group stays light blue, with an outline so that nobody fades into the background */
 .people-chart .group-0 { stroke: var(--g2); stroke-width: .7; }
 .people-key .group-0::before { box-shadow: inset 0 0 0 1px var(--g2); }
 .factors h3 { text-align: center; }
-@media (min-height: 481px) { .status.stopping h2 { max-width: 15em; margin-inline: auto; text-wrap: wrap; } }
+@media (min-height: 481px), (orientation: portrait) { .status.stopping h2 { max-width: 15em; margin-inline: auto; text-wrap: wrap; } }
 @media (min-width: 360px) and (max-width: 599px) and (min-height: 481px) { .status.stopping h2 { font-size: 22px; } }
 @media (min-width: 600px) and (min-height: 601px) { .why .factors li, .why .factors li:last-child { padding-inline: 16px; } }
 /* The study line stays next to its page on a large screen */
 @media (min-width: 600px) and (min-height: 761px) { .status .context { margin-top: auto; margin-bottom: 0; padding-bottom: 14px; } }
-@media (max-height: 600px) and (min-height: 481px) { .status.stopping .context { padding-bottom: 4px; } }
-@media (max-height: 480px) { .status.people h2, .status.people .paths-note { text-align: left; } .why .factors + .factors ul { grid-template-columns: 1.25fr 1fr; } }
+@media (max-height: 600px) and (min-height: 481px), (max-height: 480px) and (orientation: portrait) { .status.stopping .context { padding-bottom: 4px; } }
+@media (max-height: 480px) and (orientation: landscape) { .status.people h2, .status.people .paths-note { text-align: left; } .why .factors + .factors ul { grid-template-columns: 1.25fr 1fr; } }
 /* Short screens scroll: the page fades out at the bottom instead of being cut in the middle of a line */
 @media (max-height: 600px) { .status { padding-bottom: 20px; -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); } }
+/* A phone with the page enlarged (about 150%): the two tiles keep their words inside */
+@media (max-width: 300px) and (orientation: portrait) {
+  .why .factors li, .why .factors li:last-child { flex-direction: column; padding: 8px 2px; gap: 4px; }
+  .why .factors li span { font-size: 14px; }
+  .remember .next .main { padding: 0 8px; font-size: 15px; }
+  .remember .next .back { padding: 0 14px; font-size: 15px; }
+}
