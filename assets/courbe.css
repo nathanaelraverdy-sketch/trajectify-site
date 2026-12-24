@@ -201,6 +201,13 @@ dialog:focus, dialog:focus-visible { outline: none; }
 .sheet h2 { font-size: 20px; font-weight: 500; color: var(--primary); margin: 0 0 4px; }
 .sheet h3 { font-size: 14px; color: var(--primary); margin: 16px 0 2px; }
 .sheet p { margin: 0; font-size: 14px; }
+.sheet h4 { margin: 18px 0 0; font-size: 14px; font-weight: 600; color: var(--primary); }
+.studies { margin: 4px 0 10px; padding-left: 20px; font-size: 14px; }
+.studies li + li { margin-top: 10px; }
+.studies cite { font-style: normal; font-weight: 500; }
+.studies span { display: block; }
+.studies + p { margin-top: 16px; }
+.studies a { display: block; width: fit-content; color: var(--primary); overflow-wrap: anywhere; }
 .sheet .legal { margin-top: 20px; font-size: 13px; color: var(--muted); display: grid; gap: 8px; }
 .sheet .legal a { color: var(--primary); }
 .sheet .close { margin-top: 18px; width: 100%; justify-content: center; }

@@ -20,7 +20,7 @@ const FILES = [
 ];
 if (FEEDBACK) FILES.push('avis/avis.js:assets/avis.js', 'avis/avis.css:assets/avis.css');
 
-// The public site names no medicine, collects nothing and sends nothing.
+// Apart from the published titles of the studies, the public site names no medicine. It collects nothing and sends nothing.
 const FORBIDDEN = [
   [/s[ée]maglutide|tirz[ée]patide|liraglutide|orforglipron|wegovy|ozempic|mounjaro|zepbound|saxenda|GLP.?1|\bSTEP 1\b/i, 'medicine or trial name'],
   [/Monitra/i, 'name that must not appear'],
@@ -39,7 +39,9 @@ for (const entry of FILES) {
     const text = readFileSync(src, 'utf8');
     for (const [pattern, reason] of FORBIDDEN) {
       // The feedback screen may have text fields; every other rule applies to it
-      const found = (src === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '') : text).match(pattern);
+      const found = (src === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '')
+        // The list of studies keeps their published titles, which may name medicines
+        : src === 'assets/scene.js' && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '') : text).match(pattern);
       if (found) problems.push(`${src}: ${reason} (${found[0]})`);
     }
     if (src.endsWith('.css') && text.split('{').length !== text.split('}').length) problems.push(`${src}: a brace is missing`);
