@@ -74,8 +74,8 @@
   // Lifting in the last month counts as finished: the line then stays level to one year.
   // Any earlier, nothing is added to the drawing: the visitor is asked to carry on from the dot.
   const NEARLY = Math.round(11 / STEP);
-  const GRAB = 32;   // pixels around the dot where touching picks the curve up without shortening it
-  const userCurve = () => state.values.map(v => (v == null ? 0 : v));
+  const GRAB = 32;   // pixels around the dot where touching picks the curve up without shortening it, and to move away from the end before a whole curve changes
+  const userCurve = () => S.smooth(state.values.slice(0, state.last + 1));   // as it is shown, without the trembling of the finger
 
   // ---------------------------------------------------------------- Drawing screen
 
@@ -98,7 +98,7 @@
   }
 
   function redrawUser() {
-    userPath.setAttribute('d', g.path(state.values, state.last));
+    userPath.setAttribute('d', g.path(userCurve(), state.last));
     const started = state.last > 0;
     pulse.style.display = startName.style.display = L.sides.style.display = started ? 'none' : '';
     $('draw-next').hidden = !started;   // the buttons take the place of the way to the other version
@@ -178,10 +178,12 @@
     const events = e.getCoalescedEvents?.() || [];
     for (const ev of (events.length ? events : [e])) {
       const { i, v } = toValue(ev);
-      if (picked === 'whole' && (i === N - 1 || Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) < 12)) continue;
+      if (picked === 'whole' && (i === N - 1 || Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) < GRAB)) continue;
       if (picked && picked !== 'whole' && i <= state.last && (picked === 'label' || onDot(ev))) continue;   // keep the curve whole
       picked = null;
       drawTo(i, v);
+      // At one year the curve is whole: a finger that slides along the edge, or draws back as it lifts, does not bend its end
+      if (done()) { picked = 'whole'; from = [ev.clientX, ev.clientY]; }
     }
     redrawUser();
   });

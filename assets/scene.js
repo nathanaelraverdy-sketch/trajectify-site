@@ -212,6 +212,15 @@ window.TRJ_SCENE = (function () {
     return g;
   }
 
+  // A finger trembles and moves by small steps: each point becomes the weighted mean of its neighbours, a week and a half around it.
+  // The two ends stay where they are, so the value at one year is the one that was drawn
+  const NEAR = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(k => [k, Math.exp(-(k * k) / (2 * 1.5 ** 2))]), WEIGHT = NEAR.reduce((sum, [, w]) => sum + w, 0);
+  function smooth(values) {
+    const end = values.length - 1;
+    const at = i => (i < 0 ? 2 * values[0] - values[Math.min(-i, end)] : i > end ? 2 * values[end] - values[Math.max(2 * end - i, 0)] : values[i]);
+    return values.map((_, i) => NEAR.reduce((sum, [k, w]) => sum + w * at(i + k), 0) / WEIGHT);
+  }
+
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs = {}, parent) => {
     const e = document.createElementNS(NS, tag);
@@ -292,7 +301,7 @@ window.TRJ_SCENE = (function () {
 
   const scene = {
     CURVES,
-    own: null, chartData, study, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, el, axes,
+    own: null, chartData, study, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, smooth, el, axes,
     screens, visit, back, rewind, begin, testing, screen: () => screenName, detectLanguage, saveLanguage,
   };
   return scene;

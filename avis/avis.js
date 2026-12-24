@@ -30,7 +30,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.8 du 24 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
+      version: 'aperçu privé, version 5.8.1 du 24 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your feedback matters.',
@@ -56,7 +56,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.8 of 24 December 2026', test: 'test link', curve: 'drawing', number: 'number',
+      version: 'private preview, version 5.8.1 of 24 December 2026', test: 'test link', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
