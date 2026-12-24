@@ -12,7 +12,7 @@ const FILES = [
   'mentions-legales.html', 'confidentialite.html', 'legal-notice.html', 'privacy.html',
   'assets/theme.js', 'assets/theme.css',
   'assets/courbe.css', 'assets/legal.css', 'assets/fonts.css',
-  'assets/courbe-commun.js', 'assets/scene.js', 'assets/courbe.js', 'assets/chiffre.js',
+  'assets/courbe-commun.js', 'assets/sources.js', 'assets/scene.js', 'assets/courbe.js', 'assets/chiffre.js',
   'assets/redirect.js', 'assets/quiz.js', 'assets/retenir.js', 'assets/retenir.css',
   'assets/trajectify-logo.svg', 'assets/apercu-lien.png',
   'assets/fonts/InterTight-var.woff2', 'assets/fonts/OFL-InterTight.txt',
@@ -36,10 +36,15 @@ const checked = (path, reason, text) => (
   // The number version has one field, for a number that stays on the page
   : path === 'chiffre.html' && reason === 'form' ? text.replace('<input id="number" type="text" inputmode="decimal"', '')
   // The list of studies keeps their published titles, which may name medicines
-  : path === 'assets/scene.js' && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '')
+  : ['assets/scene.js', 'assets/sources.js'].includes(path) && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '')
     // and "About the study" names the two it covers, once in each language (audit of 5.8.2)
     .replace('deux médicaments, le sémaglutide et le tirzépatide', '').replace('two medications, semaglutide and tirzepatide', '')
   : text);
+
+// "Scientific sources and reuse": one text (assets/sources.js), written here into the legal pages
+const page = {};
+new Function('window', readFileSync('assets/sources.js', 'utf8'))(page);
+const LEGAL = { 'mentions-legales.html': 'fr', 'legal-notice.html': 'en' };
 
 rmSync('dist', { recursive: true, force: true });
 const published = new Set(FILES.map(entry => entry.split(':')[1] || entry));
@@ -60,6 +65,11 @@ for (const entry of FILES) {
   }
   mkdirSync(`dist/${dest}`.replace(/\/[^/]*$/, ''), { recursive: true });
   cpSync(src, `dist/${dest}`);
+}
+for (const [path, lang] of Object.entries(LEGAL)) {
+  const text = readFileSync(`dist/${path}`, 'utf8');
+  if (text.split('<!-- SOURCES -->').length !== 2) problems.push(`${path}: place of the scientific sources not found once`);
+  writeFileSync(`dist/${path}`, text.replace('<!-- SOURCES -->', () => page.TRJ_SOURCES.html(lang, 'h2')));
 }
 if (FEEDBACK && !problems.length) {
   const { adapt } = await import('./avis/pages.mjs');
