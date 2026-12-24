@@ -273,7 +273,9 @@ window.TRJ_RETENIR = (function () {
         <button type="button" class="learn-link" data-panel="more">${escapeHTML(more)}</button></div>`;
     },
     more: lang => menu(moreText[lang]),
-    data: lang => `<h2 tabindex="-1">${escapeHTML(moreText[lang].cards.find(([name]) => name === 'data')[2])}</h2>${S.about(S.study[lang], lang)}`,
+    data: lang => `<h2 tabindex="-1">${escapeHTML(moreText[lang].cards.find(([name]) => name === 'data')[2])}</h2>
+      <button type="button" class="learn-link to-sources">${escapeHTML(window.TRJ_SOURCES.title(lang))}</button>
+      ${S.about(S.study[lang], lang)}${window.TRJ_SOURCES.html(lang, 'h3')}`,
     why(lang) {
       const { title, sub, studied, linked, general, unknown, end, limit } = reasons[lang];
       const list = ([name, items], said) => `<div class="factors"><h3>${escapeHTML(name)}</h3><ul role="list">${items.map(([picture, item]) => `<li>${icon(picture)}<span>${escapeHTML(item)}</span></li>`).join('')}</ul><p>${escapeHTML(said)}</p></div>`;
@@ -338,7 +340,12 @@ window.TRJ_RETENIR = (function () {
     const pressed = event.target.closest('button');
     if (!pressed || event.detail > 1 && !pressed.matches('.level')) return;
     const { info: about, panel: subject, act } = pressed.dataset;
-    if (pressed.matches('.level')) { level = Number(pressed.dataset.level); writeLevel(); }
+    if (pressed.matches('.to-sources')) {   // the last part of a long page, one press away
+      const part = status.querySelector('#sources');
+      part.tabIndex = -1;
+      part.focus({ preventScroll: true });
+      part.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
+    } else if (pressed.matches('.level')) { level = Number(pressed.dataset.level); writeLevel(); }
     else if (pressed.matches('.others-link')) {   // the 94 other lines, on request, on the same chart
       step = step > 2 ? 2 : 3;
       addLines();

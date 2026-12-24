@@ -334,3 +334,7 @@
   .people-said { min-height: 84px; padding: 4px 0 0; } .status .people-said b { font-size: 24px; }
   .status.people .paths-note { display: none; } .status.people .learn-link { min-height: 36px; }
 }
+/* The sources and rights, last part of the data page, and the link that leads to it from the top */
+.status.data .to-sources { display: flex; margin: -8px auto 0; max-width: 100%; font-size: 15px; }
+.status.data [id="sources"] { scroll-margin-top: 8px; outline: none; }
+.status.data a { overflow-wrap: anywhere; color: var(--primary); }
