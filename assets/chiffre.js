@@ -1,8 +1,8 @@
 // "Le test de la courbe", number version: one full screen, no scrolling, as few words as possible.
 // The visitor gives the weight change they would expect after one year: loss or gain, then a number, typed on the
 // keyboard or written with a finger (read in the browser, chiffres-reco.js, then shown in the field to be checked).
-// Nothing moves on until it is confirmed. The number then breaks into dots and the chart shows it as a line, then the
-// average of the study beside it. Nothing is sent or stored.
+// Nothing moves on until it is confirmed. The number then breaks into dots and the chart shows it as a point at one year; the
+// average of the study joins it on the next screen (retenir.js). Nothing is sent or stored.
 // Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
@@ -195,15 +195,13 @@
     $('big-number').classList.add('gone');
     const leaving = S.scatterToEdges(sources);
     await S.wait(250);
-    // Then, without dots: what the number says at one year, and the average beside it (`reveal`, in scene.js)
+    // Then, without dots: what the number says at one year (`reveal`, in scene.js)
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
     renderResult();
     L.grid.classList.add('fade-in');
-    for (const layer of [L.tags, L.end]) layer.style.opacity = 0;
-    await S.drawIn(L.user.firstChild, 700);
-    for (const layer of [L.tags, L.end]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
-    await S.wait(400);
-    await S.reveal({ draw: renderResult, expected: est() });
+    for (const layer of [L.tags, L.end]) layer.classList.add('fade-in');
+    await S.wait(620);
+    await S.reveal({ draw: renderResult, expected: est(), own: [est()] });
     await leaving;
     state.phase = 'result';
     window.TRJ_QUIZ.start();
@@ -214,11 +212,9 @@
     g = S.geometry(svg);
     L = S.axes(svg, g);
     const e = est(), ye = g.Y(e);
-    S.el('path', { d: `M${g.x0} ${ye}H${g.x1}`, class: 'estimate' }, L.user);
-    S.el('circle', { cx: g.x1, cy: ye, r: 6, class: 'estimate-dot' }, L.end);
-    S.averagePoint(L, g, [e, e]);
-    L.average.style.opacity = 0;   // it comes on the second page
-    S.endName(L.tags, g, t('you'), 'user-tag', e <= 8 && (!S.under([e, e]) || e < V_MIN + 4), e);
+    // A point at one year, and nothing before it: a number says where the weight ends, not how it gets there
+    S.el('circle', { cx: g.x1, cy: ye, r: 7, class: 'estimate-dot' }, L.end);
+    S.endName(L.tags, g, t('you'), 'user-tag', e <= 2 && (!S.under([e]) || e < V_MIN + 4), e);
     svg.setAttribute('aria-label', t('you'));   // the captions say the rest
     return L;
   }
