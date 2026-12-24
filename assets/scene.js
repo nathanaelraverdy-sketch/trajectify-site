@@ -26,6 +26,52 @@ window.TRJ_SCENE = (function () {
     fr: 'Une étude en vie réelle portant sur 6 477 adultes sans diabète de type 2 qui avaient commencé un médicament pour perdre du poids et dont le poids a été réévalué environ un an plus tard, y compris les participants qui avaient arrêté le traitement.',
     en: 'A real-world study involving 6,477 adults without type 2 diabetes who started weight-loss medication and had their weight reassessed approximately one year later, including participants who had discontinued treatment.',
   };
+  // The six published studies behind the simulated lines, on three levels, each with what it was used for. The titles are
+  // the published ones and may name medicines (Violeta, 24 December 2026): build.mjs lets `article` through, nothing else.
+  const studies = [
+    { article: 'Changes in weight and glycemic control following obesity treatment with semaglutide or tirzepatide by discontinuation status.',
+      reference: 'Gasoyan H, et al. Obesity, 2025;33:1657‑1667.', doi: '10.1002/oby.24331',
+      fr: 'Points d’arrivée des 100 lignes à un an, moyenne de 8,7\u00a0% et trajet moyen estimé. 6\u00a0477\u00a0adultes pesés à un an, États‑Unis.',
+      en: 'Where the 100 lines end at one year, the 8.7% average and the estimated average path. 6,477\u00a0adults weighed at one year, United\u00a0States.' },
+    { article: 'Real-world, digital-first delivery of GLP-1 receptor agonist therapy in women.',
+      reference: 'Deanfield J, et al. Nature Medicine, 2026;32:4319‑4329.', doi: '10.1038/s41591-026-04687-x',
+      fr: 'Rythme de la perte de poids pendant les six premiers mois. 8\u00a0127\u00a0femmes, Royaume‑Uni.',
+      en: 'Pace of weight loss during the first six months. 8,127\u00a0women, United\u00a0Kingdom.' },
+    { article: '12-month weight-loss trajectories and predictors of response to tirzepatide under individualized dosing: A multicenter real-world study.',
+      reference: 'Angelopoulos N, et al. Obesity Pillars, 2026;20:100344.', doi: '10.1016/j.obpill.2026.100344',
+      fr: 'Évolution entre six mois et un an\u00a0: le poids peut encore baisser, se stabiliser ou remonter, et les six premiers mois ne permettent guère de le prévoir. 249\u00a0adultes, Grèce.',
+      en: 'Change between six months and one year: weight may keep falling, level off or go back up, and the first six months say little about which. 249\u00a0adults, Greece.' },
+    { article: 'Weight trajectories after last tirzepatide or semaglutide prescription across a federated health network.',
+      reference: 'Murugadoss K, et al. Biology Methods and Protocols, 2026;11(1):bpag020.', doi: '10.1093/biomethods/bpag020',
+      fr: 'Allure d’une reprise de poids. 4\u00a0182\u00a0personnes suivies six mois après leur dernière ordonnance, ce qui ne veut pas toujours dire un arrêt du traitement.',
+      en: 'Shape of a weight regain. 4,182\u00a0people followed for six months after their last prescription, which does not always mean that treatment stopped.' },
+    { article: 'Weight-loss dynamics with tirzepatide versus semaglutide.',
+      reference: 'Venkatakrishnan AJ, et al. PNAS Nexus, 2026;5(6):pgag171.', doi: '10.1093/pnasnexus/pgag171',
+      fr: 'Diversité des résultats et de la vitesse de perte de poids. Ses proportions n’ont pas été reprises.',
+      en: 'Variety of results and of the pace of weight loss. Its proportions were not used.' },
+    { article: 'Tirzepatide Once Weekly for the Treatment of Obesity.',
+      reference: 'Jastreboff AM, et al. New England Journal of Medicine, 2022;387:205‑216.', doi: '10.1056/NEJMoa2206038',
+      fr: 'Essai randomisé, 2\u00a0539\u00a0participants\u00a0: vérification de l’allure générale, une perte de poids qui ralentit avec le temps. Il n’a pas servi à fixer les résultats à un an.',
+      en: 'Randomised trial, 2,539\u00a0participants: a check of the general shape, weight loss that slows over time. It was not used to set the one-year results.' },
+  ];
+  const sources = {
+    fr: { title: 'Les études qui ont servi à tracer les trajectoires', intro: 'Six publications scientifiques\u00a0: cinq études observationnelles et un essai randomisé.',
+      levels: ['L’étude de référence', 'Pour la forme des lignes', 'Comme inspiration et vérification'],
+      note: 'Ces études portent sur des groupes différents. Les lignes restent des simulations, et une partie des écarts entre elles avant un an est une hypothèse. Aucune ligne ne représente un arrêt du traitement.' },
+    en: { title: 'The studies used to draw the trajectories', intro: 'Six scientific publications: five observational studies and one randomised trial.',
+      levels: ['The reference study', 'For the shape of the lines', 'As inspiration and a check'],
+      note: 'These studies looked at different groups. The lines remain simulations, and part of the spread between them before one year is an assumption. No line represents stopping treatment.' },
+  };
+  // "About and method": the sections of a version, then the studies
+  function about(sections, lang) {
+    const { title, intro, levels, note } = sources[lang];
+    const item = ({ article, reference, doi, [lang]: use }) => `<li><cite lang="en">${escapeHTML(article)}</cite><span>${escapeHTML(reference)}
+      <a href="https://doi.org/${doi}" target="_blank" rel="noopener">doi:${doi}</a></span><span>${escapeHTML(use)}</span></li>`;
+    return sections.map(([h, p]) => `<h3>${escapeHTML(h)}</h3><p>${escapeHTML(p)}</p>`).join('')
+      + `<h3>${escapeHTML(title)}</h3><p>${escapeHTML(intro)}</p>`
+      + [[0, 1], [1, 4], [4, 6]].map(([from, to], i) => `<h4>${escapeHTML(levels[i])}</h4><ol class="studies" start="${from + 1}">${studies.slice(from, to).map(item).join('')}</ol>`).join('')
+      + `<p>${escapeHTML(note)}</p>`;
+  }
   // Shown on the chart from the moment the lines start to appear
   const chartNote = {
     fr: 'Simulations — pas de vrais parcours de patients.',
@@ -558,7 +604,7 @@ window.TRJ_SCENE = (function () {
   function saveLanguage(lang) { try { sessionStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ } }
 
   return {
-    chartData, study, population, reducedMotion, css, escapeHTML, loss, geometry, el, axes, sweepClip, tag, endName, under,
+    chartData, study, about, population, reducedMotion, css, escapeHTML, loss, geometry, el, axes, sweepClip, tag, endName, under,
     polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

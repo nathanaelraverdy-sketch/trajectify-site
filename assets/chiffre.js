@@ -270,7 +270,7 @@
     $('privacy-link').href = lang === 'fr' ? 'confidentialite.html' : 'privacy.html';
     pad.setAttribute('role', 'img');
     pad.setAttribute('aria-label', t('padLabel'));
-    $('source-body').innerHTML = t('sections').map(([h, p]) => `<h3>${S.escapeHTML(h)}</h3><p>${S.escapeHTML(p)}</p>`).join('');
+    $('source-body').innerHTML = S.about(t('sections'), lang);
     S.setWords($('prompt'), t('prompt'));
   }
 

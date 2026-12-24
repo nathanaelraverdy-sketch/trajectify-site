@@ -312,7 +312,7 @@
     $('lang').setAttribute('aria-label', t('langSwitch'));
     $('legal-link').href = lang === 'fr' ? 'mentions-legales.html' : 'legal-notice.html';
     $('privacy-link').href = lang === 'fr' ? 'confidentialite.html' : 'privacy.html';
-    $('source-body').innerHTML = t('sections').map(([h, p]) => `<h3>${S.escapeHTML(h)}</h3><p>${S.escapeHTML(p)}</p>`).join('');
+    $('source-body').innerHTML = S.about(t('sections'), lang);
     setPrompt();
   }
 
