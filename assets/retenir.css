@@ -39,7 +39,7 @@
   .status b { font-size: 34px; }
   .status li span { font-size: 16px; }
 }
-@media (max-height: 600px) { .status .context { padding-bottom: 0; } .status li { padding: 2px 0; } .status ul { margin: 7px 0; } }
+@media (max-height: 600px) { .status .context { padding-bottom: 3px; } .status li { padding: 2px 0; } .status ul { margin: 7px 0; } }
 .status > .factors-end:last-child { margin-bottom: auto; }
 /* Phone held sideways: the three averages side by side */
 @media (max-height: 480px) and (orientation: landscape) {
@@ -70,7 +70,6 @@
 .why .factors + .factors .icon { width: 26px; height: 26px; color: var(--muted); }
 .factors-end { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--grid); }
 .status .factors-end p { margin: 0; font-size: 15px; text-wrap: balance; }
-.status .factors-end p:first-child { margin-bottom: 4px; font-size: 20px; line-height: 1.2; }
 @media (max-width: 359px) { .why .factors + .factors li span { font-size: 14px; letter-spacing: -.02em; } }
 @media (max-height: 700px) {
   .status.why h2 { font-size: 21px; } .status.why > p { font-size: 15px; margin-top: 2px; }
@@ -78,7 +77,7 @@
   .factors h3 { margin-bottom: 6px; font-size: 15px; }
   .why .factors li, .why .factors li:last-child { padding: 9px 6px; gap: 4px; } .why .factors li span { font-size: 16px; } .why .factors .icon { width: 26px; height: 26px; }
   .why .factors + .factors .icon { width: 22px; height: 22px; } .why .factors + .factors li, .why .factors + .factors li:last-child { gap: 3px; }
-  .status .factors-end p { font-size: 15px; line-height: 1.3; } .status .factors-end p:first-child { margin-bottom: 2px; font-size: 17px; }
+  .status .factors-end p { font-size: 15px; line-height: 1.3; }
 }
 @media (max-height: 600px) {
   .status.why h2 { font-size: 20px; }
@@ -87,7 +86,7 @@
   .why .factors li, .why .factors li:last-child { flex-direction: row; justify-content: center; padding: 8px 6px; gap: 7px; } .why .factors li span { font-size: 15px; }
   .why .factors + .factors li, .why .factors + .factors li:last-child { flex-direction: column; justify-content: flex-start; gap: 1px; padding: 0; }
   .why .factors + .factors li span { font-size: 14px; line-height: 1.15; }
-  .status .factors-end p { line-height: 1.2; } .status .factors-end p:first-child { margin-bottom: 0; font-size: 15px; }
+  .status .factors-end p { line-height: 1.2; }
 }
 /* Phone held sideways: the two levels side by side */
 @media (max-height: 480px) and (orientation: landscape) {
@@ -108,9 +107,9 @@
 .status.average { text-align: center; }
 .average > div + div { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--grid); }
 .status.average p { margin: 6px 0 0; font-size: 15px; }
-.status.average h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.status.average h2 { font-size: 24px; }
 .status.average .mean-lead { margin-top: 0; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); }
-.status.average h2 + .mean-lead { margin-top: 12px; }
+.status.average h2 + .mean-lead { margin-top: 10px; font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .average b { display: block; color: var(--primary); }
 .mean-figure b { margin-bottom: 6px; font-size: 60px; }
 .status.average .mean-kilos { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 8px; margin-top: 12px; }
@@ -121,7 +120,7 @@
 @media (max-height: 760px) {
   .average > div + div { margin-top: 11px; padding-top: 11px; }
   .status.average p { margin-top: 3px; font-size: 14px; }
-  .status.average .mean-lead { font-size: 17px; } .status.average h2 + .mean-lead { margin-top: 5px; } .status.average h2 { font-size: 14px; }
+  .status.average .mean-lead { font-size: 17px; } .status.average h2 + .mean-lead { margin-top: 4px; font-size: 15px; } .status.average h2 { font-size: 21px; }
   .mean-figure b { margin-bottom: 2px; font-size: 46px; } .status.average .mean-kilos { margin-top: 5px; } .status .mean-kilos b { font-size: 27px; } .mean-kilos small { margin-top: 1px; }
   .status.average .mean-who p { font-size: 13px; line-height: 1.3; }
 }
@@ -135,15 +134,20 @@
    Both titles share one cell, so that its place stays the same */
 .status.paths h2 { font-size: 26px; text-align: center; text-wrap: balance; }
 .sentence { display: inline-block; }
-.chart.paths-chart { flex: none; width: 100%; height: 318px; margin-top: 12px; overflow: visible; }
+.chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 384px; margin-top: 12px; overflow: visible; }   /* what the words leave: nothing to scroll for */
 .paths-head { flex: none; display: grid; align-items: center; }
 .paths-head > * { grid-area: 1 / 1; margin: 0; transition: opacity .5s .3s; }
-.paths-foot { flex: none; display: flex; flex-direction: column; }
+.paths-feet { flex: none; display: grid; }   /* like the titles, in one cell: the chart keeps its size from one step to the next */
+.paths-foot { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; }
+.paths-links { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+.paths-links .learn-link { margin-top: 0; }
+.paths-links .explore-link { gap: 4px; font-weight: 500; text-decoration: none; border-top: 1px solid var(--grid); }
+.explore-link .icon { width: 16px; height: 16px; }
 .status.paths:not(.step-1) .first, .status.paths.step-1 .then { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.status.paths:not(.step-1) .paths-foot.first, .status.paths.step-1 .paths-foot.then { display: none; }
 .paths-foot.then { animation: fadein .6s .5s ease-out both; }
 .status .paths-text { margin-top: 4px; font-size: 15px; text-align: center; }
-.status .paths-sum { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--grid); font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-align: center; color: var(--primary); }
+.status .paths-sum { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--grid); font-size: 16px; line-height: 1.3; text-align: center; color: var(--primary); }
+.paths-sum strong { display: block; margin-top: 4px; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
 .status .paths-note { margin-top: 16px; font-size: 15px; font-weight: 500; text-align: center; text-wrap: balance; color: var(--text); }
 .paths-chart .landmark { font-weight: 500; }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
@@ -168,11 +172,10 @@
 .learn-link .icon { width: 18px; height: 18px; }
 .learn-link + .learn-link { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .paths-head > *, .status.paths .paths-chart .own, .paths-chart .others { transition: none; } .paths-foot.then, .path path, .path > g, .status.paths.step-3 .others { animation: none; } }
-@media (min-height: 780px) { .chart.paths-chart { height: 384px; } }
-@media (max-height: 700px) { .status.paths h2 { font-size: 24px; } .chart.paths-chart { height: 288px; margin-top: 8px; } }
-@media (max-height: 640px) { .status.paths h2 { font-size: 22px; } .chart.paths-chart { height: 262px; margin-top: 8px; } .status .paths-note { margin-top: 6px; } .status .paths-sum { margin-top: 4px; padding-top: 10px; font-size: 18px; } }
-/* An iPhone with Safari's two bars: the question under the chart stays in view */
-@media (max-height: 580px) and (orientation: portrait) { .chart.paths-chart { height: 230px; } }
+@media (max-height: 700px) { .status.paths h2 { font-size: 24px; } .chart.paths-chart { margin-top: 8px; } .paths-links .learn-link { padding: 0 8px; font-size: 14px; } .paths-sum strong { font-size: 18px; margin-top: 2px; } .status .paths-sum { margin-top: 0; padding-top: 10px; font-size: 15px; } }
+@media (max-height: 640px) { .status.paths h2 { font-size: 22px; } .status .paths-note { margin-top: 4px; } .paths-foot .learn-link { min-height: 36px; } }
+/* An iPhone with Safari's two bars */
+@media (max-height: 580px) and (orientation: portrait) { .status .paths-text { margin-top: 4px; line-height: 1.25; } .status.paths .paths-note { margin-top: 2px; font-size: 14px; } .paths-links { margin-top: 0; } .chart.paths-chart { margin-top: 4px; } .status .paths-sum { padding: 0; border: 0; } }
 
 /* The message to remember, and what may follow it */
 .end { text-align: center; }
@@ -189,21 +192,21 @@
 .status.explore h2 { font-size: 30px; font-weight: 600; line-height: 1.1; text-align: center; }
 .status.explore > p { margin: 8px 0 6px; text-align: center; }
 .card { flex: none; display: grid; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 14px; width: 100%; margin-top: 12px; padding: 14px;
-  border: 1px solid var(--field); border-radius: 16px; background: none; font: inherit; font-size: 15px; line-height: 1.3; color: var(--muted); text-align: left; cursor: pointer; }
+  border: 1px solid var(--grid); border-radius: 16px; background: var(--surface); font: inherit; font-size: 15px; line-height: 1.3; color: var(--muted); text-align: left; cursor: pointer; }
 .card-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--band); }
 .card-icon .icon { width: 24px; height: 24px; color: var(--primary); }
 .card b { display: block; margin-bottom: 2px; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; color: var(--primary); text-wrap: balance; }
-.explore .study-link { gap: 8px; margin-top: 12px; }
 @media (hover: hover) { .card:hover { background: var(--band); } }
 @media (max-height: 700px) {
   .status.explore h2 { font-size: 25px; }
   .status.explore > p { margin: 2px 0 0; }
   .card { gap: 10px; margin-top: 8px; padding: 9px 10px; font-size: 14px; }
   .card b { font-size: 16px; margin: 0; }
-  .explore .study-link { margin-top: 4px; }
 }
+/* From here down, the five subjects stay in view */
+@media (max-height: 800px) and (min-height: 701px) and (max-width: 599px) { .status.explore h2 { font-size: 26px; } .status.explore > p { margin: 4px 0 0; } .card { margin-top: 8px; padding: 9px 10px; font-size: 14px; } .card b { font-size: 16px; margin: 0; } }
 @media (max-width: 359px) { .card { grid-template-columns: 36px 1fr 16px; } .card-icon { width: 36px; height: 36px; } }
-@media (max-height: 600px) { .status.explore h2 { font-size: 22px; } .card { margin-top: 6px; padding: 5px 8px; font-size: 13px; } .card b { font-size: 15px; } }
+@media (max-height: 660px) { .status.explore h2 { font-size: 22px; } .card { margin-top: 6px; padding: 5px 8px; font-size: 13px; } .card b { font-size: 15px; } }
 /* Phone held sideways: the cards side by side */
 @media (max-height: 480px) and (orientation: landscape) {
   .status.explore { display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; column-gap: 12px; }
@@ -214,6 +217,7 @@
   .status { bottom: calc(62px + env(safe-area-inset-bottom)); }
   .remember .next { bottom: calc(10px + env(safe-area-inset-bottom)); }
   .remember .next .act, .remember .next .back { height: 44px; }
+  .remember .next.alone ~ .below-arrow { bottom: calc(10px + env(safe-area-inset-bottom)); height: 44px; }
 }
 /* 100 people at one year: five bars of one colour, whatever the level chosen. A bracket goes over the bars that are counted.
    The choice of a level stays discreet, under the results: they are to be read before anything is pressed (audit of 5.8) */
@@ -251,6 +255,16 @@
 @media (max-height: 760px) { .why .factors + .factors ul { gap: 7px 10px; } }
 @media (max-height: 600px) { .why .factors + .factors ul { gap: 4px 8px; } .why .factors + .factors li, .why .factors + .factors li:last-child { flex-direction: row; justify-content: flex-start; gap: 6px; text-align: left; } }
 .card > span { text-wrap: balance; }
+@media (max-height: 700px) { .status.stopping p { margin-top: 3px; line-height: 1.3; } .status.stopping ul { margin: 6px 0; } }
+/* The data: the text of the method, to be read, from the top */
+.status.data { display: block; }
+.status.data > * { max-width: 640px; margin-inline: auto; }
+.status.data h2 { margin-bottom: 14px; font-size: 26px; text-align: center; }
+.status.data h3 { margin-block: 20px 4px; font-size: 17px; line-height: 1.3; color: var(--primary); }
+.status.data h4 { margin-block: 16px 0; font-size: 15px; font-weight: 600; color: var(--primary); }
+.status.data p { margin-top: 6px; font-size: 15px; line-height: 1.45; text-wrap: wrap; color: var(--text); }
+.status.data > :last-child { padding-bottom: 24px; }
+.data .studies { margin-block: 6px 10px; } .status .studies li { display: list-item; padding: 0; border: 0; } .status .studies li + li { margin-top: 10px; } .status .studies li span { font-size: 14px; }
 /* Continuing or stopping treatment */
 .status.stopping :is(h2, p) { text-align: center; }
 .status.stopping b { font-size: 34px; color: var(--primary); }
@@ -264,13 +278,22 @@
 @media (max-height: 600px) { .status.stopping b { font-size: 24px; } .status.stopping li { padding: 3px 0; } .status.stopping i { height: 8px; } .status.stopping p { font-size: 14px; } }
 @media (max-height: 480px) and (orientation: landscape) { .status.stopping li { grid-template-columns: 1fr; } }
 .factors h3 { text-align: center; }
+.status .factors p { margin-top: 8px; font-size: 14px; }
 @media (min-width: 360px) and (max-width: 599px) and (min-height: 481px) { .status.stopping h2 { font-size: 22px; } }
 @media (min-width: 600px) and (min-height: 601px) { .why .factors li, .why .factors li:last-child { padding-inline: 16px; } }
 /* The study line stays next to its page on a large screen */
 @media (min-width: 600px) and (min-height: 761px) { .status .context { margin-top: auto; margin-bottom: 0; padding-bottom: 14px; } }
 @media (max-height: 480px) and (orientation: landscape) { .why .factors + .factors ul { grid-template-columns: 1.25fr 1fr; } }
-/* Short screens scroll: the page fades out at the bottom instead of being cut in the middle of a line */
-@media (max-height: 600px) { .status { padding-bottom: 20px; -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); } }
+/* A screen that goes past the bottom (retenir.js, `overflow`) fades out there instead of being cut in the middle of a line, */
+.status.below { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent calc(100% - 8px)); mask-image: linear-gradient(#000 calc(100% - 56px), transparent calc(100% - 8px)); }
+/* and an arrow, over the buttons, says that there is more to see; it goes once the end is reached */
+.remember .below-arrow { position: absolute; z-index: 1; right: 8px; bottom: calc(86px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--on-primary); cursor: pointer; animation: fadein .4s .6s ease-out both; }
+.next.alone.long .back { margin-right: 62px; }
+/* Beside "Back" alone, in the same row: it covers no text */
+.next.alone ~ .below-arrow { right: max(16px, 50% - 200px); bottom: calc(20px + env(safe-area-inset-bottom)); width: 50px; height: 50px; }
+.remember .below-arrow[hidden] { display: none; }
+.below-arrow .icon { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--primary); transform: rotate(90deg); }
+.next.alone ~ .below-arrow .icon { width: 44px; height: 44px; padding: 11px; justify-self: end; }
 /* A phone with the page enlarged (about 150%): the two tiles keep their words inside */
 @media (max-width: 300px) and (orientation: portrait) {
   .why .factors li, .why .factors li:last-child { flex-direction: column; padding: 8px 2px; gap: 4px; }
@@ -281,7 +304,7 @@
 @media (max-height: 480px) and (orientation: landscape) {
   .status.paths { display: grid; grid-template-columns: 1fr 1.35fr; grid-template-rows: auto auto 1fr; align-content: start; column-gap: 20px; }
   .paths-head { align-items: start; }
-  .paths-foot { grid-area: 2 / 1; }
+  .paths-feet { grid-area: 2 / 1; }
   .chart.paths-chart { grid-area: 1 / 2 / 3 / 3; align-self: start; height: 206px; margin: 0; }
   .status.paths h2 { margin: 0; font-size: 20px; }
   .status .paths-sum { font-size: 17px; }
@@ -303,5 +326,11 @@
   .status.end h2 { font-size: 22px; }
   .end-question { justify-self: center; margin-top: 10px; height: 44px; }
 }
-/* A screen that goes past the bottom fades out there: the page goes on */
-@media (max-height: 860px) and (min-height: 601px) and (orientation: portrait) { .status:is(.people, .paths, .end) { padding-bottom: 24px; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); } }
+/* An iPhone with Safari's two bars: the 100 people fit without scrolling. What the note says is also behind "About these figures" */
+@media (max-height: 666px) and (orientation: portrait) {
+  .status.people h2 { font-size: 18px; } .people-when { font-size: 11px; }
+  .people-chart { --unit: 1.6px; --top: 26px; margin-top: 2px; }
+  .status .people-star { margin-top: 0; } .status .people-ask { margin-top: 2px; } .level { height: 40px; }
+  .people-said { min-height: 84px; padding: 4px 0 0; } .status .people-said b { font-size: 24px; }
+  .status.people .paths-note { display: none; } .status.people .learn-link { min-height: 36px; }
+}

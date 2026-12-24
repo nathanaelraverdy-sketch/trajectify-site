@@ -294,3 +294,8 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 }
 /* The way out of the last question, which is optional */
 .quiz-skip { display: block; min-height: 44px; margin: 8px auto 0; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* An iPhone with Safari's two bars: the whole example shows above the button */
+@media (max-height: 600px) and (orientation: portrait) {
+  .quiz-feedback > p:first-child { margin-top: 6px; font-size: 15px; line-height: 1.3; }
+  .example { margin-top: 6px; padding-block: 6px; } .example-person .icon { display: none; } .example-people { margin-top: 2px; } .example .example-average b { font-size: 24px; } .quiz .example .example-average { margin-bottom: 2px; }
+}
