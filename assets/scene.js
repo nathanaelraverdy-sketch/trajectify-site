@@ -18,13 +18,13 @@ window.TRJ_SCENE = (function () {
     fr: [
       ['L’étude', population.fr],
       ['Ce que montre Trajectify', 'Les cinq courbes annotées sont des schémas : elles n’indiquent pas la fréquence des résultats. Les 100 lignes de « Explorer les résultats de l’étude » sont des exemples illustratifs, pas de vrais parcours de patients. Leurs points d’arrivée sont construits à partir des résultats publiés à un an ; leur forme entre le départ et un an est simulée. Le point à 12 mois de la moyenne (−8,7 %) et les trois moyennes selon l’arrêt du traitement ont été observés dans l’étude. Une position à 3 ou 6 mois n’est pas un résultat attendu.'],
-      ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. La «\u00a0durée du traitement\u00a0» désigne ici le moment de l’arrêt\u00a0: dans les 3 premiers mois, entre 3 et 12 mois, ou pas d’arrêt. Ce sont des associations, pas des causes prouvées. L’étude n’a pas relevé la participation à des programmes portant sur le mode de vie ni l’accompagnement nutritionnel\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
+      ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. Un traitement y est compté comme arrêté après plus de 90\u00a0jours sans médicament\u00a0: dans les 3 premiers mois, ou entre 3 et 12 mois. Sinon, il est compté comme poursuivi, même avec une interruption plus courte ou un changement de médicament. Ce sont des associations, pas des causes prouvées. L’étude n’a pas relevé la participation à des programmes portant sur le mode de vie ni l’accompagnement nutritionnel\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris) → ${a}. De 5 à moins de 10 % → ${b}. De 10 à moins de 15 % → ${c}. De 15 à moins de 20 % → ${d}. Au moins 20 % → ${e}.`],
     ],
     en: [
       ['The study', population.en],
       ['What Trajectify shows', 'The five labelled curves are schematic: they do not show how common each result is. The 100 lines in “Explore the study results” are illustrative examples, not real patient journeys. Their end points are built from the published one-year results; their shape between the start and one year is simulated. The 12-month point of the average (−8.7%) and the three averages by treatment status were observed in the study. A position at 3 or 6 months is not an expected result.'],
-      ['Why results differ', 'In the study, losing at least 10% of body weight in one year was more common with one of the two medications studied, with a high dose, and among people who had not stopped treatment or had stopped later. “Treatment duration” here means when treatment stopped: within the first 3 months, between 3 and 12 months, or not at all. These are associations, not proven causes. The study did not record participation in lifestyle programmes or nutritional counselling, so it cannot assess the role of eating habits or physical activity. The other factors shown are general: they are not findings of this study.'],
+      ['Why results differ', 'In the study, losing at least 10% of body weight in one year was more common with one of the two medications studied, with a high dose, and among people who had not stopped treatment or had stopped later. Treatment is counted there as stopped after more than 90\u00a0days without medication: within the first 3 months, or between 3 and 12 months. Otherwise it is counted as continued, even with a shorter break or a change of medication. These are associations, not proven causes. The study did not record participation in lifestyle programmes or nutritional counselling, so it cannot assess the role of eating habits or physical activity. The other factors shown are general: they are not findings of this study.'],
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
     ],
   };
@@ -194,7 +194,7 @@ window.TRJ_SCENE = (function () {
   function expectation(change) {
     const words = EXPECT[language()];
     const [figure, text] = change ? [loss(change), (change < 0 ? words.loss : words.gain) + words.time] : [words.same, words.over];
-    return `<span class="expect"><span class="expect-name">${words.name}</span> <b class="expect-figure${change ? '' : ' words'}">${figure}</b> <span class="expect-text">${text}</span></span>`;
+    return `<span class="expect"><span class="expect-name" role="heading" aria-level="2">${words.name}</span> <b class="expect-figure${change ? '' : ' words'}">${figure}</b> <span class="expect-text">${text}</span></span>`;
   }
 
   // The same expectation beside the average observed in the study: two figures of the same size, and no comment on the gap
@@ -202,7 +202,7 @@ window.TRJ_SCENE = (function () {
     const words = EXPECT[language()];
     const side = (cls, name, v) => `<span class="side ${cls}"><span class="side-name">${name}</span> ${v
       ? `<b>${loss(v)}</b> <span class="side-text">${v < 0 ? words.loss : words.gain}</span>` : `<b class="words">${words.same}</b>`}</span>`;
-    return `<span class="compare"><span class="compare-title">${words.title}</span> ${side('own', words.name, change)} ${side('study', words.average, -MEAN_12)} <span class="compare-after">${words.after}</span> <span class="compare-study">${words.study}</span></span>`;
+    return `<span class="compare"><span class="compare-title" role="heading" aria-level="2">${words.title}</span> ${side('own', words.name, change)} ${side('study', words.average, -MEAN_12)} <span class="compare-after">${words.after}</span> <span class="compare-study">${words.study}</span></span>`;
   }
 
   function tag(layer, g, text, v, cls, dy) {
@@ -395,9 +395,10 @@ window.TRJ_SCENE = (function () {
   async function reveal({ draw, expected }) {
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
     const question = document.getElementById('next-question'), source = document.getElementById('study-line'), langButton = document.getElementById('lang');
-    let step = 0, L, resizing;
+    let step = 0, L, resizing, coming = false;   // coming: the average fades in the first time it is drawn
     const paint = () => {
       L = draw();
+      if (coming) L.average.classList.add('fade-in');
       L.average.style.opacity = step ? '' : 0;
       L.end.classList.toggle('near', step > 0 && L.near);   // the end of the reader's line stays visible around the average
     };
@@ -436,8 +437,10 @@ window.TRJ_SCENE = (function () {
     await show();
     await read();
     step = 1;   // the average joins the reader's line, then comes the question that leads to the differences
-    await show();
-    L.average.classList.add('fade-in');
+    coming = true;
+    const shown = show();
+    coming = false;
+    await shown;
     source.classList.remove('out');
     await wait(2600);
     await read();

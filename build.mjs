@@ -52,6 +52,8 @@ for (const entry of FILES) {
   mkdirSync(`dist/${dest}`.replace(/\/[^/]*$/, ''), { recursive: true });
   cpSync(src, `dist/${dest}`);
 }
+// Without the feedback, the lines marked "test" (the invitation to give one) go too
+if (!FEEDBACK && !problems.length) writeFileSync('dist/index.html', readFileSync('dist/index.html', 'utf8').replace(/^.*<!-- test -->\n/gm, ''));
 if (FEEDBACK && !problems.length) {
   const { adapt } = await import('./avis/pages.mjs');
   try { adapt(path => readFileSync(`dist/${path}`, 'utf8'), (path, text) => {

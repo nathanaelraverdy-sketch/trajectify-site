@@ -155,7 +155,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .asking .closing-drawing { width: 84px; height: 68px; margin-bottom: 8px; }
   .asking .closing-sum { margin-top: 10px; padding-top: 10px; font-size: 18px; }
 }
-@media (max-height: 480px) { .asking .closing-drawing { display: none; } }
+@media (max-height: 780px) { .welcome.closing { padding-bottom: calc(12px + env(safe-area-inset-bottom)); } .closing:not(.asking) .closing-drawing { width: 140px; height: 113px; } }
+.closing:has(.send-done) .welcome-logo { display: none; }
+@media (max-height: 480px) {
+  .closing .welcome-logo, .asking .closing-drawing { display: none; }
+  .closing:not(.asking) .closing-sum { margin-top: 10px; white-space: normal; }
+  .closing:not(.asking) .closing-drawing { width: 96px; height: 78px; margin-top: 8px; }
+}
 .closing { animation: fadein .6s ease-out both; }
 .closing h2:focus { outline: none; }
 .closing p { white-space: pre-line; }   /* one sentence per line */
@@ -273,19 +279,7 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .quiz .quiz-feedback ~ .close { position: sticky; bottom: 0;
   box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 .quiz h2:focus, .quiz-feedback:focus { outline: none; }
-.groups-heads { display: flex; justify-content: space-between; margin-top: 16px; color: var(--muted); }
-.sheet .groups-heads { margin-top: 16px; font-size: 14px; }
-.groups { list-style: none; margin: 4px 0 0; padding: 0; }
-.groups li { display: grid; grid-template-columns: 128px 1fr 40px; gap: 12px; align-items: center; min-height: 48px; border-top: 1px solid var(--grid); font-size: 17px; line-height: 1.2; }
-.groups small { display: block; font-size: 14px; color: var(--muted); }
-.groups b { font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -.03em; text-align: right; color: var(--primary); font-variant-numeric: tabular-nums; }
-.groups .track i { display: block; height: 14px; border-radius: 3px; background: var(--sim-strong); }
-@media (max-height: 600px) { .groups li { min-height: 40px; } }
 /* Phone held sideways */
-@media (max-height: 480px) { .sheet .groups-heads { margin-top: 4px; } .groups li { min-height: 25px; font-size: 15px; } .groups small { display: inline; } .groups li { grid-template-columns: 220px 1fr 40px; } .groups b { font-size: 20px; } }
-.quiz .groups-average { margin-top: 14px; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--primary); text-wrap: balance; }
-@media (max-height: 600px) { .quiz .groups-average { margin-top: 18px; font-size: 16px; } }
-@media (max-height: 480px) { .quiz .groups-average { margin-top: 6px; } }
 @media (min-height: 481px) { .quiz .close { height: 50px; font-size: 17px; font-weight: 600; } }
 .quiz .quiz-q { font-size: 16px; color: var(--muted); margin: 8px 0 16px; text-wrap: pretty; }
 .quiz .quiz-q strong { display: block; margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
@@ -295,22 +289,26 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .quiz-option:disabled { cursor: default; }
 .quiz-option.chosen { box-shadow: var(--inset); color: var(--primary); font-weight: 600; }
 .quiz-feedback p { margin-top: 10px; font-size: 16px; line-height: 1.4; }
-.quiz-feedback > p:first-child { margin-top: 14px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; color: var(--primary); }
-/* Two people as bars, their average as a line that neither of them reaches */
-.example { margin-top: 12px; padding: 14px 16px 12px; border-radius: 16px; background: var(--band); }
-.quiz .example p { margin: 0; font-weight: 500; color: var(--text); }
-.example-chart { --side: 34px; --end: 104px; position: relative; display: grid; gap: 12px; margin: 14px 0 12px; }
-.example-person { display: grid; grid-template-columns: var(--side) 1fr var(--end); align-items: center; }
-.example-person .icon { width: 24px; height: 24px; color: var(--primary); }
-.example-person b { padding-left: 10px; font-size: 16px; font-weight: 600; white-space: nowrap; color: var(--primary); }
-.example-track { height: 14px; }
-.example-track i { display: block; height: 100%; border-radius: 7px; background: var(--sim-strong); }
-.example-average { display: block; height: 24px; font-size: 16px; color: var(--logo); }
-.example-average::before { content: ''; position: absolute; top: -6px; bottom: 24px; left: calc(var(--side) + (100% - var(--side) - var(--end)) * var(--average)); border-left: 2px dashed var(--logo); }
-.example-average > span { position: absolute; bottom: 0; left: calc(var(--side) + (100% - var(--side) - var(--end)) * var(--average)); transform: translateX(-50%); white-space: nowrap; }
-/* Small screens: once answered, only the chosen answer stays, to leave room for its explanation */
+.quiz-feedback > p:first-child { margin-top: 12px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; color: var(--primary); }
+/* Two people, a brace, and their average, which neither of them reached (mock-up of 2026-12-24) */
+.example { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: var(--band); text-align: center; }
+.quiz .example p { margin: 0; font-size: 14px; line-height: 1.3; }
+.quiz .example p strong { font-size: 16px; font-weight: 600; color: var(--primary); }
+.example-people { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; }
+.example-person { display: grid; justify-items: center; font-size: 14px; line-height: 1.2; color: var(--muted); }
+.example-person .icon { width: 28px; height: 28px; margin-bottom: 2px; color: var(--sim-strong); }
+.example b { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--primary); }
+.example-brace { display: block; width: 160px; height: 26px; margin: 6px auto 2px; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.quiz .example .example-average { margin-bottom: 8px; }
+.example-average span { display: block; }
+.example .example-average b { font-size: 36px; }
+@media (max-height: 700px) { .example { padding: 10px 12px; } .example-person .icon { width: 22px; height: 22px; } .example b { font-size: 24px; } .example .example-average b { font-size: 30px; } .example-brace { height: 20px; margin-top: 3px; } .quiz .example .example-average { margin-bottom: 4px; } }
+
 /* Once answered, on a phone, the other answers leave room for the example and the sentence to remember */
 @media (max-height: 700px), (max-width: 600px) { .quiz-option:disabled:not(.chosen) { display: none; } }
 .quiz .quiz-feedback ~ .quiz-privacy { display: none; }
 .quiz-feedback .quiz-keep { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--primary); }
 .quiz .quiz-privacy { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+/* The last question: its title leads in quietly, the question itself stands out */
+.quiz:not(.avis) h2:has(+ .quiz-q) { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--muted); }

@@ -8,7 +8,7 @@ window.TRJ_AVIS = (function () {
   const STRINGS = {
     fr: {
       title: 'Votre avis compte.',
-      intro: 'Votre expérience en quelques mots. Tout est facultatif.',
+      intro: 'Votre expérience en quelques mots. Tout\u00a0est\u00a0facultatif.',
       kept: 'Qu’avez-vous retenu de cette expérience\u00a0?',
       hint: 'N’écrivez aucune information personnelle ou médicale.',
       useful: 'Avez-vous trouvé cette expérience utile\u00a0?',
@@ -23,8 +23,8 @@ window.TRJ_AVIS = (function () {
       toShare: 'Partagez\u2011le par message ou par e\u2011mail, avec la personne qui vous a envoyé le lien.',
       toCopy: 'Copiez vos réponses, puis collez\u2011les dans un message ou un e\u2011mail à la personne qui vous a envoyé le lien.',
       share: 'Partager mon avis', copy: 'Copier mes réponses',
-      learned: '« Explorer les résultats de l’étude » ouvert avant de répondre', yes: 'oui', no: 'non',
-      includes: 'Votre avis indique aussi si vous avez ouvert les résultats détaillés.',
+      learned: '« Explorer les résultats de l’étude » ouvert avant de répondre', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
+      includes: 'Le texte indique aussi la version du site et du test, et les rubriques facultatives ouvertes avant de répondre.',
       view: 'Voir mes réponses', skip: 'Terminer sans partager',
       copied: 'Réponses copiées.', paste: 'Collez-les maintenant dans un message ou un e-mail à la personne qui vous a envoyé le lien.',
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
@@ -35,7 +35,7 @@ window.TRJ_AVIS = (function () {
     },
     en: {
       title: 'Your feedback matters.',
-      intro: 'Your experience in a few words. Everything is optional.',
+      intro: 'Your experience in a few words. Everything\u00a0is\u00a0optional.',
       kept: 'What did you take away from this experience?',
       hint: 'Do not write any personal or medical information.',
       useful: 'Did you find this experience useful?',
@@ -50,8 +50,8 @@ window.TRJ_AVIS = (function () {
       toShare: 'Share it by message or email with the person who sent you the link.',
       toCopy: 'Copy your responses, then paste them into a message or email to the person who sent you the link.',
       share: 'Share my feedback', copy: 'Copy my responses',
-      learned: '“Explore the study results” opened before answering', yes: 'yes', no: 'no',
-      includes: 'Your feedback also says whether you opened the detailed results.',
+      learned: '“Explore the study results” opened before answering', yes: 'yes', unread: 'yes, no topic read', no: 'no',
+      includes: 'The text also gives the version of the site and of the test, and the optional topics opened before answering.',
       view: 'Review my responses', skip: 'Finish without sharing',
       copied: 'Responses copied.', paste: 'Now paste them into a message or email to the person who sent you the link.',
       shared: 'Please check that your feedback was sent in the app you chose.',
@@ -125,12 +125,13 @@ window.TRJ_AVIS = (function () {
         if (why.hidden) { why.hidden = false; why.scrollIntoView({ block: 'nearest' }); }
       }));
     });
+    if (finished) asked = false;   // offered again after "Play again"
     return finished ? 'finish' : 'next';
   }
 
-  // Whether "Learn more" was opened before answering, which changes how the answers read, and everything the reader answered, and nothing else, with the name of this version to sort the answers
+  // Which optional subjects were opened before answering, which changes how the answers read, and everything the reader answered, and nothing else, with the name of this version to sort the answers
   function summary() {
-    const lang = language(), S = STRINGS[lang], final = window.TRJ_QUIZ.final(lang);
+    const lang = language(), S = STRINGS[lang], final = window.TRJ_QUIZ.final(lang), read = window.TRJ_RETENIR.learned(lang);
     const page = document.getElementById('pad') ? S.number : S.curve;
     return [
       `Trajectify, ${S.version} (${page})`,
@@ -139,7 +140,7 @@ window.TRJ_AVIS = (function () {
       ...(answers.why.trim() ? [`${S.why}\n${answers.why.trim()}`] : []),
       `3. ${S.improve}\n${answers.improve.trim() || S.none}`,
       `4. ${final.question}\n${final.answer ?? S.none}`,
-      `${S.learned}${lang === 'fr' ? '\u00a0' : ''}: ${window.TRJ_RETENIR.learned() ? S.yes : S.no}`,
+      `${S.learned}${lang === 'fr' ? '\u00a0' : ''}: ${read ? (read.length ? `${S.yes} (${read.join(', ')})` : S.unread) : S.no}`,
     ].join('\n\n');
   }
 
@@ -154,11 +155,14 @@ window.TRJ_AVIS = (function () {
   // The closing screen has two faces: `asking`, with one's own answers to share, then the plain goodbye, which is all there is
   // for those who gave none. `state`: 'ask' or 'failed' (the text is selected), then 'copied', 'shared' or 'skipped'
   const SHARE = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
-  const screen = document.getElementById('closing'), title = document.createElement('span'), sending = document.createElement('div');
+  const screen = document.getElementById('closing'), title = document.createElement('span'), sending = document.createElement('div'), again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'send-link send-again';
   title.className = 'closing-ask';
   sending.className = 'send';
   screen.querySelector('h2').append(title);
   screen.querySelector('.closing-text').after(sending);
+  screen.append(again);   // last on the goodbye, after "Play again"
   let state = 'ask', canceled = false, busy = false, shown = 0;
   function write() {
     const S = STRINGS[language()], native = !!navigator.share, asking = state === 'ask' || state === 'failed';
@@ -173,22 +177,25 @@ window.TRJ_AVIS = (function () {
       <details class="send-text"${open ? ' open' : ''}><summary>${esc(S.view)}</summary><pre tabindex="0">${esc(summary())}</pre></details>
       <p class="welcome-note">${esc(S.includes)}</p>
       <button type="button" class="send-link send-skip">${esc(S.skip)}</button>`
-      : `${state === 'skipped' ? '' : `<p class="send-done" role="status" tabindex="-1">${state === 'copied' ? `<strong>${esc(S.copied)}</strong> ${esc(S.paste)}` : esc(S.shared)}</p>`}
-      <button type="button" class="send-link send-again">${esc(S.share)}</button>`;
+      : `${state === 'skipped' ? '' : `<p class="send-done" role="status" tabindex="-1">${state === 'copied' ? `<strong>${esc(S.copied)}</strong> ${esc(S.paste)}` : esc(S.shared)}</p>`}`;
+    again.textContent = S.share;
+    again.hidden = asking || nothing();
     screen.scrollTop = 0;
     shown = performance.now();
     if (state === 'failed') getSelection().selectAllChildren(sending.querySelector('pre'));
   }
   async function copyText() {
+    busy = true;
     sending.querySelector('details').open = true;   // the older way needs the text on screen
     state = await copy(summary(), sending.querySelector('pre')) ? 'copied' : 'failed';
     sending.querySelector('details').open = false;
+    busy = false;
     write();
     sending.querySelector('[role=status]').focus();
   }
-  sending.addEventListener('click', async event => {
+  screen.addEventListener('click', async event => {
     const button = event.target.closest('button');
-    if (!button || busy || performance.now() - shown < 400) return;   // second click of a double click
+    if (!button || busy || button.matches('.replay') || performance.now() - shown < 400) return;   // second click of a double click
     if (button.matches('.send-skip, .send-again')) {
       state = button.matches('.send-skip') ? 'skipped' : 'ask';
       write();
@@ -217,5 +224,5 @@ window.TRJ_AVIS = (function () {
   // On the screen before the feedback: what comes next, unless it has already been asked
   const invite = () => (asked ? '' : STRINGS[language()].invite);
 
-  return { feedback, invite, closing: write, privacy: () => STRINGS[language()].privacy };
+  return { feedback, invite, nothing, closing: write, privacy: () => STRINGS[language()].privacy };
 })();

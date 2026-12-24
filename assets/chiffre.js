@@ -18,7 +18,7 @@
       padLabel: 'Zone d\'écriture : écrivez un nombre au doigt.',
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
-      thanks: 'Merci\u00a0!', thanksSum: 'Une\u00a0moyenne.\nDes\u00a0réalités\u00a0multiples.', thanksText: 'Merci d’avoir découvert Trajectify.', thanksEnd: 'Chaque parcours peut être différent.',
+      thanks: 'Merci\u00a0!', thanksSum: 'Une\u00a0moyenne.\nDes\u00a0parcours\u00a0différents.', thanksText: 'Merci d’avoir découvert Trajectify.',
       you: 'Votre attente',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
@@ -43,7 +43,7 @@
       padLabel: 'Writing area: write a number with your finger.',
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
-      thanks: 'Thank you!', thanksSum: 'One\u00a0average.\nMany\u00a0realities.', thanksText: 'Thank you for exploring Trajectify.', thanksEnd: 'Every journey can be different.',
+      thanks: 'Thank you!', thanksSum: 'One\u00a0average.\nMany\u00a0journeys.', thanksText: 'Thank you for exploring Trajectify.',
       you: 'Your expectation',
       replay: 'Play again',
       sourceTitle: 'About and method',
@@ -200,7 +200,8 @@
 
   // ---------------------------------------------------------------- Buttons, language, start
 
-  document.querySelectorAll('.replay').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.replay').forEach(button => button.addEventListener('click', event => {
+    if (event.detail > 1) return;   // second half of a double click on the previous step
     window.TRJ_QUIZ.reset();
     state.phase = 'write'; state.value = null; state.strokes = [];
     $('prompt').classList.remove('out');

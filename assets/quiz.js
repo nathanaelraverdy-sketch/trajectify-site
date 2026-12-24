@@ -4,38 +4,27 @@
 window.TRJ_QUIZ = (function () {
   'use strict';
 
-  const { GROUPS } = window.TRJ_COURBE;
   const { escapeHTML: esc } = window.TRJ_SCENE;
 
   const STRINGS = {
     fr: {
-      groupsTitle: 'Après un an, sur 100 personnes de l’étude, environ :',
-      groups: [['Moins de 5\u00a0%', 'ou prise de poids'], ['5 à 10\u00a0%'], ['10 à 15\u00a0%'], ['15 à 20\u00a0%'], ['20\u00a0% ou plus']],
-      heads: ['Perte de poids', 'Personnes'],
-      average: `La perte moyenne dans l’étude est de 8,7 %, mais seules ${GROUPS[1]} personnes sur 100 environ ont perdu entre 5 et 10 %.`,
-      examples: 'Les cinq courbes illustratives n’indiquent pas si chaque situation est fréquente ou rare.',
-      last: 'Dernière étape', finish: 'Terminer', back: 'Retour',
+      last: 'Dernière étape', finish: 'Terminer',
       title: 'Une dernière question…',
       question: ['Dans cette étude, la perte de poids moyenne était de 8,7\u00a0%.', 'Cela signifie-t-il que la plupart des personnes ont perdu environ 8,7\u00a0% de leur\u00a0poids\u00a0?'],
       answers: ['Oui', 'Non', 'Je ne sais pas'],
       // In the order of the answers
       feedback: ['Non, pas nécessairement.', 'C’est bien cela\u00a0: pas nécessairement.', 'Pas nécessairement. C’est normal d’hésiter.'],
-      example: ['Imaginons deux personnes.', '2\u00a0% de perte', '16\u00a0% de perte', 'Leur moyenne\u00a0:', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu 9\u00a0%.'],
+      example: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif.'],
       keep: 'La moyenne décrit un groupe. Elle ne prédit pas votre résultat.',
       privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
     },
     en: {
-      groupsTitle: 'After one year, out of 100 people in the study, about:',
-      groups: [['Less than 5%', 'or weight gain'], ['5% to 10%'], ['10% to 15%'], ['15% to 20%'], ['20% or more']],
-      heads: ['Weight loss', 'People'],
-      average: `The average loss in the study is 8.7%, but only about ${GROUPS[1]} people in 100 lost between 5% and 10%.`,
-      examples: 'The five illustrative curves do not show how common each situation is.',
-      last: 'Last step', finish: 'Finish', back: 'Back',
+      last: 'Last step', finish: 'Finish',
       title: 'One last question…',
       question: ['In this study, the average weight loss was 8.7%.', 'Does this mean that most people lost about 8.7% of their body\u00a0weight?'],
       answers: ['Yes', 'No', 'I’m not sure'],
       feedback: ['No, not necessarily.', 'That’s right: not necessarily.', 'Not necessarily. It’s normal to hesitate.'],
-      example: ['Imagine two people.', '2% loss', '16% loss', 'Their average:', '9%', 'Yet neither lost 9%.'],
+      example: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example.'],
       keep: 'An average describes a group. It cannot predict your own result.',
       privacy: 'Your answers stay on your device: they are neither sent nor kept.',
     },
@@ -48,31 +37,16 @@ window.TRJ_QUIZ = (function () {
     dlg.querySelector('h2').focus();
   }
 
-  // The five groups of the study as bars, behind "Learn more" (retenir.js). Resolves with 'back', or 'go' for the
-  // main button, whose words come from `label(lang)`
-  async function groups(label) {
-    await openSheet();
-    show(`<h2 id="quiz-title" tabindex="-1">${esc(S.groupsTitle)}</h2>
-      <p class="groups-heads" aria-hidden="true"><span>${esc(S.heads[0])}</span><span>${esc(S.heads[1])}</span></p>
-      <ul class="groups" role="list">${GROUPS.map((n, i) => `<li><span>${esc(S.groups[i][0])}${S.groups[i][1] ? ` <small>${esc(S.groups[i][1])}</small>` : ''}</span> <span class="track" aria-hidden="true"><i style="width:${n / Math.max(...GROUPS) * 100}%"></i></span> <b>${n}</b></li>`).join('')}</ul>
-      <p class="groups-average">${esc(S.average)}</p>
-      <p class="groups-examples">${esc(S.examples)}</p>
-      <div class="groups-next"><button type="button" class="act back">${esc(S.back)}</button><button type="button" class="act main close">${esc(label(document.documentElement.lang === 'fr' ? 'fr' : 'en'))}</button></div>`);
-    let choice = 'back';   // Escape included
-    dlg.querySelector('.back').addEventListener('click', () => dlg.close());
-    dlg.querySelector('.close').addEventListener('click', () => { choice = 'go'; });
-    await closed();
-    return choice;
-  }
-
   // What an average is, to be seen rather than read: a made-up example of two people, whose average is nobody's result
   const PERSON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
   function example() {
-    const [title, one, other, average, figure, end] = S.example, scale = 18;   // the whole width, in %
-    const person = (value, words) => `<span class="example-person">${PERSON}<span class="example-track"><i style="width:${value / scale * 100}%"></i></span><b>${esc(words)}</b></span>`;
-    return `<div class="example"><p>${esc(title)}</p>
-      <div class="example-chart" style="--average:${9 / scale}">${person(2, one)} ${person(16, other)} <span class="example-average"><span>${esc(average)} <b>${esc(figure)}</b></span></span></div>
-      <p>${esc(end)}</p></div>`;
+    const [title, one, other, unit, average, figure, end, made] = S.example.map(esc);
+    const person = value => `<span class="example-person">${PERSON}<b>${value}</b> <span>${unit}</span></span>`;
+    return `<div class="example"><p><strong>${title}</strong></p>
+      <div class="example-people">${person(one)} ${person(other)}</div>
+      <svg class="example-brace" viewBox="0 0 160 26" aria-hidden="true"><path d="M2 2v6q0 6 6 6h62q10 0 10 10q0-10 10-10h62q6 0 6-6V2"/></svg>
+      <p class="example-average"><span>${average}</span> <b>${figure}</b></p>
+      <p><strong>${end}</strong></p><p>${made}</p></div>`;
   }
 
   // Asked once per visit. Resolves when the sheet is closed
@@ -131,7 +105,7 @@ window.TRJ_QUIZ = (function () {
   }
 
   async function run() {
-    await window.TRJ_RETENIR.remember(groups);
+    await window.TRJ_RETENIR.remember();
     // Optional feedback, only when build.mjs adds it. It can end the visit, without the last question
     if (await window.TRJ_AVIS?.feedback() === 'finish') return closing(true);
     await question();

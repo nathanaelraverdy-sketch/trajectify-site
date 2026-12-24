@@ -23,7 +23,7 @@
       chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche.',
       start: 'Tracez votre courbe jusqu’à 1\u00a0an.', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Valider mon dessin',
       keepGoing: 'Continuez votre courbe jusqu’à 1\u00a0an.', goOn: 'Continuez →',
-      thanks: 'Merci\u00a0!', thanksSum: 'Une\u00a0moyenne.\nDes\u00a0réalités\u00a0multiples.', thanksText: 'Merci d’avoir découvert Trajectify.', thanksEnd: 'Chaque parcours peut être différent.',
+      thanks: 'Merci\u00a0!', thanksSum: 'Une\u00a0moyenne.\nDes\u00a0parcours\u00a0différents.', thanksText: 'Merci d’avoir découvert Trajectify.',
       you: 'Votre attente', them: 'Votre proche',
       sourceTitle: 'À propos et méthode',
       sections: [
@@ -54,7 +54,7 @@
       chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left.',
       start: 'Draw your own curve, up to 1\u00a0year.', startHere: 'Start here', again: 'Start over', confirm: 'Confirm my drawing',
       keepGoing: 'Keep drawing, up to 1\u00a0year.', goOn: 'Keep going →',
-      thanks: 'Thank you!', thanksSum: 'One\u00a0average.\nMany\u00a0realities.', thanksText: 'Thank you for exploring Trajectify.', thanksEnd: 'Every journey can be different.',
+      thanks: 'Thank you!', thanksSum: 'One\u00a0average.\nMany\u00a0journeys.', thanksText: 'Thank you for exploring Trajectify.',
       you: 'Your expectation', them: 'Your friend',
       sourceTitle: 'About and method',
       sections: [
