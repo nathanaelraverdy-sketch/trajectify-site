@@ -8,11 +8,11 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
-      metaDescription: 'Explorez les différentes évolutions du poids après le début d’un traitement médicamenteux. Aucune donnée de santé demandée.',
+      metaDescription: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du poids. Aucune donnée de santé demandée.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
       welcomeTitle: 'Et si le poids n’évoluait pas de la même façon pour tout le\u00a0monde\u00a0?',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
-      welcomeText: 'Explorez les différentes évolutions du poids après le début d’un traitement\u00a0médicamenteux.',
+      welcomeText: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du\u00a0poids.',
       welcomeStart: 'Découvrir',
       welcomeNote: 'Une expérience éducative.\nAucune donnée de santé demandée.',
       prompt: 'Comment imaginez-vous l’évolution de votre\u00a0poids\u00a0?',
@@ -35,7 +35,7 @@
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
-      metaDescription: 'Explore the different ways weight can change after starting medication. No health data requested.',
+      metaDescription: 'Explore the different ways weight can change after starting weight-loss medication. No health data requested.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
       welcomeTitle: 'What if weight didn’t change the same way for\u00a0everyone?',
       welcomeSignature: 'Imagine. Discover. Understand.',

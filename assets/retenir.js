@@ -106,7 +106,7 @@ window.TRJ_RETENIR = (function () {
       ask: 'Mais tout le monde a\u2011t\u2011il perdu 8,7\u00a0%\u00a0?', go: 'Découvrir les différences',
       sum: ['Une\u00a0moyenne.', 'Des\u00a0parcours\u00a0différents.'],
       start: 'Départ', end: '1\u00a0an', from: ['Poids', 'de départ'], gain: 'Prise de poids', loss: 'Perte de poids',
-      own: ['Votre', 'attente'], average: ['Moyenne', 'de l’étude'], lost: 'de perte', gained: 'de prise', same: 'Poids stable',
+      own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: 'de perte', gained: 'de prise', same: 'Poids stable',
       note: ['Exemples simulés,', 'et non parcours de patients réels.'], curves: 'À propos de ces courbes',
       others: ['Afficher les 100\u00a0parcours', 'Revenir aux six exemples'], results: 'Découvrir les résultats à un\u00a0an',
       keep: ['La moyenne décrit un groupe.', 'Elle ne prédit pas votre propre résultat.'],
@@ -116,7 +116,7 @@ window.TRJ_RETENIR = (function () {
       ask: 'But did everyone lose\u00a08.7%?', go: 'Discover the differences',
       sum: ['One\u00a0average.', 'Many\u00a0journeys.'],
       start: 'Start', end: '1\u00a0year', from: ['Starting', 'weight'], gain: 'Weight gain', loss: 'Weight loss',
-      own: ['You', 'expected'], average: ['Study', 'average'], lost: 'loss', gained: 'gain', same: 'Stable weight',
+      own: ['You', 'expected'], average: ['Observed', 'average'], lost: 'loss', gained: 'gain', same: 'Stable weight',
       note: ['Simulated examples,', 'not the journeys of real patients.'], curves: 'About these curves',
       others: ['Show all 100\u00a0journeys', 'Back to the six examples'], results: 'See the one-\u2060year results',
       keep: ['An average describes a group.', 'It does not predict your own result.'],
@@ -129,12 +129,12 @@ window.TRJ_RETENIR = (function () {
   const GROUPS = window.TRJ_COURBE.GROUPS, LEVELS = [0, 5, 10, 15, 20], REACHED = LEVELS.map((_, i) => GROUPS.slice(i).reduce((a, b) => a + b));
   const peopleText = {
     fr: { when: 'Les résultats à un\u00a0an', title: ['100\u00a0personnes.', 'Des\u00a0résultats\u00a0différents.'], axis: 'Perte de poids',
-      ranges: ['Moins de 5\u00a0%*', '5 à 10\u00a0%', '10 à 15\u00a0%', '15 à 20\u00a0%', '20\u00a0% ou\u00a0plus'], star: '* Inclut le poids stable et la prise de\u00a0poids.',
+      ranges: ['Moins de 5\u00a0%*', '5 à moins de\u00a010\u00a0%', '10 à moins de\u00a015\u00a0%', '15 à moins de\u00a020\u00a0%', '20\u00a0% ou\u00a0plus'], star: '* Inclut le poids stable et la prise de\u00a0poids.',
       ask: 'Explorez les différents niveaux de perte de\u00a0poids.', all: 'Tous', least: 'Au moins {v}', whole: 'Chaque nombre indique combien de personnes sur\u00a0100 ont obtenu ce\u00a0résultat.',
       said: '<b>{n}</b> personnes sur\u00a0100 ont perdu au moins\u00a0{v} de leur poids de\u00a0départ.', rest: 'Les autres ont perdu moins de\u00a0{v}, gardé un poids stable ou pris du\u00a0poids.',
       note: 'Illustration des proportions publiées, arrondies sur 100\u00a0personnes.', about: 'À propos de ces chiffres', next: 'Continuer' },
     en: { when: 'Results at one\u00a0year', title: ['100\u00a0people.', 'Different\u00a0results.'], axis: 'Weight loss',
-      ranges: ['Less than 5%*', '5 to\u00a010%', '10 to\u00a015%', '15 to\u00a020%', '20% or\u00a0more'], star: '* Includes stable weight and weight\u00a0gain.',
+      ranges: ['Less than 5%*', '5 to under 10%', '10 to under 15%', '15 to under 20%', '20% or\u00a0more'], star: '* Includes stable weight and weight\u00a0gain.',
       ask: 'Explore the different levels of weight\u00a0loss.', all: 'All', least: 'At least {v}', whole: 'Each number shows how many people out of\u00a0100 had this\u00a0result.',
       said: '<b>{n}</b> people in\u00a0100 lost at least\u00a0{v} of their starting\u00a0weight.', rest: 'The others lost less than\u00a0{v}, kept a stable weight or gained\u00a0weight.',
       note: 'Illustration of the published proportions, rounded to 100\u00a0people.', about: 'About these figures', next: 'Continue' },
@@ -250,9 +250,9 @@ window.TRJ_RETENIR = (function () {
       return `<h2 tabindex="-1"><span class="people-when">${escapeHTML(when)}</span> ${sentences(title)}</h2>
         <div class="people-chart"><ul role="list">${GROUPS.map((n, i) => `<li style="--n:${n}"><b>${n}</b><i aria-hidden="true"></i><span>${escapeHTML(ranges[i])}</span></li>`).join('')}</ul><div class="people-mark" aria-hidden="true"></div></div>
         <p class="people-star"><span aria-hidden="true">${escapeHTML(axis)}</span> ${escapeHTML(star)}</p>
+        <div class="people-said" aria-live="polite"></div>
         <p class="people-ask" id="people-question">${escapeHTML(ask)}</p>
         <div class="levels" role="group" aria-labelledby="people-question">${LEVELS.map((v, i) => `<button type="button" class="level" data-level="${i}"${v ? ` aria-label="${escapeHTML(least.replace('{v}', S.loss(v)))}"` : ''}>${v ? S.loss(v) : escapeHTML(all)}</button>`).join('')}</div>
-        <div class="people-said" aria-live="polite"></div>
         <p class="paths-note">${escapeHTML(note)}</p>${info('people', about)}`;
     },
     end(lang) {
