@@ -1,6 +1,6 @@
 // Added to the site by build.mjs, as long as FEEDBACK is on.
-// Three optional questions before the final one, then, after it, a screen that lets the reader
-// send their own answers. The answers live in this page's memory: nothing is sent, nothing is stored.
+// Three optional questions before the final one, then, on the closing screen, a way for the reader
+// to share their own answers. The answers live in this page's memory: nothing is sent, nothing is stored.
 window.TRJ_AVIS = (function () {
   'use strict';
 
@@ -8,31 +8,34 @@ window.TRJ_AVIS = (function () {
   const STRINGS = {
     fr: {
       title: 'Votre avis compte.',
-      intro: 'Trois petites questions pour nous aider à améliorer Trajectify. Elles sont toutes facultatives.',
-      kept: 'Qu’avez-vous retenu de cette expérience ?',
+      intro: 'Votre expérience en quelques mots. Tout\u00a0est\u00a0facultatif.',
+      kept: 'Qu’avez-vous retenu de cette expérience\u00a0?',
       hint: 'N’écrivez aucune information personnelle ou médicale.',
-      useful: 'Avez-vous trouvé cette expérience utile ?',
+      useful: 'Avez-vous trouvé cette expérience utile\u00a0?',
       choices: ['Très utile', 'Plutôt utile', 'Peu utile', 'Pas du tout utile'],
       improve: 'Que pourrions-nous améliorer ?',
       why: 'Pourquoi ?',
       note: 'Le site n’envoie pas vos réponses. À la fin, vous pourrez les transmettre vous-même.',
-      invite: 'Donner mon avis', next: 'Dernière question', finish: 'Terminer',
-      step: 'Dernière étape', send: 'Envoyez vos réponses',
-      toShare: 'Choisissez un message ou un e-mail, puis la personne qui vous a envoyé le lien.',
-      toCopy: 'Copiez-les, puis collez-les dans un message à la personne qui vous a envoyé le lien.',
-      share: 'Envoyer mes réponses', copy: 'Copier mes réponses',
-      learned: '« Explorer les résultats de l’étude » ouvert avant de répondre', yes: 'oui', no: 'non',
-      includes: 'Vos réponses indiquent aussi si vous avez ouvert « Explorer les résultats de l’étude ».',
-      view: 'Voir mes réponses', skip: 'Passer cette étape',
-      copied: 'Réponses copiées', paste: 'Collez-les maintenant dans un message à la personne qui vous a envoyé le lien.',
-      select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
+      invite: 'Donner mon avis', next: 'Dernière question', stop: 'Terminer sans répondre',
+      thankYou: 'Merci pour votre participation\u00a0!',
+      thanks: 'Votre avis nous aide à rendre Trajectify plus simple, plus clair et plus utile pour\u00a0tous.',
+      auto: 'Rien n’est envoyé automatiquement.',
+      toShare: 'Partagez\u2011le par message ou par e\u2011mail, avec la personne qui vous a envoyé le lien.',
+      toCopy: 'Copiez vos réponses, puis collez\u2011les dans un message ou un e\u2011mail à la personne qui vous a envoyé le lien.',
+      share: 'Partager mon avis', copy: 'Copier mes réponses',
+      learned: '« Explorer les résultats de l’étude » ouvert avant de répondre', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
+      includes: 'Le texte indique aussi la version du site et du test, et les rubriques facultatives ouvertes avant de répondre.',
+      view: 'Voir mes réponses', skip: 'Terminer sans partager',
+      copied: 'Réponses copiées.', paste: 'Collez-les maintenant dans un message ou un e-mail à la personne qui vous a envoyé le lien.',
+      shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
+      select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.3 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'site public, version 5.4 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
       title: 'Your feedback matters.',
-      intro: 'Three short questions to help us improve Trajectify. They are all optional.',
+      intro: 'Your experience in a few words. Everything\u00a0is\u00a0optional.',
       kept: 'What did you take away from this experience?',
       hint: 'Do not write any personal or medical information.',
       useful: 'Did you find this experience useful?',
@@ -40,18 +43,21 @@ window.TRJ_AVIS = (function () {
       improve: 'What could we improve?',
       why: 'Why?',
       note: 'The site does not send your answers. At the end, you can pass them on yourself.',
-      invite: 'Give my feedback', next: 'Last question', finish: 'Finish',
-      step: 'Last step', send: 'Send your answers',
-      toShare: 'Choose a message or an email, then the person who sent you the link.',
-      toCopy: 'Copy them, then paste them into a message to the person who sent you the link.',
-      share: 'Send my answers', copy: 'Copy my answers',
-      learned: '“Explore the study results” opened before answering', yes: 'yes', no: 'no',
-      includes: 'Your answers also say whether you opened “Explore the study results”.',
-      view: 'See my answers', skip: 'Skip this step',
-      copied: 'Answers copied', paste: 'Now paste them into a message to the person who sent you the link.',
+      invite: 'Give my feedback', next: 'Last question', stop: 'Finish without answering',
+      thankYou: 'Thank you for taking\u00a0part!',
+      thanks: 'Your feedback helps us make Trajectify simpler, clearer and more useful for\u00a0everyone.',
+      auto: 'Nothing is sent automatically.',
+      toShare: 'Share it by message or email with the person who sent you the link.',
+      toCopy: 'Copy your responses, then paste them into a message or email to the person who sent you the link.',
+      share: 'Share my feedback', copy: 'Copy my responses',
+      learned: '“Explore the study results” opened before answering', yes: 'yes', unread: 'yes, no topic read', no: 'no',
+      includes: 'The text also gives the version of the site and of the test, and the optional topics opened before answering.',
+      view: 'Review my responses', skip: 'Finish without sharing',
+      copied: 'Responses copied.', paste: 'Now paste them into a message or email to the person who sent you the link.',
+      shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.3 of 24 December 2026', curve: 'drawing', number: 'number',
+      version: 'public site, version 5.4 of 24 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };
@@ -80,21 +86,31 @@ window.TRJ_AVIS = (function () {
     const about = document.getElementById('source');   // being read: wait until it is closed
     if (about.open) await new Promise(ok => about.addEventListener('close', ok, { once: true }));
     const S = STRINGS[language()];
-    return sheet(`<h2 id="avis-title" tabindex="-1">${esc(S.title)}</h2>
+    let finished = false;
+    await sheet(`<h2 id="avis-title" tabindex="-1">${esc(S.title)}</h2>
       <p class="avis-intro">${esc(S.intro)}</p>
       <p class="avis-hint" id="avis-hint">${esc(S.hint)}</p>
-      <label class="avis-label" for="avis-kept">1. ${esc(S.kept)}</label>
-      <textarea id="avis-kept" rows="3" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
-      <p class="avis-label" id="avis-useful">2. ${esc(S.useful)}</p>
+      <label class="avis-label" for="avis-kept">${esc(S.kept)}</label>
+      <textarea id="avis-kept" rows="1" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
+      <p class="avis-label" id="avis-useful">${esc(S.useful)}</p>
       <div class="quiz-options" role="group" aria-labelledby="avis-useful">${S.choices.map(c => `<button type="button" class="quiz-option" aria-pressed="false">${esc(c)}</button>`).join('')}</div>
       <div class="avis-why" hidden>
         <label class="avis-label" for="avis-why">${esc(S.why)}</label>
-        <textarea id="avis-why" rows="2" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
+        <textarea id="avis-why" rows="1" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
       </div>
-      <label class="avis-label" for="avis-improve">3. ${esc(S.improve)}</label>
-      <textarea id="avis-improve" rows="2" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
+      <label class="avis-label" for="avis-improve">${esc(S.improve)}</label>
+      <textarea id="avis-improve" rows="1" maxlength="1000" autocomplete="off" aria-describedby="avis-hint"></textarea>
       <p class="avis-note">${esc(S.note)}</p>
-      <button type="button" class="act main close avis-next">${esc(S.next)}</button>`, dlg => {
+      <button type="button" class="act main close avis-next">${esc(S.next)}</button>
+      <button type="button" class="send-link avis-stop">${esc(S.stop)}</button>`, dlg => {
+      // Without any answer, straight to the end. Hidden once something has been answered: the last question then follows
+      const stop = dlg.querySelector('.avis-stop');
+      stop.addEventListener('click', event => { if (event.detail < 2) { finished = true; dlg.close(); } });
+      dlg.addEventListener('input', event => {
+        stop.hidden = !nothing();
+        event.target.style.height = 'auto';   // the field grows with the text
+        event.target.style.height = `${event.target.scrollHeight}px`;
+      });
       dlg.querySelector('#avis-kept').addEventListener('input', event => { answers.kept = event.target.value; });
       dlg.querySelector('#avis-why').addEventListener('input', event => { answers.why = event.target.value; });
       dlg.querySelector('#avis-improve').addEventListener('input', event => { answers.improve = event.target.value; });
@@ -103,16 +119,19 @@ window.TRJ_AVIS = (function () {
       options.forEach((option, i) => option.addEventListener('click', event => {
         if (event.detail > 1 && answers.useful === null) return;
         answers.useful = i;
+        stop.hidden = true;
         options.forEach((o, k) => { o.classList.toggle('chosen', k === i); o.setAttribute('aria-pressed', String(k === i)); });
         const why = dlg.querySelector('.avis-why');
         if (why.hidden) { why.hidden = false; why.scrollIntoView({ block: 'nearest' }); }
       }));
     });
+    if (finished) asked = false;   // offered again after "Play again"
+    return finished ? 'finish' : 'next';
   }
 
-  // Whether "Learn more" was opened before answering, which changes how the answers read, and everything the reader answered, and nothing else, with the name of this version to sort the answers
+  // Which optional subjects were opened before answering, which changes how the answers read, and everything the reader answered, and nothing else, with the name of this version to sort the answers
   function summary() {
-    const lang = language(), S = STRINGS[lang], final = window.TRJ_QUIZ.final(lang);
+    const lang = language(), S = STRINGS[lang], final = window.TRJ_QUIZ.final(lang), read = window.TRJ_RETENIR.learned(lang);
     const page = document.getElementById('pad') ? S.number : S.curve;
     return [
       `Trajectify, ${S.version} (${page})`,
@@ -121,7 +140,7 @@ window.TRJ_AVIS = (function () {
       ...(answers.why.trim() ? [`${S.why}\n${answers.why.trim()}`] : []),
       `3. ${S.improve}\n${answers.improve.trim() || S.none}`,
       `4. ${final.question}\n${final.answer ?? S.none}`,
-      `${S.learned}${lang === 'fr' ? '\u00a0' : ''}: ${window.TRJ_RETENIR.learned() ? S.yes : S.no}`,
+      `${S.learned}${lang === 'fr' ? '\u00a0' : ''}: ${read ? (read.length ? `${S.yes} (${read.join(', ')})` : S.unread) : S.no}`,
     ].join('\n\n');
   }
 
@@ -131,97 +150,79 @@ window.TRJ_AVIS = (function () {
     try { return document.execCommand('copy'); } catch (e) { return false; }
   }
 
-  const nothing = () => !answers.kept.trim() && !answers.improve.trim() && answers.useful === null && window.TRJ_QUIZ.final('fr').answer === undefined;
+  const nothing = () => !answers.kept.trim() && !answers.why.trim() && !answers.improve.trim() && answers.useful === null && window.TRJ_QUIZ.final('fr').answer === undefined;
 
-  // A screen of its own after the last question: one thing to do, sending one's own answers. `write` rewrites it when the
-  // language changes. Once per visit, unless `again`. Resolves when the answers are passed on, or the step is skipped
-  let offered = false, skipped = false, write = () => {};
-  function send(again) {
-    if (nothing() || (offered && !again)) return;
-    offered = true;
-    const screen = document.createElement('section');
-    screen.className = 'welcome send';
-    screen.setAttribute('aria-labelledby', 'send-title');
-    document.getElementById('closing').before(screen);
-    return new Promise(ok => {
-      let copied = false, failed = false, canceled = false, busy = false, shown;
-      const leave = sent => {
-        skipped = !sent;
-        write = () => {};
-        screen.inert = true;
-        setTimeout(() => { screen.remove(); ok(); }, 400);   // a second click does not reach the next screen
-      };
-      // A second click of a double click does not press the button that has just come
-      const on = (selector, action) => screen.querySelector(selector)?.addEventListener('click', () => { if (performance.now() - shown > 400) action(); });
-      write = () => {
-        const S = STRINGS[language()], text = summary(), open = failed || screen.querySelector('details')?.open;
-        screen.innerHTML = `<p class="welcome-kicker">${esc(S.step)}</p>
-          <h2 id="send-title" tabindex="-1">${esc(copied ? S.copied : S.send)}</h2>
-          <p role="status">${esc(copied ? S.paste : failed ? S.select : navigator.share ? S.toShare : S.toCopy)}</p>
-          <button type="button" class="act main">${esc(copied || failed ? S.finish : navigator.share ? S.share : S.copy)}</button>
-          ${canceled && !copied && !failed ? `<button type="button" class="send-link send-copy">${esc(S.copy)}</button>` : ''}
-          <details class="send-text"${open ? ' open' : ''}><summary>${esc(S.view)}</summary><pre tabindex="0">${esc(text)}</pre></details>
-          ${copied ? '' : `<p class="welcome-note">${esc(S.includes)}</p>`}
-          ${copied || failed ? '' : `<button type="button" class="send-link send-skip">${esc(S.skip)}</button>`}`;
-        const copyText = async () => {
-          const shownText = screen.querySelector('pre');
-          screen.querySelector('details').open = true;   // the older way needs the text on screen
-          copied = await copy(text, shownText);
-          failed = !copied;
-          if (copied) screen.querySelector('details').open = false;
-          write();
-        };
-        on('.main', async () => {
-          if (busy) return;   // the system's own sheet is open
-          if (copied || failed) return leave(copied);
-          if (!navigator.share) return copyText();
-          busy = true;
-          try {
-            await navigator.share({ text });
-            leave(true);
-          } catch (e) {
-            if (e.name !== 'AbortError') return copyText();   // not allowed here: copy instead
-            canceled = true;   // offer to copy too
-            write();
-          } finally { busy = false; }
-        });
-        on('.send-copy', copyText);
-        on('.send-skip', () => leave(false));
-        shown = performance.now();
-        screen.querySelector('h2').focus();
-        if (failed) getSelection().selectAllChildren(screen.querySelector('pre'));
-      };
-      write();
-    });
+  // The closing screen has two faces: `asking`, with one's own answers to share, then the plain goodbye, which is all there is
+  // for those who gave none. `state`: 'ask' or 'failed' (the text is selected), then 'copied', 'shared' or 'skipped'
+  const SHARE = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  const screen = document.getElementById('closing'), title = document.createElement('span'), sending = document.createElement('div'), again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'send-link send-again';
+  title.className = 'closing-ask';
+  sending.className = 'send';
+  screen.querySelector('h2').append(title);
+  screen.querySelector('.closing-text').after(sending);
+  screen.append(again);   // last on the goodbye, after "Play again"
+  let state = 'ask', canceled = false, busy = false, shown = 0;
+  function write() {
+    const S = STRINGS[language()], native = !!navigator.share, asking = state === 'ask' || state === 'failed';
+    const open = state === 'failed' || sending.querySelector('details')?.open;
+    title.textContent = S.thankYou;
+    screen.classList.toggle('asking', asking && !nothing());
+    sending.innerHTML = nothing() ? '' : asking ? `<p>${esc(S.thanks)}</p>
+      <button type="button" class="act main">${native ? SHARE : ''}${esc(native ? S.share : S.copy)}</button>
+      ${state === 'failed' ? `<p class="send-how" role="status" tabindex="-1">${esc(S.select)}</p>`
+        : `<p class="send-how"><strong>${esc(S.auto)}</strong> ${esc(native ? S.toShare : S.toCopy)}</p>`}
+      ${canceled ? `<button type="button" class="send-link send-copy">${esc(S.copy)}</button>` : ''}
+      <details class="send-text"${open ? ' open' : ''}><summary>${esc(S.view)}</summary><pre tabindex="0">${esc(summary())}</pre></details>
+      <p class="welcome-note">${esc(S.includes)}</p>
+      <button type="button" class="send-link send-skip">${esc(S.skip)}</button>`
+      : `${state === 'skipped' ? '' : `<p class="send-done" role="status" tabindex="-1">${state === 'copied' ? `<strong>${esc(S.copied)}</strong> ${esc(S.paste)}` : esc(S.shared)}</p>`}`;
+    again.textContent = S.share;
+    again.hidden = asking || nothing();
+    screen.scrollTop = 0;
+    shown = performance.now();
+    if (state === 'failed') getSelection().selectAllChildren(sending.querySelector('pre'));
   }
-
-  // On the closing screen, a way back for those who skipped that step
-  function closing() {
-    const screen = document.getElementById('closing');
-    screen.querySelector('.send-link')?.remove();
-    if (!skipped) return;
-    const link = document.createElement('button');
-    link.type = 'button';
-    link.className = 'send-link';
-    link.textContent = STRINGS[language()].share;
-    link.addEventListener('click', async () => {
-      screen.hidden = true;
-      await send(true);
-      screen.hidden = false;
-      closing();
-      document.getElementById('closing-title').focus();
-    });
-    screen.querySelector('p').after(link);
-  }
-  // After the page's own listener: the language is already changed
-  document.getElementById('lang').addEventListener('click', () => {
+  async function copyText() {
+    busy = true;
+    sending.querySelector('details').open = true;   // the older way needs the text on screen
+    state = await copy(summary(), sending.querySelector('pre')) ? 'copied' : 'failed';
+    sending.querySelector('details').open = false;
+    busy = false;
     write();
-    const link = document.querySelector('#closing .send-link');
-    if (link) link.textContent = STRINGS[language()].share;
+    sending.querySelector('[role=status]').focus();
+  }
+  screen.addEventListener('click', async event => {
+    const button = event.target.closest('button');
+    if (!button || busy || button.matches('.replay') || performance.now() - shown < 400) return;   // second click of a double click
+    if (button.matches('.send-skip, .send-again')) {
+      state = button.matches('.send-skip') ? 'skipped' : 'ask';
+      write();
+      screen.querySelector('h2').focus();
+    } else if (button.matches('.send-copy') || !navigator.share) await copyText();
+    else {
+      busy = true;
+      try {
+        await navigator.share({ text: summary() });
+        state = 'shared';
+        write();
+        sending.querySelector('[role=status]').focus();
+      } catch (e) {
+        if (e.name !== 'AbortError') await copyText();   // not allowed here: copy instead
+        else {
+          canceled = true;   // offer to copy too
+          write();
+          sending.querySelector('.act').focus();
+        }
+      } finally { busy = false; }
+    }
   });
+  // After the page's own listener: the language is already changed
+  document.getElementById('lang').addEventListener('click', () => { if (!screen.hidden) write(); });
 
   // On the screen before the feedback: what comes next, unless it has already been asked
   const invite = () => (asked ? '' : STRINGS[language()].invite);
 
-  return { feedback, invite, send, closing, privacy: () => STRINGS[language()].privacy };
+  return { feedback, invite, nothing, closing: write, privacy: () => STRINGS[language()].privacy };
 })();

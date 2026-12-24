@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le test de la courbe, version chiffre - Trajectify</title>
-<meta name="description" content="Écrivez au doigt la perte de poids moyenne que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez ce qu’une moyenne ne montre pas.">
+<meta name="description" content="Écrivez au doigt la perte de poids que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez les résultats d’une étude en vie réelle.">
 <!-- Link preview (Instagram, WhatsApp, Messenger…): read by the apps without running JavaScript, so it must be written here -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trajectify">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Le test de la courbe, version chiffre - Trajectify">
-<meta property="og:description" content="Écrivez au doigt la perte de poids moyenne que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez ce qu’une moyenne ne montre pas.">
-<meta property="og:url" content="https://trajectify.org/chiffre.html">
-<meta property="og:image" content="https://trajectify.org/assets/og-image.png">
+<meta property="og:title" content="À votre avis, comment évolue le poids après le début d’un traitement pour perdre du poids ?">
+<meta property="og:description" content="Imaginer. Découvrir. Comprendre. Explorez un an d’évolution du poids à travers les résultats d’une étude en vie réelle.">
+<meta property="og:url" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/chiffre.html">
+<meta property="og:image" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/assets/apercu-lien.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Une moyenne, des réalités multiples : 100 trajectoires de poids simulées sur 12 mois autour d’une moyenne. Le test de la courbe, Trajectify.">
+<meta property="og:image:alt" content="Le logo de Trajectify. Imaginer. Découvrir. Comprendre.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://trajectify.org/chiffre.html">
 <meta name="color-scheme" content="light dark">
@@ -84,16 +84,17 @@
   </section>
 
   <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
-    <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
-    <h2 id="closing-title" tabindex="-1" data-t="thanks"></h2>
-    <p data-t="thanksText"></p>
+    <svg class="welcome-logo closing-bye" aria-hidden="true"><use href="#logo"/></svg>
+    <h2 id="closing-title" tabindex="-1"><span class="closing-bye" data-t="thanks"></span></h2>
+    <p class="closing-text closing-bye" data-t="thanksText"></p>
+    <p class="closing-sum" data-t="thanksSum"></p>
+    <svg class="closing-drawing" viewBox="0 0 156 126" aria-hidden="true"><path d="M4 37C62 37 76 14 148 14M4 37H148M4 37C62 37 76 53 148 53M4 37C62 37 76 99 148 99M4 37C62 37 76 119 148 119"/><g><circle cx="148" cy="14" r="4"/><circle cx="148" cy="37" r="4"/><circle cx="148" cy="53" r="4"/><circle cx="148" cy="99" r="4"/><circle cx="148" cy="119" r="4"/></g><circle class="average" cx="148" cy="76" r="5.5"/></svg>
     <button class="act replay" type="button"><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg><span data-t="replay"></span></button>
   </section>
 
   <div class="slot">
     <h1 class="prompt" id="prompt" tabindex="-1"></h1>
-    <p class="stage out" id="stage" aria-live="polite"></p>
-    <p class="result-title out" id="result" aria-live="polite"></p>
+    <p class="stage out" id="stage" tabindex="-1"></p>
   </div>
 
   <div class="area" id="area">
@@ -106,7 +107,8 @@
 
   <div class="foot">
     <p class="hint" id="hint" aria-live="polite"></p>
-    <div class="legend out" id="legend"></div>
+    <p class="study-line out" id="study-line"></p>
+    <p class="next-question out" id="next-question"></p>
     <div class="next out" id="next"><button class="act main" type="button"></button></div>
   </div>
 </div>

@@ -14,7 +14,7 @@ const FILES = [
   'assets/courbe.css', 'assets/legal.css', 'assets/fonts.css',
   'assets/courbe-commun.js', 'assets/scene.js', 'assets/courbe.js', 'assets/chiffre.js', 'assets/chiffres-reco.js',
   'assets/redirect.js', 'assets/quiz.js', 'assets/retenir.js', 'assets/retenir.css',
-  'assets/trajectify-logo.svg', 'assets/og-image.png',
+  'assets/trajectify-logo.svg', 'assets/apercu-lien.png',
   'assets/fonts/InterTight-var.woff2', 'assets/fonts/OFL-InterTight.txt',
   'public-extra/_headers:_headers', 'public-extra/robots.txt:robots.txt',
 ];
@@ -52,6 +52,8 @@ for (const entry of FILES) {
   mkdirSync(`dist/${dest}`.replace(/\/[^/]*$/, ''), { recursive: true });
   cpSync(src, `dist/${dest}`);
 }
+// Without the feedback, the lines marked "test" (the invitation to give one) go too
+if (!FEEDBACK && !problems.length) writeFileSync('dist/index.html', readFileSync('dist/index.html', 'utf8').replace(/^.*<!-- test -->\n/gm, ''));
 if (FEEDBACK && !problems.length) {
   const { adapt } = await import('./avis/pages.mjs');
   try { adapt(path => readFileSync(`dist/${path}`, 'utf8'), (path, text) => {
