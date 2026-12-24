@@ -259,6 +259,12 @@ dialog:focus, dialog:focus-visible { outline: none; }
 .sheet .legal { margin-top: 20px; font-size: 13px; color: var(--muted); display: grid; gap: 8px; }
 .sheet .legal a { color: var(--primary); }
 .sheet .close { margin-top: 18px; width: 100%; justify-content: center; }
+/* The study sheet is long: its button stays in view, the text scrolls under it */
+#source .close { position: sticky; bottom: 0; height: 48px; margin-top: 28px; box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+#source .close::before { content: ''; position: absolute; left: -10px; right: -10px; bottom: calc(100% + 10px); height: 14px; background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
+#source .close:active { box-shadow: var(--inset), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+#source a { scroll-margin-bottom: 80px; }
+#source h2:focus { outline: none; }
 
 .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); opacity: 0; z-index: 40;
   background: var(--logo); color: var(--bg); padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 500;

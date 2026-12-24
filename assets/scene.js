@@ -74,6 +74,13 @@ window.TRJ_SCENE = (function () {
       + [[0, 1], [1, 4], [4, 6]].map(([from, to], i) => `<h4>${escapeHTML(levels[i])}</h4><ol class="studies" start="${from + 1}">${studies.slice(from, to).map(item).join('')}</ol>`).join('')
       + `<p>${escapeHTML(note)}</p>`;
   }
+  // The study sheet also closes with a press outside it, not with a text selection that ends there
+  const source = document.getElementById('source');
+  if (source) {
+    let pressed = false;
+    source.addEventListener('pointerdown', event => { pressed = event.target === source; });
+    source.addEventListener('click', event => { if (pressed && event.detail < 2 && event.target === source) source.close(); });   // not the second half of a double click on the button
+  }
   // On the chart, the average is a single point: only the one-year result was published as such, its path is an estimate
   // (asked for on 2026-12-24)
   const pointLabel = { fr: 'Moyenne\u00a0: ', en: 'Average: ' };
