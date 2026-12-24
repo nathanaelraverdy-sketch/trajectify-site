@@ -75,7 +75,7 @@
   // Any earlier, nothing is added to the drawing: the visitor is asked to carry on from the dot.
   const NEARLY = Math.round(11 / STEP);
   const GRAB = 32;   // pixels around the dot where touching picks the curve up without shortening it, and to move away from the end before a whole curve changes
-  const userCurve = () => S.smooth(state.values.slice(0, state.last + 1));   // as it is shown, without the trembling of the finger
+  const userCurve = () => [...S.smooth(state.values.slice(0, state.last + 1)), ...state.values.slice(state.last + 1)];   // as it is shown, without the trembling of the finger
 
   // ---------------------------------------------------------------- Drawing screen
 
