@@ -8,8 +8,11 @@
 .remember .next .back, .groups-next .back { flex: none; width: auto; height: 50px; margin: 0; padding: 0 20px; font-size: 17px; font-weight: 500; }
 .groups-next .close { flex: 1; width: auto; margin: 0; }
 .groups-next { position: sticky; bottom: 0; margin-top: 16px; padding-top: 10px; background: var(--bg); box-shadow: 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+.quiz .groups-examples { margin-top: 8px; font-size: 15px; line-height: 1.35; text-wrap: balance; }
+/* Small phones: everything above the buttons without scrolling */
+@media (max-height: 600px) { .quiz .groups li { min-height: 36px; } .quiz .groups-average { margin-top: 10px; font-size: 15px; } .quiz .groups-examples { margin-top: 6px; font-size: 14px; } }
+@media (max-height: 480px) { .quiz .groups li { min-height: 22px; } .quiz .groups b { font-size: 18px; } .quiz .groups-average { margin-top: 5px; text-wrap: wrap; } .quiz .groups-examples { margin-top: 2px; } }
 @media (max-height: 480px) { .groups-next { margin-top: 8px; padding-top: 0; } .groups-next .back, .groups-next .close { height: 44px; font-size: 15px; } }
-.kicker { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 /* What the figures are about, on the screens "why" and "stopping treatment" */
 .context { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: var(--muted); }
 @media (max-width: 374px) { .context .wide { display: none; } }
@@ -136,30 +139,64 @@
   .average > .mean-who { grid-column: 1 / -1; }
 }
 
-/* What to remember, then one card; behind it, the optional subjects */
+/* After the 100 lines: a few lines named in words, drawn one after the other (retenir.js) */
+.status.paths h2 { font-size: 26px; text-align: center; text-wrap: balance; }
+.paths-chart { flex: 0 1 auto; min-height: 0; width: 100%; max-height: 420px; margin: 14px 0 0; }
+.paths-chart text { font: 500 14px 'Inter Tight', system-ui, sans-serif; fill: var(--text); }
+.paths-chart .strong { fill: var(--logo); font-weight: 600; }
+/* One colour for all the lines and both zones: none of them stands for success or failure (2026-12-24) */
+.paths-chart .zone { fill: color-mix(in srgb, var(--sim-strong) 14%, transparent); }
+.path path { fill: none; stroke: var(--sim-strong); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
+.path circle { fill: var(--sim-strong); }
+.path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
+.path.average-point circle { fill: var(--logo); stroke: var(--bg); stroke-width: 3; }
+.learn-link { flex: none; align-self: center; display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 10px 12px; border: 0; background: none;
+  font: inherit; font-size: 16px; font-weight: 500; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; animation: link-in .4s var(--at) ease-out both; }
+.learn-link .icon { width: 16px; height: 16px; }
+.still .path path, .still .path > g, .still .learn-link { animation: none; }
+@keyframes link-in { from { opacity: 0; visibility: hidden; } }   /* hidden: out of keyboard reach too */
+@keyframes path-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .path path, .path > g, .learn-link { animation: none; } }
+.status .paths-text { margin-top: 10px; font-size: 15px; line-height: 1.35; text-align: center; text-wrap: balance; }
+.status .paths-sum { margin-top: 14px; font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-align: center; color: var(--primary); }
+.paths-sum span { display: inline-block; }
+.status .paths-note { margin-top: 8px; font-size: 14px; font-weight: 500; text-align: center; text-wrap: balance; }
+.status .paths-keep { margin-top: 4px; }
+@media (min-width: 700px) and (min-height: 760px) { .status .paths-sum { margin-top: 20px; font-size: 26px; } }
+@media (max-height: 700px) { .status.paths h2 { font-size: 22px; } .paths-chart { margin-top: 10px; } .status .paths-text { margin-top: 8px; font-size: 14px; line-height: 1.3; } .status .paths-sum { margin-top: 6px; font-size: 18px; } .learn-link { margin-top: 0; padding: 7px 12px; font-size: 15px; } .status .paths-note { margin-top: 2px; font-size: 13px; } .status .paths-keep { margin-top: 2px; } }
+@media (max-height: 600px) { .paths-chart text { font-size: 17px; } .status.paths h2 { font-size: 20px; } .status .paths-text { font-size: 13px; } .status .paths-note { font-size: 12px; } .status .paths-sum { font-size: 17px; } .learn-link { padding: 4px 12px; } }
+/* Phone held sideways: the lines beside the words */
+@media (max-height: 480px) {
+  .status.paths { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto 1fr; align-content: safe center; column-gap: 20px; }
+  .paths-chart { grid-area: 1 / 2 / 5 / 3; height: 192px; max-height: none; margin: 0; }
+  .paths-chart text { font-size: 18px; } .paths-chart .strong { font-size: 17px; }
+  .status.paths h2 { margin: 0; font-size: 20px; text-align: left; }
+  .status .paths-text { font-size: 13px; }
+  .status .paths-sum { font-size: 16px; }
+  .learn-link { align-self: flex-start; justify-self: start; padding-left: 0; }
+  .status .paths-text, .status .paths-sum { text-align: left; }
+  .status .paths-text { margin-top: 5px; line-height: 1.25; }
+  .status .paths-note { grid-area: 5 / 2; margin-top: 2px; font-size: 13px; line-height: 1.2; }
+  .status .paths-keep { margin-top: 2px; }
+}
+
+/* Behind "Learn more", the optional subjects */
 .status.explore h2 { font-size: 34px; font-weight: 600; line-height: 1.1; }
-.explore h2 span { display: block; }
-.status.explore > p { margin: 14px 0 12px; font-size: 17px; }
 .card { flex: none; display: grid; grid-template-columns: 28px 1fr 20px; align-items: center; gap: 14px; width: 100%; margin-top: 14px; padding: 18px 16px;
   border: 1px solid color-mix(in srgb, var(--icon-secondary) 55%, transparent); border-radius: 16px; background: none; font: inherit; color: var(--muted); text-align: left; cursor: pointer; }
 .card .icon:first-child { width: 28px; height: 28px; }
 .card b { display: block; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; color: var(--primary); text-wrap: balance; }
-.card small { display: block; margin-top: 4px; font-size: 16px; line-height: 1.3; white-space: normal; text-wrap: balance; }
 @media (hover: hover) { .card:hover { background: var(--band); } }
 @media (max-height: 700px) {
   .status.explore h2 { font-size: 28px; }
-  .status.explore > p { margin: 8px 0 4px; }
   .card { margin-top: 10px; padding: 12px 14px; }
-  .card b { font-size: 17px; } .card small { margin-top: 2px; font-size: 15px; }
+  .card b { font-size: 17px; }
 }
 /* Phone held sideways: the cards side by side */
 @media (max-height: 480px) {
   .status.explore { display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; column-gap: 12px; }
-  .explore > :not(.card), .card:only-of-type { grid-column: 1 / -1; }
-  .explore .kicker { display: none; }
+  .explore > :not(.card) { grid-column: 1 / -1; }
   .status.explore h2 { margin: 0; font-size: 26px; }
-  .explore h2 span { display: inline; }
-  .status.explore > p { margin: 4px 0 0; }
   .card { grid-template-columns: 24px 1fr 18px; gap: 10px; padding: 10px 12px; }
-  .card b { font-size: 16px; } .card small { font-size: 14px; }
+  .card b { font-size: 16px; }
 }

@@ -26,9 +26,11 @@
       keepGoing: 'Votre courbe n\'est pas finie. Repartez du dernier point et continuez jusqu\'à 12 mois.', goOn: 'Continuez →',
       months: 'mois',
       thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
-      resultTitle: 'Chacun réagit différemment.',
-      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris\u00a0du\u00a0poids.',
-      you: 'Votre intuition', them: 'Votre proche', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
+      resultTitle: 'Les résultats varient d’une\u00a0personne\u00a0à\u00a0l’autre.',
+      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris du poids. L’étude a inclus des personnes qui ont poursuivi leur traitement et d’autres qui l’ont arrêté.',
+      // The caption while the reader's own line is alone: a loss, no change, a gain
+      expected: ['Vous vous attendez à perdre environ {v} de votre poids après un an de traitement.', 'Vous vous attendez à garder à peu près le même poids après un an de traitement.', 'Vous vous attendez à une prise de poids d’environ {v} après un an de traitement.'],
+      you: 'Votre attente', them: 'Votre proche', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -60,9 +62,11 @@
       keepGoing: 'Your curve is not finished. Go back to the last dot and keep drawing to 12 months.', goOn: 'Keep going →',
       months: 'months',
       thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
-      resultTitle: 'People respond differently.',
-      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight.',
-      you: 'Your guess', them: 'Your friend', meanPath: 'Estimated average path', sims: 'Simulations',
+      resultTitle: 'Results vary from\u00a0person\u00a0to\u00a0person.',
+      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight. The study included people who continued treatment and people who stopped.',
+      // The caption while the reader's own line is alone: a loss, no change, a gain
+      expected: ['You expect to lose about {v} of your weight after one year with medication.', 'You expect your weight to stay about the same after one year with medication.', 'You expect a weight gain of about {v} after one year with medication.'],
+      you: 'Your expectation', them: 'Your friend', meanPath: 'Estimated average path', sims: 'Simulations',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -220,10 +224,16 @@
     $('prompt').classList.add('out');
     const { clip, lowest, highest } = renderResult(true);
     await S.wait(300);
-    await S.reveal({ L, g, clip, sims: SIM.sims, lowest, highest });
+    await S.reveal({ L, g, clip, sims: SIM.sims, names: () => ({ 'user-tag': t('you'), 'friend-tag': t('them') }), expected, lowest, highest });
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
+  }
+
+  // What the drawing says at one year, to the nearest whole %
+  function expected() {
+    const end = Math.round(userCurve()[N - 1]);
+    return S.escapeHTML(t('expected')[end < 0 ? 0 : end ? 2 : 1]).replace('{v}', `<span class="you">${S.loss(end)}</span>`);
   }
 
   // The result chart. With `animated`, the extremes are drawn later and the simulations wait for their staggered starts.
@@ -240,24 +250,24 @@
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 4, class: 'start' }, L.top);
     // Labels at the right end, kept apart
-    const below = user[N - 1] < SIM.mean.at(-1);
+    const below = S.under(user);
     const average = S.averageLine(L, g, SIM.mean, user);
     S.endName(L.tags, g, t('you'), 'user-tag', !((below && user[N - 1] > V_MIN + 4) || user[N - 1] > 8), user[N - 1], user);
     if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < user[N - 1] ? 15 : -8);
-    svg.setAttribute('aria-label', `${average}, ${t('sims')}, ${t('you')}. ${note}`);
+    L.label = `${average}, ${t('sims')}, ${t('you')}. ${note}`;
     if (!animated) {
       S.extremeLine(L, g, SIM.sims[lo], false);
       S.extremeLine(L, g, SIM.sims[hi], false);
       clip.full();
       return { clip };
     }
-    L.tags.style.opacity = 0;
+    L.tags.classList.add('fade-in');   // the drawing is named from the first step on
     return { clip, lowest: () => S.extremeLine(L, g, SIM.sims[lo], true), highest: () => S.extremeLine(L, g, SIM.sims[hi], true) };
   }
 
   function showResultTexts() {
     state.phase = 'result';
-    L.tags.style.opacity = ''; L.tags.classList.add('fade-in');
+    svg.setAttribute('aria-label', L.label);
     L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
     $('prompt').classList.add('out');
     const sub = t('resultSub');

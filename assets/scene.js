@@ -34,19 +34,18 @@ window.TRJ_SCENE = (function () {
   // On the chart, at the end of the average: what the figure is, without a minus sign to decode. It is the one figure
   // to remember, and the only one written on the chart apart from the scale (asked for on 2026-12-23)
   const averageLabel = { fr: 'Perte de poids moyenne : ', en: 'Average weight loss: ' };
-  // One caption per step of the reveal, as [title, text, last line]. The first two hold the study and its
-  // average: they stay until the reader presses "Continue", however long it takes.
+  // One caption per step of the reveal, as [title], or as [question, title, text, last line] for the study. Before them, while the reader's own line is
+  // alone on the chart, the caption says only what they expect (`expected`, from each page; asked for on 2026-12-24): the
+  // study comes with its average. Both stay until the reader presses "Continue", however long it takes.
   const stages = {
     fr: [
-      ['Et dans la vraie vie ?', 'Une étude a suivi des adultes sans diabète de type 2 qui ont commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard.'],
-      ['8,7 %', 'Perte de poids moyenne après un an, y compris chez les personnes qui ont arrêté le traitement.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
+      ['Et dans la vraie vie\u00a0?', 'En moyenne, les personnes ont perdu {8,7\u00a0%} de leur poids de départ.', 'Après un an, y compris celles qui ont arrêté le traitement. Étude chez des adultes sans diabète de type\u00a02.', 'Mais une moyenne ne peut pas vous dire combien vous perdrez.'],
       ['Derrière cette moyenne, les résultats varient beaucoup d’une personne à l’autre.'],
       ['Voici quelques exemples. Une ligne n’est pas une vraie personne.'],
       ['Voici d’autres exemples, construits à partir des résultats de l’étude.'],
     ],
     en: [
-      ['What happened in real life?', 'A study followed adults without type 2 diabetes who started weight-loss medication and had their weight measured about one year later.'],
-      ['8.7%', 'Average weight loss after one year, including people who stopped treatment.', 'But an average cannot tell you how much weight you will lose.'],
+      ['What happened in real life?', 'On average, people lost {8.7%} of their starting weight.', 'After one year, including people who stopped treatment. Study of adults without type\u00a02 diabetes.', 'But an average cannot tell you how much weight you will lose.'],
       ['Behind this average, results vary widely from person to person.'],
       ['Here are a few examples. A line is not a real person.'],
       ['Here are more examples, built from the study’s results.'],
@@ -173,12 +172,20 @@ window.TRJ_SCENE = (function () {
     return at;
   }
 
+  // Whether a line ends under the average. When the two almost meet, the months before decide, so that the names are on
+  // the same sides as the lines
+  function under(own, average = chartData.mean) {
+    const late = path => { const part = path.slice(-Math.ceil(path.length / 4)); return part.reduce((a, b) => a + b) / part.length; };
+    const gap = own.at(-1) - average.at(-1);
+    return (Math.abs(gap) < 1.5 ? late(own) - late(average) : gap) < 0;
+  }
+
   // The average: a dotted path (estimated), then a solid dot at 12 months (observed in the study)
   function averageLine(L, g, values, own) {
     el('path', { d: g.modelPath(values), class: 'mean' }, L.mean);
     el('circle', { cx: g.x1, cy: g.Y(values.at(-1)), r: 5, class: 'mean-dot' }, L.mean);
     const end = values.at(-1), y = g.Y(end), words = averageText(end);
-    const at = endName(L.average, g, words, 'mean-tag', own.at(-1) < end, end, values, own);
+    const at = endName(L.average, g, words, 'mean-tag', under(own, values), end, values, own);
     if (y - at > 20) el('path', { d: `M${g.x1} ${at + 5}V${y - 5}`, class: 'leader' }, L.average);   // ties the name to its point
     return words;   // for the chart's label
   }
@@ -351,22 +358,27 @@ window.TRJ_SCENE = (function () {
     }));
   }
 
-  // The result, step by step, each step with its caption above the chart: the study, its average, the
-  // lowest and highest lines, a few examples, then all of them. Each group is spread evenly over the end
-  // points, so a partial chart already has the shape of the full one. Reduced motion keeps the study and
-  // its average, then goes straight to the end.
-  async function reveal({ L, g, clip, sims, lowest, highest }) {
+  // The result, step by step, each step with its caption above the chart: the study with its average, the
+  // lowest and highest lines, a few examples, then all of them. Before that, the reader's own expectation. Each group is spread evenly over the end
+  // points, so a partial chart already has the shape of the full one. Reduced motion keeps the expectation and the
+  // study, then goes straight to the end.
+  async function reveal({ L, g, clip, sims, names, expected, lowest, highest }) {
     const caption = document.getElementById('stage'), next = document.getElementById('next'), button = next.querySelector('button');
     const langButton = document.getElementById('lang');
-    let step = 0;
+    let step = -1;   // -1: the reader's own line, alone
     const write = () => {
       const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
-      const [title, text, last] = stages[lang][step];
-      caption.innerHTML = (last ? `<b>${escapeHTML(title)}</b>` : escapeHTML(title)) + (text ? ` <span class="result-sub">${escapeHTML(text)}</span>` : '')
-        + (last ? ` <span class="result-sub strong">${escapeHTML(last)}</span>` : '');
+      if (step < 0) caption.innerHTML = expected();
+      else {
+        const lines = stages[lang][step].map(escapeHTML);
+        caption.innerHTML = lines.length < 2 ? lines[0]
+          : `<span class="stage-question">${lines[0]}</span> ${lines[1].replace(/\{(.*)\}/, '<b>$1</b>')} <span class="result-sub">${lines[2]}</span> <span class="result-sub strong">${lines[3]}</span>`;
+      }
       button.textContent = continueLabel[lang];
       L.note.querySelector('text').textContent = chartNote[lang];
       L.average.querySelector('.mean-tag').textContent = averageText(MEAN_12);
+      for (const [cls, name] of Object.entries(names())) { const tag = L.tags.querySelector('.' + cls); if (tag) tag.textContent = name; }
+      document.getElementById('chart').setAttribute('aria-label', names()['user-tag']);   // during the steps, the captions say the rest
     };
     const clear = async () => { caption.classList.add('out'); await wait(500); };
     const say = async i => {
@@ -398,25 +410,25 @@ window.TRJ_SCENE = (function () {
     L.others.style.opacity = 0;   // the end dots come with the last lines
     L.note.style.opacity = 0;     // it is about the simulated paths: it comes with them, and stays
 
-    await say(0);
+    await say(-1);
     await read();
-    await say(1);
+    await say(0);
     await Promise.all([sweep(clip, g, 1200), read()]);
     if (reducedMotion) {
       lowest(); highest();
       paths.forEach(path => { path.style.visibility = ''; });
       L.others.style.opacity = L.note.style.opacity = '';
     } else {
-      await say(2);
+      await say(1);
       L.note.style.opacity = '';
       L.note.classList.add('fade-in');
       await drawIn(lowest(), 800);
       await drawIn(highest(), 800);
       await wait(700);
-      await say(3);
+      await say(2);
       await drawSimulations(group(4), 500);
       await wait(2000);
-      await say(4);
+      await say(3);
       await drawSimulations(group(1, 7), 600);
       await wait(200);
       L.others.style.opacity = '';
@@ -546,7 +558,7 @@ window.TRJ_SCENE = (function () {
   function saveLanguage(lang) { try { sessionStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ } }
 
   return {
-    chartData, study, population, reducedMotion, css, escapeHTML, loss, geometry, el, axes, sweepClip, tag, endName,
+    chartData, study, population, reducedMotion, css, escapeHTML, loss, geometry, el, axes, sweepClip, tag, endName, under,
     polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, extremes, extremeLine, note, averageLine, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

@@ -16,18 +16,18 @@ window.TRJ_AVIS = (function () {
       improve: 'Que pourrions-nous améliorer ?',
       why: 'Pourquoi ?',
       note: 'Le site n’envoie pas vos réponses. À la fin, vous pourrez les transmettre vous-même.',
-      invite: 'Donner mon avis', next: 'Continuer',
+      invite: 'Donner mon avis', next: 'Dernière question', finish: 'Terminer',
       step: 'Dernière étape', send: 'Envoyez vos réponses',
       toShare: 'Choisissez un message ou un e-mail, puis la personne qui vous a envoyé le lien.',
       toCopy: 'Copiez-les, puis collez-les dans un message à la personne qui vous a envoyé le lien.',
       share: 'Envoyer mes réponses', copy: 'Copier mes réponses',
-      learned: '« En savoir plus » ouvert avant de répondre', yes: 'oui', no: 'non',
-      includes: 'Vos réponses indiquent aussi si vous avez ouvert « En savoir plus ».',
+      learned: '« Explorer les résultats de l’étude » ouvert avant de répondre', yes: 'oui', no: 'non',
+      includes: 'Vos réponses indiquent aussi si vous avez ouvert « Explorer les résultats de l’étude ».',
       view: 'Voir mes réponses', skip: 'Passer cette étape',
       copied: 'Réponses copiées', paste: 'Collez-les maintenant dans un message à la personne qui vous a envoyé le lien.',
       select: 'La copie n’a pas fonctionné : le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 4 du 23 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'site public, version 5.3 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
@@ -40,18 +40,18 @@ window.TRJ_AVIS = (function () {
       improve: 'What could we improve?',
       why: 'Why?',
       note: 'The site does not send your answers. At the end, you can pass them on yourself.',
-      invite: 'Give my feedback', next: 'Continue',
+      invite: 'Give my feedback', next: 'Last question', finish: 'Finish',
       step: 'Last step', send: 'Send your answers',
       toShare: 'Choose a message or an email, then the person who sent you the link.',
       toCopy: 'Copy them, then paste them into a message to the person who sent you the link.',
       share: 'Send my answers', copy: 'Copy my answers',
-      learned: '“Learn more” opened before answering', yes: 'yes', no: 'no',
-      includes: 'Your answers also say whether you opened “Learn more”.',
+      learned: '“Explore the study results” opened before answering', yes: 'yes', no: 'no',
+      includes: 'Your answers also say whether you opened “Explore the study results”.',
       view: 'See my answers', skip: 'Skip this step',
       copied: 'Answers copied', paste: 'Now paste them into a message to the person who sent you the link.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 4 of 23 December 2026', curve: 'drawing', number: 'number',
+      version: 'public site, version 5.3 of 24 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };
@@ -158,7 +158,7 @@ window.TRJ_AVIS = (function () {
         screen.innerHTML = `<p class="welcome-kicker">${esc(S.step)}</p>
           <h2 id="send-title" tabindex="-1">${esc(copied ? S.copied : S.send)}</h2>
           <p role="status">${esc(copied ? S.paste : failed ? S.select : navigator.share ? S.toShare : S.toCopy)}</p>
-          <button type="button" class="act main">${esc(copied || failed ? S.next : navigator.share ? S.share : S.copy)}</button>
+          <button type="button" class="act main">${esc(copied || failed ? S.finish : navigator.share ? S.share : S.copy)}</button>
           ${canceled && !copied && !failed ? `<button type="button" class="send-link send-copy">${esc(S.copy)}</button>` : ''}
           <details class="send-text"${open ? ' open' : ''}><summary>${esc(S.view)}</summary><pre tabindex="0">${esc(text)}</pre></details>
           ${copied ? '' : `<p class="welcome-note">${esc(S.includes)}</p>`}
