@@ -344,4 +344,5 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   .next .act { font-size: 15px; }
   .next-question { bottom: 56px; font-size: 13px; line-height: 1.2; letter-spacing: -.02em; }
   .study-line { bottom: 76px; font-size: 11px; line-height: 1.15; letter-spacing: -.01em; }
+  .app:has(.compare) .area > svg.chart { top: 56px; height: calc(100% - 118px); }
 }
