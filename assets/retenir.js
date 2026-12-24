@@ -6,6 +6,7 @@ window.TRJ_RETENIR = (function () {
   'use strict';
 
   const S = window.TRJ_SCENE, { escapeHTML } = S;
+  const TRIAL = window.TRJ_PARCOURS?.kind && window.TRJ_PARCOURS;   // another drawing for the screen `paths`, under trial
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // On a screen of their own, away from the simulated lines: none of those shows who stopped treatment.
   const STATUS = [3.6, 6.8, 11.9], STATUS_SCALE = 15;   // the three bars share one scale, 0 to 15 %
@@ -171,7 +172,8 @@ window.TRJ_RETENIR = (function () {
     control.onclick = event => { if (event.detail > 1) return; if (!moving) drawLines(); play(!moving); };
     if (moving) playing = setTimeout(() => play(false), LINES_DRAWN);
   }
-  const START = 64, ENDS = [24, START, 92, 170, 207], AVERAGE = 131, STEP = 400, DRAWN = ENDS.length * STEP + 700;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
+  const DRAWN = TRIAL ? TRIAL.DRAWN : 2700;   // ms until the average is shown
+  const START = 64, ENDS = [24, START, 92, 170, 207], AVERAGE = 131, STEP = 400;   // heights at one year; STEP: ms between two lines
 
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
   const menu = ({ title, text, study, cards }) => `<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(text)}</p>
@@ -191,15 +193,19 @@ window.TRJ_RETENIR = (function () {
       const words = (lines, y, type = '') => `<text x="194" y="${y + 5 - (lines.length > 1 ? 8.5 : 0)}"${type}>${lines.map((line, i) => `<tspan x="194"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
       const line = (y, i) => `<g class="path" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 ${START}C90 ${START} 106 ${y} 180 ${y}"/><g><circle cx="180" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
       const spoken = [...names, average].map(lines => lines.join(' ')).join(', ');
+      const trial = TRIAL?.words();
+      const figure = trial && `<p class="paths-text">${escapeHTML(trial.text)}</p>
+        <svg class="chart story story-${TRIAL.kind}" role="img" aria-label="${escapeHTML(`${trial.spoken}. ${trial.note}`)}"></svg>
+        <p class="paths-note">${escapeHTML(trial.note)}</p>`;
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2>
-        <p class="paths-text">${escapeHTML(text)}</p>
+        ${figure || `<p class="paths-text">${escapeHTML(text)}</p>
         <svg class="paths-chart" viewBox="0 0 356 250" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
           <rect class="zone" width="356" height="51" rx="14"/><rect class="zone" y="77" width="356" height="151" rx="14"/>
           <text x="10" y="245">${escapeHTML(start)}</text><text x="180" y="245" text-anchor="middle">${escapeHTML(end)}</text>
           ${ENDS.map((y, i) => line(y, i)).join('')}
           <g class="path average-point" style="--at:${ENDS.length * STEP}ms"><g><circle cx="180" cy="${AVERAGE}" r="8"/>${words(average, AVERAGE, ' class="strong"')}</g></g>
         </svg>
-        <p class="paths-note">${escapeHTML(note)}</p>
+        <p class="paths-note">${escapeHTML(note)}</p>`}
         <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p>
         <p class="paths-text paths-keep">${escapeHTML(keep)}</p>
         <button type="button" class="card paths-card" data-panel="people" style="--at:${DRAWN}ms"><span class="card-icon">${icon('people')}</span><span><b>${escapeHTML(card[0])}</b> ${escapeHTML(card[1])}</span>${icon('next')}</button>
@@ -269,6 +275,7 @@ window.TRJ_RETENIR = (function () {
     status.classList.toggle('stopping', panel === 'status');
     status.innerHTML = PANELS[panel](lang);
     drawLines();
+    if (TRIAL && panel === 'paths') TRIAL.draw(status.querySelector('.story'));
   }
 
   // Resolves with the card pressed, 'back', or 'go' for the main button
@@ -296,7 +303,7 @@ window.TRJ_RETENIR = (function () {
     play(false);
   });
   let resizing;
-  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { if (panel === 'lines') { drawLines(); play(false); } }, 120); });
+  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { if (panel === 'lines') { drawLines(); play(false); } if (TRIAL && panel === 'paths') { status.classList.add('still'); TRIAL.draw(status.querySelector('.story')); } }, 120); });
 
   // Back from a subject, its card (`from`) has the focus
   async function show(name, from) {
