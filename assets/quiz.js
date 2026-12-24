@@ -9,7 +9,7 @@ window.TRJ_QUIZ = (function () {
 
   const STRINGS = {
     fr: {
-      close: 'Continuer',
+      close: 'Continuer', skip: 'Passer cette question',
       title: 'Une dernière question…',
       question: ['Dans cette étude, la perte de poids moyenne était de 8,7\u00a0%.', 'Cela signifie-t-il que la plupart des personnes ont perdu environ 8,7\u00a0% de leur\u00a0poids\u00a0?'],
       answers: ['Oui', 'Non', 'Je ne sais pas'],
@@ -18,7 +18,7 @@ window.TRJ_QUIZ = (function () {
       privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
     },
     en: {
-      close: 'Continue',
+      close: 'Continue', skip: 'Skip this question',
       title: 'One last question…',
       question: ['In this study, the average weight loss was 8.7%.', 'Does this mean that most people lost about 8.7% of their body\u00a0weight?'],
       answers: ['Yes', 'No', 'I’m not sure'],
@@ -47,16 +47,21 @@ window.TRJ_QUIZ = (function () {
       <p><strong>${end}</strong></p><p>${made}</p></div>`;
   }
 
-  // Resolves when the sheet is closed. Closed without an answer, it can be opened again
+  // Resolves when the sheet is closed: true when it was answered or skipped, false for "Back" or Escape. Without an answer, it can be opened again
   async function question() {
-    if (asked || document.querySelector('dialog.quiz')) return;
+    if (asked) return true;
+    if (document.querySelector('dialog.quiz')) return false;
+    let skipped = false;
     await openSheet();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.title)}</h2>
       <p class="quiz-q" id="quiz-question"><span>${esc(S.question[0])}</span> <strong>${esc(S.question[1])}</strong></p>
       <div class="quiz-options" role="group" aria-labelledby="quiz-question">${S.answers.map(a => `<button type="button" class="quiz-option" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
       <div class="quiz-feedback" tabindex="-1"></div>
       <p class="quiz-privacy">${esc(S.privacy)}</p>
-      <button type="button" class="act main close" hidden>${esc(S.close)}</button>`);
+      <button type="button" class="act main close" hidden>${esc(S.close)}</button>
+      <button type="button" class="quiz-skip">${esc(S.skip)}</button>`);
+    const sheet = dlg, skip = dlg.querySelector('.quiz-skip');
+    skip.addEventListener('click', event => { if (event.detail < 2) { skipped = true; sheet.close(); } });
     const options = dlg.querySelectorAll('.quiz-option');
     options.forEach((option, i) => option.addEventListener('click', event => {
       if (event.detail > 1) return;   // second half of a double click on the previous step
@@ -68,10 +73,12 @@ window.TRJ_QUIZ = (function () {
       const feedback = dlg.querySelector('.quiz-feedback');
       feedback.innerHTML = `<p>${esc(S.feedback)}</p>${example()}`;
       dlg.querySelector('.close').hidden = false;
+      skip.hidden = true;
       feedback.focus({ preventScroll: true });   // read aloud; not the button, so a held Enter key cannot close the sheet
       feedback.scrollIntoView({ block: 'nearest' });
     }));
-    return closed();
+    await closed();
+    return asked || skipped;
   }
 
   // An empty sheet in the page's language, for `show` to fill
@@ -98,16 +105,15 @@ window.TRJ_QUIZ = (function () {
     const avis = window.TRJ_AVIS;
     if (scene.testing && avis && !tested) {
       if (document.querySelector('dialog.quiz')) return;
-      const finished = await avis.feedback() === 'finish';
-      if (!finished) await question();
+      const way = await avis.feedback();   // "Back" or Escape: the reader stays where they were, their answers are kept
+      if (!way || way === 'next' && !await question()) return;
       tested = true;
     }
     scene.visit('end');
   }
   // The feedback, for those who ask for it on the last screen; then their answers, to share if they wish
   async function opinion() {
-    await window.TRJ_AVIS.feedback();
-    if (!window.TRJ_AVIS.nothing()) scene.visit('bye');
+    if (await window.TRJ_AVIS.feedback() === 'next' && !window.TRJ_AVIS.nothing()) scene.visit('bye');
   }
 
   // The goodbye, or, for those who gave their opinion, their own answers to share first (avis/)
@@ -123,9 +129,8 @@ window.TRJ_QUIZ = (function () {
     chosen = null;
     window.TRJ_AVIS?.reset();
     window.TRJ_RETENIR.reset();
-    scene.visit('draw');
     scene.restart();
-    scene.own = null;
+    scene.rewind();
   });
 
   // For the readers who pass on their own answers

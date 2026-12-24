@@ -83,7 +83,7 @@ window.TRJ_AVIS = (function () {
     const about = document.getElementById('source');   // being read: wait until it is closed
     if (about.open) await new Promise(ok => about.addEventListener('close', ok, { once: true }));
     const S = STRINGS[language()];
-    let finished = false;
+    let way;   // how the sheet was closed: 'next', 'finish', or nothing for "Back" and Escape
     await sheet(`<h2 id="avis-title" tabindex="-1">${esc(S.title)}</h2>
       <p class="avis-intro">${esc(S.intro)}</p>
       <p class="avis-hint" id="avis-hint">${esc(S.hint)}</p>
@@ -101,8 +101,9 @@ window.TRJ_AVIS = (function () {
       <button type="button" class="act main close avis-next">${esc(S.next)}</button>
       <button type="button" class="send-link avis-stop">${esc(S.stop)}</button>`, dlg => {
       // Without any answer, straight to the end. Hidden once something has been answered: the last question then follows
+      dlg.querySelector('.avis-next').addEventListener('click', () => { way = 'next'; });
       const stop = dlg.querySelector('.avis-stop');
-      stop.addEventListener('click', event => { if (event.detail < 2) { finished = true; dlg.close(); } });
+      stop.addEventListener('click', event => { if (event.detail < 2) { way = 'finish'; dlg.close(); } });
       dlg.addEventListener('input', event => {   // after the field's own listener
         stop.hidden = !nothing();
         event.target.style.height = 'auto';   // the field grows with the text, borders included
@@ -129,7 +130,7 @@ window.TRJ_AVIS = (function () {
       }));
     });
     if (!nothing()) state = 'ask';
-    return finished ? 'finish' : 'next';
+    return way;
   }
 
   // Which optional subjects were opened before answering, which changes how the answers read, and everything the reader answered, and nothing else, with the name of this version to sort the answers
@@ -170,9 +171,14 @@ window.TRJ_AVIS = (function () {
   screen.querySelector('.closing-text').after(sending);
   screen.append(again);   // last on the goodbye, after "Play again"
   let state = 'ask', canceled = false, busy = false, shown = 0;
-  // While there are answers to share, the logo does nothing: on the number version it leaves the page, which would erase them
-  const brand = document.querySelector('.brand');
-  const protect = unsent => { brand.inert = unsent && !!document.getElementById('number'); };
+  // Two links leave the page, which would erase the answers: the logo of the number version and the way to the other version.
+  // As long as there are answers not yet shared, they lead to the screen that offers to share them
+  document.addEventListener('click', event => {
+    const link = event.target.closest(document.getElementById('number') ? '.brand, .other-way' : '.other-way');
+    if (!link || nothing() || (state !== 'ask' && state !== 'failed')) return;
+    event.preventDefault();
+    window.TRJ_SCENE.visit('bye');
+  });
   function write() {
     const S = STRINGS[language()], native = !!navigator.share, asking = state === 'ask' || state === 'failed';
     const open = state === 'failed' || sending.querySelector('details')?.open;
@@ -187,7 +193,6 @@ window.TRJ_AVIS = (function () {
       <p class="welcome-note">${esc(S.includes)}</p>
       <button type="button" class="send-link send-skip">${esc(S.skip)}</button>`
       : `${state === 'skipped' ? '' : `<p class="send-done" role="status" tabindex="-1">${state === 'copied' ? `<strong>${esc(S.copied)}</strong> ${esc(S.paste)}` : esc(S.shared)}</p>`}`;
-    protect(asking && !nothing());
     again.textContent = S.share;
     again.hidden = asking || nothing();
     screen.scrollTop = 0;
@@ -237,7 +242,6 @@ window.TRJ_AVIS = (function () {
     Object.assign(answers, { kept: '', useful: null, why: '', improve: '' });
     state = 'ask';
     canceled = false;
-    protect(false);
   }
 
   return { feedback, invite, nothing, reset, closing: write };

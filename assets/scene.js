@@ -78,7 +78,7 @@ window.TRJ_SCENE = (function () {
   const contexts = {
     fr: {
       welcome: ['À propos de Trajectify', ['Trajectify est un projet indépendant d’éducation en santé, gratuit et non commercial, fondé sur des données publiées.', 'Il ne prédit aucun résultat individuel et ne donne aucun conseil médical.']],
-      draw: ['À propos de votre dessin', ['Il n’y a ni bonne ni mauvaise réponse\u00a0: tracez ce que vous imaginez.', 'La ligne «\u00a0Poids initial\u00a0» est le point de départ. En dessous, une perte de poids\u00a0; au-dessus, une prise de poids, en pourcentage du poids de départ.', 'Votre dessin reste sur votre appareil.']],
+      draw: ['À propos de votre dessin', ['Il n’y a ni bonne ni mauvaise réponse\u00a0: tracez ce que vous imaginez.', 'La ligne «\u00a0Poids de départ\u00a0» est le point de départ. En dessous, une perte de poids\u00a0; au-dessus, une prise de poids, en pourcentage du poids de départ.', 'Votre dessin reste sur votre appareil.']],
       number: ['À propos de votre chiffre', ['Il n’y a ni bonne ni mauvaise réponse\u00a0: indiquez ce que vous imaginez.', 'Le pourcentage se rapporte au poids de départ. Par exemple, 10\u00a0% de 80\u00a0kg représentent 8\u00a0kg.', 'Votre chiffre reste sur votre appareil.']],
       average: ['À propos de l’étude', ['Étude américaine en vie réelle auprès de 6\u00a0477\u00a0adultes avec obésité, ou surpoids et problème de santé associé, sans diabète de type\u00a02.', 'Ils avaient commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard. Environ la moitié avaient arrêté leur médicament\u00a0: leurs résultats comptent aussi dans la moyenne.', 'En kilos, une perte de 8,7\u00a0% ferait passer une personne de 100\u00a0kg à 91,3\u00a0kg. C’est un exemple fictif, pas une prédiction.', 'Gasoyan et\u00a0al., Obesity, 2025.']],
       paths: ['À propos de ces courbes', ['Publié\u00a0: la moyenne à un an.', 'Simulé, à partir des chiffres de l’étude\u00a0: le résultat à un an de chaque courbe.', 'Supposé\u00a0: la forme des courbes avant un an.', 'Les six premières courbes ont été choisies parmi les 100 pour montrer des parcours différents. Elles n’indiquent pas la fréquence des résultats et ne correspondent pas à des types de patients.']],
@@ -121,10 +121,12 @@ window.TRJ_SCENE = (function () {
   const screens = {};   // name → function that shows it, called with { back, from }
   const covered = document.querySelectorAll('.slot, .area, .foot');
   let screenName = 'draw', historyWorks = true;
+  let at = 0, drawAt = null;   // the place of the screen in the history, and that of the first drawing
   const stack = [];     // where the browser's history cannot be used
   function display(name, move = {}) {
     const from = screenName;
     screenName = name;
+    if (name === 'draw') drawAt ??= at;
     const start = name === 'welcome' || name === 'draw';
     const welcome = document.getElementById('welcome');
     if (welcome) welcome.hidden = name !== 'welcome';
@@ -134,13 +136,18 @@ window.TRJ_SCENE = (function () {
     screens[name]({ ...move, from });
   }
   function record(way, name) {
-    try { history[way]({ screen: name }, ''); } catch (e) { historyWorks = false; }
+    try { history[way]({ screen: name, at }, ''); } catch (e) { historyWorks = false; }
   }
   function visit(name) {
     if (name === screenName) return;
     stack.push(name);
+    at++;
     record('pushState', name);
     display(name);
+  }
+  // "Start again": to the entry of the first drawing, so that "Back" does not go through the visit before
+  function rewind() {
+    if (historyWorks && drawAt !== null && drawAt < at) history.go(drawAt - at); else visit('draw');
   }
   function back() {
     if (historyWorks) return history.back();
@@ -155,7 +162,8 @@ window.TRJ_SCENE = (function () {
       record('pushState', screenName);
       return sheet.close();
     }
-    // Without a drawing or a number (the page was loaded again), the screens after it have nothing to show
+    at = event.state.at ?? 0;
+    // Without a drawing or a number (erased, changed since, or the page loaded again), the screens after it have nothing to show
     const name = scene.own || wanted === 'welcome' ? wanted : 'draw';
     if (name !== wanted) record('replaceState', name);
     display(name, { back: true });
@@ -164,6 +172,7 @@ window.TRJ_SCENE = (function () {
   function begin(first) {
     const last = history.state?.screen;
     const name = last && screens.welcome ? (last === 'welcome' ? 'welcome' : 'draw') : first;
+    at = history.state?.at ?? 0;
     stack.push(name);
     record('replaceState', name);
     display(name, { first: true });
@@ -181,7 +190,7 @@ window.TRJ_SCENE = (function () {
   function geometry(svg) {
     const r = svg.getBoundingClientRect();
     const w = r.width, h = r.height;
-    const m = { l: w < 310 ? 58 : w < 480 ? 66 : 76, r: 8, t: 6, b: 28 };
+    const m = { l: w < 310 ? 68 : w < 480 ? 74 : 80, r: 8, t: 6, b: 28 };
     const plotW = w - m.l - m.r;
     const plotH = Math.min(h - m.t - m.b, plotW * 1.7);
     const y0 = m.t + (h - m.t - m.b - plotH) / 4;
@@ -215,7 +224,7 @@ window.TRJ_SCENE = (function () {
   // The starting weight is named, not numbered
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   const AXIS = {
-    fr: { percent: '\u00a0%', start: ['Poids', 'initial'], months: ['Départ', '6\u00a0mois', '1\u00a0an'], gain: 'Prise de poids', loss: 'Perte de poids' },
+    fr: { percent: '\u00a0%', start: ['Poids', 'de départ'], months: ['Départ', '6\u00a0mois', '1\u00a0an'], gain: 'Prise de poids', loss: 'Perte de poids' },
     en: { percent: '%', start: ['Starting', 'weight'], months: ['Start', '6\u00a0months', '1\u00a0year'], gain: 'Weight gain', loss: 'Weight loss' },
   };
   function axes(svg, g) {
@@ -240,7 +249,7 @@ window.TRJ_SCENE = (function () {
     // Which side is which, in words
     if (!low) {
       write(g.x0 + 6, g.Y(10) - 8, 'start', names.gain, 'zone-name');
-      write(g.x0 + 20, g.Y(0) + 24, 'start', names.loss, 'zone-name');
+      write(g.x0 + 6, g.Y(-40) - 8, 'start', names.loss, 'zone-name');
     }
     return L;
   }
@@ -252,7 +261,7 @@ window.TRJ_SCENE = (function () {
   const STORAGE_KEY = 'trajectify-lang';
   function detectLanguage() {
     const fromUrl = new URLSearchParams(location.search).get('lang');
-    if (LANGS.includes(fromUrl)) return fromUrl;
+    if (LANGS.includes(fromUrl)) { saveLanguage(fromUrl); return fromUrl; }
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY);
       if (LANGS.includes(saved)) return saved;
@@ -284,7 +293,7 @@ window.TRJ_SCENE = (function () {
   const scene = {
     CURVES,
     own: null, chartData, study, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, el, axes,
-    screens, visit, back, begin, testing, screen: () => screenName, detectLanguage, saveLanguage,
+    screens, visit, back, rewind, begin, testing, screen: () => screenName, detectLanguage, saveLanguage,
   };
   return scene;
 })();

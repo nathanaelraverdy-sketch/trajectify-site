@@ -79,11 +79,12 @@
     if (fits || half || !text) setHint(t('ask'));
     else setHint(t(v === null ? 'notNumber' : gain ? 'rangeGain' : 'rangeLoss'), true);
   }
-  field.addEventListener('input', check);
+  field.addEventListener('input', () => { S.own = null; check(); });   // changed since it was confirmed
   field.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.repeat && !$('number-done').disabled) { e.preventDefault(); confirm(); } });
   const directions = [$('way-loss'), $('way-gain')];
   function setDirection(up) {
     gain = up;
+    S.own = null;
     directions.forEach((button, i) => button.setAttribute('aria-pressed', String(!!i === gain)));
     check();
   }

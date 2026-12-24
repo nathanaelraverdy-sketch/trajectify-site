@@ -134,6 +134,7 @@
   }
 
   function drawTo(i, v) {
+    S.own = null;   // changed since it was confirmed
     if (state.last < 0) { state.values[0] = 0; state.last = 0; }
     if (i === 0) return;
     if (i <= state.last) {
@@ -195,6 +196,7 @@
 
   // The curve can be changed or drawn again until it is confirmed
   function clear() {
+    S.own = null;
     state.values.fill(null); state.last = -1;
     redrawUser();
     askForRest();
