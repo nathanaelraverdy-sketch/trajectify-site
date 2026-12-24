@@ -7,7 +7,7 @@
     const theme = system.matches ? 'dark' : 'light';
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="color-scheme"]').content = theme;
-    document.querySelector('meta[name="theme-color"]').content = system.matches ? '#303234' : '#e3eaf2';
+    document.querySelector('meta[name="theme-color"]').content = system.matches ? '#0e1116' : '#f5f7fa';
     window.dispatchEvent(new Event('trajectify:theme'));
   }
 

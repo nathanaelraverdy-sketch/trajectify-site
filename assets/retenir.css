@@ -143,8 +143,8 @@
 .paths-chart .landmark { font-weight: 500; }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
 .paths-chart .figure { font-weight: 700; letter-spacing: -.02em; }
-.own .name { fill: var(--accent); }
-.own .tie { fill: none; stroke: var(--accent); stroke-width: 1; }
+.own .name { fill: var(--own); }
+.own .tie { fill: none; stroke: var(--own); stroke-width: 1; }
 .paths-chart .own { transition: opacity .9s ease-in-out, visibility 0s .9s; }
 .status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; }
 .paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: .9; opacity: .22; }
@@ -218,7 +218,7 @@
 .status.explore h2 { font-size: 30px; font-weight: 600; line-height: 1.1; text-align: center; }
 .status.explore > p { margin: 8px 0 6px; text-align: center; }
 .card { flex: none; display: grid; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 14px; width: 100%; margin-top: 12px; padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--icon-secondary) 55%, transparent); border-radius: 16px; background: none; font: inherit; font-size: 15px; line-height: 1.3; color: var(--muted); text-align: left; cursor: pointer; }
+  border: 1px solid var(--field); border-radius: 16px; background: none; font: inherit; font-size: 15px; line-height: 1.3; color: var(--muted); text-align: left; cursor: pointer; }
 .card-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--band); }
 .card-icon .icon { width: 24px; height: 24px; color: var(--primary); }
 .card b { display: block; margin-bottom: 2px; font-size: 18px; line-height: 1.25; letter-spacing: -.02em; color: var(--primary); text-wrap: balance; }
@@ -262,10 +262,10 @@
 .people-figure span { margin-left: 4px; }
 .status .people-ask > .people-said { margin-top: 16px; font-size: 19px; line-height: 1.3; color: var(--logo); text-wrap: pretty; }
 .people-show { display: flex; flex-direction: column; }
-.people-chart { display: block; width: 100%; margin-top: 24px; }
+.people-chart { overflow: visible; display: block; width: 100%; margin-top: 24px; }
 /* The others: a pale blue, not grey. They are not a failure, and many of them lost weight too */
 .people-chart rect { fill: var(--rest); transition: fill .5s calc(var(--i) * 6ms); }
-.people-chart .reached { fill: var(--reached); }
+.people-chart .reached { fill: var(--soft); stroke: var(--sim-strong); }
 .status .people-sum { margin-top: 28px; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--logo); }
 .status.people .paths-note { max-width: none; margin-top: 10px; font-size: 15px; font-weight: 400; }
 .status .people-rest { margin-top: 16px; font-size: 16px; line-height: 1.4; text-wrap: balance; }
@@ -297,12 +297,6 @@
   .status .people-figure b { font-size: 46px; }
   .people-chart { margin-top: 6px; }
 }
-/* The plainer style, tried on this page: off-white ground, no relief, no shadow. Everything follows from these values */
-.pure { --bg: #fbfaf7; --primary: #12386b; --text: #2c4468; --band: #ebeff4; --muted: #526175; --reached: #1d4a86; --rest: #c0cee2; --raised-sm: 0 0 #0000; --inset: 0 0 #0000; }
-.pure[data-theme=dark] { --bg: #0e1116; --reached: #8fbbe8; --rest: #3b4f69; --primary: #a9c8f0; --text: #c1cfe0; --band: #1c232d; --muted: #a3b2c5; --on-primary: #0e1116; }
-@media (prefers-reduced-motion: no-preference) { .restyling, .restyling :is(body, .remember) { transition: background-color .6s; } }
-.pure .seg, .pure .remember .back { background: var(--band); }
-.pure .top-end > .lang-btn { background: none; }
 @media (max-height: 760px) { .why .factors + .factors ul { gap: 7px 10px; } }
 @media (max-height: 600px) { .why .factors + .factors ul { gap: 4px 8px; } .why .factors + .factors li, .why .factors + .factors li:last-child { flex-direction: row; justify-content: flex-start; gap: 6px; text-align: left; } }
 .card > span { text-wrap: balance; }

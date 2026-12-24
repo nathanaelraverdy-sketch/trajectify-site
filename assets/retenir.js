@@ -101,7 +101,7 @@ window.TRJ_RETENIR = (function () {
   // Without the feedback, or once it has been given
   const goText = { fr: ['Dernière question', 'Terminer'], en: ['Last question', 'Finish'] };
   // The last page of the main path (texts of 2026-12-24), an aid to understanding and the message to remember: one chart in three steps
-  // (`drawPaths`): the reader's expectation in orange and the average, a point; six simulated journeys, as the orange fades; the 94 other lines, on request
+  // (`drawPaths`): the reader's expectation, dashed, and the average, a point; six simulated journeys, as the expectation fades; the 94 other lines, on request
   const pathsText = {
     fr: { real: 'Et dans la vie réelle\u00a0?', after: 'Après un an, en pourcentage du poids de\u00a0départ', group: 'La moyenne résume les résultats du\u00a0groupe.',
       study: 'Étude américaine auprès de 6\u00a0477\u00a0adultes avec obésité, ou surpoids et problème de santé associé, sans diabète de type\u00a02. Environ la moitié ont arrêté leur médicament.',
@@ -186,7 +186,7 @@ window.TRJ_RETENIR = (function () {
   const quarters = line => [0, 1, 2, 3, 4].map(k => line[k * (line.length - 1) / 4]);
   const PICKED = [75, 20, 82, 37, 4, 94], SIX = PICKED.map(i => quarters(S.chartData.sims[i])), OTHERS = S.chartData.sims.filter((_, i) => !PICKED.includes(i)).map(quarters);
   const MEAN = -window.TRJ_COURBE.MEAN_12, TOP = 15, LOW = -40;
-  const FADE = 900, STEP = 420, DRAWN = FADE + SIX.length * STEP + 400;   // ms: the orange fades; between two lines; until all are drawn
+  const FADE = 900, STEP = 420, DRAWN = FADE + SIX.length * STEP + 400;   // ms: the expectation fades; between two lines; until all are drawn
   let step = 1, addLines;   // addLines: draws the lines of the step on the chart already there
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   function drawPaths() {
@@ -232,8 +232,8 @@ window.TRJ_RETENIR = (function () {
     // The reader's drawing, or a single point at one year for a number: it says nothing about the way there. Its name keeps clear of the average's, which does not move
     if (own) {
       const values = own.values.map(v => Math.max(LOW, Math.min(TOP, v))), end = values.at(-1), y = Y(end), last = values.length - 1;
-      if (last) el('path', { d: values.map((v, i) => `${i ? 'L' : 'M'}${(x0 + i / last * (x1 - x0)).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), class: 'user' }, mine);
-      el('circle', { cx: x1, cy: y, r: Math.abs(y - Y(MEAN)) < 9 ? 11 : 6, class: 'start' }, mine);
+      if (last) el('path', { d: values.map((v, i) => `${i ? 'L' : 'M'}${(x0 + i / last * (x1 - x0)).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), class: 'user told' }, mine);
+      el('circle', { cx: x1, cy: y, r: Math.abs(y - Y(MEAN)) < 9 ? 11 : 6, class: 'hollow' }, mine);
       const apart = (tall(wide ? 2 : 3) + tall(wide ? 2 : 3)) / 2 + (low ? 6 : h < 250 ? 5 : 8), side = end > MEAN ? -1 : 1;
       const at = side * (y - Y(MEAN)) < apart ? Y(MEAN) + side * apart : y;
       if (Math.abs(at - y) > tall(wide ? 2 : 3) / 2 - 4) el('path', { d: `M${x1 + 9} ${y}L${name - 4} ${at}`, class: 'tie' }, mine);
@@ -340,17 +340,6 @@ window.TRJ_RETENIR = (function () {
   // The main button, the same on all these screens: the feedback, unless it has already been given or is left out
   const goLabel = lang => window.TRJ_AVIS?.invite() || goText[lang][window.TRJ_QUIZ.asked() ? 1 : 0];
 
-  // This page alone tries the plainer style: off-white ground, no relief (`pure`, in retenir.css)
-  function restyle() {
-    const root = document.documentElement, pure = panel === 'people';
-    if (root.classList.contains('pure') !== pure) {   // the ground changes gently, on the way in and out only
-      root.classList.add('restyling');
-      setTimeout(() => root.classList.remove('restyling'), 700);
-    }
-    root.classList.toggle('pure', pure);
-    document.querySelector('meta[name="theme-color"]').content = S.css('--bg');
-  }
-  window.addEventListener('trajectify:theme', restyle);
   function write() {
     const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
     button.textContent = goLabel(lang);
@@ -363,7 +352,6 @@ window.TRJ_RETENIR = (function () {
     drawLines();
     drawPaths();
     if (panel === 'people') writeLevel();
-    restyle();
     if (panel === 'paths') writeStep(); else for (const n of [1, 2, 3]) status.classList.remove(`step-${n}`);
   }
 
@@ -442,7 +430,7 @@ window.TRJ_RETENIR = (function () {
     if (name === 'paths' && step === 1) {
       await wait(1200);
       await read(shown);
-      step = 2;   // the orange fades, the average stays, then the six journeys are drawn
+      step = 2;   // the expectation fades, the average stays, then the six journeys are drawn
       const from = performance.now();
       status.scrollTop = 0;
       status.classList.remove('still');
@@ -477,7 +465,6 @@ window.TRJ_RETENIR = (function () {
       if (at !== 'paths' && window.TRJ_AVIS?.nothing()) opened.add(at);
     }
     panel = '';
-    restyle();
     trail.length = 0;
     clearTimeout(playing);
   }

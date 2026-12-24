@@ -1,27 +1,35 @@
 /* Le test de la courbe (index.html, chiffre.html) */
+/* --soft: the soft blue of the palette, for shapes. Thin lines use a darker one, --sim-strong: the soft blue has 2.7:1 on the ground, too pale for a line */
 :root {
-  --sim: #6583a4;
-  --sim-strong: #3b77b3;
-  --band: rgba(33, 76, 131, .10);
-  --grid: rgba(33, 76, 131, .13);
+  --soft: #709bc7;
+  --sim: #709bc7;
+  --sim-strong: #4c7dae;
+  --rest: #d9e2ec;
+  --tab: #ffffff;
+  --grid: rgba(36, 73, 107, .15);
+  --field: #7d8b9c;
   --scrim: rgba(20, 34, 54, .35);
-  --raised-sm: 2px 2px 6px var(--shadow-dark), -2px -2px 6px var(--shadow-light);
-  --inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
 }
 [data-theme="dark"] {
-  --sim: #6b87a6;
-  --sim-strong: #8fbbe8;
-  --band: rgba(180, 197, 219, .10);
-  --grid: rgba(180, 197, 219, .13);
-  --scrim: rgba(0, 0, 0, .5);
+  --soft: #7fabd9;
+  --sim: #709bc7;
+  --sim-strong: #7fabd9;
+  --rest: #2c3a4a;
+  --tab: #3a4859;
+  --grid: rgba(180, 197, 219, .16);
+  --field: #6f8096;
+  --scrim: rgba(0, 0, 0, .6);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --sim: #6b87a6;
-    --sim-strong: #8fbbe8;
-    --band: rgba(180, 197, 219, .10);
-    --grid: rgba(180, 197, 219, .13);
-    --scrim: rgba(0, 0, 0, .5);
+    --soft: #7fabd9;
+    --sim: #709bc7;
+    --sim-strong: #7fabd9;
+    --rest: #2c3a4a;
+    --tab: #3a4859;
+    --grid: rgba(180, 197, 219, .16);
+    --field: #6f8096;
+    --scrim: rgba(0, 0, 0, .6);
   }
 }
 
@@ -41,12 +49,12 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter Tight', sy
 .brand { display: flex; align-items: center; gap: 8px; color: var(--logo); text-decoration: none; font-weight: 600; font-size: 16px; }
 .brand svg { width: 26px; height: 22px; }
 .top-end { display: flex; align-items: center; gap: 8px; }
-.seg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; box-shadow: var(--inset); }
+.seg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: var(--band); }
 .seg a { width: 40px; height: 32px; display: grid; place-items: center; border-radius: 9px; color: var(--muted); }
-.seg a[aria-current=page] { background: var(--bg); color: var(--primary); box-shadow: var(--raised-sm); }
+.seg a[aria-current=page] { background: var(--tab); border: 1px solid var(--field); color: var(--primary); }
 .seg .icon { width: 19px; height: 19px; }
-.lang-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--primary); background: var(--bg); border: 0; border-radius: 10px;
-  height: 38px; min-width: 40px; box-shadow: var(--raised-sm); cursor: pointer; }
+.lang-btn { font: inherit; font-size: 13px; font-weight: 600; color: var(--primary); background: none; border: 0; border-radius: 10px;
+  height: 38px; min-width: 40px; cursor: pointer; }
 .info-btn { display: grid; place-items: center; color: var(--muted); }
 .info-btn .icon { width: 19px; height: 19px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -67,15 +75,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 @media (max-width: 359px) { .prompt { font-size: 18px; } }
 .prompt:focus, .stage:focus { outline: none; }
 .prompt .w { display: inline-block; }
-.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--own); margin-bottom: 6px; }
 .stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
 .prompt-sub { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-wrap: pretty; }
 .prompt-do, .slot .prompt-do { display: block; margin: 7px 0 0; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: 0; color: var(--primary); text-wrap: balance; }
-.prompt-do:is(.strong, .warn) { color: var(--accent); }
+.prompt-do:is(.strong, .warn) { color: var(--own); }
 /* The reader's own expectation: the figure first */
 .expect { display: block; text-align: center; }
 .expect-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.stage .expect-figure { display: block; margin: 4px 0; font-size: 64px; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.stage .expect-figure { display: block; margin: 4px 0; font-size: 64px; line-height: 1; letter-spacing: -.03em; color: var(--own); }
 .stage .expect-figure.words { font-size: 36px; margin: 12px 0 8px; }
 .expect-text { display: block; font-size: 22px; font-weight: 600; line-height: 1.15; }
 @media (max-height: 780px) { .stage .expect-figure { margin: 2px 0; font-size: 54px; } .expect-text { font-size: 19px; } }
@@ -165,17 +173,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
 .draw-next .act.main { flex: 1; max-width: 300px; font-size: 17px; font-weight: 600; }
 @media (max-width: 359px) { .draw-next .act { padding: 0 10px; } .draw-next .act.main { font-size: 16px; } }
-.act:disabled { opacity: .6; box-shadow: none; cursor: default; }
+.act:disabled { opacity: .6; cursor: default; }
 /* Nothing moves on without this button: large, and it calls again when it has not been pressed for a while */
 .next .act { width: 100%; max-width: 400px; height: 50px; justify-content: center; font-size: 17px; font-weight: 600; }
 .next:not(.out) .act { animation: call 1.8s ease-out 5s 6; }
 .next:not(.out) .act:active { animation: none; }
-@keyframes call { from { box-shadow: var(--raised-sm), 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); } 70%, to { box-shadow: var(--raised-sm), 0 0 0 12px transparent; } }
+@keyframes call { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); } 70%, to { box-shadow: 0 0 0 12px transparent; } }
 @media (prefers-reduced-motion: reduce) { .next:not(.out) .act { animation: none; } }
 .act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; font: inherit;
-  font-size: 14px; font-weight: 500; color: var(--primary); background: var(--bg); box-shadow: var(--raised-sm); cursor: pointer; text-decoration: none; }
-.act:active { box-shadow: var(--inset); }
+  font-size: 14px; font-weight: 500; color: var(--primary); background: var(--band); cursor: pointer; text-decoration: none; }
+.act:not(.main) { border: 1px solid var(--field); }   /* a flat button still has to look like one */
+.act:active { background: color-mix(in srgb, var(--primary) 18%, var(--bg)); }
 .act.main { background: var(--primary); color: var(--on-primary); }
+.act.main:active { background: color-mix(in srgb, var(--primary) 82%, var(--bg)); }
 .act .icon { width: 17px; height: 17px; }
 
 /* Chart */
@@ -185,22 +195,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .chart .axis-text { transition: opacity .6s; }
-.chart .user { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.chart .user { fill: none; stroke: var(--own); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .chart .sim { fill: none; stroke: var(--sim); stroke-width: .72; opacity: .54; stroke-linejoin: round; }
-.chart .user {
-  filter: drop-shadow(0 0 1px var(--bg));
-}
-/* The published average: always black (light in dark mode); the reader's expectation always orange, the examples always blue */
+/* Told apart by their form as much as their colour: the published average is a black point (light in dark mode), the reader's expectation is night blue,
+   dashed with a hollow point once it is confirmed, the examples are plain soft-blue lines */
+.chart .user.told { stroke-dasharray: 7 7; }
+.chart .hollow { fill: var(--bg); stroke: var(--own); stroke-width: 3; }
 .chart .leader { stroke: var(--logo); stroke-width: 1.2; }
 .chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
-.chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.chart .estimate-dot, .chart .start { fill: var(--accent); }
+.chart .friend { fill: none; stroke: var(--sim-strong); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart .start { fill: var(--own); }
 @media (min-width: 900px) { .chart text { font-size: 14px; } }
 .chart .tag { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
-.chart .tag.user-tag { fill: var(--accent); font-size: 13px; stroke-width: 4px; }
+.chart .tag.user-tag { fill: var(--own); font-size: 13px; stroke-width: 4px; }
 .chart .tag.mean-tag { fill: var(--logo); font-size: 13px; stroke-width: 4px; }
-.chart .tag.friend-tag { fill: var(--primary); }
-.chart .pulse { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
+.chart .tag.friend-tag { fill: var(--muted); }
+.chart .pulse { fill: none; stroke: var(--own); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.3); opacity: 0; } }
 .fade-in { animation: fadein .6s ease-out both; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
@@ -211,7 +221,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 
 /* Bottom sheet (data source and method) */
 dialog.sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 86dvh; background: var(--bg); color: var(--text);
-  border-radius: 24px 24px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, .18); -webkit-user-select: text; user-select: text; }
+  border-radius: 24px 24px 0 0; -webkit-user-select: text; user-select: text; }
 dialog.sheet::backdrop { background: var(--scrim); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 dialog.sheet[open] { animation: rise .28s ease-out; }
 dialog:focus, dialog:focus-visible { outline: none; }
@@ -233,9 +243,8 @@ dialog:focus, dialog:focus-visible { outline: none; }
 .sheet .legal a { color: var(--primary); }
 .sheet .close { margin-top: 18px; width: 100%; justify-content: center; }
 /* The study sheet is long: its button stays in view, the text scrolls under it */
-#source .close { position: sticky; bottom: 0; height: 48px; margin-top: 28px; box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+#source .close { position: sticky; bottom: 0; height: 48px; margin-top: 28px; box-shadow: 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 #source .close::before { content: ''; position: absolute; left: -10px; right: -10px; bottom: calc(100% + 10px); height: 14px; background: linear-gradient(to top, var(--bg), transparent); pointer-events: none; }
-#source .close:active { box-shadow: var(--inset), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 #source a { scroll-margin-bottom: 80px; }
 #source h2:focus { outline: none; }
 
@@ -244,10 +253,10 @@ dialog:focus, dialog:focus-visible { outline: none; }
   transition: opacity .25s, transform .25s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .gone { opacity: 0 !important; transition: none !important; }
-.chart .goal { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .45; }
+.chart .goal { stroke: var(--own); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .45; }
 .chart .goal.wait { stroke-width: 2.4; opacity: 1; }
-.chart .go-on { fill: var(--accent); font-size: 15px; }
-.chart .end-dot { fill: var(--accent); }
+.chart .go-on { fill: var(--own); font-size: 15px; }
+.chart .end-dot { fill: var(--own); }
 .chart .end-dot.wait { animation: wait 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes wait { 50% { transform: scale(1.8); } }
 
@@ -256,17 +265,17 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .quiz h2 { line-height: 1.25; }
 /* Small screens: the button stays visible, the text scrolls under it */
 .quiz .quiz-feedback ~ .close { position: sticky; bottom: 0;
-  box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
+  box-shadow: 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 .quiz h2:focus, .quiz-feedback:focus { outline: none; }
 /* Phone held sideways */
 @media (min-height: 481px), (orientation: portrait) { .quiz .close { height: 50px; font-size: 17px; font-weight: 600; } }
 .quiz .quiz-q { font-size: 16px; color: var(--muted); margin: 8px 0 16px; text-wrap: pretty; }
 .quiz .quiz-q strong { display: block; margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
 .quiz-options { display: grid; gap: 8px; }
-.quiz-option { font: inherit; font-size: 16px; text-align: left; color: var(--text); background: var(--bg); border: 0; border-radius: 12px;
-  padding: 11px 14px; box-shadow: var(--raised-sm); cursor: pointer; }
+.quiz-option { font: inherit; font-size: 16px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--field); border-radius: 12px;
+  padding: 10px 13px; cursor: pointer; }
 .quiz-option:disabled { cursor: default; }
-.quiz-option.chosen { box-shadow: var(--inset); color: var(--primary); font-weight: 600; }
+.quiz-option.chosen { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; opacity: 1; }
 .quiz-feedback p { margin-top: 10px; font-size: 16px; line-height: 1.4; }
 .quiz-feedback > p:first-child { margin-top: 12px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; color: var(--primary); }
 /* Two people, a brace, and their average, which neither of them reached (mock-up of 2026-12-24) */
