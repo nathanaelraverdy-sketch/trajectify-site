@@ -231,7 +231,7 @@
     for (const id of ['ask', 'draw-foot']) $(id).classList.add('out');
     renderResult();
     await S.wait(300);
-    await S.reveal({ draw: renderResult, expected: Math.round(userCurve()[N - 1]) });   // to the nearest whole %
+    await S.reveal({ draw: renderResult, expected: Math.round(userCurve()[N - 1]), own: userCurve() });   // to the nearest whole %
     window.TRJ_QUIZ.start();
   }
 

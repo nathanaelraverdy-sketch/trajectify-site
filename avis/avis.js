@@ -30,7 +30,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.6 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'aperçu privé, graphique 2.5 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
@@ -57,7 +57,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.6 of 24 December 2026', curve: 'drawing', number: 'number',
+      version: 'private preview, chart 2.5 of 24 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };

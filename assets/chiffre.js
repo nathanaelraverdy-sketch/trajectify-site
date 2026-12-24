@@ -203,7 +203,7 @@
     await S.drawIn(L.user.firstChild, 700);
     for (const layer of [L.tags, L.end]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }
     await S.wait(400);
-    await S.reveal({ draw: renderResult, expected: est() });
+    await S.reveal({ draw: renderResult, expected: est(), own: [est(), est()] });
     await leaving;
     state.phase = 'result';
     window.TRJ_QUIZ.start();
