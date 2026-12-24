@@ -217,6 +217,7 @@
   .status { bottom: calc(62px + env(safe-area-inset-bottom)); }
   .remember .next { bottom: calc(10px + env(safe-area-inset-bottom)); }
   .remember .next .act, .remember .next .back { height: 44px; }
+  .remember .next.alone ~ .below-arrow { bottom: calc(10px + env(safe-area-inset-bottom)); height: 44px; }
 }
 /* 100 people at one year: five bars of one colour, whatever the level chosen. A bracket goes over the bars that are counted.
    The choice of a level stays discreet, under the results: they are to be read before anything is pressed (audit of 5.8) */
@@ -287,8 +288,12 @@
 .status.below { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent calc(100% - 8px)); mask-image: linear-gradient(#000 calc(100% - 56px), transparent calc(100% - 8px)); }
 /* and an arrow, over the buttons, says that there is more to see; it goes once the end is reached */
 .remember .below-arrow { position: absolute; z-index: 1; right: 8px; bottom: calc(86px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--on-primary); cursor: pointer; animation: fadein .4s .6s ease-out both; }
-.below-arrow[hidden] { display: none; }
+.next.alone.long .back { margin-right: 62px; }
+/* Beside "Back" alone, in the same row: it covers no text */
+.next.alone ~ .below-arrow { right: max(16px, 50% - 200px); bottom: calc(20px + env(safe-area-inset-bottom)); width: 50px; height: 50px; }
+.remember .below-arrow[hidden] { display: none; }
 .below-arrow .icon { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--primary); transform: rotate(90deg); }
+.next.alone ~ .below-arrow .icon { width: 44px; height: 44px; padding: 11px; justify-self: end; }
 /* A phone with the page enlarged (about 150%): the two tiles keep their words inside */
 @media (max-width: 300px) and (orientation: portrait) {
   .why .factors li, .why .factors li:last-child { flex-direction: column; padding: 8px 2px; gap: 4px; }

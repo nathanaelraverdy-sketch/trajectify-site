@@ -115,7 +115,7 @@ window.TRJ_RETENIR = (function () {
       start: 'Départ', end: '1\u00a0an', from: ['Poids', 'de départ'], gain: 'Prise de poids', loss: 'Perte de poids',
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: 'de perte', gained: 'de prise', same: 'Poids stable',
       note: ['Exemples simulés,', 'et non parcours de patients réels.'],
-      others: ['Voir 94\u00a0autres exemples simulés', 'Revenir aux six exemples'], explore: 'Explorer les résultats de l’étude', results: 'Découvrir les résultats à un\u00a0an',
+      others: ['Voir 94\u00a0autres exemples simulés', 'Revenir aux six exemples'], explore: 'Aller plus loin', results: 'Découvrir les résultats à un\u00a0an',
       keep: ['La moyenne décrit un groupe.', 'Elle ne prédit pas votre propre résultat.'],
       question: 'Une dernière question (facultative)', finish: 'Terminer', more: 'Aller plus loin' },
     en: { back: 'Back',
@@ -125,7 +125,7 @@ window.TRJ_RETENIR = (function () {
       start: 'Start', end: '1\u00a0year', from: ['Starting', 'weight'], gain: 'Weight gain', loss: 'Weight loss',
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: 'loss', gained: 'gain', same: 'Stable weight',
       note: ['Simulated examples,', 'not the journeys of real patients.'],
-      others: ['See 94\u00a0more simulated examples', 'Back to the six examples'], explore: 'Explore the study results', results: 'See the one-\u2060year results',
+      others: ['See 94\u00a0more simulated examples', 'Back to the six examples'], explore: 'Go further', results: 'See the one-\u2060year results',
       keep: ['An average describes a group.', 'It does not predict your own result.'],
       question: 'One last question (optional)', finish: 'Finish', more: 'Go further' },
   };
@@ -388,7 +388,8 @@ window.TRJ_RETENIR = (function () {
   function overflow() {
     const below = !status.classList.contains('out') && status.scrollHeight - status.clientHeight - status.scrollTop > 2;
     status.classList.toggle('below', below);
-    arrow.hidden = !below || panel === 'data' && status.scrollTop > 20;   // a long text: once it has moved, the arrow would only cover it
+    arrow.hidden = !below;
+    next.classList.toggle('long', status.scrollHeight - status.clientHeight > 2);   // keeps the arrow's place beside "Back", even once it is gone
   }
   status.addEventListener('scroll', overflow, { passive: true });
   new ResizeObserver(overflow).observe(status);
