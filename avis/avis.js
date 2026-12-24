@@ -23,14 +23,14 @@ window.TRJ_AVIS = (function () {
       toShare: 'Partagez\u2011le par message ou par e\u2011mail, avec la personne qui vous a envoyé le lien.',
       toCopy: 'Copiez vos réponses, puis collez\u2011les dans un message ou un e\u2011mail à la personne qui vous a envoyé le lien.',
       share: 'Partager mon avis', copy: 'Copier mes réponses',
-      learned: '« Explorer les résultats de l’étude » ouvert avant de répondre', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
+      learned: 'Partie facultative (chiffres de l’étude) ouverte avant de répondre', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
       includes: 'Le texte indique aussi la version du site et du test, et les rubriques facultatives ouvertes avant de répondre.',
       view: 'Voir mes réponses', skip: 'Terminer sans partager',
       copied: 'Réponses copiées.', paste: 'Collez-les maintenant dans un message ou un e-mail à la personne qui vous a envoyé le lien.',
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.4.3 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
+      version: 'site public, version 5.5 du 24 décembre 2026', curve: 'dessin', number: 'chiffre',
       privacy: 'Le site n’envoie pas vos réponses et ne les conserve pas.',
     },
     en: {
@@ -50,14 +50,14 @@ window.TRJ_AVIS = (function () {
       toShare: 'Share it by message or email with the person who sent you the link.',
       toCopy: 'Copy your responses, then paste them into a message or email to the person who sent you the link.',
       share: 'Share my feedback', copy: 'Copy my responses',
-      learned: '“Explore the study results” opened before answering', yes: 'yes', unread: 'yes, no topic read', no: 'no',
+      learned: 'Optional part (figures from the study) opened before answering', yes: 'yes', unread: 'yes, no topic read', no: 'no',
       includes: 'The text also gives the version of the site and of the test, and the optional topics opened before answering.',
       view: 'Review my responses', skip: 'Finish without sharing',
       copied: 'Responses copied.', paste: 'Now paste them into a message or email to the person who sent you the link.',
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.4.3 of 24 December 2026', curve: 'drawing', number: 'number',
+      version: 'public site, version 5.5 of 24 December 2026', curve: 'drawing', number: 'number',
       privacy: 'The site does not send or keep your answers.',
     },
   };
@@ -166,9 +166,10 @@ window.TRJ_AVIS = (function () {
   let state = 'ask', canceled = false, busy = false, shown = 0;
   // While there are answers to share, nothing in the header leaves the page: a stray press would erase them. The switch between
   // the two versions is hidden, the logo stays but does nothing, and the legal pages open in another tab
-  const brand = document.querySelector('.brand'), versions = document.querySelector('.seg'), pages = document.querySelectorAll('#source .legal a');
+  const brand = document.querySelector('.brand'), versions = document.querySelectorAll('.seg, .other-way'), pages = document.querySelectorAll('#source .legal a');
   function protect(unsent) {
-    brand.inert = versions.hidden = unsent;
+    brand.inert = unsent;
+    versions.forEach(e => { e.hidden = unsent; });
     pages.forEach(a => { if (unsent) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); } });
   }
   function write() {

@@ -1,6 +1,5 @@
 // Shared by index.html (the curve test) and chiffre.html: the full-screen scene and its motion.
-// Everything on screen (question, drawing or number, axes) breaks into small dots in the app's blue,
-// and the dots fly to re-form the chart: the trajectories build from left to right, as time passes.
+// The chart, the reader's expectation, then the average of the study beside it.
 window.TRJ_SCENE = (function () {
   'use strict';
 
@@ -17,13 +16,13 @@ window.TRJ_SCENE = (function () {
   const study = {
     fr: [
       ['L’étude', population.fr],
-      ['Publié, estimé ou simulé\u00a0?', 'Publié\u00a0: la perte de poids moyenne à un an (8,7\u00a0%), les moyennes selon l’arrêt ou la poursuite du traitement et la répartition des résultats à un an. Ces chiffres viennent de l’étude.\nEstimé\u00a0: le trajet de cette moyenne entre le départ et un an. Nous l’avons relevé sur un graphique de l’étude, c’est une approximation. Il a servi à construire les 100\u00a0lignes, mais il n’est pas dessiné\u00a0: la moyenne est un seul point, à un an.\nSimulé\u00a0: les 100\u00a0lignes de la partie facultative. Ce ne sont pas de vrais parcours de patients. Leurs points d’arrivée sont construits à partir des résultats publiés à un an, leur forme avant un an est simulée. Une position à 3 ou 6\u00a0mois n’est pas un résultat attendu.\nLes cinq courbes annotées sont de simples schémas\u00a0: elles n’indiquent pas la fréquence des résultats.'],
+      ['Publié, simulé ou supposé\u00a0?', 'Publié\u00a0: la perte de poids moyenne à un an (8,7\u00a0%), les moyennes selon l’arrêt ou la poursuite du traitement et la répartition des résultats à un an. Ces chiffres viennent de l’étude.\nSimulé, à partir de ces résultats\u00a0: les points d’arrivée des 100\u00a0lignes de la partie facultative. Ensemble, ils ont la même moyenne, la même dispersion et la même répartition que les résultats publiés.\nSupposé\u00a0: la forme de ces lignes avant un an, leurs écarts en cours de route et les reprises de poids éventuelles. Retrouver les résultats à un an ne prouve pas que le trajet est juste. Une position à 3 ou 6\u00a0mois n’est pas un résultat attendu. Le trajet de la moyenne, relevé sur un graphique de l’étude, est une approximation\u00a0: il n’est pas dessiné.\nCes 100\u00a0lignes sont un ensemble d’exemples parmi plusieurs possibles. Elles ne reconstituent pas les parcours des patients de l’étude.\nLes cinq courbes annotées sont de simples schémas\u00a0: ce ne sont pas cinq catégories de l’étude et elles n’indiquent pas la fréquence des résultats.'],
       ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. Un traitement y est compté comme arrêté après plus de 90\u00a0jours sans médicament\u00a0: dans les 3 premiers mois, ou entre 3 et 12 mois. Sinon, il est compté comme poursuivi, même avec une interruption plus courte ou un changement de médicament. Ce sont des associations, pas des causes prouvées. L’étude n’a pas relevé la participation à des programmes portant sur le mode de vie ni l’accompagnement nutritionnel\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris) → ${a}. De 5 à moins de 10 % → ${b}. De 10 à moins de 15 % → ${c}. De 15 à moins de 20 % → ${d}. Au moins 20 % → ${e}.`],
     ],
     en: [
       ['The study', population.en],
-      ['Published, estimated or simulated?', 'Published: the average weight loss at one year (8.7%), the averages for people who stopped or continued treatment, and the spread of results at one year. These figures come from the study.\nEstimated: the path of that average between the start and one year. We read it from a chart in the study, so it is an approximation. It helped to build the 100\u00a0lines, but it is not drawn: the average is a single point, at one year.\nSimulated: the 100\u00a0lines in the optional part. They are not real patient journeys. Their end points are built from the published one-year results; their shape before one year is simulated. A position at 3 or 6\u00a0months is not an expected result.\nThe five labelled curves are simple sketches: they do not show how common each result is.'],
+      ['Published, simulated or assumed?', 'Published: the average weight loss at one year (8.7%), the averages for people who stopped or continued treatment, and the spread of results at one year. These figures come from the study.\nSimulated, from those results: the end points of the 100\u00a0lines in the optional part. Together, they have the same average, the same spread and the same breakdown as the published results.\nAssumed: the shape of these lines before one year, the gaps between them along the way and any weight regain. Matching the one-year results does not prove that the path is right. A position at 3 or 6\u00a0months is not an expected result. The path of the average, read from a chart in the study, is an approximation, so it is not drawn.\nThese 100\u00a0lines are one set of examples among several possible ones. They do not reconstruct the journeys of the patients in the study.\nThe five labelled curves are simple sketches: they are not five categories from the study and do not show how common each result is.'],
       ['Why results differ', 'In the study, losing at least 10% of body weight in one year was more common with one of the two medications studied, with a high dose, and among people who had not stopped treatment or had stopped later. Treatment is counted there as stopped after more than 90\u00a0days without medication: within the first 3 months, or between 3 and 12 months. Otherwise it is counted as continued, even with a shorter break or a change of medication. These are associations, not proven causes. The study did not record participation in lifestyle programmes or nutritional counselling, so it cannot assess the role of eating habits or physical activity. The other factors shown are general: they are not findings of this study.'],
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain) → ${a}. 5% to under 10% → ${b}. 10% to under 15% → ${c}. 15% to under 20% → ${d}. At least 20% → ${e}.`],
     ],
@@ -83,11 +82,11 @@ window.TRJ_SCENE = (function () {
   }
   // On the chart, the average is a single point: only the one-year result was published as such, its path is an estimate
   // (asked for on 2026-12-24)
-  const pointLabel = { fr: 'Moyenne\u00a0: ', en: 'Average: ' };
+  const pointLabel = { fr: 'Moyenne', en: 'Average' };
   // On the first two pages, the question above the button and the button
   const discover = {
     fr: [['Et dans la vie réelle\u00a0?', 'Découvrir les résultats'], ['Mais tout le monde a-t-il perdu 8,7\u00a0%\u00a0?', 'Découvrir les différences']],
-    en: [['What happened in real\u00a0life?', 'Discover the results'], ['But did everyone lose\u00a08.7%?', 'Discover the differences']],
+    en: [['And in real\u00a0life?', 'Discover the results'], ['But did everyone lose\u00a08.7%?', 'Discover the differences']],
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -102,7 +101,7 @@ window.TRJ_SCENE = (function () {
   function geometry(svg) {
     const r = svg.getBoundingClientRect();
     const w = r.width, h = r.height;
-    const m = { l: w < 310 ? 82 : w < 480 ? 90 : 104, r: 8, t: 6, b: 28 };   // left: the axis is named in words
+    const m = { l: w < 310 ? 58 : w < 480 ? 66 : 76, r: 8, t: 6, b: 28 };
     const plotW = w - m.l - m.r;
     const plotH = Math.min(h - m.t - m.b, plotW * 1.7);
     const y0 = m.t + (h - m.t - m.b - plotH) / 4;
@@ -156,35 +155,37 @@ window.TRJ_SCENE = (function () {
     return e;
   };
 
-  // Axes: a few light lines, named in words rather than with minus signs. Returns the layers to draw in.
+  // Axes: a few light lines, in percent of the starting weight (mock-up of 2026-12-24). Returns the layers to draw in.
+  // `drawing`: the starting weight is named, not numbered. `half`: the middle of the year is marked
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   const AXIS = {
-    fr: { above: v => `${v}\u00a0% de prise`, start: 'Poids initial', below: v => `${v}\u00a0% de perte`, months: ['Début', '6\u00a0mois', '1\u00a0an'], gain: 'Prise de poids', loss: 'Perte de poids' },
-    en: { above: v => `${v}% gain`, start: 'Starting weight', below: v => `${v}% loss`, months: ['Start', '6\u00a0months', '1\u00a0year'], gain: 'Weight gain', loss: 'Weight loss' },
+    fr: { percent: '\u00a0%', start: ['Poids', 'initial'], months: ['Départ', '6\u00a0mois', '1\u00a0an'], gain: 'Prise de poids', loss: 'Perte de poids' },
+    en: { percent: '%', start: ['Starting', 'weight'], months: ['Start', '6\u00a0months', '1\u00a0year'], gain: 'Weight gain', loss: 'Weight loss' },
   };
-  function axes(svg, g) {
+  function axes(svg, g, { drawing = false, half = false } = {}) {
     const names = AXIS[language()];
     svg.textContent = '';
     svg.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`);
     const L = {};
-    for (const name of ['band', 'grid', 'sims', 'user', 'end', 'average', 'tags', 'top']) L[name] = el('g', {}, svg);
+    for (const name of ['grid', 'sides', 'sims', 'user', 'end', 'average', 'tags', 'top']) L[name] = el('g', {}, svg);
     L.grid.setAttribute('class', 'grid');
-    const write = (attrs, words, layer) => { el('text', attrs, layer).textContent = words; };
+    const write = (x, y, anchor, words, cls = 'axis-text') => { el('text', { x, y, 'text-anchor': anchor, class: cls }, cls === 'zone-name' ? L.sides : L.grid).textContent = words; };
+    const low = g.Y(0) - g.Y(10) < 18;   // a phone held sideways: every other line is named, so that the words stay apart
     for (const v of [10, 0, -10, -20, -30, -40]) {
-      el('line', { x1: g.x0, x2: g.x1, y1: g.Y(v), y2: g.Y(v), class: v === 0 ? 'zero' : 'gridline' }, L.grid);
-      write({ x: g.x0 - 10, y: g.Y(v) + 4, 'text-anchor': 'end', class: 'axis-text' }, v > 0 ? names.above(v) : v < 0 ? names.below(-v) : names.start, L.grid);
+      const y = g.Y(v);
+      el('line', { x1: g.x0, x2: g.x1, y1: y, y2: y, class: v === 0 ? 'zero' : 'gridline' }, L.grid);
+      if (low && v % 20) continue;
+      if (v === 0 && drawing) names.start.forEach((word, i) => write(g.x0 - 16, y - 3 + i * 14, 'end', word));   // clear of the ring around the first point
+      else write(g.x0 - 10, y + 4, 'end', `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}${names.percent}`);
     }
     [0, 6, 12].forEach((mo, i) => {
-      write({ x: g.X(mo), y: g.y1 + 21, 'text-anchor': ['start', 'middle', 'end'][i], class: 'axis-text' }, names.months[i], L.grid);
+      if (mo !== 6 || drawing || half) write(g.X(mo), g.y1 + 21, ['start', 'middle', 'end'][i], names.months[i]);
     });
-    // Gain and loss, behind the reader's own line: two shades of the same blue, neither better than the other
-    L.zones = () => {
-      const zone = (from, to, name, y) => {
-        el('rect', { x: g.x0, y: from, width: g.x1 - g.x0, height: to - from, rx: 9, class: `zone ${name}` }, L.band);
-        if (g.y1 - g.y0 > 170) write({ x: g.x0 + 10, y, class: 'zone-name' }, names[name], L.band);
-      };
-      zone(g.y0, g.Y(0) - 4, 'gain', g.y0 + 15);
-      zone(g.Y(0) + 4, g.y1 + 5, 'loss', g.y1 - 8);
+    // Which side is which, in words. `under`: at the bottom, out of the way of the lines
+    L.names = under => {
+      if (low) return;
+      write(g.x0 + 6, g.Y(10) - 8, 'start', names.gain, 'zone-name');
+      write(g.x0 + (under ? 6 : 20), under ? g.Y(-40) - 8 : g.Y(0) + 24, 'start', names.loss, 'zone-name');
     };
     return L;
   }
@@ -192,11 +193,11 @@ window.TRJ_SCENE = (function () {
   // What the reader expects at one year, in large type: a loss, a gain, or about the same weight. No study figure here
   const EXPECT = {
     fr: { name: 'Votre attente', loss: 'de perte de poids', gain: 'de prise de poids', time: ' en un\u00a0an', same: 'Un poids stable', over: 'sur un\u00a0an',
-      title: 'Dans la vie réelle', average: 'Moyenne de l’étude', after: 'Après un an',
-      study: 'Une étude en vie réelle auprès d’adultes sans diabète de type\u00a02 ayant commencé un médicament pour perdre du poids, y compris ceux qui l’ont arrêté.' },
+      title: 'Et dans la vie réelle\u00a0?', average: 'Moyenne de l’étude', after: 'Après un an',
+      study: 'Étude en vie réelle auprès de 6\u00a0477\u00a0adultes sans diabète de type\u00a02, ayant commencé un médicament pour perdre du\u00a0poids.' },
     en: { name: 'Your expectation', loss: 'weight loss', gain: 'weight gain', time: ' after one\u00a0year', same: 'Stable weight', over: 'over one\u00a0year',
-      title: 'In real life', average: 'Study average', after: 'After one year',
-      study: 'A real-\u2060world study of adults without type\u00a02 diabetes who started weight-\u2060loss medication, including those who stopped.' },
+      title: 'And in real\u00a0life?', average: 'Study average', after: 'After one year',
+      study: 'Real-\u2060world study of 6,477\u00a0adults without type\u00a02 diabetes who started weight-\u2060loss\u00a0medication.' },
   };
   function expectation(change) {
     const words = EXPECT[language()];
@@ -238,29 +239,16 @@ window.TRJ_SCENE = (function () {
     return (Math.abs(gap) < 1.5 ? late(own) - late(average) : gap) < 0;
   }
 
-  // The average observed at one year: a point, with its name clear of the reader's line. `L.near`: the two almost meet
+  // The average observed at one year: a point, always in the colour of the published figures, with its name clear of the reader's line. `L.near`: the two almost meet
   function averagePoint(L, g, own) {
     const end = chartData.mean.at(-1), y = g.Y(end);
     el('circle', { cx: g.x1, cy: y, r: 6, class: 'mean-dot' }, L.average);
-    const at = endName(L.average, g, pointLabel[language()] + loss(end), 'mean-tag', own ? under(own) : true, end, ...(own ? [own] : []));
+    const at = endName(L.average, g, pointLabel[language()] + (own ? '' : `${language() === 'fr' ? '\u00a0' : ''}: ${loss(end)}`), 'mean-tag', own ? under(own) : true, end, ...(own ? [own] : []));
     if (y - at > 20) el('path', { d: `M${g.x1} ${at + 5}V${y - 8}`, class: 'leader' }, L.average);   // ties the name to its point
     L.near = !!own && Math.abs(g.Y(own.at(-1)) - y) < 9;
   }
 
-  // ---------------------------------------------------------------- Points to break apart / to re-form
-
-  // Points every `gap` pixels along a polyline, in screen coordinates
-  function polylinePoints(pts, gap) {
-    const out = [];
-    for (let i = 1; i < pts.length; i++) {
-      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
-      const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / gap));
-      for (let k = 0; k < n; k++) out.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]);
-    }
-    if (pts.length) out.push(pts[pts.length - 1]);
-    return out;
-  }
-  const curvePoints = (g, vals, gap) => polylinePoints(vals.map((v, i) => { const [x, y] = g.pt(i, v); return [g.sx(x), g.sy(y)]; }), gap);
+  // ---------------------------------------------------------------- A number that breaks into dots
 
   // Wrap each word in a span, so the text can later be redrawn word by word and broken into dots
   function setWords(el, text) {
@@ -289,95 +277,12 @@ window.TRJ_SCENE = (function () {
     return pts;
   }
 
-  // ---------------------------------------------------------------- The morph
-
   const hexToRgb = hex => {
     const m = hex.replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
     return m ? m.slice(1).map(h => parseInt(h, 16)) : [80, 110, 160];
   };
   const mix = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
   const easeInOut = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
-
-  // sources: [{ x, y, c }] dots of what is on screen (c: hex colour)
-  // targets: [{ x, y, c }] dots of the chart to form (c: the colour they take on landing)
-  // x0, x1: screen span of the chart; onSweep(x) is called each frame with how far the chart is uncovered.
-  function morph({ sources, targets, x0, x1, onSweep, onDone }) {
-    if (reducedMotion || !sources.length || !targets.length) { onSweep?.(Infinity); onDone?.(); return; }
-    const canvas = document.getElementById('fx');
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = innerWidth, H = innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr; canvas.hidden = false;
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const BLUE = hexToRgb(css('--primary'));
-
-    // Pair sources and targets by horizontal order (with a little shuffling): dots flow down into place
-    const byX = arr => arr.map((p, i) => ({ p, k: p.x + (Math.random() - 0.5) * 90, i })).sort((a, b) => a.k - b.k).map(o => o.p);
-    const src = byX(sources), tgt = byX(targets);
-    const DISSOLVE = 420, SWEEP = 1000, FLIGHT = 1050, FADE = 380;
-    const parts = tgt.map((t, j) => {
-      const s = src[Math.floor(j * src.length / tgt.length)];
-      const jitter = src.length < tgt.length ? 3 : 0;   // more targets than sources: spread the copies a little
-      const sx = s.x + (Math.random() - 0.5) * jitter * 2, sy = s.y + (Math.random() - 0.5) * jitter * 2;
-      const a = Math.random() * Math.PI * 2, drift = 4 + Math.random() * 16;
-      const mx = (sx + t.x) / 2, my = (sy + t.y) / 2, len = Math.hypot(t.x - sx, t.y - sy);
-      const side = (Math.random() - 0.5) * 0.9;
-      return {
-        sx, sy, dx: Math.cos(a) * drift, dy: Math.sin(a) * drift,
-        // Curved flight: the control point is pushed sideways and slightly up
-        cx: mx - (t.y - sy) / (len || 1) * len * side, cy: my + (t.x - sx) / (len || 1) * len * side - 40,
-        tx: t.x, ty: t.y,
-        from: hexToRgb(s.c), to: hexToRgb(t.c),
-        delay: DISSOLVE * 0.6 + clamp((t.x - x0) / (x1 - x0), 0, 1) * SWEEP + Math.random() * 160,
-        r: 1 + Math.random() * 0.9,
-      };
-    });
-    // Sources that find no target drift away and fade
-    const extra = src.length > tgt.length ? src.filter((_, i) => i % Math.ceil(src.length / (src.length - tgt.length)) === 0) : [];
-    const strays = extra.map(s => ({ x: s.x, y: s.y, vx: (Math.random() - 0.5) * 80, vy: -20 - Math.random() * 60, c: hexToRgb(s.c) }));
-
-    const t0 = performance.now();
-    const total = DISSOLVE * 0.6 + SWEEP + 160 + FLIGHT + FADE;
-    const frame = now => {
-      const T = now - t0;
-      ctx.clearRect(0, 0, W, H);
-      // The chart uncovers behind the dots, just after they land
-      onSweep?.(x0 + clamp((T - DISSOLVE * 0.6 - FLIGHT) / SWEEP, 0, 1) * (x1 - x0) + 6);
-      for (const p of parts) {
-        const d = clamp(T / DISSOLVE, 0, 1), sw = 1 - Math.pow(1 - d, 2);
-        const bx = p.sx + p.dx * sw, by = p.sy + p.dy * sw;
-        const u = clamp((T - p.delay) / FLIGHT, 0, 1), e = easeInOut(u);
-        let x, y;
-        if (u <= 0) { x = bx; y = by; }
-        else {
-          const q = 1 - e;
-          x = q * q * bx + 2 * q * e * p.cx + e * e * p.tx;
-          y = q * q * by + 2 * q * e * p.cy + e * e * p.ty;
-        }
-        // Colour: what it was → the app's blue while dissolving → its colour in the chart on landing
-        const c = u < 0.75 ? mix(p.from, BLUE, d) : mix(BLUE, p.to, (u - 0.75) / 0.25);
-        const after = T - p.delay - FLIGHT;
-        const alpha = after > 0 ? 1 - clamp(after / FADE, 0, 1) : 1;
-        if (alpha <= 0) continue;
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
-        const r = p.r * (u > 0 && u < 1 ? 1.25 : 1);
-        ctx.fillRect(x - r, y - r, r * 2, r * 2);
-      }
-      for (const s of strays) {
-        const k = clamp(T / 900, 0, 1);
-        if (k >= 1) continue;
-        ctx.globalAlpha = 1 - k;
-        const c = mix(s.c, BLUE, k);
-        ctx.fillStyle = `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
-        ctx.fillRect(s.x + s.vx * k, s.y + s.vy * k, 1.6, 1.6);
-      }
-      ctx.globalAlpha = 1;
-      if (T < total) requestAnimationFrame(frame);
-      else { ctx.clearRect(0, 0, W, H); canvas.hidden = true; onSweep?.(Infinity); onDone?.(); }
-    };
-    requestAnimationFrame(frame);
-  }
 
   // ---------------------------------------------------------------- Building the chart without dots
 
@@ -449,7 +354,7 @@ window.TRJ_SCENE = (function () {
     coming = false;
     await shown;
     source.classList.remove('out');
-    await wait(2600);
+    await wait(1200);
     await read();
     source.classList.add('out');
     langButton.removeEventListener('click', translate);
@@ -494,10 +399,10 @@ window.TRJ_SCENE = (function () {
         const a = Math.atan2(p.y - cy, p.x - cx), drift = 5 + Math.random() * 12;
         return {
           sx: p.x, sy: p.y, dx: Math.cos(a) * drift, dy: Math.sin(a) * drift, ex, ey,
-          delay: 260 + Math.random() * 260, dur: 1000 + Math.random() * 350, r: 1 + Math.random() * 0.9,
+          delay: 80 + Math.random() * 120, dur: 550 + Math.random() * 200, r: 1 + Math.random() * 0.9,
         };
       });
-      const SWELL = 320, total = 260 + 260 + 1350 + 50;
+      const SWELL = 180, total = 80 + 120 + 750 + 50;
       const t0 = performance.now();
       const frame = now => {
         const T = now - t0;
@@ -551,6 +456,6 @@ window.TRJ_SCENE = (function () {
 
   return {
     chartData, study, about, reducedMotion, css, escapeHTML, loss, geometry, el, axes, tag, endName, under,
-    polylinePoints, curvePoints, setWords, textPoints, morph, wait, drawIn, reveal, averagePoint, scatterToEdges, detectLanguage, saveLanguage,
+    setWords, textPoints, wait, drawIn, reveal, averagePoint, scatterToEdges, detectLanguage, saveLanguage,
   };
 })();

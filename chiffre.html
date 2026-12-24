@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le test de la courbe, version chiffre - Trajectify</title>
-<meta name="description" content="Écrivez au doigt la perte de poids que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez les résultats d’une étude en vie réelle.">
+<meta name="description" content="Indiquez l’évolution du poids que vous attendriez un an après le début d’un médicament pour perdre du poids, puis découvrez les résultats d’une étude en vie réelle.">
 <!-- Link preview (Instagram, WhatsApp, Messenger…): read by the apps without running JavaScript, so it must be written here -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trajectify">
@@ -28,20 +28,40 @@
 <link rel="stylesheet" href="assets/courbe.css">
 <link rel="stylesheet" href="assets/retenir.css">
 <style>
-  /* The writing area: the whole middle of the screen, a soft hollow */
-  #pad { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24px; box-shadow: var(--inset); touch-action: none;
-    cursor: crosshair; transition: box-shadow .5s, opacity .4s; }
-  #pad.gone { box-shadow: none; }
-  .pad-mark { position: absolute; inset: 0; display: grid; place-items: center; color: var(--icon-secondary); pointer-events: none; transition: opacity .3s; }
-  .pad-mark .icon { width: 46px; height: 46px; stroke-width: 1.3; animation: nudge 2.4s ease-in-out infinite; }
-  @keyframes nudge { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(6px, -6px) rotate(-8deg); } }
-  .pad-unit { position: absolute; right: 18px; bottom: 10px; font-size: 44px; font-weight: 500; color: var(--icon-secondary); pointer-events: none; transition: opacity .3s; }
-  /* The number as it was read, briefly, before it breaks into dots */
-  .big-number { position: absolute; margin: 0; left: 0; right: 0; text-align: center; font-size: 120px; font-weight: 600; letter-spacing: -.05em;
+  /* Loss or gain, the number, then the writing area: a soft hollow in what is left of the screen */
+  .entry { position: absolute; inset: 0; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); gap: 12px; transition: opacity .3s; }
+  .entry-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; box-shadow: var(--inset); }
+  .entry-ways button { height: 44px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); cursor: pointer; }
+  .entry-ways [aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  .entry-number { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; font-weight: 600; color: var(--accent); }
+  .entry-number input { width: 132px; height: 60px; padding: 0; border: 2px solid var(--icon-secondary); border-radius: 14px; background: none; font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
+    -webkit-user-select: text; user-select: text; }
+  .entry-number input:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .entry .prompt-do { margin: 0; font-size: 15px; text-align: center; }
+  .entry-pad { position: relative; min-height: 0; }
+  #pad { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px; box-shadow: var(--inset); touch-action: none; cursor: crosshair; }
+  .pad-mark { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 8px; font-size: 15px; color: var(--muted); pointer-events: none; transition: opacity .3s; }
+  .pad-mark .icon { width: 30px; height: 30px; stroke-width: 1.4; }
+  @media (max-height: 700px) { .entry { gap: 8px; } .entry-number input { height: 50px; } .entry-number { font-size: 30px; } .pad-mark { gap: 4px; } }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .entry { grid-template-columns: 1fr 1.2fr; grid-template-rows: auto auto 1fr; gap: 6px 16px; }
+    .entry-pad { grid-area: 1 / 2 / 4 / 3; }
+    .entry-ways button { height: 36px; padding: 0; font-size: 14px; white-space: nowrap; }
+    .entry-number input { height: 42px; }
+    #number-foot { flex-direction: row; align-items: flex-end; justify-content: center; gap: 20px; }
+    #number-foot .draw-next { flex: 1; max-width: 300px; }
+  }
+  /* While a phone's keyboard takes half of the page: the choice, the number and the button only */
+  @media (max-height: 520px) and (orientation: portrait) {
+    .entry-pad, #number-foot .other-way, .prompt-sub { display: none; }
+    .slot { height: 64px; }
+    .foot { height: 62px; }
+  }
+  /* The number, briefly, before it breaks into dots */
+  .big-number { position: absolute; margin: 0; left: 0; right: 0; top: calc(50% - 60px); text-align: center; font-size: 120px; font-weight: 600; letter-spacing: -.05em;
     line-height: 1; color: var(--accent); pointer-events: none; opacity: 0; transform: scale(.85); transition: opacity .3s, transform .45s cubic-bezier(.2, 1.4, .4, 1); }
   .big-number.show { opacity: 1; transform: none; }
   .big-number small { font-size: .4em; font-weight: 500; margin-left: 4px; }
-  @media (prefers-reduced-motion: reduce) { .pad-mark .icon { animation: none; } }
 </style>
 </head>
 <body>
@@ -70,7 +90,7 @@
     <a class="brand" href="index.html" aria-label="Trajectify"><svg aria-hidden="true"><use href="#logo"/></svg><span>Trajectify</span></a>
     <div class="top-end">
       <nav class="seg" data-aria="versions">
-        <a href="index.html" data-aria="versionCurve"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg></a>
+        <a href="index.html#dessin" data-aria="versionCurve"><svg class="icon" aria-hidden="true"><use href="#i-curve"/></svg></a>
         <a href="chiffre.html" aria-current="page" data-aria="versionNumber"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></a>
       </nav>
       <button class="lang-btn info-btn" type="button" id="about" data-aria="sourceTitle"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
@@ -98,15 +118,27 @@
   </div>
 
   <div class="area" id="area">
-    <canvas id="pad"></canvas>
-    <div class="pad-mark" id="pad-mark" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></div>
-    <span class="pad-unit" aria-hidden="true">%</span>
+    <div class="entry" id="entry">
+      <div class="entry-ways" id="entry-ways" role="group">
+        <button type="button" id="way-loss" aria-pressed="true" data-t="loss"></button>
+        <button type="button" id="way-gain" aria-pressed="false" data-t="gain"></button>
+      </div>
+      <div class="entry-number"><input id="number" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="5" aria-describedby="hint"><span aria-hidden="true">%</span></div>
+      <p class="prompt-do" id="hint" aria-live="polite"></p>
+      <div class="entry-pad">
+        <canvas id="pad"></canvas>
+        <p class="pad-mark" id="pad-mark" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg><span data-t="orWrite"></span></p>
+      </div>
+    </div>
     <p class="big-number" id="big-number" aria-hidden="true"></p>
     <svg class="chart" id="chart" role="img" hidden></svg>
   </div>
 
   <div class="foot">
-    <p class="hint" id="hint" aria-live="polite"></p>
+    <div class="draw-foot" id="number-foot">
+      <div class="draw-next"><button class="act main" type="button" id="number-done" data-t="confirm" disabled></button></div>
+      <a class="other-way" href="index.html#dessin" data-t="draw"></a>
+    </div>
     <p class="study-line out" id="study-line"></p>
     <p class="next-question out" id="next-question"></p>
     <div class="next out" id="next"><button class="act main" type="button"></button></div>

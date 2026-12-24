@@ -14,7 +14,7 @@ window.TRJ_QUIZ = (function () {
       answers: ['Oui', 'Non', 'Je ne sais pas'],
       // In the order of the answers
       feedback: ['Non, pas nécessairement.', 'C’est bien cela\u00a0: pas nécessairement.', 'Pas nécessairement. C’est normal d’hésiter.'],
-      example: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif.'],
+      example: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
       keep: 'La moyenne décrit un groupe. Elle ne prédit pas votre résultat.',
       privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
     },
@@ -24,7 +24,7 @@ window.TRJ_QUIZ = (function () {
       question: ['In this study, the average weight loss was 8.7%.', 'Does this mean that most people lost about 8.7% of their body\u00a0weight?'],
       answers: ['Yes', 'No', 'I’m not sure'],
       feedback: ['No, not necessarily.', 'That’s right: not necessarily.', 'Not necessarily. It’s normal to hesitate.'],
-      example: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example.'],
+      example: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
       keep: 'An average describes a group. It cannot predict your own result.',
       privacy: 'Your answers stay on your device: they are neither sent nor kept.',
     },
@@ -55,7 +55,7 @@ window.TRJ_QUIZ = (function () {
     asked = true;
     await openSheet();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.title)}</h2>
-      <p class="quiz-q" id="quiz-question">${esc(S.question[0])} <strong>${esc(S.question[1])}</strong></p>
+      <p class="quiz-q" id="quiz-question"><span>${esc(S.question[0])}</span> <strong>${esc(S.question[1])}</strong></p>
       <div class="quiz-options" role="group" aria-labelledby="quiz-question">${S.answers.map(a => `<button type="button" class="quiz-option" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
       <div class="quiz-feedback" tabindex="-1"></div>
       <p class="quiz-privacy">${esc(window.TRJ_AVIS?.privacy() ?? S.privacy)}</p>

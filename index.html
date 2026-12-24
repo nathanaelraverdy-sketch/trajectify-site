@@ -90,7 +90,6 @@
   <div class="slot">
     <div id="ask">
       <h1 class="prompt" id="prompt" tabindex="-1"></h1>
-      <p class="prompt-do" id="hint" aria-live="polite"></p>
     </div>
     <p class="stage out" id="stage" tabindex="-1"></p>
   </div>
@@ -100,7 +99,11 @@
   </div>
 
   <div class="foot">
-    <div class="draw-next" id="draw-next"><button class="act" type="button" id="draw-again" data-t="again" disabled></button><button class="act main" type="button" id="draw-done" data-t="confirm" disabled></button></div>
+    <div class="draw-foot" id="draw-foot">
+      <p class="prompt-do" id="hint" aria-live="polite"></p>
+      <a class="other-way" id="number-link" href="chiffre.html" data-t="number"></a>
+      <div class="draw-next" id="draw-next" hidden><button class="act" type="button" id="draw-again" data-t="again" disabled></button><button class="act main" type="button" id="draw-done" data-t="confirm" disabled></button></div>
+    </div>
     <p class="study-line out" id="study-line"></p>
     <p class="next-question out" id="next-question"></p>
     <div class="next out" id="next"><button class="act main" type="button"></button></div>

@@ -5,7 +5,7 @@
   --band: rgba(33, 76, 131, .10);
   --grid: rgba(33, 76, 131, .13);
   --scrim: rgba(20, 34, 54, .35);
-  --raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --raised-sm: 2px 2px 6px var(--shadow-dark), -2px -2px 6px var(--shadow-light);
   --inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
 }
 [data-theme="dark"] {
@@ -71,7 +71,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
 .prompt-sub { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-wrap: pretty; }
 .prompt-do, .slot .prompt-do { display: block; margin: 7px 0 0; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: 0; color: var(--primary); text-wrap: balance; }
-.prompt-do.strong { color: var(--accent); }
+.prompt-do:is(.strong, .warn) { color: var(--accent); }
 /* The reader's own expectation: the figure first */
 .expect { display: block; text-align: center; }
 .expect-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -89,6 +89,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .stage .side b.words { font-size: 22px; line-height: 46px; letter-spacing: -.02em; }
 .side-text, .compare-after { font-size: 14px; font-weight: 400; line-height: 1.2; letter-spacing: 0; }
 .side.own { color: var(--accent); }
+.side.study { color: var(--logo); }
 .compare-after { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); }
 .compare-study { display: none; }
 @media (max-height: 780px) { .compare-title { font-size: 20px; } .side { margin-top: 4px; } .stage .side b { font-size: 36px; } .stage .side b.words { font-size: 20px; line-height: 38px; } .side-name, .side-text, .compare-after { font-size: 13px; } .compare-after { margin-top: 1px; } }
@@ -175,17 +176,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .foot { height: 140px; display: grid; align-content: center; gap: 8px; position: relative; }
 .foot > * { transition: opacity .5s, transform .5s, visibility .5s; }
 .foot .out { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }   /* hidden: out of keyboard reach too */
-.hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--muted); text-align: center;
-  pointer-events: none; } /* the hint sits over the buttons: let taps reach them */
-.hint.warn { color: var(--accent); }
 .next { position: absolute; inset: 0; display: grid; place-items: end center; }
 .next-question { position: absolute; left: 0; right: 0; bottom: 60px; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--primary); }
 @media (max-width: 359px) { .next-question { font-size: 15.5px; } }
 /* Who was studied, between the chart and the question */
-.study-line { position: absolute; left: 0; right: 0; bottom: 90px; margin: 0; font-size: 12px; line-height: 1.25; text-align: center; color: var(--muted); text-wrap: pretty; }
+.study-line { position: absolute; left: 0; right: 0; bottom: 90px; margin: 0; font-size: 12px; line-height: 1.25; text-align: center; color: var(--muted); text-wrap: balance; }
+@media (min-width: 390px) { .study-line { font-size: 13px; } }
 @media (max-height: 480px) and (orientation: landscape) { .foot { height: 84px; } .study-line { display: none; } }   /* beside the figures instead: .compare-study */
-/* Under the drawing: start over, or confirm once the curve reaches one year */
-.draw-next { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+/* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
+.draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 15px; }
+.other-way { padding: 14px 8px; border-top: 1px solid var(--grid); font-size: 15px; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.draw-next + .other-way { margin-top: 8px; padding: 10px 8px 4px; border: 0; }
+.draw-next { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
 .draw-next .act.main { flex: 1; max-width: 300px; font-size: 17px; font-weight: 600; }
 @media (max-width: 359px) { .draw-next .act { padding: 0 10px; } .draw-next .act.main { font-size: 16px; } }
@@ -203,11 +206,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .act .icon { width: 17px; height: 17px; }
 
 /* Chart */
-.chart .zone { fill: var(--primary); opacity: .055; }
-.chart .zone.gain { opacity: .1; }
-.chart .zone-name { font-size: 12px; font-weight: 500; }
-.chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 11.5px; }
-@media (max-width: 359px) { .chart text { font-size: 10.5px; } }
+.chart .zone-name { font-weight: 500; }
+.chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 13px; }
+@media (max-width: 359px) { .chart text { font-size: 12px; } }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .chart .axis-text { transition: opacity .6s; }
@@ -216,19 +217,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .user, .chart .estimate {
   filter: drop-shadow(0 0 1px var(--bg));
 }
-.chart .leader { stroke: var(--primary); stroke-width: 1.2; }
-.chart .mean-dot { fill: var(--primary); stroke: var(--bg); stroke-width: 1.5; }
+/* The published average: always black (light in dark mode); the reader's expectation always orange, the examples always blue */
+.chart .leader { stroke: var(--logo); stroke-width: 1.2; }
+.chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
 .chart .friend { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .chart .estimate { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }
 .chart .estimate-dot, .chart .start { fill: var(--accent); }
 .chart .near circle { r: 11px; }
-@media (min-width: 900px) { .chart text { font-size: 13px; } }
+@media (min-width: 900px) { .chart text { font-size: 14px; } }
 .chart .tag { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
 .chart .tag.user-tag { fill: var(--accent); font-size: 13px; stroke-width: 4px; }
-.chart .tag.mean-tag { fill: var(--primary); font-size: 13px; stroke-width: 4px; }
+.chart .tag.mean-tag { fill: var(--logo); font-size: 13px; stroke-width: 4px; }
 .chart .tag.friend-tag { fill: var(--primary); }
 .chart .pulse { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
-@keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.8); opacity: 0; } }
+@keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.3); opacity: 0; } }
 .fade-in { animation: fadein .6s ease-out both; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chart .pulse { animation: none; opacity: 0; } }
@@ -270,8 +272,6 @@ dialog:focus, dialog:focus-visible { outline: none; }
   background: var(--logo); color: var(--bg); padding: 9px 14px; border-radius: 12px; font-size: 14px; font-weight: 500;
   transition: opacity .25s, transform .25s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-@keyframes shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
-.shake { animation: shake .45s; }
 .gone { opacity: 0 !important; transition: none !important; }
 .chart .goal { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .45; }
 .chart .goal.wait { stroke-width: 2.4; opacity: 1; }
@@ -303,7 +303,7 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .quiz .example p { margin: 0; font-size: 14px; line-height: 1.3; }
 .quiz .example p strong { font-size: 16px; font-weight: 600; color: var(--primary); }
 .example-people { display: grid; grid-template-columns: 1fr 1fr; max-width: 320px; margin: 8px auto 0; }
-.example-person { display: grid; justify-items: center; font-size: 14px; line-height: 1.2; color: var(--muted); }
+.example-person { display: grid; justify-items: center; font-size: 14px; line-height: 1.2; color: var(--text); }
 .example-person .icon { width: 28px; height: 28px; margin-bottom: 2px; color: var(--sim-strong); }
 .example b { font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--primary); }
 .example-brace { display: block; width: 160px; height: 26px; margin: 6px auto 2px; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -314,6 +314,8 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 
 /* Once answered, on a phone, the other answers leave room for the example and the sentence to remember */
 @media (max-height: 700px), (max-width: 600px) { .quiz-option:disabled:not(.chosen) { display: none; } }
+/* On a short screen, so do the lines above the question: the sentence to remember stays in view */
+@media (max-height: 700px) { .quiz:not(.avis):has(.quiz-feedback:not(:empty)) :is(h2, .quiz-q span) { display: none; } .quiz:not(.avis):has(.quiz-feedback:not(:empty)) .quiz-q strong { margin-top: 0; } }
 .quiz .quiz-feedback:not(:empty) ~ .quiz-privacy { display: none; }
 .quiz-feedback .quiz-keep { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.25; color: var(--primary); }
 .quiz .quiz-privacy { margin-top: 16px; font-size: 13px; color: var(--muted); }
