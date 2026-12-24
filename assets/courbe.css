@@ -147,7 +147,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .user { fill: none; stroke: var(--own); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 /* Told apart by their form as much as their colour: the published average is a black point (light in dark mode), the reader's expectation is night blue,
    dashed with a hollow point once it is confirmed, the examples are plain soft-blue lines */
-.chart .user.told { stroke-dasharray: 7 7; }
+.chart .user.told { stroke-dasharray: 6 9; }
 .chart .hollow { fill: var(--bg); stroke: var(--own); stroke-width: 3; }
 .chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
 .chart .start { fill: var(--own); }
