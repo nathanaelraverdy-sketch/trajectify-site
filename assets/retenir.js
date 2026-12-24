@@ -1,5 +1,5 @@
 // "Le test de la courbe": after the average, six example journeys and what to remember, before the feedback and the final question. A card,
-// "And how many people had each of these results?", opens the optional part on the results observed in the study (100 people by group);
+// "And how many people had each of these results?", opens the optional part on the results observed in the study (how many people out of 100 reached a level of loss);
 // from there, 100 example lines. A link below the card, and another after the 100 people, open the menu of four subjects: the average, the different results, why results differ, stopping treatment. So that nobody loses the way to the questions, the main button leads straight to them from
 // every one of these screens (2026-12-23).
 window.TRJ_RETENIR = (function () {
@@ -126,20 +126,20 @@ window.TRJ_RETENIR = (function () {
       keep: 'An average describes the results of a group. It\u00a0does not predict your own\u00a0result.',
       card: ['And how many people had each of these results?', 'Discover the figures from the study'], more: 'Explore the study results' },
   };
-  // 100 people, coloured by their result in the study (mock-up of 2026-12-24). The first group is the lightest blue, not grey:
-  // no group is a failure. A line separates the groups, in the order of the list, so that colour is never needed to tell them apart.
-  // Shares of Gasoyan et al., Table S3 (39.3, 20.4, 15.9, 11.3 and 13.2 %), rounded to make 100
+  // How many people out of 100 lost at least so much: the reader chooses the level (mock-up of 2026-12-24). The five groups read as types
+  // of patients: they wait in a closed panel. Shares of Gasoyan et al., Table S3, all patients together: 60.7, 40.4, 24.5 (1,586 of 6,477, so 24.49) and 13.2 %,
+  // that is 61, 40, 24 and 13 people, the sums of the groups of the engine
+  const LEVELS = [5, 10, 15, 20], REACHED = LEVELS.map((_, i) => window.TRJ_COURBE.GROUPS.slice(i + 1).reduce((a, b) => a + b));
   const peopleText = {
-    fr: { title: '100\u00a0personnes. Des\u00a0résultats\u00a0différents.', text: 'Résultats à un an, d’après les proportions arrondies de l’étude',
-      groups: ['Moins de 5\u00a0% de perte, poids stable ou prise de poids', '5 à moins de 10\u00a0% de perte', '10 à moins de 15\u00a0% de perte', '15 à moins de 20\u00a0% de perte', '20\u00a0% ou plus de perte'],
-      figures: ['{n}\u00a0sur\u00a0100', 'ont perdu moins de\u00a05\u00a0%, sont restés stables ou ont pris du\u00a0poids.', 'ont perdu 15\u00a0% de leur poids ou\u00a0davantage.'],
-      source: 'Gasoyan et\u00a0al., Obesity, 2025. Proportions arrondies.', more: 'Voir 100 exemples de parcours', other: 'Explorer d’autres questions' },
-    en: { title: '100\u00a0people. Different\u00a0results.', text: 'Results at one year, based on the study’s rounded proportions',
-      groups: ['Less than 5% loss, stable weight or weight gain', '5% to less than 10% loss', '10% to less than 15% loss', '15% to less than 20% loss', '20% loss or more'],
-      figures: ['{n}\u00a0in\u00a0100', 'lost less than 5%, stayed stable or gained\u00a0weight.', 'lost 15% of their weight or\u00a0more.'],
-      source: 'Gasoyan et\u00a0al., Obesity, 2025. Rounded proportions.', more: 'See 100 example journeys', other: 'Explore other questions' },
+    fr: { when: 'Les résultats à un\u00a0an', title: 'Au\u2011delà de la\u00a0moyenne.', ask: 'Combien de personnes ont perdu au\u00a0moins…', of: 'sur\u00a0100', said: 'ont perdu au moins {v} de leur poids de\u00a0départ.',
+      rest: 'Les autres personnes ont perdu moins de\u00a0{v}, maintenu leur poids ou pris du\u00a0poids.', sum: 'Une\u00a0moyenne. Des\u00a0parcours\u00a0différents.',
+      note: 'Illustration fondée sur les proportions arrondies de l’étude. Il ne s’agit pas d’une prédiction\u00a0individuelle.', detail: 'Détails des résultats de l’étude',
+      groups: ['Moins de 5\u00a0% de perte, poids stable ou prise de\u00a0poids', '5 à moins de 10\u00a0% de\u00a0perte', '10 à moins de 15\u00a0% de\u00a0perte', '15 à moins de 20\u00a0% de\u00a0perte', '20\u00a0% ou plus de\u00a0perte'], more: 'Voir 100 exemples de parcours', other: 'Explorer d’autres questions' },
+    en: { when: 'Results at one\u00a0year', title: 'Beyond the\u00a0average.', ask: 'How many people lost at\u00a0least…', of: 'in\u00a0100', said: 'lost at least {v} of their starting\u00a0weight.',
+      rest: 'The others lost less than\u00a0{v}, maintained their weight or gained\u00a0weight.', sum: 'One\u00a0average. Many\u00a0journeys.',
+      note: 'Illustration based on the study’s rounded proportions. It is not an individual\u00a0prediction.', detail: 'Details of the study results',
+      groups: ['Less than 5% loss, stable weight or weight\u00a0gain', '5% to less than 10%\u00a0loss', '10% to less than 15%\u00a0loss', '15% to less than 20%\u00a0loss', '20% loss or\u00a0more'], more: 'See 100 example journeys', other: 'Explore other questions' },
   };
-  const FIGURE = '<circle cx="15" cy="5" r="3.4"/><path d="M12.6 9.4h4.8a2.6 2.6 0 0 1 2.6 2.6v4a1.8 1.8 0 0 1-1 1.6v4.8a1.5 1.5 0 0 1-3 0v-3.6h-2v3.6a1.5 1.5 0 0 1-3 0v-4.8a1.8 1.8 0 0 1-1-1.6v-4a2.6 2.6 0 0 1 2.6-2.6z"/>';
   // Behind a link of that page, away from the people: 100 lines on the chart of the main path. Their ends come from the engine, built from the
   // published results; no line stands out, and the average is a point. Five lines first, spread like the journeys of the page before, then 25, then all
   const linesText = {
@@ -296,18 +296,16 @@ window.TRJ_RETENIR = (function () {
         <p class="paths-note">${escapeHTML(note)}</p>`;
     },
     people(lang) {
-      const { title, text, groups, figures, source, more, other } = peopleText[lang], shares = window.TRJ_COURBE.GROUPS;
-      const all = shares.flatMap((n, i) => Array(n).fill(i));   // the group of each of the 100 people
-      const ends = shares.map((_, i) => shares.slice(0, i + 1).reduce((a, b) => a + b)).slice(0, -1);
-      const edge = n => { const row = Math.floor(n / 10) * 29; return n % 10 ? `M0 ${row + 29}H${n % 10 * 30}V${row}H300` : `M0 ${row}H300`; };
-      const figure = (n, words) => `<p><b>${escapeHTML(figures[0].replace('{n}', n))}</b> <span>${escapeHTML(words)}</span></p>`;
-      const link = (name, words) => `<button type="button" class="learn-link" data-panel="${name}">${escapeHTML(words)}${icon('next')}</button>`;
-      return `<h2 tabindex="-1">${escapeHTML(title)}</h2><p class="paths-text">${escapeHTML(text)}</p>
-        <svg class="people-chart" viewBox="0 0 300 290" aria-hidden="true">${all.map((group, i) => `<g class="group-${group}" transform="translate(${i % 10 * 30} ${Math.floor(i / 10) * 29 + 2})">${FIGURE}</g>`).join('')}<path class="people-edges" d="${ends.map(edge).join('')}"/></svg>
-        <ul class="people-key" role="list">${shares.map((n, i) => `<li class="group-${i}"><b>${n}</b> <span>${escapeHTML(groups[i])}</span></li>`).join('')}</ul>
-        <div class="people-figures">${figure(shares[0], figures[1])}${figure(shares[3] + shares[4], figures[2])}</div>
-        <p class="paths-note">${escapeHTML(source)}</p>
-        ${link('more', other)}${link('lines', more)}`;
+      const { when, title, ask, of, sum, note, detail, groups, more, other } = peopleText[lang], open = Boolean(status.querySelector('.people-detail[open]'));
+      const link = (to, name) => `<button type="button" class="learn-link" data-panel="${to}">${escapeHTML(name)}${icon('next')}</button>`;
+      return `<div class="people-ask"><h2 tabindex="-1"><span class="context">${escapeHTML(when)}</span> ${escapeHTML(title)}</h2><p id="people-question">${escapeHTML(ask)}</p>
+          <div class="levels" role="group" aria-labelledby="people-question">${LEVELS.map((v, i) => `<button type="button" class="level" data-level="${i}">${S.loss(v)}</button>`).join('')}</div>
+          <p class="people-figure" aria-hidden="true"><b></b> <span>${escapeHTML(of)}</span></p><p class="people-said" aria-hidden="true"></p><p class="sr-only people-spoken" aria-live="polite"></p></div>
+        <div class="people-show"><svg class="people-chart" viewBox="0 0 395 212" aria-hidden="true">${Array.from({ length: 100 }, (_, i) => `<rect x="${i % 10 * 40.4}" y="${Math.floor(i / 10) * 22}" width="31" height="14" rx="7" style="--i:${i}"/>`).join('')}</svg>
+          <p class="people-rest" aria-hidden="true"></p>
+          <details class="people-detail"${open ? ' open' : ''}><summary>${escapeHTML(detail)}${icon('next')}</summary>
+            <ul role="list">${window.TRJ_COURBE.GROUPS.map((n, i) => `<li><b>${n}</b><span>${escapeHTML(groups[i])}</span></li>`).join('')}</ul><p>Gasoyan et\u00a0al., Obesity, 2025.</p></details>
+          <p class="people-sum">${escapeHTML(sum)}</p><p class="paths-note">${escapeHTML(note)}</p>${link('more', other)}${link('lines', more)}</div>`;
     },
     more: lang => menu(moreText[lang]),
     why(lang) {
@@ -342,6 +340,17 @@ window.TRJ_RETENIR = (function () {
   // The main button, the same on all these screens: the feedback, unless it has already been given or is left out
   const goLabel = lang => window.TRJ_AVIS?.invite() || goText[lang][window.TRJ_QUIZ.asked() ? 1 : 0];
 
+  // This page alone tries the plainer style: off-white ground, no relief (`pure`, in retenir.css)
+  function restyle() {
+    const root = document.documentElement, pure = panel === 'people';
+    if (root.classList.contains('pure') !== pure) {   // the ground changes gently, on the way in and out only
+      root.classList.add('restyling');
+      setTimeout(() => root.classList.remove('restyling'), 700);
+    }
+    root.classList.toggle('pure', pure);
+    document.querySelector('meta[name="theme-color"]').content = S.css('--bg');
+  }
+  window.addEventListener('trajectify:theme', restyle);
   function write() {
     const lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
     button.textContent = goLabel(lang);
@@ -353,6 +362,8 @@ window.TRJ_RETENIR = (function () {
     status.innerHTML = PANELS[panel](lang);
     drawLines();
     drawPaths();
+    if (panel === 'people') writeLevel();
+    restyle();
     if (panel === 'paths') writeStep(); else for (const n of [1, 2, 3]) status.classList.remove(`step-${n}`);
   }
 
@@ -361,7 +372,7 @@ window.TRJ_RETENIR = (function () {
     next.classList.remove('out');
     const press = event => {
       const pressed = event.target.closest('button');
-      if (!pressed || pressed.matches('.lines-control, .study-link') || performance.now() - shown < 400) return;   // second half of a double click on the previous step
+      if (!pressed || pressed.matches('.lines-control, .study-link, .level') || performance.now() - shown < 400) return;   // second half of a double click on the previous step
       screen.removeEventListener('click', press);
       next.classList.add('out');
       ok(pressed === button ? 'go' : pressed === back ? 'back' : pressed.dataset.panel);
@@ -375,6 +386,24 @@ window.TRJ_RETENIR = (function () {
     addLines();
     writeStep();
     status.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });   // back to the chart, to see them come or go
+  });
+  // The 100 people: the level chosen, its figure in large type and as many shapes coloured. The shapes never move, only their colour changes.
+  // It opens on 15 %, as on the mock-up; to be confirmed by the user tests
+  const START = 2;
+  let level = START, arriving = false;
+  const colour = n => status.querySelectorAll('.people-chart rect').forEach((shape, i) => shape.classList.toggle('reached', i < n));
+  function writeLevel() {
+    const words = peopleText[language()], n = REACHED[level], [said, rest] = [words.said, words.rest].map(text => text.replace('{v}', S.loss(LEVELS[level])));
+    status.querySelectorAll('.level').forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === level)));
+    colour(arriving ? 0 : n);
+    status.querySelector('.people-figure b').textContent = n;
+    status.querySelector('.people-said').textContent = said;
+    status.querySelector('.people-rest').textContent = rest;
+    status.querySelector('.people-spoken').textContent = `${n} ${words.of} ${said} ${rest}`;
+  }
+  status.addEventListener('click', event => {
+    const choice = event.target.closest('.level');
+    if (choice && Number(choice.dataset.level) !== level) { level = Number(choice.dataset.level); writeLevel(); }
   });
   // The study itself: the sheet behind "i", over the menu
   status.addEventListener('click', event => { if (event.target.closest('.study-link')) document.getElementById('source').showModal(); });
@@ -399,11 +428,13 @@ window.TRJ_RETENIR = (function () {
   // Back from a subject, its card (`from`) has the focus
   async function show(name, from) {
     panel = name;
+    arriving = name === 'people' && !reducedMotion;   // the 100 shapes appear alike, then those of the level take their colour
     const shown = performance.now();
     write();
     play(!from);   // the lines are drawn once
     status.scrollTop = 0;
     status.classList.remove('out');
+    if (arriving) setTimeout(() => { arriving = false; if (panel === 'people') colour(REACHED[level]); }, 600);
     for (let i = 0; i < 10 && !status.contains(document.activeElement); i++) {   // it can only take the focus once visible
       await new Promise(ok => setTimeout(ok, 50));
       status.querySelector(from ? `[data-panel="${from}"]` : name === 'paths' && step > 1 ? 'h2.then' : 'h2').focus();
@@ -435,6 +466,7 @@ window.TRJ_RETENIR = (function () {
     screen.hidden = false;
     document.querySelectorAll('.slot, .area, .foot').forEach(e => { e.inert = true; });
     step = 1;
+    level = START;
     let at = 'paths', from;   // from: the page or the subject just left with "Back", to put the focus back on its link
     for (;;) {
       const choice = await show(at, from);
@@ -445,6 +477,7 @@ window.TRJ_RETENIR = (function () {
       if (at !== 'paths' && window.TRJ_AVIS?.nothing()) opened.add(at);
     }
     panel = '';
+    restyle();
     trail.length = 0;
     clearTimeout(playing);
   }

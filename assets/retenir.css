@@ -247,33 +247,61 @@
   .remember .next { bottom: calc(10px + env(safe-area-inset-bottom)); }
   .remember .next .act, .remember .next .back { height: 44px; }
 }
-/* 100 people by result: five blues, from light to dark (from dim to bright in dark mode) */
-.people { --g0: #9fb7d5; --g1: #6a90bf; --g2: #456da0; --g3: #2e4d76; --g4: #182d4c; }
-:root[data-theme=dark] .people { --g0: #3e6394; --g1: #5882b7; --g2: #85a4ca; --g3: #b8c9e0; --g4: #f2f5fa; }
-.group-0 { --group: var(--g0); } .group-1 { --group: var(--g1); } .group-2 { --group: var(--g2); } .group-3 { --group: var(--g3); } .group-4 { --group: var(--g4); }
-.status.people h2 { text-align: center; }
-.people-chart { flex: none; width: 100%; height: 290px; margin-top: 12px; }
-.people-chart g { fill: var(--group); }
-.status .people-key { align-self: center; margin: 10px 0 0; }
-.status .people-key li { grid-template-columns: 14px 34px 1fr; gap: 0 8px; padding: 2px 0; border: 0; }
-.people-key li::before { content: ''; width: 14px; height: 14px; border-radius: 5px; background: var(--group); }
-.status .people-key b { grid-row: auto; font-size: 21px; line-height: 1.2; letter-spacing: -.02em; color: var(--primary); text-align: right; }
-.status .people-key span { font-size: 15px; line-height: 1.2; color: var(--muted); text-wrap: balance; }
-/* A line between two groups: no colour needed to tell them apart */
-.people-edges { fill: none; stroke: var(--primary); stroke-width: 1.4; }
-.people-figures { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--grid); text-align: center; }
-.status .people-figures p { margin: 0; font-size: 14px; line-height: 1.3; }
-.people-figures b { display: block; margin-bottom: 2px; font-size: 26px; line-height: 1.15; color: var(--primary); white-space: nowrap; }
-.status.people .learn-link { margin-top: 0; }
-.status.people .paths-note { margin-top: 10px; font-size: 13px; font-weight: 400; }
-@media (max-height: 700px) { .people-chart { margin-top: 6px; } .status .people-key { margin-top: 6px; } .status .people-key li { padding: 0; } .status .people-key b { font-size: 18px; } .status .people-key span { font-size: 14px; } .people-figures { margin-top: 8px; padding-top: 8px; } .people-figures b { font-size: 23px; } }
-@media (max-height: 600px) { .status .people-key span { font-size: 13px; } }
+/* 100 people, one level at a time */
+.status.people { justify-content: flex-start; }
+.status.people .context { margin: 0 0 8px; padding: 0; font-size: 15px; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+.status.people h2 { font-size: clamp(27px, 9vw, 42px); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; color: var(--logo); text-align: left; }
+.status.people p { text-align: left; }
+.status.people :is(.people-figure, .people-said, .people-rest, .people-sum, .paths-note) { text-align: center; }
+.status .people-ask > p { margin-top: 12px; font-size: 17px; }
+.levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 14px; padding: 4px; border-radius: 26px; background: var(--band); }
+.level { height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; font: inherit; font-size: 17px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background .25s, color .25s; }
+.level[aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.status .people-ask > .people-figure { margin-top: 26px; font-size: 26px; font-weight: 500; line-height: 1; letter-spacing: -.02em; }
+.status .people-figure b { font-size: 104px; font-weight: 700; line-height: .8; letter-spacing: -.035em; font-variant-numeric: normal; color: var(--primary); }
+.people-figure span { margin-left: 4px; }
+.status .people-ask > .people-said { margin-top: 16px; font-size: 19px; line-height: 1.3; color: var(--logo); text-wrap: pretty; }
+.people-show { display: flex; flex-direction: column; }
+.people-chart { display: block; width: 100%; margin-top: 24px; }
+/* The others: a pale blue, not grey. They are not a failure, and many of them lost weight too */
+.people-chart rect { fill: var(--rest); transition: fill .5s calc(var(--i) * 6ms); }
+.people-chart .reached { fill: var(--reached); }
+.status .people-sum { margin-top: 28px; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--logo); }
+.status.people .paths-note { max-width: none; margin-top: 10px; font-size: 15px; font-weight: 400; }
+.status .people-rest { margin-top: 16px; font-size: 16px; line-height: 1.4; text-wrap: balance; }
+.people-detail { margin-top: 20px; border-bottom: 1px solid var(--grid); }
+.people-detail summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 16px; font-weight: 500; color: var(--primary); cursor: pointer; list-style: none; }
+.people-detail summary::-webkit-details-marker { display: none; }
+.people-detail summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+.people-detail summary .icon { transform: rotate(90deg); }
+.people-detail[open] summary .icon { transform: rotate(-90deg); }
+.status .people-detail ul { margin: 0 0 14px; }
+.status .people-detail li { grid-template-columns: 34px 1fr; gap: 0 10px; padding: 5px 0; border: 0; }
+.status .people-detail b { grid-row: auto; font-size: 21px; line-height: 1.2; letter-spacing: -.02em; color: var(--primary); }
+.status .people-detail li span { font-size: 16px; }
+.status .people-detail p { margin: 0 0 14px; font-size: 15px; }
+.status.people .learn-link { margin-top: 6px; }
+@media (forced-colors: active) { .level[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .people-chart rect { fill: GrayText; } .people-chart .reached { fill: Highlight; } }
+@media (min-height: 781px) { .levels { margin-top: 18px; } .status .people-ask > .people-figure { margin-top: 34px; } .people-chart { margin-top: 28px; } }
+@media (prefers-reduced-motion: reduce) { .people-chart rect, .level { transition: none; } }
+@media (max-height: 700px) { .status .people-ask > p { margin-top: 8px; font-size: 16px; } .levels { margin-top: 10px; } .status .people-ask > .people-figure { margin-top: 18px; font-size: 22px; } .status .people-figure b { font-size: 80px; } .status .people-ask > .people-said { margin-top: 12px; font-size: 17px; } .people-chart { margin-top: 16px; } }
 @media (max-height: 480px) and (orientation: landscape) {
-  .status.people { display: grid; grid-template-columns: 1fr 1.3fr; grid-template-rows: repeat(6, auto); align-content: safe center; column-gap: 20px; }
-  .status.people > * { grid-column: 2; }
-  .status.people > .people-chart { grid-area: 1 / 1 / 9 / 2; align-self: start; height: 230px; margin: 0; }
-  .status.people h2 { margin: 0; }
+  .status.people { display: grid; grid-template-columns: 1fr 1.1fr; align-content: start; column-gap: 28px; }
+  .status.people h2 { margin: 0; font-size: 22px; }
+  .status .people-ask > p { margin-top: 4px; font-size: 14px; }
+  .levels { margin-top: 6px; }
+  .status .people-ask > .people-said { margin-top: 8px; font-size: 15px; }
+  .status.people h2 .context { display: block; margin: 0 0 2px; font-size: 13px; }
+  .status .people-ask > .people-figure { margin-top: 8px; font-size: 18px; }
+  .status .people-figure b { font-size: 46px; }
+  .people-chart { margin-top: 6px; }
 }
+/* The plainer style, tried on this page: off-white ground, no relief, no shadow. Everything follows from these values */
+.pure { --bg: #fbfaf7; --primary: #12386b; --text: #2c4468; --band: #ebeff4; --muted: #526175; --reached: #1d4a86; --rest: #c0cee2; --raised-sm: 0 0 #0000; --inset: 0 0 #0000; }
+.pure[data-theme=dark] { --bg: #0e1116; --reached: #8fbbe8; --rest: #3b4f69; --primary: #a9c8f0; --text: #c1cfe0; --band: #1c232d; --muted: #a3b2c5; --on-primary: #0e1116; }
+@media (prefers-reduced-motion: no-preference) { .restyling, .restyling :is(body, .remember) { transition: background-color .6s; } }
+.pure .seg, .pure .remember .back { background: var(--band); }
+.pure .top-end > .lang-btn { background: none; }
 @media (max-height: 760px) { .why .factors + .factors ul { gap: 7px 10px; } }
 @media (max-height: 600px) { .why .factors + .factors ul { gap: 4px 8px; } .why .factors + .factors li, .why .factors + .factors li:last-child { flex-direction: row; justify-content: flex-start; gap: 6px; text-align: left; } }
 .card > span { text-wrap: balance; }
@@ -287,17 +315,13 @@
   .status.stopping b { font-size: 28px; } .status.stopping li { grid-template-columns: 92px 1fr; padding: 6px 0; gap: 3px 10px; } .status.stopping li span { font-size: 15px; } .status.stopping ul { margin: 8px 0; }
 }
 @media (max-height: 600px) { .status.stopping b { font-size: 24px; } .status.stopping li { padding: 3px 0; } .status.stopping i { height: 8px; } .status.stopping p { font-size: 14px; } }
-@media (max-height: 480px) and (orientation: landscape) { .status.stopping li { grid-template-columns: 1fr; } .status.people .paths-note { grid-area: auto; grid-column: 2; } }
-/* The first group stays light blue, with an outline so that nobody fades into the background */
-.people-chart .group-0 { stroke: var(--g2); stroke-width: .7; }
-:root[data-theme=dark] .people-chart .group-0 { stroke: var(--g1); }
-.people-key .group-0::before { box-shadow: inset 0 0 0 1px var(--g2); }
+@media (max-height: 480px) and (orientation: landscape) { .status.stopping li { grid-template-columns: 1fr; } }
 .factors h3 { text-align: center; }
 @media (min-width: 360px) and (max-width: 599px) and (min-height: 481px) { .status.stopping h2 { font-size: 22px; } }
 @media (min-width: 600px) and (min-height: 601px) { .why .factors li, .why .factors li:last-child { padding-inline: 16px; } }
 /* The study line stays next to its page on a large screen */
 @media (min-width: 600px) and (min-height: 761px) { .status .context { margin-top: auto; margin-bottom: 0; padding-bottom: 14px; } }
-@media (max-height: 480px) and (orientation: landscape) { .status.people h2, .status.people .paths-note { text-align: left; } .why .factors + .factors ul { grid-template-columns: 1.25fr 1fr; } }
+@media (max-height: 480px) and (orientation: landscape) { .why .factors + .factors ul { grid-template-columns: 1.25fr 1fr; } }
 /* Short screens scroll: the page fades out at the bottom instead of being cut in the middle of a line */
 @media (max-height: 600px) { .status { padding-bottom: 20px; -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent); mask-image: linear-gradient(#000 calc(100% - 20px), transparent); } }
 /* A phone with the page enlarged (about 150%): the two tiles keep their words inside */
