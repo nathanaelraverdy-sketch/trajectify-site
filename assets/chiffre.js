@@ -1,5 +1,5 @@
 // "Le test de la courbe", number version: one full screen, no scrolling, as few words as possible.
-// The visitor writes with a finger the average weight loss they imagine after 12 months. The number is
+// The visitor writes with a finger the weight loss they would expect after one year. The number is
 // read in the browser (chiffres-reco.js), shows for a moment in big type, then breaks into blue dots
 // that leave evenly by the four edges of the screen. The chart then builds without dots: the estimate
 // as a line, then the average and the examples step by step. Nothing is sent or stored.
@@ -10,18 +10,17 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
-      metaDescription: 'Écrivez au doigt la perte de poids moyenne que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez ce qu\'une moyenne ne montre pas.',
+      metaDescription: 'Écrivez au doigt la perte de poids que vous attendriez un an après le début d’un médicament pour maigrir, puis découvrez les résultats d’une étude en vie réelle.',
       versions: 'Version du test', versionCurve: 'Dessiner une courbe', versionNumber: 'Écrire un chiffre', langSwitch: 'English version', langCode: 'EN',
-      prompt: 'Quelle perte de poids moyenne, en %, attendriez-vous un an après le début d’un médicament pour maigrir ?',
+      prompt: 'Comment pensez-vous que votre poids évoluerait en un\u00a0an\u00a0?',
+      promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
+      promptDo: 'Écrivez la perte de poids attendue, en\u00a0%.',
       padLabel: 'Zone d\'écriture : écrivez un nombre au doigt.',
       unreadable: 'Pas réussi à lire. Réessayez, plus grand.',
       outOfRange: 'Un nombre entre 0 et 60.',
-      months: 'mois',
       thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
       resultTitle: '<span class="part">Votre attente : <b class="you">{v}</b>.</span> <span class="part">Perte de poids moyenne : <b>{m}</b>.</span>',
       resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris du poids. L’étude a inclus des personnes qui ont poursuivi leur traitement et d’autres qui l’ont arrêté.',
-      // The caption while the reader's own line is alone: a loss, or none
-      expected: ['Vous vous attendez à une perte de poids moyenne de {v} après un an de traitement.', 'Vous ne vous attendez à aucune perte de poids en moyenne après un an de traitement.'],
       you: 'Votre attente', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
       replay: 'Rejouer',
       sourceTitle: 'À propos et méthode',
@@ -31,25 +30,24 @@
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre réponse est comparée à la moyenne d\'un groupe, jamais à une personne.'],
         ['Votre écriture', 'Le nombre est lu directement sur votre téléphone. Ni votre écriture ni votre réponse ne sont envoyées ou enregistrées.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
-        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.fr + ' Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Selon l’arrêt du traitement, la perte moyenne était de 3,6 % (écart-type 8,1) après un arrêt dans les 3 premiers mois, de 6,8 % (9,1) après un arrêt entre 3 et 12 mois et de 11,9 % (9,2) sans arrêt. Étude observationnelle : elle ne permet pas de dire que l’arrêt cause ces écarts.'],
+        ['Référence', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Variation moyenne à 12 mois −8,7 %, écart-type 9,6 %. Selon l’arrêt du traitement, la perte moyenne était de 3,6 % (écart-type 8,1) après un arrêt dans les 3 premiers mois, de 6,8 % (9,1) après un arrêt entre 3 et 12 mois et de 11,9 % (9,2) sans arrêt. Étude observationnelle : elle ne permet pas de dire que l’arrêt cause ces écarts.'],
       ],
       footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
     },
     en: {
       metaTitle: 'The curve test, number version - Trajectify',
-      metaDescription: 'Write with your finger the average weight loss you would expect one year after starting weight-loss medication, then see what an average does not show.',
+      metaDescription: 'Write with your finger the weight loss you would expect one year after starting weight-loss medication, then discover the findings of a real-world study.',
       versions: 'Test version', versionCurve: 'Draw a curve', versionNumber: 'Write a number', langSwitch: 'Version française', langCode: 'FR',
-      prompt: 'What average weight loss, in %, would you expect one year after starting weight-loss medication?',
+      prompt: 'How do you think your weight would change over one\u00a0year?',
+      promptSub: 'Imagine starting weight-\u2060loss medication.',
+      promptDo: 'Write the weight loss you expect, in\u00a0%.',
       padLabel: 'Writing area: write a number with your finger.',
       unreadable: 'Could not read that. Try again, bigger.',
       outOfRange: 'A number between 0 and 60.',
-      months: 'months',
       thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
       resultTitle: '<span class="part">Your expectation: <b class="you">{v}</b>.</span> <span class="part">Average weight loss: <b>{m}</b>.</span>',
       resultSub: 'Some people lost much more than the average. Others lost less, or gained weight. The study included people who continued treatment and people who stopped.',
-      // The caption while the reader's own line is alone: a loss, or none
-      expected: ['You expect an average weight loss of {v} after one year with medication.', 'You expect no weight loss on average after one year with medication.'],
       you: 'Your expectation', meanPath: 'Estimated average path', sims: 'Simulations',
       replay: 'Play again',
       sourceTitle: 'About and method',
@@ -59,7 +57,7 @@
         ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your answer is compared with a group average, never with a person.'],
         ['Your handwriting', 'The number is read on your phone. Neither your handwriting nor your answer is sent or stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
-        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. ' + window.TRJ_SCENE.population.en + ' Mean change at 12 months −8.7%, SD 9.6%. By treatment status, mean loss was 3.6% (SD 8.1) when treatment stopped within 3 months, 6.8% (9.1) when it stopped between 3 and 12 months and 11.9% (9.2) when it did not stop. Observational study: it cannot show that stopping causes these differences.'],
+        ['Reference', 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Mean change at 12 months −8.7%, SD 9.6%. By treatment status, mean loss was 3.6% (SD 8.1) when treatment stopped within 3 months, 6.8% (9.1) when it stopped between 3 and 12 months and 11.9% (9.2) when it did not stop. Observational study: it cannot show that stopping causes these differences.'],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
@@ -179,28 +177,22 @@
     await S.wait(650);
     // Then, without dots: the estimate, then the average and the examples step by step
     $('chart').removeAttribute('hidden');   // an SVG element has no .hidden property
-    const { clip, estimate, lowest, highest } = renderResult(true);
+    const { estimate, lowest, highest } = renderResult(true);
     await S.drawIn(estimate(), 700);
     for (const layer of [L.tags, L.top]) { layer.style.opacity = ''; layer.classList.add('fade-in'); }   // named from the first step on
     await S.wait(150);
-    await S.reveal({ L, g, clip, sims: SIM.sims, names: () => ({ 'user-tag': t('you') }), expected, lowest, highest });
+    await S.reveal({ L, sims: SIM.sims, names: () => ({ 'user-tag': t('you') }), expected: est(), lowest, highest });
     await leaving;
     if (state.phase !== 'build') return;
     if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
     showResultTexts();
   }
 
-  function expected() {
-    return S.escapeHTML(t('expected')[est() ? 0 : 1]).replace('{v}', `<span class="you">${S.loss(est())}</span>`);
-  }
-
   function renderResult(animated) {
     const svg = $('chart');
     g = S.geometry(svg);
-    L = S.axes(svg, g, t('months'));
+    L = S.axes(svg, g);
     const e = est(), ye = g.Y(Math.max(e, V_MIN));
-    const clip = S.sweepClip(svg, g, 'sweep');
-    for (const layer of [L.sims, L.mean, L.average, L.others]) layer.setAttribute('clip-path', 'url(#sweep)');
     const { lo, hi } = S.extremes(SIM.sims);
     SIM.sims.forEach((s, k) => {
       if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims);
@@ -218,12 +210,14 @@
       estimateLine();
       S.extremeLine(L, g, SIM.sims[lo], false);
       S.extremeLine(L, g, SIM.sims[hi], false);
-      clip.full();
-      return { clip };
+      return;
     }
-    L.grid.classList.add('fade-in');
+    // Each of these layers has its moment in `reveal`
+    for (const name of ['sims', 'mean', 'average', 'others', 'note']) L[name].style.opacity = 0;
+    L.zones();
+    for (const layer of [L.band, L.grid]) layer.classList.add('fade-in');
     L.tags.style.opacity = 0; L.top.style.opacity = 0;
-    return { clip, estimate: estimateLine,
+    return { estimate: estimateLine,
       lowest: () => S.extremeLine(L, g, SIM.sims[lo], true), highest: () => S.extremeLine(L, g, SIM.sims[hi], true) };
   }
 
@@ -272,6 +266,7 @@
     pad.setAttribute('aria-label', t('padLabel'));
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.setWords($('prompt'), t('prompt'));
+    $('prompt').insertAdjacentHTML('beforeend', ` <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span> <span class="prompt-do">${S.escapeHTML(t('promptDo'))}</span>`);
   }
 
   $('lang').addEventListener('click', () => {

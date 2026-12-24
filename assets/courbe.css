@@ -58,22 +58,54 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 @media (max-width: 365px) { .brand span { display: none } }
 
 /* Text slot: the question, then the result, in the same place (fixed height, so the chart never moves) */
-.slot { position: relative; height: 92px; margin-top: 6px; }
+.slot { position: relative; height: 140px; margin-top: 6px; }
 .slot > * { position: absolute; left: 0; right: 0; top: 0; margin: 0; transition: opacity .5s, transform .5s; }
 .slot .out { opacity: 0; transform: translateY(-6px); pointer-events: none; }
 .prompt { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); }
+.slot h1, .slot p { margin: 0; }
+@media (min-width: 360px) and (min-height: 781px) { .prompt { font-size: 24px; } }
 @media (max-width: 359px) { .prompt { font-size: 18px; } }
 .prompt:focus { outline: none; }
 .prompt .w { display: inline-block; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
 .stage { font-size: 20px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; color: var(--primary); text-wrap: balance; }
 .stage b { font-weight: 600; }
-.stage-question { display: block; margin-bottom: 3px; font-size: 14px; letter-spacing: 0; color: var(--muted); }
-.stage .you { font-weight: 600; color: var(--accent); }
 .stage .result-sub { font-weight: 400; text-wrap: pretty; }
 .stage .result-sub.strong { font-weight: 600; color: var(--primary); text-wrap: balance; }
 .stage .result-sub { margin-top: 4px; }
-.prompt-sub { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-wrap: balance; }
+.prompt-sub { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--muted); margin-top: 6px; letter-spacing: 0; text-wrap: pretty; }
+.prompt-do, .slot .prompt-do { display: block; margin: 7px 0 0; font-size: 16px; font-weight: 600; line-height: 1.25; letter-spacing: 0; color: var(--primary); text-wrap: balance; }
+.prompt-do.strong { color: var(--accent); }
+/* The reader's own expectation: the figure first */
+.expect { display: block; text-align: center; }
+.expect-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.stage .expect-figure { display: block; margin: 4px 0; font-size: 64px; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.stage .expect-figure.words { font-size: 36px; margin: 12px 0 8px; }
+.expect-text { display: block; font-size: 22px; font-weight: 600; line-height: 1.15; }
+@media (max-height: 780px) { .stage .expect-figure { margin: 2px 0; font-size: 54px; } .expect-text { font-size: 19px; } }
+@media (max-height: 480px) { .expect-name { font-size: 11px; } .stage .expect-figure { margin: 0; font-size: 44px; } .stage .expect-figure.words { margin: 6px 0; font-size: 28px; } .expect-text { font-size: 17px; } }
+/* The expectation beside the average of the study */
+.compare { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; text-align: center; }
+.compare-title { grid-column: 1 / -1; font-size: 24px; font-weight: 600; line-height: 1.15; }
+.side { display: grid; align-content: start; margin-top: 7px; }
+.side-name { font-size: 14px; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.stage .side b { font-size: 44px; line-height: 1.05; letter-spacing: -.03em; }
+.stage .side b.words { font-size: 22px; line-height: 46px; letter-spacing: -.02em; }
+.side-text, .compare-after { font-size: 14px; font-weight: 400; line-height: 1.2; letter-spacing: 0; }
+.side.own { color: var(--accent); }
+.compare-after { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); }
+.compare-study { display: none; }
+@media (max-height: 780px) { .compare-title { font-size: 20px; } .side { margin-top: 4px; } .stage .side b { font-size: 36px; } .stage .side b.words { font-size: 20px; line-height: 38px; } .side-name, .side-text, .compare-after { font-size: 13px; } .compare-after { margin-top: 1px; } }
+@media (max-height: 480px) {
+  .compare { grid-template-columns: auto auto 1fr; column-gap: 28px; }
+  .compare-title { font-size: 17px; }
+  .side { margin-top: 1px; }
+  .stage .side b { font-size: 28px; line-height: 1; }
+  .stage .side b.words { font-size: 18px; line-height: 28px; }
+  .side-name, .side-text, .compare-after { font-size: 12px; }
+  .compare-after { grid-area: 3 / 1 / 4 / 3; }
+  .compare-study { display: block; grid-area: 2 / 3 / 4 / 4; align-self: center; font-size: 12px; font-weight: 400; line-height: 1.25; letter-spacing: 0; text-align: left; color: var(--muted); }
+}
 .result-title { font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); }
 .result-title b { font-weight: 600; }
 .result-title .result-sub { text-wrap: pretty; }
@@ -82,9 +114,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .result-sub { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
 
 /* Short screens: a taller slot, so that the longest texts end above the chart */
-@media (max-height: 780px) { .slot { height: 116px; } .stage { font-size: 18px; } .result-title { font-size: 20px; } .stage .result-sub, .result-title .result-sub { margin-top: 3px; font-size: 13px; line-height: 1.25; } .stage-question { margin-bottom: 1px; font-size: 13px; } }
+@media (max-height: 780px) { .slot { height: 116px; } .stage { font-size: 18px; } .result-title { font-size: 20px; } .stage .result-sub, .result-title .result-sub { margin-top: 3px; font-size: 13px; line-height: 1.25; } }
 @media (max-height: 600px) { .slot { height: 128px; } .stage { font-size: 17px; } }
-@media (max-height: 480px) { .slot { height: 92px; } .stage-question { margin-bottom: 0; } .stage .result-sub, .result-title .result-sub { margin-top: 1px; line-height: 1.2; } }
+@media (max-height: 480px) { .slot { height: 92px; } .stage .result-sub, .result-title .result-sub { margin-top: 1px; line-height: 1.2; } }
 
 /* The welcome screen, in place of everything under the header */
 .welcome { position: absolute; z-index: 2; inset: 60px 0 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text);
@@ -127,14 +159,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .area { position: relative; min-height: 0; touch-action: none; }
 .area > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-.foot { height: 72px; display: grid; align-content: center; gap: 8px; position: relative; }
+.foot { height: 134px; display: grid; align-content: center; gap: 8px; position: relative; }
 .foot > * { transition: opacity .5s, transform .5s, visibility .5s; }
 .foot .out { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }   /* hidden: out of keyboard reach too */
 .hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; font-weight: 500; color: var(--muted); text-align: center;
   pointer-events: none; } /* the hint sits over the buttons: let taps reach them */
-.hint.strong { color: var(--accent); font-size: 16px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .hint.warn { color: var(--accent); }
-.next { position: absolute; inset: 0; display: grid; place-items: center; }
+.next { position: absolute; inset: 0; display: grid; place-items: end center; }
+.next-question { position: absolute; left: 0; right: 0; bottom: 57px; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--primary); }
+@media (max-width: 359px) { .next-question { font-size: 15.5px; } }
+/* Who was studied, between the chart and the question */
+.study-line { position: absolute; left: 0; right: 0; bottom: 84px; margin: 0; font-size: 12px; line-height: 1.25; text-align: center; color: var(--muted); text-wrap: pretty; }
+@media (max-height: 480px) { .foot { height: 84px; } .study-line { display: none; } }   /* beside the figures instead: .compare-study */
+/* Under the drawing: start over, or confirm once the curve reaches one year */
+.draw-next { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+.draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
+.draw-next .act.main { flex: 1; max-width: 300px; font-size: 17px; font-weight: 600; }
+@media (max-width: 359px) { .draw-next .act { padding: 0 10px; } .draw-next .act.main { font-size: 16px; } }
+.act:disabled { opacity: .5; box-shadow: none; cursor: default; }
 /* Nothing moves on without this button: large, and it calls again when it has not been pressed for a while */
 .next .act { width: 100%; max-width: 400px; height: 50px; justify-content: center; font-size: 17px; font-weight: 600; }
 .next:not(.out) .act { animation: call 1.8s ease-out 5s 6; }
@@ -148,7 +190,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 @media (max-width: 389px) { .legend { font-size: 11px; column-gap: 9px; } }
 /* Under the result: the legend just above "Continue" */
 .foot .legend { position: absolute; left: 0; right: 0; bottom: 58px; }
-.legend:not(.out) ~ .next { padding-top: 14px; }
 /* One row: when it is short of room, without the simulations, which the note on the chart already names */
 .legend span:nth-child(4) { display: none; }
 @media (max-width: 359px) { .legend span:last-child { display: none; } }
@@ -159,7 +200,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .act .icon { width: 17px; height: 17px; }
 
 /* Chart */
-.chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 10px; }
+.chart .zone { fill: var(--primary); opacity: .055; }
+.chart .zone.gain { opacity: .1; }
+.chart .zone-name { font-size: 12px; font-weight: 500; }
+.chart .leave { animation: none; opacity: 0; transition: opacity .5s; }
+.chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 11.5px; }
+@media (max-width: 359px) { .chart text { font-size: 10.5px; } }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
 .chart .axis-text { transition: opacity .6s; }
@@ -175,6 +221,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 }
 .chart .mean { fill: none; stroke: var(--logo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .chart path.mean { stroke-dasharray: .1 5.5; stroke-width: 3; }
+.chart .point .mean-dot, .chart .point .tag.mean-tag { fill: var(--primary); }
+.chart .point .leader { stroke: var(--primary); }
+.chart .point .mean-dot { r: 7px; }
 .chart .leader { stroke: var(--logo); stroke-width: 1.2; }
 .chart .mean-dot { fill: var(--logo); stroke: var(--bg); stroke-width: 1.5; }
 .chart .chart-note { font-size: 11px; font-weight: 600; fill: var(--primary); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
