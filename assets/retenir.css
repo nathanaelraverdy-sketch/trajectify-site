@@ -320,6 +320,7 @@
 .story .name.own { font-weight: 600; fill: var(--accent); }
 .story .name.strong { font-weight: 600; fill: var(--logo); }
 .story .tie, .story .path .tie { fill: none; stroke: var(--sim-strong); stroke-width: 1; stroke-dasharray: none; animation: none; }
+.story .path .bracket { fill: none; stroke: var(--sim-strong); stroke-width: 1.2; stroke-dasharray: none; opacity: .7; animation: none; }
 .story .tie.own { stroke: var(--accent); }
 .story .path .tie.strong { stroke: var(--logo); }
 .still .story .all, .still .story .dots { animation: none; }

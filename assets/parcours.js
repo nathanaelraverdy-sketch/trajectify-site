@@ -1,9 +1,10 @@
-// Trial of 2026-12-24: four other drawings for the screen "Behind this average, very different results." (retenir.js).
+// Trial of 2026-12-24: five other drawings for the screen "Behind this average, very different results." (retenir.js).
 //   1  Violeta's mock-up: seven illustrative curves, no box, no figure on the axis
 //   2  Six journeys named in words, on the real scale, with the reader's own line
 //   3  The same, over the 100 example lines, very pale
 //   4  The same, leading to 100 dots piled up by result at one year
-// 2 to 4 take their lines from the engine, unchanged. Orange: what the reader expects. Blue, always the same: illustrative
+//   5  2 after the audit: calmer lines, three landmarks instead of six names, no line of the reader's
+// 2 to 5 take their lines from the engine, unchanged. Orange: what the reader expects. Blue, always the same: illustrative
 // examples. Black: the published average, a single point at one year.
 window.TRJ_PARCOURS = (function () {
   'use strict';
@@ -16,6 +17,8 @@ window.TRJ_PARCOURS = (function () {
   const SIMS = S.chartData.sims.map(line => QUARTERS.map(month => [month, line[month * (line.length - 1) / 12]]));
   // Six lines of the set, chosen for paths that differ; none ends close to the average
   const PICKED = [37, 20, 6, 75, 89, 97].map(i => SIMS[i]);
+  // For 5, six others without a sharp turn, and the lines each landmark stands for
+  const CALM = [37, 20, 4, 75, 82, 94].map(i => SIMS[i]), LANDMARKS = [[0, 0], [1, 2], [3, 5]];
   // The mock-up, read off the picture. Two curves are moved away from the average, so that none looks like its path
   const SKETCH = [
     [[0, 0], [1.4, -.2], [4, 4.4], [6.8, 7.4], [8.4, 7.1], [9.6, 7.8], [11, 10], [12, 10.8]],
@@ -36,6 +39,8 @@ window.TRJ_PARCOURS = (function () {
       1: ['Exemples illustratifs d’évolution du poids', 'Parcours illustratifs. Les courbes ne représentent ni\u00a0des patients réels ni la fréquence des\u00a0résultats.'],
       2: ['Six exemples simulés de parcours', 'Ni de vrais patients, ni la fréquence des\u00a0résultats. La forme avant un\u00a0an est une\u00a0hypothèse.'],
       3: ['Six parcours parmi 100\u00a0exemples simulés', 'Parcours simulés, pas de vrais patients. Leur\u00a0forme avant un\u00a0an est une\u00a0hypothèse.'],
+      landmarks: [['Prise de poids'], ['Peu ou pas', 'de perte'], ['Perte plus', 'importante']], study: ['Moyenne de l’étude', '8,7\u00a0% de perte'],
+      5: ['Six exemples simulés de parcours', 'Courbes simulées\u00a0: ni de vrais patients, ni\u00a0la\u00a0fréquence des résultats. Leur forme avant un\u00a0an est\u00a0supposée.'],
       4: ['Six exemples de parcours, 100\u00a0résultats à un\u00a0an', 'Chaque petit point\u00a0: 1\u00a0personne sur 100. Répartition et courbes simulées, forme supposée avant un\u00a0an.'],
     },
     en: {
@@ -45,6 +50,8 @@ window.TRJ_PARCOURS = (function () {
       1: ['Illustrative examples of weight change', 'Illustrative journeys. The curves show neither real patients nor how common each result\u00a0is.'],
       2: ['Six simulated example journeys', 'Neither real patients nor how common each result\u00a0is. The shape before one\u00a0year is an\u00a0assumption.'],
       3: ['Six journeys among 100\u00a0simulated examples', 'Simulated journeys, not real patients. Their\u00a0shape before one\u00a0year is an\u00a0assumption.'],
+      landmarks: [['Weight gain'], ['Little or', 'no loss'], ['Larger loss']], study: ['Study average', '8.7% loss'],
+      5: ['Six simulated example journeys', 'Simulated curves: neither real patients nor how common each result\u00a0is. Their shape before one\u00a0year is\u00a0assumed.'],
       4: ['Six example journeys, 100\u00a0results at one\u00a0year', 'Each small dot: 1\u00a0person in 100. Spread and curves are simulated, their shape before one\u00a0year assumed.'],
     },
   };
@@ -70,7 +77,7 @@ window.TRJ_PARCOURS = (function () {
   // A plot between two corners, in the pixels of the drawing
   function plot(x0, x1, y0, y1, top = TOP, low = LOW, round = false) {
     const X = month => x0 + month / 12 * (x1 - x0), Y = v => y0 + (top - v) / (top - low) * (y1 - y0);
-    return { x0, x1, y0, y1, X, Y, line: values => smooth(values, X, Y, round) };
+    return { x0, x1, y0, y1, low, X, Y, line: values => smooth(values, X, Y, round) };
   }
   const write = (parent, x, y, lines, attrs = {}, gap = 15) => {
     const text = el('text', { x, y, ...attrs }, parent);
@@ -80,7 +87,7 @@ window.TRJ_PARCOURS = (function () {
   const percent = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}${document.documentElement.lang === 'fr' ? '\u00a0' : ''}%`;
 
   function grid(layer, g, words) {
-    for (const v of [10, 0, -10, -20, -30, -40]) {
+    for (const v of [10, 0, -10, -20, -30, -40].filter(v => v >= g.low)) {
       el('line', { x1: g.x0, x2: g.x1, y1: g.Y(v), y2: g.Y(v), class: v ? 'gridline' : 'zero' }, layer);
       if (g.Y(0) - g.Y(10) > 18 || v % 20 === 0) write(layer, g.x0 - 8, g.Y(v) + 4, [percent(v)], { 'text-anchor': 'end' });
     }
@@ -160,6 +167,23 @@ window.TRJ_PARCOURS = (function () {
     names(g, x, items, g.y1 + 6);
   }
 
+  // 5: a landmark beside the ends it stands for, tied together by a fine bracket
+  function calm(svg, words) {
+    const { width: w, height: h } = svg.getBoundingClientRect(), wide = w > 480;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const g = plot(wide ? 58 : 44, w - (wide ? 150 : 141), 8, h - 26, 12, -30, true), x = g.x1 + 21;
+    grid(el('g', { class: 'grid' }, svg), g, words);
+    const beside = (layer, y, lines, cls = '') => write(layer, x, y + 4.5 - (lines.length - 1) * 7.5, lines, { class: `name ${cls}` });
+    const ends = CALM.map((values, i) => journey(svg, g, values, i));
+    LANDMARKS.forEach(([from, to], i) => {
+      const [y0, y1] = [from, to].map(k => g.Y(last(CALM[k])));
+      if (y1 > y0) el('path', { d: `M${g.x1 + 9} ${y0}h4V${y1}h-4`, class: 'bracket' }, ends[to]);
+      const lines = words.landmarks[i], clear = g.Y(MEAN) - 15 * (1 + lines.length / 2) - 2;   // the names never touch the average's
+      beside(ends[to], y1 < g.Y(MEAN) ? Math.min((y0 + y1) / 2, clear) : (y0 + y1) / 2, lines);
+    });
+    beside(mean(svg, g, CALM.length), g.Y(MEAN), words.study, 'strong');
+  }
+
   // 1: the mock-up. Words for the two sides, the average named beside its point
   function sketch(svg, words) {
     const { width: w, height: h } = svg.getBoundingClientRect();
@@ -178,12 +202,12 @@ window.TRJ_PARCOURS = (function () {
 
   const language = () => TEXT[document.documentElement.lang === 'fr' ? 'fr' : 'en'];
   const kind = document.documentElement.dataset.graph;
-  const drawing = kind === '1' ? sketch : chart;
+  const drawing = { 1: sketch, 5: calm }[kind] || chart;
   return {
     kind,
     DRAWN: (kind === '1' ? SKETCH : PICKED).length * STEP + 700,   // ms until the average is shown
     // The words above the chart and under it, and what a screen reader says of the lines
-    words: () => { const words = language(); return { text: words[kind][0], note: words[kind][1], spoken: [...(kind === '1' ? [[words.gain], [words.loss]] : [...words.names, ...(S.own ? [words.own] : [])]), words.mean].map(lines => lines.join(' ')).join(', ') }; },
+    words: () => { const words = language(); return { text: words[kind][0], note: words[kind][1], spoken: [...(kind === '1' ? [[words.gain], [words.loss]] : kind === '5' ? words.landmarks : [...words.names, ...(S.own ? [words.own] : [])]), kind === '5' ? words.study : words.mean].map(lines => lines.join(' ')).join(', ') }; },
     draw(svg) { svg.textContent = ''; drawing(svg, language(), S.own); },
   };
 })();
