@@ -1,7 +1,6 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
-// The visitor draws the weight curve they imagine over 12 months; once it reaches one year and is confirmed,
-// the chart builds around the drawing: the average, the lowest and highest trajectories, then the
-// other examples a few at a time, each step with a caption.
+// The visitor draws the weight curve they imagine over one year and confirms it. What it says at one year appears in
+// large type, then the average of the study beside it.
 // Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
@@ -23,11 +22,9 @@
       challenged: 'Défi reçu',
       chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche.',
       start: 'Tracez votre courbe jusqu’à 1\u00a0an.', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Valider mon dessin',
-      keepGoing: 'Votre courbe n’est pas finie. Continuez jusqu’à 1\u00a0an.', goOn: 'Continuez →',
-      thanks: 'Merci !', thanksText: 'Vous avez terminé.\nVous pouvez fermer cette page.',
-      resultTitle: 'Les résultats varient d’une\u00a0personne\u00a0à\u00a0l’autre.',
-      resultSub: 'Certaines personnes ont perdu beaucoup plus que la moyenne. D’autres ont perdu moins, ou ont pris du poids. L’étude a inclus des personnes qui ont poursuivi leur traitement et d’autres qui l’ont arrêté.',
-      you: 'Votre attente', them: 'Votre proche', meanPath: 'Trajet moyen estimé', sims: 'Simulations',
+      keepGoing: 'Continuez votre courbe jusqu’à 1\u00a0an.', goOn: 'Continuez →',
+      thanks: 'Merci\u00a0!', thanksSum: 'Une\u00a0moyenne.\nDes\u00a0réalités\u00a0multiples.', thanksText: 'Merci d’avoir découvert Trajectify.', thanksEnd: 'Chaque parcours peut être différent.',
+      you: 'Votre attente', them: 'Votre proche',
       sourceTitle: 'À propos et méthode',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -56,11 +53,9 @@
       challenged: 'Challenge received',
       chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left.',
       start: 'Draw your own curve, up to 1\u00a0year.', startHere: 'Start here', again: 'Start over', confirm: 'Confirm my drawing',
-      keepGoing: 'Your curve is not finished. Keep drawing up to 1\u00a0year.', goOn: 'Keep going →',
-      thanks: 'Thank you!', thanksText: 'You have finished.\nYou can close this page.',
-      resultTitle: 'Results vary from\u00a0person\u00a0to\u00a0person.',
-      resultSub: 'Some people lost much more than the average. Others lost less, or gained weight. The study included people who continued treatment and people who stopped.',
-      you: 'Your expectation', them: 'Your friend', meanPath: 'Estimated average path', sims: 'Simulations',
+      keepGoing: 'Keep drawing, up to 1\u00a0year.', goOn: 'Keep going →',
+      thanks: 'Thank you!', thanksSum: 'One\u00a0average.\nMany\u00a0realities.', thanksText: 'Thank you for exploring Trajectify.', thanksEnd: 'Every journey can be different.',
+      you: 'Your expectation', them: 'Your friend',
       sourceTitle: 'About and method',
       sections: [
         ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
@@ -89,7 +84,7 @@
   const svg = $('chart');
   const state = { phase: 'draw', values: new Array(N).fill(null), last: -1, friend: null };
   const done = () => state.last === N - 1;
-  // Lifting in the last month counts as finished: the line then stays level to 12 months.
+  // Lifting in the last month counts as finished: the line then stays level to one year.
   // Any earlier, nothing is added to the drawing: the visitor is asked to carry on from the dot.
   const NEARLY = Math.round(11 / STEP);
   const GRAB = 32;   // pixels around the dot where touching picks the curve up without shortening it
@@ -104,7 +99,7 @@
     svg.setAttribute('aria-label', t('chartLabel'));
     L.zones();
     // Only the starting point is animated: an example curve would suggest a shape and an amount
-    goal = S.el('path', { class: 'goal', d: `M${g.x1} ${g.y0}V${g.y1}` }, L.others);   // where the drawing has to end
+    goal = S.el('path', { class: 'goal', d: `M${g.x1} ${g.y0}V${g.y1}` }, L.end);   // where the drawing has to end
     userPath = S.el('path', { class: 'user', d: '' }, L.user);
     pulse = S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'pulse' }, L.top);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
@@ -131,7 +126,7 @@
   // Between two strokes: how to start, or that the curve is not finished and where to pick it up
   function askForRest() {
     const unfinished = state.last > 0 && !done();
-    setHint(t(unfinished ? 'keepGoing' : 'start'), unfinished);
+    setHint(done() ? '' : t(unfinished ? 'keepGoing' : 'start'), unfinished);
     endDot.classList.toggle('wait', unfinished);
     goal.classList.toggle('wait', unfinished);
     goOn.textContent = unfinished ? t('goOn') : '';
@@ -170,7 +165,8 @@
     return Math.hypot(evt.clientX - r.left - x, evt.clientY - r.top - y) <= GRAB;
   }
 
-  let pointer = null, picked = null;   // picked: the curve was picked up again by its 'dot' or its 'label'
+  // picked: the curve was picked up again by its 'dot' or its 'label', or is finished ('whole') and stays so until the finger moves away from `from`
+  let pointer = null, picked = null, from;
   svg.addEventListener('pointerdown', e => {
     if (state.phase !== 'draw' || (pointer !== null && !e.isPrimary)) return;   // a second finger does not disturb the drawing
     e.preventDefault();
@@ -183,7 +179,8 @@
     const onLabel = label && e.clientX >= label.left - 8 && e.clientX <= label.right + 8 && e.clientY >= label.top - 8 && e.clientY <= label.bottom + 8;
     goOn.textContent = '';
     const { i, v } = toValue(e);
-    picked = onLabel ? 'label' : onDot(e) ? 'dot' : null;
+    picked = done() ? 'whole' : onLabel ? 'label' : onDot(e) ? 'dot' : null;
+    from = [e.clientX, e.clientY];
     if (!picked) drawTo(i, v);
     redrawUser();
   });
@@ -192,7 +189,8 @@
     const events = e.getCoalescedEvents?.() || [];
     for (const ev of (events.length ? events : [e])) {
       const { i, v } = toValue(ev);
-      if (picked && i <= state.last && (picked === 'label' || onDot(ev))) continue;   // keep the curve whole
+      if (picked === 'whole' && (i === N - 1 || Math.hypot(ev.clientX - from[0], ev.clientY - from[1]) < 12)) continue;
+      if (picked && picked !== 'whole' && i <= state.last && (picked === 'label' || onDot(ev))) continue;   // keep the curve whole
       picked = null;
       drawTo(i, v);
     }
@@ -214,73 +212,41 @@
     state.values.fill(null); state.last = -1;
     redrawUser();
     askForRest();
+    $('prompt').focus();   // the button has just become inactive
   });
   $('draw-done').addEventListener('click', () => { if (state.phase === 'draw' && done()) buildResult(); });
 
   function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
 
-  // ---------------------------------------------------------------- Building the chart
-  // No dots here: the drawing stays, then the average and the examples come step by step
-  // (`reveal`, in scene.js).
+  // ---------------------------------------------------------------- The drawing's answer
 
+  // The drawing stays where it is: what it says at one year, then the average beside it (`reveal`, in scene.js)
   async function buildResult() {
-    state.phase = 'build';
-    const view = () => `${lang} ${innerWidth}x${innerHeight}`, builtIn = view();
+    state.phase = 'result';
+    setHint('');
     for (const id of ['ask', 'draw-next']) $(id).classList.add('out');
-    const { lowest, highest } = renderResult(true);
+    renderResult();
     await S.wait(300);
-    await S.reveal({ L, sims: SIM.sims, names: () => ({ 'user-tag': t('you'), 'friend-tag': t('them') }), expected: expected(), lowest, highest });
-    if (state.phase !== 'build') return;
-    if (view() !== builtIn) renderResult(false);   // the language or the screen size changed meanwhile
-    showResultTexts();
+    await S.reveal({ draw: renderResult, expected: Math.round(userCurve()[N - 1]) });   // to the nearest whole %
+    window.TRJ_QUIZ.start();
   }
 
-  // What the drawing says at one year, to the nearest whole %
-  const expected = () => Math.round(userCurve()[N - 1]);
-
-  // The result chart. With `animated`, the extremes are drawn later and the simulations wait for their staggered starts.
-  function renderResult(animated) {
+  function renderResult() {
     g = S.geometry(svg);
     L = S.axes(svg, g);
-    const user = userCurve();
-    const { lo, hi } = S.extremes(SIM.sims);
-    SIM.sims.forEach((s, k) => { if (k !== lo && k !== hi) S.el('path', { d: g.modelPath(s), class: 'sim' }, L.sims); });
-    const note = S.note(L.note, g);
+    L.zones();
+    const user = userCurve(), end = user[N - 1];
     if (state.friend) S.el('path', { d: g.path(state.friend), class: 'friend' }, L.user);
     S.el('path', { d: g.path(user), class: 'user' }, L.user);
     S.el('circle', { cx: g.X(0), cy: g.Y(0), r: 6, class: 'start' }, L.top);
+    S.el('circle', { cx: g.x1, cy: g.Y(end), r: 6, class: 'start' }, L.end);
+    S.averagePoint(L, g, user);
+    L.average.style.opacity = 0;   // it comes on the second page
     // Labels at the right end, kept apart
-    const below = S.under(user);
-    const average = S.averageLine(L, g, SIM.mean, user);
-    S.endName(L.tags, g, t('you'), 'user-tag', !((below && user[N - 1] > V_MIN + 4) || user[N - 1] > 8), user[N - 1], user);
-    if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < user[N - 1] ? 15 : -8);
-    L.label = `${average}, ${t('sims')}, ${t('you')}. ${note}`;
-    if (!animated) {
-      S.extremeLine(L, g, SIM.sims[lo], false);
-      S.extremeLine(L, g, SIM.sims[hi], false);
-      return;
-    }
-    // Each of these layers has its moment in `reveal`
-    for (const name of ['sims', 'mean', 'average', 'others', 'note']) L[name].style.opacity = 0;
-    L.zones();
-    S.el('circle', { cx: g.x1, cy: g.Y(user[N - 1]), r: 6, class: 'start' }, L.end);
-    L.tags.classList.add('fade-in');   // the drawing is named from the first step on
-    return { lowest: () => S.extremeLine(L, g, SIM.sims[lo], true), highest: () => S.extremeLine(L, g, SIM.sims[hi], true) };
-  }
-
-  function showResultTexts() {
-    state.phase = 'result';
-    svg.setAttribute('aria-label', L.label);
-    L.extremes.querySelectorAll('.extreme').forEach(p => p.classList.replace('extreme', 'extreme-final'));
-    const sub = t('resultSub');
-    $('result').innerHTML = `${t('resultTitle')}<span class="result-sub">${S.escapeHTML(sub)}</span>`;
-    $('result').classList.remove('out');
-    $('legend').innerHTML = [
-      [t('you'), 'var(--accent)'], ...(state.friend ? [[t('them'), 'var(--primary)']] : []),
-      [t('meanPath'), 'var(--logo)', 'dotted'], [t('sims'), 'var(--sim-strong)'],
-    ].map(([label, c, style = '']) => `<span><i class="${style}" style="color:${c}"></i>${S.escapeHTML(label)}</span>`).join('');
-    $('legend').classList.remove('out');
-    window.TRJ_QUIZ.start();
+    S.endName(L.tags, g, t('you'), 'user-tag', !((S.under(user) && end > V_MIN + 4) || end > 8), end, user);
+    if (state.friend) S.tag(L.tags, g, t('them'), state.friend[N - 1], 'friend-tag', state.friend[N - 1] < end ? 15 : -8);
+    svg.setAttribute('aria-label', t('you'));   // the captions say the rest
+    return L;
   }
 
   // ---------------------------------------------------------------- Challenge links
@@ -319,8 +285,7 @@
   }
 
   function rerender() {
-    if (state.phase === 'draw') renderDraw();
-    else if (state.phase === 'result') { renderResult(false); showResultTexts(); }
+    if (state.phase === 'draw') renderDraw();   // afterwards, `reveal` follows the language and the size
   }
 
   $('lang').addEventListener('click', () => {

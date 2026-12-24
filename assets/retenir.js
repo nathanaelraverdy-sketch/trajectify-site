@@ -1,10 +1,11 @@
-// "Le test de la courbe": after the 100 lines, a few lines named in words and what to remember, before the feedback and the final question. A link,
-// "Explore the study results", opens four optional subjects: what 8.7 % means, the five groups, why results differ, stopping treatment. So that nobody
-// loses the way to the questions, the main button leads straight to them from every one of these screens (2026-12-23).
+// "Le test de la courbe": after the average, five labelled lines and what to remember, before the feedback and the final question. A link,
+// "Explore the study results", opens the optional part: 100 lines that appear little by little, then four subjects (what 8.7 % means, the five
+// groups, why results differ, stopping treatment). So that nobody loses the way to the questions, the main button leads straight to them from
+// every one of these screens (2026-12-23).
 window.TRJ_RETENIR = (function () {
   'use strict';
 
-  const { escapeHTML } = window.TRJ_SCENE;
+  const S = window.TRJ_SCENE, { escapeHTML } = S;
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // On a screen of their own, away from the simulated lines: none of those shows who stopped treatment.
   const STATUS = [3.6, 6.8, 11.9];
@@ -84,7 +85,7 @@ window.TRJ_RETENIR = (function () {
       who: 'Among 6,477\u00a0adults with overweight or obesity who started weight-loss medication, whether or not they continued it.',
     },
   };
-  // Behind "Learn more", the optional subjects. `groups` is the sheet of the five groups (quiz.js)
+  // After the 100 lines, the optional subjects. `groups` is the sheet of the five groups (quiz.js)
   const moreText = {
     fr: { title: 'En savoir plus', back: 'Retour', cards: [
       ['average', 'average', 'Que représentent les 8,7\u00a0%\u00a0?'], ['groups', 'people', 'Combien de personnes ont perdu combien\u00a0?'],
@@ -95,21 +96,63 @@ window.TRJ_RETENIR = (function () {
   };
   // Without the feedback, or once it has been given
   const goText = { fr: ['Dernière question', 'Terminer'], en: ['Last question', 'Finish'] };
-  // Right after the 100 lines, an aid to understanding and the message to remember, after a mock-up of 2026-12-23: a few
+  // The last page of the main path (texts and mock-up of 2026-12-24), an aid to understanding and the message to remember: a few
   // lines named in words against the average, drawn one after the other, then the average as a point. A drawing of its
   // own: it does not use the study's values, apart from the average
   const pathsText = {
-    fr: { title: 'Tout le monde ne perd pas la même quantité de\u00a0poids.', studied: 'L’étude a inclus des personnes qui ont poursuivi ou arrêté leur médicament pour perdre du poids.',
+    fr: { title: 'Derrière cette moyenne, des\u00a0parcours très\u00a0différents.', text: 'Après un an, les résultats varient d’une personne à l’autre.',
       start: 'Départ', end: '1\u00a0an', average: ['Moyenne de l’étude', '8,7\u00a0% de perte'],
-      names: [['Prennent du poids'], ['Restent stables'], ['Perdent moins', 'que la moyenne'], ['Perdent plus'], ['Perdent', 'beaucoup plus']],
-      note: 'Exemples d’évolution possible du poids, pas de vrais parcours de patients.', sum: ['Une moyenne.', 'Des réalités multiples.'],
-      keep: 'La moyenne ne peut pas vous dire quel sera votre propre résultat.', more: 'Explorer les résultats de l’étude' },
-    en: { title: 'People don’t all lose the same amount of\u00a0weight.', studied: 'The study included people who continued weight\u2011loss medication and those who stopped.',
+      names: [['Prise de poids'], ['Poids stable'], ['Perte plus faible'], ['Perte plus importante'], ['Perte beaucoup', 'plus importante']],
+      note: 'Courbes illustratives, pas de vrais parcours de patients. Elles ne représentent pas la fréquence des différents résultats.', sum: ['Une moyenne.', 'Des réalités multiples.'],
+      keep: 'La moyenne résume les résultats du groupe. Elle\u00a0ne prédit pas votre propre résultat.',
+      studied: 'L’étude inclut des personnes ayant poursuivi leur traitement et d’autres l’ayant arrêté.', more: 'Explorer les résultats de l’étude' },
+    en: { title: 'Behind this average, very\u00a0different\u00a0journeys.', text: 'After one year, results vary from person to person.',
       start: 'Start', end: '1\u00a0year', average: ['Study average', '8.7% loss'],
-      names: [['Gain weight'], ['Stay stable'], ['Lose less', 'than average'], ['Lose more'], ['Lose much more']],
-      note: 'Examples of how weight might change, not actual patient journeys.', sum: ['One average.', 'Many realities.'],
-      keep: 'The average cannot tell you what your own result will be.', more: 'Explore the study results' },
+      names: [['Weight gain'], ['Stable weight'], ['Smaller loss'], ['Larger loss'], ['Much larger loss']],
+      note: 'Illustrative curves, not actual patient journeys. They do not show how common each result is.', sum: ['One average.', 'Many realities.'],
+      keep: 'An average describes a group. It\u00a0cannot predict your own result.',
+      studied: 'The study included people who continued their treatment and others who stopped it.', more: 'Explore the study results' },
   };
+  // The first page of the optional part: 100 lines on the chart of the main path. Their ends come from the engine, built from the
+  // published results; no line stands out, and the average is a point. Five lines first, close to the five of the page before, then 25, then all
+  const linesText = {
+    fr: { title: 'Tout le monde ne perd pas le même poids.', text: 'Certaines personnes perdent plus que la moyenne, d’autres moins.', chart: '100 exemples d’évolution du poids sur un an',
+      note: 'Simulations illustratives, pas de vrais parcours de patients. Leur point d’arrivée est construit à partir des résultats publiés\u00a0; leur forme est simulée.',
+      skip: 'Tout afficher', replay: 'Revoir l’animation', more: 'Voir les résultats en détail' },
+    en: { title: 'Not everyone loses the same amount of\u00a0weight.', text: 'Some people lose more than average. Others lose less.', chart: '100 examples of weight change over one year',
+      note: 'Illustrative simulations, not actual patient journeys. Where they end is built from the published results; their shape is simulated.',
+      skip: 'Show all', replay: 'Play again', more: 'See the results in detail' },
+  };
+  const FIRST = [6, 0, -4, -16, -28];
+  const order = (() => {
+    const ranked = [...S.chartData.sims].sort((a, b) => a.at(-1) - b.at(-1));
+    const first = FIRST.map(v => ranked.reduce((best, line) => (Math.abs(line.at(-1) - v) < Math.abs(best.at(-1) - v) ? line : best)));
+    const rest = ranked.filter(line => !first.includes(line)), second = rest.filter((_, i) => i % 5 === 2).concat([rest[0]]);
+    return [first, second, rest.filter(line => !second.includes(line))];
+  })();
+  const GROUPED = [[0, 900], [2900, 1200], [5600, 1800]], LINES_DRAWN = 8200;   // [start, spread] of each group and end of the whole, in ms
+  function drawLines() {
+    const svg = status.querySelector('.lines-chart');
+    if (!svg) return;
+    const g = S.geometry(svg), L = S.axes(svg, g);
+    L.zones();
+    order.forEach((lines, k) => lines.forEach((line, i) => {
+      const at = GROUPED[k][0] + (i * 0.61803398875 % 1) * GROUPED[k][1];   // spread evenly, always in the same order
+      S.el('path', { d: g.modelPath(line), class: 'sim', pathLength: 1, style: `--at:${Math.round(at)}ms` }, L.sims);
+    }));
+    S.averagePoint(L, g);
+  }
+  // The lines appear; the control shows them all at once, then plays them again
+  let playing;
+  function play(moving) {
+    const words = linesText[document.documentElement.lang === 'fr' ? 'fr' : 'en'], control = status.querySelector('.lines-control');
+    clearTimeout(playing);
+    status.classList.toggle('still', !moving);
+    if (!control) return;
+    control.textContent = moving ? words.skip : words.replay;
+    control.onclick = () => { if (!moving) drawLines(); play(!moving); };
+    if (moving) playing = setTimeout(() => play(false), LINES_DRAWN);
+  }
   const START = 75, ENDS = [28, START, 107, 199, 238], AVERAGE = 155, STEP = 550, DRAWN = ENDS.length * STEP + 900;   // heights at one year; STEP: ms between two lines; DRAWN: ms until the average is shown
 
   const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -124,12 +167,12 @@ window.TRJ_RETENIR = (function () {
         <div class="mean-who"><p>${escapeHTML(who)}</p></div>`;
     },
     paths(lang) {
-      const { title, studied, start, end, names, average, note, sum, keep, more } = pathsText[lang];
+      const { title, text, studied, start, end, names, average, note, sum, keep, more } = pathsText[lang];
       const words = (lines, y, type = '') => `<text x="194" y="${y + 5 - (lines.length > 1 ? 8.5 : 0)}"${type}>${lines.map((line, i) => `<tspan x="194"${i ? ' dy="17"' : ''}>${escapeHTML(line)}</tspan>`).join('')}</text>`;
       const line = (y, i) => `<g class="path" style="--at:${i * STEP}ms"><path pathLength="1" d="M16 ${START}C90 ${START} 106 ${y} 180 ${y}"/><g><circle cx="180" cy="${y}" r="5.5"/>${words(names[i], y)}</g></g>`;
       const spoken = [...names, average].map(lines => lines.join(' ')).join(', ');
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2>
-        <p class="paths-text">${escapeHTML(studied)}</p>
+        <p class="paths-text">${escapeHTML(text)}</p>
         <svg class="paths-chart" viewBox="0 0 356 286" role="img" aria-label="${escapeHTML(`${spoken}. ${note}`)}">
           <rect class="zone" width="356" height="66" rx="14"/><rect class="zone" y="84" width="356" height="178" rx="14"/>
           <text x="10" y="280">${escapeHTML(start)}</text><text x="180" y="280" text-anchor="middle">${escapeHTML(end)}</text>
@@ -139,7 +182,16 @@ window.TRJ_RETENIR = (function () {
         <p class="paths-note">${escapeHTML(note)}</p>
         <p class="paths-sum">${sum.map(sentence => `<span>${escapeHTML(sentence)}</span>`).join(' ')}</p>
         <p class="paths-text paths-keep">${escapeHTML(keep)}</p>
-        <button type="button" class="learn-link" data-panel="more" style="--at:${DRAWN}ms">${escapeHTML(more)}${icon('next')}</button>`;
+        <p class="paths-text paths-studied">${escapeHTML(studied)}</p>
+        <button type="button" class="learn-link" data-panel="lines" style="--at:${DRAWN}ms">${escapeHTML(more)}${icon('next')}</button>`;
+    },
+    lines(lang) {
+      const { title, text, chart, note, more } = linesText[lang];
+      return `<h2 tabindex="-1">${escapeHTML(title)}</h2><p class="paths-text">${escapeHTML(text)}</p>
+        <svg class="chart lines-chart" role="img" aria-label="${escapeHTML(`${chart}. ${note}`)}"></svg>
+        ${reducedMotion ? '' : '<button type="button" class="lines-control"></button>'}
+        <p class="paths-note">${escapeHTML(note)}</p>
+        <button type="button" class="learn-link" data-panel="more">${escapeHTML(more)}${icon('next')}</button>`;
     },
     more: lang => menu(moreText[lang]),
     why(lang) {
@@ -163,7 +215,8 @@ window.TRJ_RETENIR = (function () {
   const status = screen.querySelector('.status'), next = screen.querySelector('.next'), button = next.querySelector('.main'), back = next.querySelector('.back');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(ok => setTimeout(ok, reducedMotion ? 0 : ms));
-  let panel = '';   // what is on screen: 'paths', 'more', 'average', 'why' or 'status'
+  let panel = '';   // what is on screen: 'paths', 'lines', 'more', 'average', 'why' or 'status'
+  const BEFORE = { lines: 'paths', more: 'lines', average: 'more', groups: 'more', why: 'more', status: 'more' };   // where "Back" leads
 
   let drawn;        // ends the wait for the drawing of the lines
   let learned = false;   // whether the optional subjects were opened before the feedback
@@ -176,9 +229,10 @@ window.TRJ_RETENIR = (function () {
     button.textContent = goLabel(lang);
     back.textContent = moreText[lang].back;
     back.hidden = panel === 'paths';
-    for (const name of ['average', 'why', 'paths']) status.classList.toggle(name, name === panel);
+    for (const name of ['average', 'why', 'paths', 'lines']) status.classList.toggle(name, name === panel);
     status.classList.toggle('explore', panel === 'more');
     status.innerHTML = PANELS[panel](lang);
+    drawLines();
   }
 
   // Resolves with the card pressed, 'back', or 'go' for the main button
@@ -187,7 +241,7 @@ window.TRJ_RETENIR = (function () {
     const shown = performance.now();
     const press = event => {
       const pressed = event.target.closest('button');
-      if (!pressed || performance.now() - shown < 400) return;   // second half of a double click on the previous step
+      if (!pressed || pressed.matches('.lines-control') || performance.now() - shown < 400) return;   // second half of a double click on the previous step
       screen.removeEventListener('click', press);
       next.classList.add('out');
       ok(pressed === button ? 'go' : pressed === back ? 'back' : pressed.dataset.panel);
@@ -202,13 +256,16 @@ window.TRJ_RETENIR = (function () {
     status.classList.add('still');   // all the lines at once, and the button
     drawn?.();
     write();
+    play(false);
   });
+  let resizing;
+  addEventListener('resize', () => { clearTimeout(resizing); resizing = setTimeout(() => { if (panel === 'lines') { drawLines(); play(false); } }, 120); });
 
   // Back from a subject, its card (`from`) has the focus
   async function show(name, from) {
     panel = name;
-    status.classList.toggle('still', !!from);   // the lines are drawn once
     write();
+    play(!from);   // the lines are drawn once
     status.scrollTop = 0;
     status.classList.remove('out');
     for (let i = 0; i < 10 && !status.contains(document.activeElement); i++) {   // it can only take the focus once visible
@@ -227,19 +284,16 @@ window.TRJ_RETENIR = (function () {
   async function remember(groups) {
     screen.hidden = false;
     document.querySelectorAll('.slot, .area, .foot').forEach(e => { e.inert = true; });
-    let choice = await show('paths');
-    while (choice === 'more') {
-      if (window.TRJ_AVIS?.invite()) learned = true;
-      let subject;   // the card last opened, to put the focus back on it
-      do {
-        choice = await show('more', subject);
-        if (choice === 'back' || choice === 'go') break;
-        subject = choice;
-        choice = await (subject === 'groups' ? groups(goLabel) : show(subject)) === 'go' ? 'go' : 'more';
-      } while (choice === 'more');
-      if (choice === 'back') choice = await show('paths', 'more');
+    let at = 'paths', from;   // from: the page or the subject just left with "Back", to put the focus back on its link
+    for (;;) {
+      const choice = await (at === 'groups' ? groups(goLabel) : show(at, from));
+      if (choice === 'go') break;
+      from = choice === 'back' ? at : undefined;
+      at = from ? BEFORE[at] : choice;
+      if (at === 'lines' && window.TRJ_AVIS?.invite()) learned = true;
     }
     panel = '';
+    clearTimeout(playing);
   }
   // "Play again"
   const leave = () => { screen.hidden = true; };

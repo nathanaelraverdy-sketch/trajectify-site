@@ -80,9 +80,12 @@
   </section>
 
   <section class="welcome closing" id="closing" aria-labelledby="closing-title" hidden>
-    <svg class="welcome-logo" aria-hidden="true"><use href="#logo"/></svg>
-    <h2 id="closing-title" tabindex="-1" data-t="thanks"></h2>
-    <p data-t="thanksText"></p>
+    <svg class="welcome-logo closing-bye" aria-hidden="true"><use href="#logo"/></svg>
+    <h2 id="closing-title" tabindex="-1"><span class="closing-bye" data-t="thanks"></span></h2>
+    <p class="closing-text closing-bye" data-t="thanksText"></p>
+    <p class="closing-sum" data-t="thanksSum"></p>
+    <svg class="closing-drawing" viewBox="0 0 156 126" aria-hidden="true"><path d="M4 37C62 37 76 14 148 14M4 37H148M4 37C62 37 76 53 148 53M4 37C62 37 76 99 148 99M4 37C62 37 76 119 148 119"/><g><circle cx="148" cy="14" r="4"/><circle cx="148" cy="37" r="4"/><circle cx="148" cy="53" r="4"/><circle cx="148" cy="99" r="4"/><circle cx="148" cy="119" r="4"/></g><circle class="average" cx="148" cy="76" r="5.5"/></svg>
+    <p class="closing-end closing-bye" data-t="thanksEnd"></p>
   </section>
 
   <div class="slot">
@@ -90,8 +93,7 @@
       <h1 class="prompt" id="prompt" tabindex="-1"></h1>
       <p class="prompt-do" id="hint" aria-live="polite"></p>
     </div>
-    <p class="stage out" id="stage" aria-live="polite"></p>
-    <p class="result-title out" id="result" aria-live="polite"></p>
+    <p class="stage out" id="stage" tabindex="-1"></p>
   </div>
 
   <div class="area" id="area">
@@ -102,7 +104,6 @@
     <div class="draw-next" id="draw-next"><button class="act" type="button" id="draw-again" data-t="again" disabled></button><button class="act main" type="button" id="draw-done" data-t="confirm" disabled></button></div>
     <p class="study-line out" id="study-line"></p>
     <p class="next-question out" id="next-question"></p>
-    <div class="legend out" id="legend"></div>
     <div class="next out" id="next"><button class="act main" type="button"></button></div>
   </div>
 </div>

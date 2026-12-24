@@ -1,23 +1,34 @@
 /* The feedback sheet and the sending of one's own answers (avis/avis.js) */
 .avis p.avis-intro { margin-top: 4px; font-size: 15px; color: var(--muted); }
-.avis .avis-label { display: block; margin: 18px 0 8px; font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--primary); }
-.avis textarea { display: block; width: 100%; min-height: 72px; padding: 11px 14px; border: 0; border-radius: 12px; resize: vertical;
+.avis .avis-label { display: block; margin: 20px 0 8px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; text-wrap: balance; color: var(--primary); }
+.avis textarea { display: block; width: 100%; min-height: 46px; padding: 12px 14px; border: 0; border-radius: 14px; resize: none; overflow: hidden;
   font: inherit; font-size: 16px; line-height: 1.35; color: var(--text); background: var(--bg); box-shadow: var(--inset); }
 .avis textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .avis p.avis-hint { margin-top: 4px; font-size: 15px; color: var(--muted); }
-.avis .quiz-options { grid-template-columns: 1fr 1fr; }
-.avis .quiz-option { min-height: 48px; padding: 10px 12px; }
+.avis .quiz-options { grid-template-columns: 1fr 1fr; gap: 8px; }
+.avis .quiz-option { min-height: 46px; padding: 8px 10px; border-radius: 23px; text-align: center; }
+.avis .avis-stop { position: relative; z-index: 1; display: block; margin: 12px auto 0; }
 .avis textarea, .avis .avis-why { scroll-margin-bottom: 90px; }
 .avis .avis-note { margin-top: 16px; font-size: 15px; color: var(--muted); }
 .avis .close { min-height: 44px; font-size: 16px; font-weight: 600; }
 /* The button stays in view, the questions scroll under it; on the shortest screens it would hide them */
 .avis .avis-next { position: sticky; bottom: 0; box-shadow: var(--raised-sm), 0 0 0 10px var(--bg), 0 calc(20px + env(safe-area-inset-bottom)) 0 10px var(--bg); }
 @media (max-height: 600px) { .avis .avis-next { position: static; box-shadow: var(--raised-sm); } }
-/* The last step: sending one's own answers, alone on the screen (avis/avis.js) */
-.send { animation: fadein .5s ease-out both; }
-.welcome.send h2 { font-size: 34px; }
-.send h2:focus { outline: none; }
-.send-text { flex: none; width: 100%; max-width: 400px; margin-top: 18px; font-size: 15px; color: var(--muted); }
+/* On the closing screen: sharing one's own answers */
+.send { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.send:empty { display: none; }
+.closing .send .act { width: 100%; margin-top: 20px; height: 50px; font-size: 17px; }
+.send .act .icon { width: 19px; height: 19px; }
+.closing .send .send-how { margin-top: 12px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.send-how strong { font-weight: 600; color: var(--text); }
+.send [role=status]:focus { outline: none; }
+/* In the goodbye: what is left to do stays under the thanks, the link goes last */
+.closing:not(.asking) .send { display: contents; }
+.closing .send-done { flex: none; max-width: 400px; margin-top: 16px; padding: 12px 16px; border-radius: 16px; background: var(--band); font-size: 16px; line-height: 1.35; color: var(--text); }
+.send-done strong { font-weight: 600; color: var(--primary); }
+.send-again { order: 1; margin-top: 14px; }
+.closing .send .welcome-note { margin-top: 2px; }
+.send-text { flex: none; width: 100%; max-width: 400px; margin-top: 6px; font-size: 15px; color: var(--muted); }
 .send-text summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; }
 .send-text summary::before { content: ''; width: 7px; height: 7px; margin-right: 9px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); }
 .send-text[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
@@ -25,8 +36,4 @@
 .send-text pre { margin: 4px 0 0; padding: 12px 14px; max-height: 30dvh; overflow-y: auto; border-radius: 12px; box-shadow: var(--inset); text-align: left;
   font: inherit; line-height: 1.4; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
 .send-link { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.send .send-copy { margin-top: 10px; }
-.send-copy + .send-text { margin-top: 0; }
-.closing .send-link { margin-top: 14px; }
-@media (max-width: 359px) { .welcome.send h2 { font-size: 29px; } }
-@media (max-height: 480px) { .send-text { margin-top: 6px; } }
+@media (max-height: 700px) { .closing .send .act { margin-top: 12px; height: 46px; } .closing .send p { margin-top: 6px; } .closing .send .send-how { margin-top: 8px; font-size: 13px; } .send-text { margin-top: 0; } }
