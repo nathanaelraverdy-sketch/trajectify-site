@@ -93,11 +93,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome h2 { margin: 0; max-width: 420px; font-size: 28px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); text-wrap: balance; }
 .welcome p { margin: 14px 0 0; max-width: 380px; font-size: 17px; line-height: 1.4; text-wrap: balance; }
 .welcome .act { flex: none; width: 100%; max-width: 400px; height: 50px; margin-top: 28px; justify-content: center; font-size: 17px; font-weight: 600; }
-.welcome .welcome-kicker { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.welcome .welcome-kicker { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }   /* avis/avis.js */
+.welcome .welcome-signature { font-weight: 600; }
+.welcome .welcome-signature + p { margin-top: 6px; }
 .welcome .welcome-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
 .welcome .welcome-end { width: 100%; max-width: 400px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--grid); display: grid; justify-items: center; }
 .welcome .welcome-end p { margin: 0; font-size: 13px; color: var(--muted); }
-.welcome .welcome-end .welcome-help { font-weight: 500; }
 .welcome .welcome-end .welcome-note:not(:first-child) { margin-top: 10px; }
 /* The two versions of the test mean nothing yet to someone who has not started */
 .app:has(#welcome) .seg { display: none; }
@@ -113,6 +114,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .welcome .act { margin-top: 18px; }
   .welcome .welcome-note { margin-top: 12px; font-size: 12px; }
 }
+@media (min-width: 360px) and (min-height: 600px) { .welcome .welcome-note, .welcome .welcome-end p { font-size: 13px; } }
 
 /* The closing screen */
 .closing { animation: fadein .6s ease-out both; }
