@@ -38,7 +38,7 @@ window.TRJ_RETENIR = (function () {
   const reasons = {
     fr: {
       title: 'Pourquoi ne perdons\u2011nous pas tous autant de\u00a0poids\u00a0?',
-      sub: 'Plusieurs facteurs peuvent contribuer à ces\u00a0différences.', linked: 'Ce sont des associations, pas des causes\u00a0prouvées.', unknown: 'L’étude n’a pas mesuré leur\u00a0rôle.',
+      sub: 'Plusieurs facteurs peuvent contribuer à ces\u00a0différences.', linked: 'Ce sont des associations, pas des causes\u00a0prouvées.', unknown: 'L’étude n’a relevé ni l’alimentation ni l’activité\u00a0physique.',
       studied: ['Dans cette étude, les résultats variaient selon\u00a0:', [['pill', 'Le médicament et\u00a0sa\u00a0dose'], ['calendar', 'La poursuite ou\u00a0l’arrêt du\u00a0traitement']]],
       general: ['Plus généralement, d’autres facteurs peuvent aussi jouer un rôle\u00a0:', [['food', 'L’alimentation'], ['steps', 'L’activité physique'], ['dna', 'Le fonctionnement de\u00a0notre organisme'], ['heart', 'Notre état de\u00a0santé']]],
       end: 'Ces différences ne disent rien des efforts d’une\u00a0personne.',
@@ -46,7 +46,7 @@ window.TRJ_RETENIR = (function () {
     },
     en: {
       title: 'Why doesn’t everyone lose the same amount of\u00a0weight?',
-      sub: 'Several factors may contribute to these\u00a0differences.', linked: 'These are associations, not proven\u00a0causes.', unknown: 'The study did not measure their\u00a0role.',
+      sub: 'Several factors may contribute to these\u00a0differences.', linked: 'These are associations, not proven\u00a0causes.', unknown: 'The study did not record eating habits or physical\u00a0activity.',
       studied: ['In this study, outcomes varied according to:', [['pill', 'Medication and\u00a0dose'], ['calendar', 'Continuing or stopping treatment']]],
       general: ['More generally, other factors may also play a role:', [['food', 'Eating habits'], ['steps', 'Physical activity'], ['dna', 'How our bodies\u00a0work'], ['heart', 'Overall health']]],
       end: 'These differences say nothing about a person’s\u00a0efforts.',
@@ -102,8 +102,8 @@ window.TRJ_RETENIR = (function () {
       ['data', 'book', 'Les données derrière Trajectify', 'Sources scientifiques, simulations et\u00a0limites.']] },
     en: { title: 'Go further.', text: 'Explore the scientific data at your own pace.', cards: [
       ['people', 'bars', 'Results at one\u00a0year', 'How many people lost at least 5, 10, 15 or\u00a020% of their weight?'], ['mean', 'average', 'What does the average mean?', 'What the 8.7% tells us… and what it\u00a0doesn’t.'],
-      ['why', 'branch', 'Why do results differ?', 'Discover the factors associated with different\u00a0results.'], ['status', 'pill', 'What if treatment is stopped?', 'Explore the results according to when treatment was\u00a0stopped.'],
-      ['data', 'book', 'The data behind Trajectify', 'Scientific sources, simulations and\u00a0limits.']] },
+      ['why', 'branch', 'Why do results differ?', 'Discover the factors associated with different\u00a0results.'], ['status', 'pill', 'What if treatment is stopped?', 'Explore the results by when treatment was\u00a0stopped.'],
+      ['data', 'book', 'The data behind Trajectify', 'Scientific sources, simulations and\u00a0limitations.']] },
   };
   // The screens of the path (texts and mock-ups of 2026-12-24). The first two share one chart (`drawPaths`): the reader's expectation, dashed, and the
   // average, a point; then six simulated journeys, as the expectation fades, and the 94 other lines, on request
@@ -277,8 +277,8 @@ window.TRJ_RETENIR = (function () {
     why(lang) {
       const { title, sub, studied, linked, general, unknown, end, limit } = reasons[lang];
       const list = ([name, items], said) => `<div class="factors"><h3>${escapeHTML(name)}</h3><ul role="list">${items.map(([picture, item]) => `<li>${icon(picture)}<span>${escapeHTML(item)}</span></li>`).join('')}</ul><p>${escapeHTML(said)}</p></div>`;
-      return `${reminder(lang)}<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(sub)}</p>${list(studied, linked)}${list(general, unknown)}
-        <div class="factors-end"><p><strong>${escapeHTML(end)}</strong></p><p>${escapeHTML(limit)}</p></div>`;
+      return `${reminder(lang)}<h2 tabindex="-1">${escapeHTML(title)}</h2><p><strong>${escapeHTML(end)}</strong></p>${list(studied, linked)}${list(general, unknown)}
+        <div class="factors-end"><p>${escapeHTML(sub)} ${escapeHTML(limit)}</p></div>`;
     },
     status(lang) {
       const { title, heading, labels, found, stop, varied, cause, person, doctor, source } = statusText[lang];
@@ -300,6 +300,7 @@ window.TRJ_RETENIR = (function () {
   const opened = new Set();   // the menu and the optional subjects opened before any answer
 
   // The main button of each screen of the path, and where it leads. The optional subjects only have "Back"
+  const asides = new Set();
   let aside = false;   // the 100 people, opened from the menu: "Back" leads to it, like the other subjects
   const onward = {
     average: [lang => pathText[lang].go, () => S.visit('paths')],
@@ -383,11 +384,11 @@ window.TRJ_RETENIR = (function () {
   arrow.setAttribute('aria-hidden', 'true');
   arrow.innerHTML = icon('next');
   screen.append(arrow);
-  arrow.addEventListener('click', () => status.scrollTo({ top: status.scrollHeight, behavior: reducedMotion ? 'auto' : 'smooth' }));
+  arrow.addEventListener('click', () => status.scrollBy({ top: status.clientHeight * .8, behavior: reducedMotion ? 'auto' : 'smooth' }));
   function overflow() {
     const below = !status.classList.contains('out') && status.scrollHeight - status.clientHeight - status.scrollTop > 2;
     status.classList.toggle('below', below);
-    arrow.hidden = !below;
+    arrow.hidden = !below || panel === 'data' && status.scrollTop > 20;   // a long text: once it has moved, the arrow would only cover it
   }
   status.addEventListener('scroll', overflow, { passive: true });
   new ResizeObserver(overflow).observe(status);
@@ -405,7 +406,10 @@ window.TRJ_RETENIR = (function () {
   async function show(move) {
     const mine = ++turn, name = S.screen(), chart = name === 'average' || name === 'paths';
     shown = performance.now();
-    aside = name === 'people' && move.from === 'more';
+    // Kept with its place in the history: "Back" and "Forward" may jump over the menu
+    const place = history.state?.at;
+    if (name === 'people' && !move.back) asides[move.from === 'more' ? 'add' : 'delete'](place);
+    aside = name === 'people' && asides.has(place);
     if ((name === 'more' || ['mean', 'why', 'status', 'data'].includes(name) || aside) && window.TRJ_AVIS?.nothing()) opened.add(name);
     // From the average to the journeys, and back: the same chart, only its lines change
     if (chart && panel === 'chart' && ['average', 'paths'].includes(move.from)) {
@@ -425,7 +429,7 @@ window.TRJ_RETENIR = (function () {
       if (mine !== turn) return;
     }
     // Back from "Going further": the chart as it was left, the 94 other lines included
-    if (chart && !(move.back && move.from === 'more' && step > 1)) step = name === 'average' ? 1 : 2;
+    if (chart && !(name === 'paths' && move.back && move.from === 'more' && step > 1)) step = name === 'average' ? 1 : 2;
     if (name === 'people' && !move.back) level = 0;
     write();
     status.classList.toggle('still', !!move.back);
@@ -440,6 +444,6 @@ window.TRJ_RETENIR = (function () {
   }
   for (const name of ['average', 'paths', 'people', 'end', 'more', 'mean', 'why', 'status', 'data']) S.screens[name] = show;
 
-  const reset = () => { opened.clear(); level = 0; panel = ''; status.innerHTML = ''; };   // "Start again"
+  const reset = () => { opened.clear(); asides.clear(); level = 0; panel = ''; status.innerHTML = ''; };   // "Start again"
   return { reset, learned: lang => opened.size > 0 && moreText[lang].cards.filter(([name]) => opened.has(name)).map(card => card[2]) };
 })();
