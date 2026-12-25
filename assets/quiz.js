@@ -1,4 +1,4 @@
-// One question about what an average says, between the six curves and the closing message, and the goodbye.
+// One question about what an average says, between the six curves and the closing message.
 // It is a screen of the path like the others (Violeta, 2026-12-25), shown by retenir.js: it cannot be skipped, "I'm not sure" is always
 // possible, and "Continue" waits for an answer. No score, nobody is told they are right or wrong: every answer gets the same explanation, on
 // the same screen. The first answer stays: it was given before the explanation. It lives in this page's memory, and is in the text that the
@@ -45,12 +45,23 @@ window.TRJ_QUIZ = (function () {
   function html(lang) {
     const S = STRINGS[lang], done = answered();
     return `<p class="quiz-title">${esc(S.title)}</p><h2 tabindex="-1" id="quiz-question">${esc(S.question)}</h2>
-      <div class="choices" role="group" aria-labelledby="quiz-question">${S.answers.map((a, i) => `<button type="button" class="choice" data-answer="${i}" aria-pressed="${i === chosen}"${done ? ' disabled' : ''}>${esc(a)}<i aria-hidden="true"></i></button>`).join('')}</div>
-      ${done ? `<div class="quiz-feedback" tabindex="-1"><p>${esc(S.feedback)}</p>${example(S)}</div>`
+      <div class="choices${done ? ' answered' : ''}" role="group" aria-labelledby="quiz-question">${S.answers.map((a, i) => `<button type="button" class="choice" data-answer="${i}" aria-pressed="${i === chosen}"${done ? ' disabled' : ''}>${esc(a)}<i aria-hidden="true"></i></button>`).join('')}</div>
+      ${done ? explanation(S)
         : `<p class="quiz-privacy">${esc(S.privacy)}${scene.testing && window.TRJ_AVIS ? ` ${esc(S.shared)}` : ''}</p>`}`;
   }
+  const explanation = S => `<div class="quiz-open"><div class="quiz-feedback" tabindex="-1"><p>${esc(S.feedback)}</p>${example(S)}</div></div>`;
+  // On the screen already there: the answer stays, and the explanation opens under it
+  function explain(root, lang) {
+    root.querySelectorAll('.choice').forEach((choice, i) => { choice.disabled = true; choice.setAttribute('aria-pressed', String(i === chosen)); });
+    root.querySelector('.choices').classList.add('answered');
+    root.querySelector('.quiz-privacy').outerHTML = explanation(STRINGS[lang]);
+  }
   const answered = () => chosen !== null;
-  const answer = i => { chosen ??= i; };
+  const answer = i => {
+    if (chosen !== null) return;
+    chosen = i;
+    window.TRJ_AVIS?.changed();
+  };
 
   // From the six curves to the question. With the test link, the open question comes first, once
   let tested = false;
@@ -64,25 +75,18 @@ window.TRJ_QUIZ = (function () {
     scene.visit('question');
   }
 
-  // The goodbye. With the test link, the reader's own answers to share come first (avis/)
-  const page = document.getElementById('closing');
-  scene.screens.bye = () => {
-    window.TRJ_AVIS?.closing();
-    page.scrollTop = 0;
-    document.getElementById('closing-title').focus();
-  };
-  page.querySelector('.replay').addEventListener('click', event => {
-    if (event.detail > 1) return;   // second half of a double click on the previous step
+  // "Start again": nothing is left of the visit before
+  function restart() {
     tested = false;
     chosen = null;
     window.TRJ_AVIS?.reset();
     window.TRJ_RETENIR.reset();
     scene.restart();
     scene.rewind();
-  });
+  }
 
   // For the readers who pass on their own answers
   const final = lang => ({ question: STRINGS[lang].question, answer: STRINGS[lang].answers[chosen] });
 
-  return { leavePath, html, answered, answer, final };
+  return { leavePath, html, explain, answered, answer, final, restart };
 })();

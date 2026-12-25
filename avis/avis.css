@@ -1,56 +1,47 @@
 /* The feedback sheet and the sending of one's own answers (avis/avis.js) */
-.avis h2 { font-size: 26px; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
-.avis .choice { font-size: 16px; }
+.avis h2 { font-size: min(1.625rem, 39px); font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.avis .choice { font-size: 1rem; }
 .avis-head { display: flex; justify-content: space-between; align-items: center; }
 .avis .avis-head h2 { margin: 0; }
 .avis .avis-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px -8px -4px 0; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
 .avis-x .icon { width: 28px; height: 28px; padding: 6px; border-radius: 50%; background: var(--band); }
-.avis .avis-label { display: block; margin: 8px 0 14px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; text-wrap: balance; color: var(--primary); }
-.avis-add { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 6px; padding: 0 4px; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 500; color: var(--primary); cursor: pointer; }
-.avis-add[hidden] { display: none; }
-.avis-add .icon { width: 20px; height: 20px; }
-.avis-add span { margin-left: auto; font-size: 14px; font-weight: 400; color: var(--muted); }
-.avis .avis-comment .avis-label { margin: 16px 0 8px; font-size: 16px; }
+.avis .avis-label { display: block; margin: 8px 0 14px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; text-wrap: balance; color: var(--primary); }
 .avis textarea { display: block; width: 100%; min-height: 46px; padding: 12px 14px; border: 1px solid var(--field); border-radius: 14px; resize: none; overflow: hidden;
-  font: inherit; font-size: 16px; line-height: 1.35; color: var(--text); background: var(--surface); scroll-margin-bottom: 90px; }
+  font: inherit; font-size: 1rem; line-height: 1.35; color: var(--text); background: var(--surface); scroll-margin-bottom: 90px; }
 .avis textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.avis p.avis-hint { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.avis p.avis-hint { margin-top: 6px; font-size: .875rem; color: var(--muted); }
+.avis-label span { display: block; margin-bottom: 4px; font-size: .875rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.avis-step .avis-label { outline: none; text-wrap: pretty; }
+.avis-step .send-link { display: block; margin: 2px auto 0; }
+.avis-in { animation: avis-in .28s ease; }
+@keyframes avis-in { from { opacity: 0; } }
 .avis h2 + .avis-hint { margin-bottom: 14px; }
-.avis .avis-note { margin-top: 12px; font-size: 14px; text-align: center; text-wrap: balance; color: var(--muted); }
-.avis .act { width: 100%; height: 50px; margin-top: 14px; justify-content: center; font-size: 17px; font-weight: 600; }
+.avis .avis-note { margin-top: 12px; font-size: .875rem; text-align: center; text-wrap: balance; color: var(--muted); }
+.avis .act { width: 100%; height: 50px; margin-top: 14px; justify-content: center; font-size: 1.0625rem; font-weight: 600; }
 .avis .act .icon { width: 19px; height: 19px; }
-.avis .avis-stop { display: block; margin: 2px auto 0; }
-.avis .avis-done { margin-top: 10px; font-size: 16px; line-height: 1.4; color: var(--text); }
+.avis .avis-done { margin-top: 10px; font-size: 1rem; line-height: 1.4; color: var(--text); }
 .avis-done strong { font-weight: 600; color: var(--primary); }
-@media (max-height: 600px) { .avis .choice { min-height: 44px; } .avis .avis-label { margin: 4px 0 10px; } }
-
-/* On the closing screen: sharing one's own answers */
-.send { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.send:empty { display: none; }
-.closing .send .act { width: 100%; margin-top: 20px; height: 50px; font-size: 17px; }
-.send .act .icon { width: 19px; height: 19px; }
-.closing .send .send-how { margin-top: 12px; font-size: 14px; line-height: 1.35; color: var(--muted); }
-.send-how strong { font-weight: 600; color: var(--text); }
-.send [role=status]:focus { outline: none; }
-/* In the goodbye: what is left to do stays under the thanks, the link goes last */
-.closing .send-done { flex: none; max-width: 400px; margin-top: 16px; padding: 12px 16px; border-radius: 16px; background: var(--band); font-size: 16px; line-height: 1.35; color: var(--text); }
-.send-done strong { font-weight: 600; color: var(--primary); }
-.closing .send .send-done { margin-top: 14px; }
-.send-again { margin-top: 14px; }
+@media (max-height: 600px) { .avis .choice { min-height: 44px; } .avis .avis-label { margin: 0 0 8px; } .avis .act { margin-top: 10px; height: 46px; } .avis .avis-note { margin-top: 8px; } }
+/* The text to pass on, and the plain links under the buttons */
 .send-link[hidden] { display: none; }
-.closing .send .welcome-note { margin-top: 2px; }
-.send-text { flex: none; width: 100%; max-width: 400px; margin-top: 6px; font-size: 15px; color: var(--muted); }
+.send-text { flex: none; width: 100%; max-width: 400px; margin-top: 6px; font-size: .9375rem; color: var(--muted); }
 .send-text summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; }
 .send-text summary::before { content: ''; width: 7px; height: 7px; margin-right: 9px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); }
 .send-text[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
 .send-text summary::-webkit-details-marker { display: none; }
 .send-text pre { margin: 4px 0 0; padding: 12px 14px; max-height: 30dvh; overflow-y: auto; border-radius: 12px; background: var(--surface); border: 1px solid var(--grid); text-align: left;
   font: inherit; line-height: 1.4; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
-.send-link { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-@media (max-height: 700px) { .closing .send .act { margin-top: 12px; height: 46px; } .closing .send p { margin-top: 6px; } .closing .send .send-how { margin-top: 8px; font-size: 13px; } .send-text { margin-top: 0; } }
-/* Phones: the button in view. With a comment open, the cross is enough to close */
-@media (max-height: 600px) { .avis:has(.avis-comment:not([hidden])) .avis-stop { display: none; } }
+.send-link { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-height: 700px) { .send-text { margin-top: 0; } }
 @media (max-height: 480px) and (orientation: landscape) {
-  .avis .choices { display: grid; grid-template-columns: 1fr 1fr; } .avis .choice:nth-child(2) { border-top: 0; } .avis .choice:nth-child(even) { border-left: 1px solid var(--grid); }
-  .avis .avis-add { margin-top: 0; min-height: 44px; } .avis .act { margin-top: 4px; height: 44px; } .avis .avis-note { margin-top: 6px; }
+  .avis .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--grid); } .avis .choice { border: 0; background: var(--surface); } .avis .choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .avis .act { margin-top: 4px; height: 44px; } .avis .avis-note { margin-top: 6px; }
 }
+
+/* The question leads, as on the screen of the path; the name of the sheet is its label */
+.avis .avis-head h2 { font-size: 1.0625rem; letter-spacing: -.015em; }
+.avis .avis-step .avis-label { margin: 6px 0 16px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.025em; }
+.large .avis .avis-step .avis-label { font-size: 1.0625rem; }
+.avis .avis-done { text-wrap: pretty; }
+@media (max-height: 600px) { .avis .avis-step .avis-label { margin: 0 0 8px; font-size: 1.1875rem; line-height: 1.15; } .avis .sheet-body { padding-bottom: calc(6px + env(safe-area-inset-bottom)); } }
+@media (max-height: 480px) and (orientation: landscape) { .avis .act { margin-top: 10px; } .avis .avis-head { margin-top: -8px; } .avis .avis-note { margin-top: 2px; } .avis .avis-step .send-link { margin-top: -4px; } }

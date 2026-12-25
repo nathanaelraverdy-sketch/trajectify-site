@@ -16,16 +16,16 @@ window.TRJ_SCENE = (function () {
   const study = {
     fr: [
       ['L’étude', population.fr],
-      ['Publié, simulé ou supposé\u00a0?', 'Publié\u00a0: la perte de poids moyenne à un an (8,7\u00a0%), les moyennes selon l’arrêt ou la poursuite du traitement et la répartition des résultats à un an. Ces chiffres viennent de l’étude.\nSimulé, à partir de ces résultats\u00a0: les points d’arrivée des 100\u00a0trajectoires. Ils reproduisent, à la précision des arrondis près, la moyenne, la dispersion et les proportions de perte de poids rapportées dans l’étude.\nSupposé\u00a0: la forme de ces lignes avant un an, leurs écarts en cours de route et les reprises de poids éventuelles. La correspondance avec les statistiques à un an ne constitue pas une validation des trajets intermédiaires. Une position à 3 ou 6\u00a0mois n’est pas un résultat attendu. Le trajet de la moyenne, relevé sur un graphique de l’étude, est une approximation\u00a0: il n’est pas dessiné.\nCes 100\u00a0lignes sont un ensemble d’exemples parmi plusieurs possibles. Elles ne reconstituent pas les parcours des patients de l’étude.\nLes six courbes montrées après la moyenne sont choisies parmi ces 100\u00a0lignes pour montrer des parcours différents, dont un qui finit près de la moyenne\u00a0; les 94\u00a0autres s’affichent sur demande, derrière elles. Sur ce graphique, leur dessin est adouci\u00a0: seules leurs valeurs au départ et à 3, 6, 9 et 12\u00a0mois sont gardées, reliées par une courbe. Elles ne représentent pas des catégories de l’étude et n’indiquent pas la fréquence des résultats.'],
-      ['Les limites', 'Étude d’observation dans un seul réseau de soins, en Ohio et en Floride, avec deux médicaments\u00a0: les résultats peuvent être différents ailleurs ou avec un autre traitement.\nSur 7\u00a0881\u00a0personnes ayant commencé un traitement, 6\u00a0477 avaient un poids mesuré à un an. La moyenne de 8,7\u00a0% porte sur elles.\nL’étude décrit des différences entre des groupes, sans prouver leur cause. Elle ne permet de prédire le résultat de personne.'],
-      ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. Un traitement y est compté comme arrêté après plus de 90\u00a0jours sans médicament\u00a0: dans les 3 premiers mois, ou entre 3 et 12 mois. Sinon, il est compté comme poursuivi, même avec une interruption plus courte ou un changement de médicament. Ce sont des associations, pas des causes prouvées. Les données de l’étude ne disent pas qui suivait aussi un programme d’alimentation ou d’activité physique, ou voyait un diététicien\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
+      ['Observé, simulé ou illustratif\u00a0?', 'Observé\u00a0: la perte de poids moyenne à un an (8,7\u00a0%), les moyennes selon l’arrêt ou la poursuite du traitement et la répartition des résultats à un an. Ces chiffres viennent de l’étude.\nSimulé, à partir de ces résultats\u00a0: les points d’arrivée des 100\u00a0trajectoires. Ils reproduisent, à la précision des arrondis près, la moyenne, la dispersion et les proportions de perte de poids rapportées dans l’étude.\nIllustratif\u00a0: la forme de ces lignes avant un an, leurs écarts en cours de route et les reprises de poids éventuelles. Ce sont des hypothèses. La correspondance avec les statistiques à un an ne constitue pas une validation des trajets intermédiaires. Une position à 3 ou 6\u00a0mois n’est pas un résultat attendu. Le trajet de la moyenne a été relevé approximativement sur un graphique de l’étude. Il a servi à régler le niveau général des lignes à six mois\u00a0; il n’est pas affiché.\nCes 100\u00a0lignes sont un ensemble d’exemples parmi plusieurs possibles. Elles ne reconstituent pas les parcours des patients de l’étude.\nLes six courbes montrées après la moyenne sont choisies parmi ces 100\u00a0lignes pour montrer des parcours différents, dont un qui finit près de la moyenne\u00a0; les 94\u00a0autres s’affichent sur demande, derrière elles. Sur ce graphique, leur dessin est adouci\u00a0: seules leurs valeurs au départ et à 3, 6, 9 et 12\u00a0mois sont gardées, reliées par une courbe. Elles ne représentent pas des catégories de l’étude et n’indiquent pas la fréquence des résultats.'],
+      ['Les limites', 'Étude d’observation dans un seul réseau de soins, en Ohio et en Floride, avec deux médicaments\u00a0: les résultats peuvent être différents ailleurs ou avec un autre traitement.\nSur 7\u00a0881\u00a0personnes ayant commencé un traitement, 6\u00a0477 avaient un poids mesuré à un an. La moyenne de 8,7\u00a0% porte sur elles.\nL’étude décrit des différences entre des groupes, sans prouver leur cause. Ces données ne permettent pas, à elles seules, de prédire un résultat individuel.'],
+      ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. Elle était aussi plus fréquente chez les femmes. Un traitement y est compté comme arrêté après plus de 90\u00a0jours sans médicament\u00a0: dans les 3 premiers mois, ou entre 3 et 12 mois. Sinon, il est compté comme poursuivi, même avec une interruption plus courte ou un changement de médicament. Ce sont des associations, pas des causes prouvées. Les données de l’étude ne disent pas qui suivait aussi un programme d’alimentation ou d’activité physique, ou voyait un diététicien\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris)\u00a0: ${a}\nDe 5 à moins de 10 %\u00a0: ${b}\nDe 10 à moins de 15 %\u00a0: ${c}\nDe 15 à moins de 20 %\u00a0: ${d}\nAu moins 20 %\u00a0: ${e}`],
     ],
     en: [
       ['The study', population.en],
-      ['Published, simulated or assumed?', 'Published: the average weight loss at one year (8.7%), the averages for people who stopped or continued treatment, and the spread of results at one year. These figures come from the study.\nSimulated, from those results: the end points of the 100\u00a0trajectories. They reproduce, within rounding, the average, the spread and the proportions of weight loss reported in the study.\nAssumed: the shape of these lines before one year, the gaps between them along the way and any weight regain. Matching the one-year statistics does not validate the paths in between. A position at 3 or 6\u00a0months is not an expected result. The path of the average, read from a chart in the study, is an approximation, so it is not drawn.\nThese 100\u00a0lines are one set of examples among several possible ones. They do not reconstruct the journeys of the patients in the study.\nThe six curves shown after the average are chosen from these 100\u00a0lines to show different journeys, one of which ends close to the average; the 94\u00a0others appear on request, behind them. On this chart, their drawing is softened: only their values at the start and at 3, 6, 9 and 12\u00a0months are kept, joined by a curve. They do not stand for categories from the study and do not show how common each result is.'],
-      ['Limitations', 'An observational study in one health system, in Ohio and Florida, with two medications: results may differ elsewhere or with another treatment.\nOf 7,881\u00a0people who started treatment, 6,477 had their weight measured at one year. The 8.7% average is about them.\nThe study describes differences between groups, without proving their cause. It cannot predict anyone’s result.'],
-      ['Why results differ', 'In the study, losing at least 10% of body weight in one year was more common with one of the two medications studied, with a high dose, and among people who had not stopped treatment or had stopped later. Treatment is counted there as stopped after more than 90\u00a0days without medication: within the first 3 months, or between 3 and 12 months. Otherwise it is counted as continued, even with a shorter break or a change of medication. These are associations, not proven causes. The study’s data do not say who was also following a diet or exercise programme, or seeing a dietitian, so it cannot assess the role of eating habits or physical activity. The other factors shown are general: they are not findings of this study.'],
+      ['Observed, simulated or illustrative?', 'Observed: the average weight loss at one year (8.7%), the averages for people who stopped or continued treatment, and the spread of results at one year. These figures come from the study.\nSimulated, from those results: the end points of the 100\u00a0trajectories. They reproduce, within rounding, the average, the spread and the proportions of weight loss reported in the study.\nIllustrative: the shape of these lines before one year, the gaps between them along the way and any weight regain. These are assumptions. Matching the one-year statistics does not validate the paths in between. A position at 3 or 6\u00a0months is not an expected result. The path of the average was read approximately from a chart in the study. It was used to set the general level of the lines at six months; it is not shown.\nThese 100\u00a0lines are one set of examples among several possible ones. They do not reconstruct the journeys of the patients in the study.\nThe six curves shown after the average are chosen from these 100\u00a0lines to show different journeys, one of which ends close to the average; the 94\u00a0others appear on request, behind them. On this chart, their drawing is softened: only their values at the start and at 3, 6, 9 and 12\u00a0months are kept, joined by a curve. They do not stand for categories from the study and do not show how common each result is.'],
+      ['Limitations', 'An observational study in one health system, in Ohio and Florida, with two medications: results may differ elsewhere or with another treatment.\nOf 7,881\u00a0people who started treatment, 6,477 had their weight measured at one year. The 8.7% average is about them.\nThe study describes differences between groups, without proving their cause. On their own, these data cannot predict an individual result.'],
+      ['Why results differ', 'In the study, losing at least 10% of body weight in one year was more common with one of the two medications studied, with a high dose, and among people who had not stopped treatment or had stopped later. It was also more common among women. Treatment is counted there as stopped after more than 90\u00a0days without medication: within the first 3 months, or between 3 and 12 months. Otherwise it is counted as continued, even with a shorter break or a change of medication. These are associations, not proven causes. The study’s data do not say who was also following a diet or exercise programme, or seeing a dietitian, so it cannot assess the role of eating habits or physical activity. The other factors shown are general: they are not findings of this study.'],
       ['Weight loss at one year per 100 people', `Less than 5% (including stable weight or weight gain): ${a}\n5% to under 10%: ${b}\n10% to under 15%: ${c}\n15% to under 20%: ${d}\nAt least 20%: ${e}`],
     ],
   };
@@ -33,46 +33,66 @@ window.TRJ_SCENE = (function () {
   // the published ones and may name medicines (Violeta, 24 December 2026): build.mjs lets `article` through, nothing else.
   const studies = [
     { article: 'Changes in weight and glycemic control following obesity treatment with semaglutide or tirzepatide by discontinuation status.',
-      reference: 'Gasoyan H, et al. Obesity, 2025;33:1657‑1667.', doi: '10.1002/oby.24331',
-      fr: 'Points d’arrivée des 100 lignes à un an et moyenne de 8,7\u00a0%. 6\u00a0477\u00a0adultes pesés à un an, États‑Unis.',
-      en: 'Where the 100 lines end at one year and the 8.7% average. 6,477\u00a0adults weighed at one year, United\u00a0States.' },
+      by: 'Gasoyan et\u00a0al.', journal: 'Obesity', year: 2025, reference: 'Gasoyan H, et al. Obesity, 2025;33:1657‑1667.', doi: '10.1002/oby.24331',
+      fr: { line: 'Distribution des résultats pondéraux à un\u00a0an.', who: '6\u00a0477\u00a0adultes pesés à un\u00a0an, États‑Unis.', use: 'Moyenne, dispersion et proportions utilisées pour construire les 100\u00a0résultats simulés à un\u00a0an. Un graphique de l’étude a aussi servi à estimer le niveau moyen à six\u00a0mois.' },
+      en: { line: 'How results were spread at one\u00a0year.', who: '6,477\u00a0adults weighed at one\u00a0year, United\u00a0States.', use: 'Average, spread and proportions used to build the 100\u00a0simulated results at one\u00a0year. A chart in the study was also used to estimate the average level at six\u00a0months.' } },
     { article: 'Real-world, digital-first delivery of GLP-1 receptor agonist therapy in women.',
-      reference: 'Deanfield J, et al. Nature Medicine, 2026;32:4319‑4329.', doi: '10.1038/s41591-026-04687-x',
-      fr: 'Rythme de la perte de poids pendant les six premiers mois. 8\u00a0127\u00a0femmes, Royaume‑Uni.',
-      en: 'Pace of weight loss during the first six months. 8,127\u00a0women, United\u00a0Kingdom.' },
+      by: 'Deanfield et\u00a0al.', journal: 'Nature Medicine', year: 2026, reference: 'Deanfield J, et al. Nature Medicine, 2026;32:4319‑4329.', doi: '10.1038/s41591-026-04687-x',
+      fr: { line: 'Évolution du poids pendant les six premiers\u00a0mois.', who: '8\u00a0127\u00a0femmes, Royaume‑Uni.', use: 'Rythme de la perte de poids pendant les six premiers mois.' },
+      en: { line: 'How weight changed during the first six\u00a0months.', who: '8,127\u00a0women, United\u00a0Kingdom.', use: 'Pace of weight loss during the first six months.' } },
     { article: '12-month weight-loss trajectories and predictors of response to tirzepatide under individualized dosing: A multicenter real-world study.',
-      reference: 'Angelopoulos N, et al. Obesity Pillars, 2026;20:100344.', doi: '10.1016/j.obpill.2026.100344',
-      fr: 'Évolution entre six mois et un an\u00a0: le poids peut encore baisser, se stabiliser ou remonter, et les six premiers mois ne permettent guère de le prévoir. 249\u00a0adultes, Grèce.',
-      en: 'Change between six months and one year: weight may keep falling, level off or go back up, and the first six months say little about which. 249\u00a0adults, Greece.' },
+      by: 'Angelopoulos et\u00a0al.', journal: 'Obesity Pillars', year: 2026, reference: 'Angelopoulos N, et al. Obesity Pillars, 2026;20:100344.', doi: '10.1016/j.obpill.2026.100344',
+      fr: { line: 'Diversité des évolutions entre six et douze\u00a0mois.', who: '249\u00a0adultes, Grèce.', use: 'Évolution entre six mois et un an\u00a0: le poids peut encore baisser, se stabiliser ou remonter, et les six premiers mois ne permettent guère de le prévoir.' },
+      en: { line: 'How differently weight changed between six and twelve\u00a0months.', who: '249\u00a0adults, Greece.', use: 'Change between six months and one year: weight may keep falling, level off or go back up, and the first six months say little about which.' } },
     { article: 'Weight trajectories after last tirzepatide or semaglutide prescription across a federated health network.',
-      reference: 'Murugadoss K, et al. Biology Methods and Protocols, 2026;11(1):bpag020.', doi: '10.1093/biomethods/bpag020',
-      fr: 'Allure d’une reprise de poids. 4\u00a0182\u00a0personnes suivies six mois après leur dernière ordonnance, ce qui ne veut pas toujours dire un arrêt du traitement.',
-      en: 'Shape of a weight regain. 4,182\u00a0people followed for six months after their last prescription, which does not always mean that treatment stopped.' },
+      by: 'Murugadoss et\u00a0al.', journal: 'Biology Methods and Protocols', year: 2026, reference: 'Murugadoss K, et al. Biology Methods and Protocols, 2026;11(1):bpag020.', doi: '10.1093/biomethods/bpag020',
+      fr: { line: 'Évolution après la dernière\u00a0prescription.', who: '4\u00a0182\u00a0personnes suivies six mois après leur dernière ordonnance, ce qui ne veut pas toujours dire un arrêt du traitement.', use: 'Allure d’une reprise de poids. Dans cette étude, environ deux personnes sur trois n’avaient pas repris de poids pendant ces six mois.' },
+      en: { line: 'How weight changed after the last\u00a0prescription.', who: '4,182\u00a0people followed for six months after their last prescription, which does not always mean that treatment stopped.', use: 'Shape of a weight regain. In this study, about two people in three had not regained weight during these six months.' } },
     { article: 'Weight-loss dynamics with tirzepatide versus semaglutide.',
-      reference: 'Venkatakrishnan AJ, et al. PNAS Nexus, 2026;5(6):pgag171.', doi: '10.1093/pnasnexus/pgag171',
-      fr: 'Diversité des résultats et de la vitesse de perte de poids. Ses proportions n’ont pas été reprises.',
-      en: 'Variety of results and of the pace of weight loss. Its proportions were not used.' },
+      by: 'Venkatakrishnan et\u00a0al.', journal: 'PNAS Nexus', year: 2026, reference: 'Venkatakrishnan AJ, et al. PNAS Nexus, 2026;5(6):pgag171.', doi: '10.1093/pnasnexus/pgag171',
+      fr: { line: 'Variabilité des réponses\u00a0pondérales.', who: '20\u00a0678\u00a0personnes, dossiers médicaux, États‑Unis.', use: 'Diversité des résultats et de la vitesse de perte de poids. Ses proportions n’ont pas été reprises.' },
+      en: { line: 'How much weight responses\u00a0vary.', who: '20,678\u00a0people, health records, United\u00a0States.', use: 'Variety of results and of the pace of weight loss. Its proportions were not used.' } },
     { article: 'Tirzepatide Once Weekly for the Treatment of Obesity.',
-      reference: 'Jastreboff AM, et al. New England Journal of Medicine, 2022;387:205‑216.', doi: '10.1056/NEJMoa2206038',
-      fr: 'Essai randomisé, 2\u00a0539\u00a0participants\u00a0: vérification de l’allure générale, une perte de poids qui ralentit avec le temps. Il n’a pas servi à fixer les résultats à un an.',
-      en: 'Randomised trial, 2,539\u00a0participants: a check of the general shape, weight loss that slows over time. It was not used to set the one-year results.' },
+      by: 'Jastreboff et\u00a0al.', journal: 'New England Journal of Medicine', year: 2022, reference: 'Jastreboff AM, et al. New England Journal of Medicine, 2022;387:205‑216.', doi: '10.1056/NEJMoa2206038',
+      fr: { line: 'Dynamique pondérale dans un essai\u00a0randomisé.', who: '2\u00a0539\u00a0participants, essai randomisé.', use: 'Appréciation qualitative de la plausibilité des formes\u00a0: une perte de poids qui ralentit avec le temps. Il n’a pas servi à fixer les résultats à un an.' },
+      en: { line: 'How weight changed in a randomised\u00a0trial.', who: '2,539\u00a0participants, randomised trial.', use: 'A qualitative look at whether the shapes are plausible: weight loss that slows over time. It was not used to set the one-year results.' } },
   ];
+  // General factors, which the reference study did not weigh (Violeta, 2026-12-25): reviews read in full, for the page "Why results differ"
+  const general = [
+    { article: 'Joint international consensus statement for ending stigma of obesity.', reference: 'Rubino F, et al. Nature Medicine, 2020;26:485‑497.', doi: '10.1038/s41591-020-0803-x',
+      fr: { who: 'Notre biologie, les efforts.', use: 'Consensus international\u00a0: le poids n’est pas entièrement sous le contrôle de la volonté. La génétique, la biologie et l’environnement y contribuent.' },
+      en: { who: 'Our biology, effort.', use: 'International consensus: weight is not entirely under a person’s control. Genetics, biology and the environment all contribute.' } },
+    { article: 'Maintenance of Lost Weight and Long-Term Management of Obesity.', reference: 'Hall KD, Kahan S. Medical Clinics of North America, 2018;102:183‑197.', doi: '10.1016/j.mcna.2017.08.012',
+      fr: { who: 'Notre biologie, l’alimentation, l’activité physique.', use: 'Synthèse\u00a0: pendant une perte de poids, le corps dépense moins et l’appétit augmente. Avec une même alimentation, les résultats varient beaucoup d’une personne à l’autre.' },
+      en: { who: 'Our biology, eating habits, physical activity.', use: 'Review: during weight loss, the body uses less energy and appetite increases. With the same diet, results vary widely from one person to another.' } },
+    { article: '12-month weight-loss trajectories and predictors of response to tirzepatide under individualized dosing: A multicenter real-world study.', reference: 'Angelopoulos N, et al. Obesity Pillars, 2026;20:100344.', doi: '10.1016/j.obpill.2026.100344',
+      fr: { who: 'Notre état de santé.', use: 'Dans cette étude, les personnes avec un diabète de type\u00a02 (34\u00a0sur\u00a0249, un petit nombre) atteignaient moins souvent une forte perte de poids (au moins 20\u00a0%) à un\u00a0an.' },
+      en: { who: 'Our health.', use: 'In this study, people with type\u00a02 diabetes (34\u00a0of\u00a0249, a small number) less often reached a large weight loss (at least 20%) at one\u00a0year.' } },
+  ];
+  // The figures of the reference study by treatment status, for the method and for the page about them
+  const figures = {
+    fr: 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Variation moyenne à 12\u00a0mois −8,7\u00a0%, écart-type 9,6\u00a0%. Selon l’arrêt du traitement, la perte moyenne était de 3,6\u00a0% (écart-type 8,1) après un arrêt dans les 3\u00a0premiers mois, de 6,8\u00a0% (9,1) après un arrêt entre 3 et 12\u00a0mois et de 11,9\u00a0% (9,2) sans arrêt. Étude observationnelle : elle ne permet pas de dire que l’arrêt cause ces écarts.',
+    en: 'Gasoyan H, et al. Obesity, 2025;33:1657-1667. Mean change at 12\u00a0months −8.7%, SD 9.6%. By treatment status, mean loss was 3.6% (SD 8.1) when treatment stopped within 3\u00a0months, 6.8% (9.1) when it stopped between 3 and 12\u00a0months and 11.9% (9.2) when it did not stop. Observational study: it cannot show that stopping causes these differences.',
+  };
   const sources = {
-    fr: { title: 'Les études qui ont servi à tracer les trajectoires', intro: 'Six publications scientifiques\u00a0: cinq études observationnelles et un essai randomisé.',
-      levels: ['L’étude de référence', 'Pour la forme des lignes', 'Comme inspiration et vérification'],
+    fr: { title: 'Les fondements scientifiques des simulations', intro: 'Six publications scientifiques\u00a0: cinq études observationnelles et un essai randomisé.',
+      levels: ['Source des résultats à un\u00a0an', 'Sources informant les formes des\u00a0parcours', 'Références complémentaires'],
       note: 'Ces études portent sur des groupes différents. Les lignes restent des simulations, et une partie des écarts entre elles avant un an est une hypothèse. Aucune ligne ne représente un arrêt du traitement.' },
-    en: { title: 'The studies used to draw the trajectories', intro: 'Six scientific publications: five observational studies and one randomised trial.',
-      levels: ['The reference study', 'For the shape of the lines', 'As inspiration and a check'],
+    en: { title: 'The scientific basis of the simulations', intro: 'Six scientific publications: five observational studies and one randomised trial.',
+      levels: ['Source of the one-year\u00a0results', 'Sources that inform the shape of the\u00a0journeys', 'Additional references'],
       note: 'These studies looked at different groups. The lines remain simulations, and part of the spread between them before one year is an assumption. No line represents stopping treatment.' },
+  };
+  const link = doi => `<a href="https://doi.org/${doi}" target="_blank" rel="noopener">doi:${doi}</a>`;
+  const cited = ({ article, reference, doi, ...texts }, lang) => {
+    const { who, use } = texts[lang];
+    return `<li><cite lang="en">${escapeHTML(article)}</cite><span>${escapeHTML(reference)} ${link(doi)}</span><span>${escapeHTML(who)} ${escapeHTML(use)}</span></li>`;
   };
   // "About and method": the sections of a version, then the studies
   function about(sections, lang) {
     const { title, intro, levels, note } = sources[lang];
-    const item = ({ article, reference, doi, [lang]: use }) => `<li><cite lang="en">${escapeHTML(article)}</cite><span>${escapeHTML(reference)}
-      <a href="https://doi.org/${doi}" target="_blank" rel="noopener">doi:${doi}</a></span><span>${escapeHTML(use)}</span></li>`;
-    return sections.map(([h, p]) => `<h3>${escapeHTML(h)}</h3>${p.split('\n').map(line => `<p>${escapeHTML(line).replace(/^(Publié|Simulé|Supposé|Published|Simulated|Assumed)/, '<strong>$1</strong>')}</p>`).join('')}`).join('')
+    return sections.map(([h, p]) => `<h3>${escapeHTML(h)}</h3>${p.split('\n').map(line => `<p>${escapeHTML(line).replace(/^(Observé|Simulé|Illustratif|Observed|Simulated|Illustrative)/, '<strong>$1</strong>')}</p>`).join('')}`).join('')
       + `<h3>${escapeHTML(title)}</h3><p>${escapeHTML(intro)}</p>`
-      + [[0, 1], [1, 4], [4, 6]].map(([from, to], i) => `<h4>${escapeHTML(levels[i])}</h4><ol class="studies" start="${from + 1}">${studies.slice(from, to).map(item).join('')}</ol>`).join('')
+      + [[0, 1], [1, 4], [4, 6]].map(([from, to], i) => `<h4>${escapeHTML(levels[i])}</h4><ol class="studies" start="${from + 1}">${studies.slice(from, to).map(study => cited(study, lang)).join('')}</ol>`).join('')
       + `<p>${escapeHTML(note)}</p>`;
   }
   // What the sheet says first, for the screen it is opened from: a few lines, without leaving the path. The whole method waits below,
@@ -83,7 +103,7 @@ window.TRJ_SCENE = (function () {
       draw: ['À propos de votre dessin', ['Il n’y a ni bonne ni mauvaise réponse\u00a0: tracez ce que vous imaginez.', 'La ligne «\u00a0Poids de départ\u00a0» est le point de départ. En dessous, une perte de poids\u00a0; au-dessus, une prise de poids, en pourcentage du poids de départ.', 'Votre dessin reste sur votre appareil.']],
       number: ['À propos de votre chiffre', ['Il n’y a ni bonne ni mauvaise réponse\u00a0: indiquez ce que vous imaginez.', 'Le pourcentage se rapporte au poids de départ. Par exemple, 10\u00a0% de 80\u00a0kg représentent 8\u00a0kg.', 'Votre chiffre reste sur votre appareil.']],
       average: ['À propos de l’étude', ['Étude américaine en vie réelle auprès de 6\u00a0477\u00a0adultes avec obésité, ou surpoids et problème de santé associé, sans diabète de type\u00a02.', 'Ils avaient commencé un médicament pour perdre du poids et ont été pesés environ un an plus tard. Environ la moitié avaient arrêté leur médicament\u00a0: leurs résultats comptent aussi dans la moyenne.', 'L’étude porte sur deux médicaments, le sémaglutide et le tirzépatide\u00a0: cette moyenne ne vaut pas pour tous les traitements de l’obésité.', 'Étude d’observation dans un seul réseau de soins, en Ohio et en Floride\u00a0: les résultats peuvent être différents ailleurs, et elle ne dit pas pourquoi une personne a perdu plus ou moins de poids.', 'En kilos, une perte de 8,7\u00a0% ferait passer une personne de 100\u00a0kg à 91,3\u00a0kg. C’est un exemple fictif, pas une prédiction.', 'Gasoyan et\u00a0al., Obesity, 2025.']],
-      paths: ['À propos de ces courbes', ['Publié\u00a0: la moyenne à un an.', 'Simulé, à partir des chiffres de l’étude\u00a0: le résultat à un an de chaque courbe.', 'Supposé\u00a0: la forme des courbes avant un an.', 'Les six premières courbes ont été choisies parmi les 100 pour montrer des parcours différents. L’une d’elles finit près de la moyenne, comme certaines personnes\u00a0: ce n’est pas le trajet de la moyenne. Les six courbes n’indiquent pas la fréquence des résultats et ne correspondent pas à des types de patients.']],
+      paths: ['À propos de ces courbes', ['Observé\u00a0: la moyenne à un an.', 'Simulé, à partir des chiffres de l’étude\u00a0: le résultat à un an de chaque courbe.', 'Illustratif\u00a0: la forme des courbes avant un an.', 'Les six premières courbes ont été choisies parmi les 100 pour montrer des parcours différents. L’une d’elles finit près de la moyenne, comme certaines personnes\u00a0: ce n’est pas le trajet de la moyenne. Les six courbes n’indiquent pas la fréquence des résultats et ne correspondent pas à des types de patients.']],
       question: ['À propos de cette question', ['Elle aide à comprendre ce que dit une moyenne. Il n’y a pas de score.', 'Votre réponse reste dans cette page\u00a0: le site ne l’envoie pas et ne la garde pas.']],
       people: ['À propos de ces résultats', ['Les proportions viennent d’une étude auprès de 6\u00a0477\u00a0adultes. Elles sont arrondies pour représenter 100\u00a0personnes.', `Moins de 5\u00a0% de perte, poids stable ou prise de poids\u00a0: ${a}. De 5 à moins de 10\u00a0%\u00a0: ${b}. De 10 à moins de 15\u00a0%\u00a0: ${c}. De 15 à moins de 20\u00a0%\u00a0: ${d}. 20\u00a0% ou plus\u00a0: ${e}.`, 'Aucun de ces niveaux n’est un objectif à atteindre. Ces chiffres ne prédisent pas le résultat d’une personne et ne disent pas pourquoi les résultats diffèrent.', 'Gasoyan et\u00a0al., Obesity, 2025, tableau\u00a0S3.']],
     },
@@ -92,18 +112,35 @@ window.TRJ_SCENE = (function () {
       draw: ['About your drawing', ['There is no right or wrong answer: draw what you imagine.', 'The “Starting weight” line is where you begin. Below it, weight loss; above it, weight gain, as a percentage of starting weight.', 'Your drawing stays on your device.']],
       number: ['About your number', ['There is no right or wrong answer: give the number you imagine.', 'The percentage refers to starting weight. For example, 10% of 80\u00a0kg is 8\u00a0kg.', 'Your number stays on your device.']],
       average: ['About the study', ['A US real-world study of 6,477\u00a0adults with obesity, or overweight and a related health condition, without type\u00a02 diabetes.', 'They had started weight-loss medication and were weighed about one year later. About half had stopped their medication: their results count in the average too.', 'The study covers two medications, semaglutide and tirzepatide: this average does not apply to every obesity treatment.', 'An observational study in one health system, in Ohio and Florida: results may differ elsewhere, and it does not say why a person lost more or less weight.', 'In kilos, a loss of 8.7% would take a person from 100\u00a0kg to 91.3\u00a0kg. This is a fictional example, not a prediction.', 'Gasoyan et\u00a0al., Obesity, 2025.']],
-      paths: ['About these curves', ['Published: the average at one year.', 'Simulated, from the study’s figures: the one-year result of each curve.', 'Assumed: the shape of the curves before one year.', 'The first six curves were chosen from the 100 to show different journeys. One of them ends close to the average, as some people do: it is not the path of the average. The six curves do not show how common each result is and do not stand for types of patients.']],
+      paths: ['About these curves', ['Observed: the average at one year.', 'Simulated, from the study’s figures: the one-year result of each curve.', 'Illustrative: the shape of the curves before one year.', 'The first six curves were chosen from the 100 to show different journeys. One of them ends close to the average, as some people do: it is not the path of the average. The six curves do not show how common each result is and do not stand for types of patients.']],
       question: ['About this question', ['It helps to understand what an average says. There is no score.', 'Your answer stays in this page: the site does not send it or keep it.']],
       people: ['About these results', ['The proportions come from a study of 6,477\u00a0adults. They are rounded to represent 100\u00a0people.', `Less than 5% loss, stable weight or weight gain: ${a}. 5% to under 10%: ${b}. 10% to under 15%: ${c}. 15% to under 20%: ${d}. 20% or more: ${e}.`, 'None of these levels is a target. These figures do not predict anyone’s result and do not say why results differ.', 'Gasoyan et\u00a0al., Obesity, 2025, Table\u00a0S3.']],
     },
   };
+  // The optional subjects: what their pages leave out is one press away
+  const more = {
+    fr: {
+      mean: ['À propos de l’étude', [...contexts.fr.average[1], 'La moyenne ne signifie pas que chaque personne a perdu 8,7\u00a0% de son poids, ni que la plupart ont obtenu ce\u00a0résultat.']],
+      status: ['À propos de ces résultats', ['Ces pourcentages sont des pertes de poids moyennes dans chaque groupe, un an après le début du traitement. Ce ne sont pas des proportions de\u00a0personnes.', 'Un traitement est compté comme arrêté après plus de 90\u00a0jours sans médicament. Sinon, il est compté comme poursuivi, même avec une interruption plus courte ou un changement de\u00a0médicament.',
+        'Les résultats variaient aussi beaucoup au sein de chaque\u00a0groupe.', 'D’autres facteurs que l’arrêt peuvent expliquer ces différences. L’étude ne permet pas de savoir ce qui arriverait à votre poids si vous arrêtiez votre\u00a0traitement, et elle ne mesure pas la reprise de poids après un\u00a0arrêt.', figures.fr]],
+      why: ['Sources et limites de l’étude', [study.fr[3][1], 'L’étude ne permet pas de savoir pourquoi une personne a perdu plus ou moins de poids qu’une\u00a0autre.', 'Gasoyan et\u00a0al., Obesity, 2025.']],
+    },
+    en: {
+      mean: ['About the study', [...contexts.en.average[1], 'The average does not mean that each person lost 8.7% of their weight, or that most people had this\u00a0result.']],
+      status: ['About these results', ['These percentages are the average weight loss in each group, one year after starting treatment. They are not shares of\u00a0people.', 'Treatment is counted as stopped after more than 90\u00a0days without medication. Otherwise it is counted as continued, even with a shorter break or a change of\u00a0medication.',
+        'Results also varied widely within each\u00a0group.', 'Factors other than stopping may explain these differences. The study cannot tell what would happen to your weight if you stopped\u00a0treatment, and it does not measure weight regain after\u00a0stopping.', figures.en]],
+      why: ['Sources and limits of the study', [study.en[3][1], 'The study cannot tell us why one person lost more or less weight than\u00a0another.', 'Gasoyan et\u00a0al., Obesity, 2025.']],
+    },
+  };
+  for (const lang of ['fr', 'en']) Object.assign(contexts[lang], more[lang]);
   const source = document.getElementById('source'), method = document.getElementById('source-method');
   let context = 'method';
   // `name`: a screen, or 'method' for the whole text, already open
   function writeAbout() {
     const [title, lines] = contexts[language()][context] || [language() === 'fr' ? 'À propos et méthode' : 'About and method', []];
     document.getElementById('source-title').textContent = title;
-    document.getElementById('source-context').innerHTML = lines.map(line => `<p>${escapeHTML(line)}</p>`).join('');
+    document.getElementById('source-context').innerHTML = lines.map(line => `<p>${escapeHTML(line)}</p>`).join('')
+      + (context === 'why' ? `<h3>${language() === 'fr' ? 'Pour les autres facteurs' : 'For the other factors'}</h3><ul class="studies">${general.map(work => cited(work, language())).join('')}</ul>` : '');
   }
   function openAbout(name = screenName) {
     context = name === 'draw' && document.getElementById('number') ? 'number' : name;
@@ -113,6 +150,37 @@ window.TRJ_SCENE = (function () {
     source.querySelector('.sheet-body').scrollTop = 0;
   }
   document.getElementById('about').addEventListener('click', () => openAbout());
+  // A sheet goes down as it came up, whatever closes it, and follows the finger that pulls its grey bar
+  function sheet(dlg) {
+    let start = null, left = false;
+    dlg.close = () => {
+      if (left || !dlg.open) return;
+      left = true;
+      dlg.classList.add('leaving');
+      setTimeout(() => {
+        left = false;
+        dlg.classList.remove('leaving');
+        dlg.style.translate = '';
+        HTMLDialogElement.prototype.close.call(dlg);
+      }, 200);
+    };
+    dlg.addEventListener('cancel', event => { event.preventDefault(); dlg.close(); });
+    dlg.addEventListener('submit', event => { event.preventDefault(); dlg.close(); });
+    dlg.addEventListener('pointerdown', event => {
+      if (!event.target.closest('.grabber')) return;
+      start = event.clientY;
+      event.target.setPointerCapture(event.pointerId);
+    });
+    const pulled = event => Math.max(0, event.clientY - start);
+    dlg.addEventListener('pointermove', event => { if (start !== null) dlg.style.translate = `0 ${pulled(event)}px`; });
+    dlg.addEventListener('pointerup', event => {
+      if (start === null) return;
+      if (pulled(event) > 70) dlg.close(); else dlg.style.translate = '';
+      start = null;
+    });
+    dlg.addEventListener('pointercancel', () => { start = null; dlg.style.translate = ''; });
+  }
+  sheet(source);
   // The study sheet also closes with a press outside it, not with a text selection that ends there
   let pressed = false;
   source.addEventListener('pointerdown', event => { pressed = event.target === source; });
@@ -134,9 +202,8 @@ window.TRJ_SCENE = (function () {
     const start = name === 'welcome' || name === 'draw';
     const welcome = document.getElementById('welcome');
     if (welcome) welcome.hidden = name !== 'welcome';
-    document.getElementById('remember').hidden = start || name === 'bye';
-    document.getElementById('closing').hidden = name !== 'bye';
-    covered.forEach(e => { e.inert = name !== 'draw'; });
+    document.getElementById('remember').hidden = start;
+    covered.forEach(e => { e.inert = name !== 'draw'; e.classList.toggle('away', name !== 'draw'); });   // never seen behind another screen
     screens[name]({ ...move, from });
   }
   function record(way, name) {
@@ -161,6 +228,7 @@ window.TRJ_SCENE = (function () {
   addEventListener('popstate', event => {
     const wanted = event.state?.screen;
     if (!wanted || !screens[wanted]) return;
+    document.querySelectorAll('dialog.leaving').forEach(dlg => HTMLDialogElement.prototype.close.call(dlg));   // already on its way out
     const sheet = [...document.querySelectorAll('dialog[open]')].at(-1);
     if (sheet) {   // "back" on a sheet closes the sheet, and the screen under it stays
       record('pushState', screenName);
@@ -257,6 +325,7 @@ window.TRJ_SCENE = (function () {
       else write(g.x0 - 10, y + 4, 'end', `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}${names.percent}`);
     }
     [0, 6, 12].forEach((mo, i) => {
+      if (mo === 6 && g.x1 - g.x0 < 170) return;   // no room between the two others
       write(g.X(mo), g.y1 + 21, ['start', 'middle', 'end'][i], names.months[i]);
     });
     // Which side is which, in words
@@ -305,7 +374,7 @@ window.TRJ_SCENE = (function () {
 
   const scene = {
     CURVES,
-    own: null, chartData, study, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, smooth, el, axes,
+    own: null, chartData, study, studies, sources, figures, contexts, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, smooth, el, axes, sheet,
     screens, visit, back, rewind, begin, testing, screen: () => screenName, detectLanguage, saveLanguage,
   };
   return scene;
