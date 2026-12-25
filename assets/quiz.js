@@ -1,7 +1,9 @@
-// "Le test de la courbe": one optional question about what an average says, offered on the last screen, and the goodbye.
+// "Le test de la courbe": one question about what an average says, between the results and the closing message, and the goodbye.
+// It belongs to the path (Violeta, 2026-12-25): it cannot be skipped, "I'm not sure" is always possible, and "Back" leaves it.
 // No score, nobody is told they are right or wrong: every answer gets the same explanation. The answer stays on this page.
 // With the test link (?test), the questions of the user test come before the closing message, which would influence them:
-// the feedback, what the reader took away first, then this question (audit of 5.7.1, 2026-12-24).
+// the feedback, what the reader took away first, then this question (audit of 5.7.1, 2026-12-24). Only with that link can
+// the answer be in the text that the reader may share, and the sheet says so.
 window.TRJ_QUIZ = (function () {
   'use strict';
 
@@ -9,22 +11,22 @@ window.TRJ_QUIZ = (function () {
 
   const STRINGS = {
     fr: {
-      close: 'Continuer', skip: 'Passer cette question',
-      title: 'Une dernière question…',
-      question: ['La perte de poids moyenne était de 8,7\u00a0%.', 'Ce chiffre permet-il de prévoir la perte de poids d’une\u00a0personne\u00a0?'],
+      close: 'Continuer', back: 'Retour',
+      title: 'Une dernière question',
+      question: 'La moyenne permet-elle, à\u00a0elle\u00a0seule, de prévoir la perte de poids d’une\u00a0personne\u00a0?',
       answers: ['Oui', 'Non', 'Je ne sais pas'],
       feedback: 'Non. Une moyenne décrit un groupe\u00a0: le résultat d’une personne peut en être proche, ou très éloigné.',
       example: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
-      privacy: 'Vos réponses restent sur votre appareil : elles ne sont ni envoyées, ni conservées.',
+      privacy: 'Votre réponse n’est ni transmise ni\u00a0enregistrée.', shared: 'Le site ne transmet pas et n’enregistre pas votre réponse. Elle figurera seulement dans le texte que vous pourrez partager vous\u2011même à la\u00a0fin.',
     },
     en: {
-      close: 'Continue', skip: 'Skip this question',
-      title: 'One last question…',
-      question: ['The average weight loss was 8.7%.', 'Can this figure predict how much weight one person will\u00a0lose?'],
+      close: 'Continue', back: 'Back',
+      title: 'One last question',
+      question: 'Can the average, on\u00a0its\u00a0own, predict how much weight one person will\u00a0lose?',
       answers: ['Yes', 'No', 'I’m not sure'],
       feedback: 'No. An average describes a group: one person’s result may be close to it, or far from\u00a0it.',
       example: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
-      privacy: 'Your answers stay on your device: they are neither sent nor kept.',
+      privacy: 'Your answer is neither sent nor\u00a0saved.', shared: 'The site does not send or save your answer. It will only be in the text that you can share yourself at the\u00a0end.',
     },
   };
 
@@ -47,21 +49,20 @@ window.TRJ_QUIZ = (function () {
       <p><strong>${end}</strong></p><p>${made}</p></div>`;
   }
 
-  // Resolves when the sheet is closed: true when it was answered or skipped, false for "Back" or Escape. Without an answer, it can be opened again
+  // Resolves when the sheet is closed: true once it is answered, false for "Back" or Escape, which lead to the results. It can then be opened again
   async function question() {
     if (asked) return true;
     if (document.querySelector('dialog.quiz')) return false;
-    let skipped = false;
     await openSheet();
     show(`<h2 id="quiz-title" tabindex="-1">${esc(S.title)}</h2>
-      <p class="quiz-q" id="quiz-question"><span>${esc(S.question[0])}</span> <strong>${esc(S.question[1])}</strong></p>
+      <p class="quiz-q" id="quiz-question"><strong>${esc(S.question)}</strong></p>
       <div class="quiz-options" role="group" aria-labelledby="quiz-question">${S.answers.map(a => `<button type="button" class="quiz-option" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
       <div class="quiz-feedback" tabindex="-1"></div>
-      <p class="quiz-privacy">${esc(S.privacy)}</p>
+      <p class="quiz-privacy">${esc(scene.testing && window.TRJ_AVIS ? S.shared : S.privacy)}</p>
       <button type="button" class="act main close" hidden>${esc(S.close)}</button>
-      <button type="button" class="quiz-skip">${esc(S.skip)}</button>`);
-    const sheet = dlg, skip = dlg.querySelector('.quiz-skip');
-    skip.addEventListener('click', event => { if (event.detail < 2) { skipped = true; sheet.close(); } });
+      <button type="button" class="quiz-back">${esc(S.back)}</button>`);
+    const sheet = dlg, back = dlg.querySelector('.quiz-back');
+    back.addEventListener('click', event => { if (event.detail < 2) sheet.close(); });
     const options = dlg.querySelectorAll('.quiz-option');
     options.forEach((option, i) => option.addEventListener('click', event => {
       if (event.detail > 1) return;   // second half of a double click on the previous step
@@ -73,12 +74,12 @@ window.TRJ_QUIZ = (function () {
       const feedback = dlg.querySelector('.quiz-feedback');
       feedback.innerHTML = `<p>${esc(S.feedback)}</p>${example()}`;
       dlg.querySelector('.close').hidden = false;
-      skip.hidden = true;
+      back.hidden = true;
       feedback.focus({ preventScroll: true });   // read aloud; not the button, so a held Enter key cannot close the sheet
       feedback.scrollIntoView({ block: 'nearest' });
     }));
     await closed();
-    return asked || skipped;
+    return asked;
   }
 
   // An empty sheet in the page's language, for `show` to fill
@@ -99,21 +100,18 @@ window.TRJ_QUIZ = (function () {
     return new Promise(ok => dlg.addEventListener('close', () => { dlg.remove(); ok(); }));
   }
 
-  // From the 100 people to the last screen. With the test link, its questions come in between, once
+  // From the 100 people to the closing message, through the question. With the test link, the feedback comes first, once
   let tested = false;
   async function leavePath() {
     const avis = window.TRJ_AVIS;
     if (scene.testing && avis && !tested) {
       if (document.querySelector('dialog.quiz')) return;
       const way = await avis.feedback();   // "Back" or Escape: the reader stays where they were, their answers are kept
-      if (!way || way === 'next' && !await question()) return;
+      if (!way) return;
       tested = true;
     }
+    if (!await question()) return;
     scene.visit('end');
-  }
-  // The feedback, for those who ask for it on the last screen; then their answers, to share if they wish
-  async function opinion() {
-    if (await window.TRJ_AVIS.feedback() === 'next' && !window.TRJ_AVIS.nothing()) scene.visit('bye');
   }
 
   // The goodbye, or, for those who gave their opinion, their own answers to share first (avis/)
@@ -134,7 +132,7 @@ window.TRJ_QUIZ = (function () {
   });
 
   // For the readers who pass on their own answers
-  const final = lang => ({ question: STRINGS[lang].question.join(' '), answer: STRINGS[lang].answers[chosen] });
+  const final = lang => ({ question: STRINGS[lang].question, answer: STRINGS[lang].answers[chosen] });
 
-  return { question, opinion, leavePath, final, asked: () => asked };
+  return { leavePath, final };
 })();

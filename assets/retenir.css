@@ -141,13 +141,11 @@
 .paths-foot { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; }
 .paths-links { display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
 .paths-links .learn-link { margin-top: 0; }
-.paths-links .explore-link { gap: 4px; font-weight: 500; text-decoration: none; border-top: 1px solid var(--grid); }
-.explore-link .icon { width: 16px; height: 16px; }
 .status.paths:not(.step-1) .first, .status.paths.step-1 .then { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .paths-foot.then { animation: fadein .6s .5s ease-out both; }
 .status .paths-text { margin-top: 4px; font-size: 15px; text-align: center; }
-.status .paths-sum { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--grid); font-size: 16px; line-height: 1.3; text-align: center; color: var(--primary); }
-.paths-sum strong { display: block; margin-top: 4px; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+.status .paths-sum { margin-top: 6px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-align: center; text-wrap: balance; color: var(--primary); }
+.paths-foot.first .learn-link { font-size: 14px; color: var(--muted); }
 .status .paths-note { margin-top: 16px; font-size: 15px; font-weight: 500; text-align: center; text-wrap: balance; color: var(--text); }
 .paths-chart .landmark { font-weight: 500; }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
@@ -160,6 +158,9 @@
 .paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: .9; opacity: .22; }
 .paths-chart .others { transition: opacity .8s; }
 .status.paths:not(.step-3) .others { opacity: 0; }
+/* How many there are, once they are all shown. Its room is kept before, so that the chart does not move */
+.status .paths-count { margin-top: 2px; font-size: 13px; text-align: center; text-wrap: balance; color: var(--muted); }
+.status.paths:not(.step-3) .paths-count { visibility: hidden; }
 .status.paths.step-3 .others { animation: fadein 1.2s ease-out; }
 /* One colour for all the lines: none of them stands for success or failure (2026-12-24) */
 .path path { fill: none; stroke: var(--sim-strong); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
@@ -169,23 +170,19 @@
 @keyframes path-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
 .learn-link { flex: none; align-self: center; display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none;
   font: inherit; font-size: 15px; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
-.learn-link .icon { width: 18px; height: 18px; }
-.learn-link + .learn-link { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .paths-head > *, .status.paths .paths-chart .own, .paths-chart .others { transition: none; } .paths-foot.then, .path path, .path > g, .status.paths.step-3 .others { animation: none; } }
-@media (max-height: 700px) { .status.paths h2 { font-size: 24px; } .chart.paths-chart { margin-top: 8px; } .paths-links .learn-link { padding: 0 8px; font-size: 14px; } .paths-sum strong { font-size: 18px; margin-top: 2px; } .status .paths-sum { margin-top: 0; padding-top: 10px; font-size: 15px; } }
+@media (max-height: 700px) { .status.paths h2 { font-size: 24px; } .chart.paths-chart { margin-top: 8px; } .paths-links .learn-link { padding: 0 8px; font-size: 14px; } .status .paths-sum { margin-top: 2px; font-size: 18px; } }
 @media (max-height: 640px) { .status.paths h2 { font-size: 22px; } .status .paths-note { margin-top: 4px; } .paths-foot .learn-link { min-height: 36px; } }
 /* An iPhone with Safari's two bars */
-@media (max-height: 580px) and (orientation: portrait) { .status .paths-text { margin-top: 4px; line-height: 1.25; } .status.paths .paths-note { margin-top: 2px; font-size: 14px; } .paths-links { margin-top: 0; } .chart.paths-chart { margin-top: 4px; } .status .paths-sum { padding: 0; border: 0; } }
+@media (max-height: 580px) and (orientation: portrait) { .status .paths-text { margin-top: 3px; font-size: 14px; line-height: 1.25; text-wrap: balance; } .paths-foot .learn-link { min-height: 32px; } .status.paths .paths-note { margin-top: 6px; font-size: 14px; } .paths-links { margin-top: 0; } .chart.paths-chart { margin-top: 4px; } }
 
 /* The message to remember, and what may follow it */
 .end { text-align: center; }
 .end .curves { flex: none; max-width: 400px; margin: 0 auto 26px; }
 .status.end h2 { font-size: 32px; }
 .status .end-keep { margin-top: 12px; font-size: 18px; color: var(--text); }
-.end-question { flex: none; align-self: center; height: 48px; margin-top: 28px; padding: 0 18px; font-size: 16px; background: none; }
-.end-links .learn-link { margin: 0; }
-.end-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin-top: 10px; }
-@media (max-height: 700px) { .status.end h2 { font-size: 26px; } .end .curves { max-width: 280px; margin-bottom: 14px; } .status .end-keep { margin-top: 8px; font-size: 16px; } .end-question { margin-top: 16px; } }
+.end-more { flex: none; align-self: center; height: 48px; margin-top: 28px; padding: 0 18px; font-size: 16px; background: none; }
+@media (max-height: 700px) { .status.end h2 { font-size: 26px; } .end .curves { max-width: 280px; margin-bottom: 14px; } .status .end-keep { margin-top: 8px; font-size: 16px; } .end-more { margin-top: 16px; } }
 @media (max-height: 540px) and (orientation: portrait) { .end .curves { max-width: 180px; } }
 
 /* The menu of the optional subjects */
@@ -324,7 +321,7 @@
   .status.end > * { grid-column: 2; }
   .end .curves { grid-area: 1 / 1 / 5 / 2; align-self: center; margin: 0; }
   .status.end h2 { font-size: 22px; }
-  .end-question { justify-self: center; margin-top: 10px; height: 44px; }
+  .end-more { justify-self: center; margin-top: 10px; height: 44px; }
 }
 /* An iPhone with Safari's two bars: the 100 people fit without scrolling. What the note says is also behind "About these figures" */
 @media (max-height: 666px) and (orientation: portrait) {
@@ -338,3 +335,7 @@
 .status.data .to-sources { display: flex; margin: -8px auto 0; max-width: 100%; font-size: 15px; }
 .status.data [id="sources"] { scroll-margin-top: 8px; outline: none; }
 .status.data a { overflow-wrap: anywhere; color: var(--primary); }
+@media (max-height: 480px) and (orientation: landscape) { .status.paths .paths-note, .status .paths-count { margin-top: 0; font-size: 12px; } .paths-links { margin-top: 0; } .paths-foot.then .learn-link { min-height: 32px; } }
+@media (max-width: 359px) { .remember .next .main { padding: 0 8px; font-size: 15px; } }
+@media (min-width: 360px) and (max-width: 389px) { .status .people-chart li span { padding: 0 3px; font-size: 13px; } }   /* the ranges on two lines */
+@media (min-height: 800px) { .status.people { justify-content: safe center; } }
