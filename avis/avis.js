@@ -28,7 +28,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.8.6 du 25 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
+      version: 'aperçu privé, version 5.9 en préparation', test: 'lien de test', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your experience',
@@ -51,7 +51,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.8.6 of 25 December 2026', test: 'test link', curve: 'drawing', number: 'number',
+      version: 'private preview, version 5.9 in preparation', test: 'test link', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
@@ -67,6 +67,7 @@ window.TRJ_AVIS = (function () {
     dlg.setAttribute('aria-labelledby', 'avis-title');
     dlg.innerHTML = `<div class="sheet-body"><div class="grabber"></div>${html}</div>`;
     document.body.appendChild(dlg);
+    window.TRJ_SCENE.sheet(dlg);
     prepare(dlg);
     dlg.addEventListener('click', event => { if (event.target.closest('.close') && event.detail < 2) dlg.close(); });   // not the second half of a double click on the screen before
     dlg.showModal();

@@ -113,6 +113,37 @@ window.TRJ_SCENE = (function () {
     source.querySelector('.sheet-body').scrollTop = 0;
   }
   document.getElementById('about').addEventListener('click', () => openAbout());
+  // A sheet goes down as it came up, whatever closes it, and follows the finger that pulls its grey bar
+  function sheet(dlg) {
+    let start = null, left = false;
+    dlg.close = () => {
+      if (left || !dlg.open) return;
+      left = true;
+      dlg.classList.add('leaving');
+      setTimeout(() => {
+        left = false;
+        dlg.classList.remove('leaving');
+        dlg.style.translate = '';
+        HTMLDialogElement.prototype.close.call(dlg);
+      }, 200);
+    };
+    dlg.addEventListener('cancel', event => { event.preventDefault(); dlg.close(); });
+    dlg.addEventListener('submit', event => { event.preventDefault(); dlg.close(); });
+    dlg.addEventListener('pointerdown', event => {
+      if (!event.target.closest('.grabber')) return;
+      start = event.clientY;
+      event.target.setPointerCapture(event.pointerId);
+    });
+    const pulled = event => Math.max(0, event.clientY - start);
+    dlg.addEventListener('pointermove', event => { if (start !== null) dlg.style.translate = `0 ${pulled(event)}px`; });
+    dlg.addEventListener('pointerup', event => {
+      if (start === null) return;
+      if (pulled(event) > 70) dlg.close(); else dlg.style.translate = '';
+      start = null;
+    });
+    dlg.addEventListener('pointercancel', () => { start = null; dlg.style.translate = ''; });
+  }
+  sheet(source);
   // The study sheet also closes with a press outside it, not with a text selection that ends there
   let pressed = false;
   source.addEventListener('pointerdown', event => { pressed = event.target === source; });
@@ -136,7 +167,7 @@ window.TRJ_SCENE = (function () {
     if (welcome) welcome.hidden = name !== 'welcome';
     document.getElementById('remember').hidden = start || name === 'bye';
     document.getElementById('closing').hidden = name !== 'bye';
-    covered.forEach(e => { e.inert = name !== 'draw'; });
+    covered.forEach(e => { e.inert = name !== 'draw'; e.classList.toggle('away', name !== 'draw'); });   // never seen behind another screen
     screens[name]({ ...move, from });
   }
   function record(way, name) {
@@ -161,6 +192,7 @@ window.TRJ_SCENE = (function () {
   addEventListener('popstate', event => {
     const wanted = event.state?.screen;
     if (!wanted || !screens[wanted]) return;
+    document.querySelectorAll('dialog.leaving').forEach(dlg => HTMLDialogElement.prototype.close.call(dlg));   // already on its way out
     const sheet = [...document.querySelectorAll('dialog[open]')].at(-1);
     if (sheet) {   // "back" on a sheet closes the sheet, and the screen under it stays
       record('pushState', screenName);
@@ -257,6 +289,7 @@ window.TRJ_SCENE = (function () {
       else write(g.x0 - 10, y + 4, 'end', `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}${names.percent}`);
     }
     [0, 6, 12].forEach((mo, i) => {
+      if (mo === 6 && g.x1 - g.x0 < 170) return;   // no room between the two others
       write(g.X(mo), g.y1 + 21, ['start', 'middle', 'end'][i], names.months[i]);
     });
     // Which side is which, in words
@@ -305,7 +338,7 @@ window.TRJ_SCENE = (function () {
 
   const scene = {
     CURVES,
-    own: null, chartData, study, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, smooth, el, axes,
+    own: null, chartData, study, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, smooth, el, axes, sheet,
     screens, visit, back, rewind, begin, testing, screen: () => screenName, detectLanguage, saveLanguage,
   };
   return scene;

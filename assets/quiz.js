@@ -45,9 +45,16 @@ window.TRJ_QUIZ = (function () {
   function html(lang) {
     const S = STRINGS[lang], done = answered();
     return `<p class="quiz-title">${esc(S.title)}</p><h2 tabindex="-1" id="quiz-question">${esc(S.question)}</h2>
-      <div class="choices" role="group" aria-labelledby="quiz-question">${S.answers.map((a, i) => `<button type="button" class="choice" data-answer="${i}" aria-pressed="${i === chosen}"${done ? ' disabled' : ''}>${esc(a)}<i aria-hidden="true"></i></button>`).join('')}</div>
-      ${done ? `<div class="quiz-feedback" tabindex="-1"><p>${esc(S.feedback)}</p>${example(S)}</div>`
+      <div class="choices${done ? ' answered' : ''}" role="group" aria-labelledby="quiz-question">${S.answers.map((a, i) => `<button type="button" class="choice" data-answer="${i}" aria-pressed="${i === chosen}"${done ? ' disabled' : ''}>${esc(a)}<i aria-hidden="true"></i></button>`).join('')}</div>
+      ${done ? explanation(S)
         : `<p class="quiz-privacy">${esc(S.privacy)}${scene.testing && window.TRJ_AVIS ? ` ${esc(S.shared)}` : ''}</p>`}`;
+  }
+  const explanation = S => `<div class="quiz-open"><div class="quiz-feedback" tabindex="-1"><p>${esc(S.feedback)}</p>${example(S)}</div></div>`;
+  // On the screen already there: the answer stays, and the explanation opens under it
+  function explain(root, lang) {
+    root.querySelectorAll('.choice').forEach((choice, i) => { choice.disabled = true; choice.setAttribute('aria-pressed', String(i === chosen)); });
+    root.querySelector('.choices').classList.add('answered');
+    root.querySelector('.quiz-privacy').outerHTML = explanation(STRINGS[lang]);
   }
   const answered = () => chosen !== null;
   const answer = i => { chosen ??= i; };
@@ -84,5 +91,5 @@ window.TRJ_QUIZ = (function () {
   // For the readers who pass on their own answers
   const final = lang => ({ question: STRINGS[lang].question, answer: STRINGS[lang].answers[chosen] });
 
-  return { leavePath, html, answered, answer, final };
+  return { leavePath, html, explain, answered, answer, final };
 })();
