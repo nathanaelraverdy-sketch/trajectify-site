@@ -1,4 +1,4 @@
-// One question about what an average says, between the six curves and the closing message, and the goodbye.
+// One question about what an average says, between the six curves and the closing message.
 // It is a screen of the path like the others (Violeta, 2026-12-25), shown by retenir.js: it cannot be skipped, "I'm not sure" is always
 // possible, and "Continue" waits for an answer. No score, nobody is told they are right or wrong: every answer gets the same explanation, on
 // the same screen. The first answer stays: it was given before the explanation. It lives in this page's memory, and is in the text that the
@@ -57,7 +57,11 @@ window.TRJ_QUIZ = (function () {
     root.querySelector('.quiz-privacy').outerHTML = explanation(STRINGS[lang]);
   }
   const answered = () => chosen !== null;
-  const answer = i => { chosen ??= i; };
+  const answer = i => {
+    if (chosen !== null) return;
+    chosen = i;
+    window.TRJ_AVIS?.changed();
+  };
 
   // From the six curves to the question. With the test link, the open question comes first, once
   let tested = false;
@@ -71,25 +75,18 @@ window.TRJ_QUIZ = (function () {
     scene.visit('question');
   }
 
-  // The goodbye. With the test link, the reader's own answers to share come first (avis/)
-  const page = document.getElementById('closing');
-  scene.screens.bye = () => {
-    window.TRJ_AVIS?.closing();
-    page.scrollTop = 0;
-    document.getElementById('closing-title').focus();
-  };
-  page.querySelector('.replay').addEventListener('click', event => {
-    if (event.detail > 1) return;   // second half of a double click on the previous step
+  // "Start again": nothing is left of the visit before
+  function restart() {
     tested = false;
     chosen = null;
     window.TRJ_AVIS?.reset();
     window.TRJ_RETENIR.reset();
     scene.restart();
     scene.rewind();
-  });
+  }
 
   // For the readers who pass on their own answers
   const final = lang => ({ question: STRINGS[lang].question, answer: STRINGS[lang].answers[chosen] });
 
-  return { leavePath, html, explain, answered, answer, final };
+  return { leavePath, html, explain, answered, answer, final, restart };
 })();
