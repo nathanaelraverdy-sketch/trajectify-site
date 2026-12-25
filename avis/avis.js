@@ -1,6 +1,6 @@
 // Added to the site by build.mjs, as long as FEEDBACK is on.
-// A few optional questions, for the readers who choose to give their opinion on the last screen, then a way
-// to share their own answers. With the test link (?test), they come before the closing message and start with what the reader took away. The answers live in this page's memory: nothing is sent, nothing is stored.
+// A few optional questions, for the readers who choose to give their opinion on the goodbye screen, then a way
+// to share their own answers. With the test link (?test), they come before the last question and the closing message, and start with what the reader took away. The answers live in this page's memory: nothing is sent, nothing is stored.
 window.TRJ_AVIS = (function () {
   'use strict';
 
@@ -30,7 +30,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.8.4 du 25 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
+      version: 'site public, version 5.8.5 du 25 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your feedback matters.',
@@ -56,7 +56,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.8.4 of 25 December 2026', test: 'test link', curve: 'drawing', number: 'number',
+      version: 'public site, version 5.8.5 of 25 December 2026', test: 'test link', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
@@ -100,7 +100,7 @@ window.TRJ_AVIS = (function () {
       <p class="avis-note">${esc(S.note)}</p>
       <button type="button" class="act main close avis-next">${esc(S.next)}</button>
       <button type="button" class="send-link avis-stop">${esc(S.stop)}</button>`, dlg => {
-      // Without any answer, straight to the end. Hidden once something has been answered: the last question then follows
+      // Both lead to the last question. This one is hidden once something has been answered
       dlg.querySelector('.avis-next').addEventListener('click', () => { way = 'next'; });
       const stop = dlg.querySelector('.avis-stop');
       stop.addEventListener('click', event => { if (event.detail < 2) { way = 'finish'; dlg.close(); } });
@@ -141,7 +141,7 @@ window.TRJ_AVIS = (function () {
       ...(testing ? [`${S.kept}\n${answers.kept.trim() || S.none}`] : []),
       `${S.useful}\n${S.choices[answers.useful] ?? S.none}${answers.why.trim() ? `\n\n${S.why}\n${answers.why.trim()}` : ''}`,
       `${S.improve}\n${answers.improve.trim() || S.none}`,
-      ...(testing || final.answer ? [`${final.question}\n${final.answer ?? S.none}`] : []),
+      ...(testing ? [`${final.question}\n${final.answer ?? S.none}`] : []),
     ];
     return [
       `Trajectify, ${S.version} (${[page, ...(testing ? [S.test] : [])].join(', ')})`,
@@ -156,7 +156,7 @@ window.TRJ_AVIS = (function () {
     try { return document.execCommand('copy'); } catch (e) { return false; }
   }
 
-  // The answer to the last question alone is not an opinion to share, except with the test link
+  // The last question belongs to the path: its answer is in the text to share only with the test link, and the question says so
   const nothing = () => !answers.kept.trim() && !answers.why.trim() && !answers.improve.trim() && answers.useful === null && (!testing || window.TRJ_QUIZ.final('fr').answer === undefined);
 
   // The closing screen has two faces: `asking`, with one's own answers to share, then the plain goodbye, which is all there is
@@ -184,7 +184,7 @@ window.TRJ_AVIS = (function () {
     const open = state === 'failed' || sending.querySelector('details')?.open;
     title.textContent = S.thankYou;
     screen.classList.toggle('asking', asking && !nothing());
-    sending.innerHTML = nothing() ? '' : asking ? `<p>${esc(S.thanks)}</p>
+    sending.innerHTML = nothing() ? (testing ? '' : `<button type="button" class="send-link send-opinion">${esc(S.invite)}</button>`) : asking ? `<p>${esc(S.thanks)}</p>
       <button type="button" class="act main">${native ? SHARE : ''}${esc(native ? S.share : S.copy)}</button>
       ${state === 'failed' ? `<p class="send-how" role="status" tabindex="-1">${esc(S.select)}</p>`
         : `<p class="send-how"><strong>${esc(S.auto)}</strong> ${esc(native ? S.toShare : S.toCopy)}</p>`}
@@ -215,6 +215,10 @@ window.TRJ_AVIS = (function () {
       state = button.matches('.send-skip') ? 'skipped' : 'ask';
       write();
       screen.querySelector('h2').focus();
+    } else if (button.matches('.send-opinion')) {
+      await feedback();
+      write();
+      screen.querySelector('h2').focus();
     } else if (button.matches('.send-copy') || !navigator.share) await copyText();
     else {
       busy = true;
@@ -236,7 +240,6 @@ window.TRJ_AVIS = (function () {
   // After the page's own listener: the language is already changed
   document.getElementById('lang').addEventListener('click', () => { if (!screen.hidden) write(); });
 
-  const invite = () => STRINGS[language()].invite;
   // "Start again": nothing is left of the visit before
   function reset() {
     Object.assign(answers, { kept: '', useful: null, why: '', improve: '' });
@@ -244,5 +247,5 @@ window.TRJ_AVIS = (function () {
     canceled = false;
   }
 
-  return { feedback, invite, nothing, reset, closing: write };
+  return { feedback, nothing, reset, closing: write };
 })();

@@ -205,6 +205,7 @@ dialog:focus, dialog:focus-visible { outline: none; }
 
 /* After the chart: what the study found, then one question (assets/quiz.js) */
 dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
+@media (max-height: 580px) and (orientation: portrait) { dialog.quiz, .quiz .sheet-body { max-height: 96dvh; } }
 .quiz h2 { line-height: 1.25; }
 /* Small screens: the button stays visible, the text scrolls under it */
 .quiz .quiz-feedback ~ .close { position: sticky; bottom: 0;
@@ -213,7 +214,7 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 /* Phone held sideways */
 @media (min-height: 481px), (orientation: portrait) { .quiz .close { height: 50px; font-size: 17px; font-weight: 600; } }
 .quiz .quiz-q { font-size: 16px; color: var(--muted); margin: 8px 0 16px; text-wrap: pretty; }
-.quiz .quiz-q strong { display: block; margin-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
+.quiz .quiz-q strong { display: block; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
 .quiz-options { display: grid; gap: 8px; }
 .quiz-option { font: inherit; font-size: 16px; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--field); border-radius: 12px;
   padding: 10px 13px; cursor: pointer; }
@@ -238,7 +239,7 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 /* Once answered, on a phone, the other answers leave room for the example and the sentence to remember */
 @media (max-height: 700px), (max-width: 600px) { .quiz-option:disabled:not(.chosen) { display: none; } }
 /* On a short screen, so do the lines above the question */
-@media (max-height: 700px) { .quiz:not(.avis):has(.quiz-feedback:not(:empty)) :is(h2, .quiz-q span) { display: none; } .quiz:not(.avis):has(.quiz-feedback:not(:empty)) .quiz-q strong { margin-top: 0; } }
+@media (max-height: 700px) { .quiz:not(.avis):has(.quiz-feedback:not(:empty)) h2 { display: none; } }
 .quiz .quiz-feedback:not(:empty) ~ .quiz-privacy { display: none; }
 .quiz .quiz-privacy { margin-top: 16px; font-size: 13px; color: var(--muted); }
 
@@ -292,8 +293,8 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   #welcome > * { grid-column: 2; justify-self: center; }
   #welcome-curves { grid-area: 1 / 1 / 6 / 2; align-self: center; margin: 0; }
 }
-/* The way out of the last question, which is optional */
-.quiz-skip { display: block; min-height: 44px; margin: 8px auto 0; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* From the last question back to the results */
+.quiz-back { display: block; min-height: 44px; margin: 8px auto 0; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 15px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* An iPhone with Safari's two bars: the whole example shows above the button */
 @media (max-height: 600px) and (orientation: portrait) {
   .quiz-feedback > p:first-child { margin-top: 6px; font-size: 15px; line-height: 1.3; }
