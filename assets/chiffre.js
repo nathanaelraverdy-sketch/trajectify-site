@@ -27,7 +27,7 @@
         ['Référence', window.TRJ_SCENE.figures.fr],
       ],
       footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
-      legal: 'Mentions légales', privacy: 'Confidentialité', close: 'Fermer',
+      close: 'Fermer',
     },
     en: {
       metaTitle: 'The curve test, number version - Trajectify',
@@ -49,7 +49,7 @@
         ['Reference', window.TRJ_SCENE.figures.en],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
-      legal: 'Legal notice', privacy: 'Privacy', close: 'Close',
+      close: 'Close',
     },
   };
 
@@ -106,8 +106,7 @@
     document.querySelectorAll('[data-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.aria)); e.title = t(e.dataset.aria); });
     $('lang').textContent = t('langCode');
     $('lang').setAttribute('aria-label', t('langSwitch'));
-    $('legal-link').href = lang === 'fr' ? 'mentions-legales.html' : 'legal-notice.html';
-    $('privacy-link').href = lang === 'fr' ? 'confidentialite.html' : 'privacy.html';
+    document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
     $('prompt').innerHTML = `${S.escapeHTML(t('prompt'))} <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`;

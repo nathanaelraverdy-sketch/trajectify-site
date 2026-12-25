@@ -296,7 +296,7 @@ window.TRJ_RETENIR = (function () {
       return `${S.CURVES}<h2 tabindex="-1">${sentences(sum)}</h2><p class="end-keep">${sentences(keep)}</p>
         <div class="end-rows"><button type="button" class="end-row end-more" data-panel="more">${icon('book')}<span>${escapeHTML(more)}</span>${icon('next')}</button>
         ${opinion ? `<button type="button" class="end-row" data-act="opinion">${icon('talk')}<span>${escapeHTML(opinion)}</span>${icon('next')}</button>` : ''}</div>
-        <button type="button" class="end-again" data-act="again">${icon('again')}${escapeHTML(again)}</button><p class="end-thanks">${escapeHTML(thanks)}</p>`;
+        <button type="button" class="end-again" data-act="again">${icon('again')}${escapeHTML(again)}</button><p class="end-thanks">${escapeHTML(thanks)}</p><p class="legal-links">${S.legal(lang)}</p>`;
     },
     more: lang => menu(moreText[lang]),
     why(lang) {

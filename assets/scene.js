@@ -366,14 +366,21 @@ window.TRJ_SCENE = (function () {
     to.searchParams.set('test', '');
     link.href = to.href;
   });
-  document.querySelectorAll('#source .legal a').forEach(link => { link.target = '_blank'; link.rel = 'noopener'; });   // the drawing and the answers stay here
 
   // A picture, not a chart: journeys without a scale or a figure, on the welcome and last screens. One goes up, one stays level: not every journey is a loss
   const CURVES = `<svg class="curves" viewBox="0 0 320 130" aria-hidden="true"><path class="curves-grid" d="M6 34H314M6 62H314M6 90H314M6 118H314"/>${
     ['C90 40 180 46 312 10', 'C100 40 210 30 312 37', 'C90 52 190 66 312 64', 'C80 66 180 92 312 92', 'C70 80 170 118 312 122'].map(d => `<path d="M8 34${d}"/><circle cx="312" cy="${d.split(' ').at(-1)}" r="4"/>`).join('')}<circle cx="8" cy="34" r="5"/></svg>`;
 
+  // The two legal pages, on the first screen, on the last one and behind "i" everywhere. They open beside the test: the drawing and the answers stay here
+  const LEGAL = {
+    fr: [['mentions-legales.html', 'Mentions légales'], ['confidentialite.html', 'Confidentialité']],
+    en: [['legal-notice.html', 'Legal notice'], ['privacy.html', 'Privacy']],
+  };
+  const legal = (lang, pages = LEGAL[lang]) => pages.map(([page, name]) => `<a href="${page}" target="_blank" rel="noopener">${name}</a>`).join(' · ');
+  const privacy = lang => legal(lang, LEGAL[lang].slice(1));
+
   const scene = {
-    CURVES,
+    CURVES, legal, privacy,
     own: null, chartData, study, studies, sources, figures, contexts, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, geometry, smooth, el, axes, sheet,
     screens, visit, back, rewind, begin, testing, screen: () => screenName, detectLanguage, saveLanguage,
   };

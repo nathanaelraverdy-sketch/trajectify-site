@@ -41,10 +41,6 @@ const checked = (path, reason, text) => (
     .replace('deux médicaments, le sémaglutide et le tirzépatide', '').replace('two medications, semaglutide and tirzepatide', '')
   : text);
 
-// "Scientific sources and reuse": one text (assets/sources.js), written here into the legal pages
-const page = {};
-new Function('window', readFileSync('assets/sources.js', 'utf8'))(page);
-const LEGAL = { 'mentions-legales.html': 'fr', 'legal-notice.html': 'en' };
 
 rmSync('dist', { recursive: true, force: true });
 const published = new Set(FILES.map(entry => entry.split(':')[1] || entry));
@@ -65,11 +61,6 @@ for (const entry of FILES) {
   }
   mkdirSync(`dist/${dest}`.replace(/\/[^/]*$/, ''), { recursive: true });
   cpSync(src, `dist/${dest}`);
-}
-for (const [path, lang] of Object.entries(LEGAL)) {
-  const text = readFileSync(`dist/${path}`, 'utf8');
-  if (text.split('<!-- SOURCES -->').length !== 2) problems.push(`${path}: place of the scientific sources not found once`);
-  writeFileSync(`dist/${path}`, text.replace('<!-- SOURCES -->', () => page.TRJ_SOURCES.html(lang, 'h2')));
 }
 if (FEEDBACK && !problems.length) {
   const { adapt } = await import('./avis/pages.mjs');

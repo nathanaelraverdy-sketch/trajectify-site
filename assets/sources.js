@@ -1,5 +1,5 @@
-// "Scientific sources and reuse" (Violeta's text of 2026-12-25). One text for two places: the page "The data behind Trajectify"
-// (retenir.js), and the legal pages, where build.mjs writes it. The title of the article names two medicines: only there (build.mjs)
+// "Scientific sources and reuse" (Violeta's text of 2026-12-25). Shown on the page "Behind the data"
+// (retenir.js). The title of the article names two medicines: only there (build.mjs)
 window.TRJ_SOURCES = (function () {
   'use strict';
   const STUDY = { article: 'Changes in weight and glycemic control following obesity treatment with semaglutide or tirzepatide by discontinuation status' };

@@ -16,6 +16,7 @@ window.TRJ_AVIS = (function () {
       step: (n, all) => `Question ${n} sur ${all}`, pass: 'Passer cette question', back: 'Question précédente',
       hint: 'N’écrivez aucune information personnelle ou médicale.',
       auto: 'Aucune réponse n’est transmise automatiquement.', close: 'Fermer', thanks: 'Merci pour votre avis',
+      use: 'Envoyées à l’équipe Trajectify, vos réponses servent à améliorer l’expérience. Elles sont supprimées au plus tard le 31\u00a0mars\u00a02027.',
       kept: 'Qu’avez-vous retenu de cette expérience\u00a0?',
       note: 'Le site n’envoie pas votre réponse. À la fin, vous pourrez la transmettre vous-même.',
       invite: 'Donner mon avis', next: 'Continuer', stop: 'Passer sans répondre',
@@ -29,7 +30,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.9 du 25 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
+      version: 'site public, version 5.9.1 du 25 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your experience',
@@ -40,6 +41,7 @@ window.TRJ_AVIS = (function () {
       step: (n, all) => `Question ${n} of ${all}`, pass: 'Skip this question', back: 'Previous question',
       hint: 'Do not write any personal or medical information.',
       auto: 'No answer is sent automatically.', close: 'Close', thanks: 'Thank you for your feedback',
+      use: 'Sent to the Trajectify team, your answers help improve the experience. They are deleted by 31\u00a0March\u00a02027 at the latest.',
       kept: 'What did you take away from this\u00a0experience?',
       note: 'The site does not send your answer. At the end, you can pass it on yourself.',
       invite: 'Give my feedback', next: 'Continue', stop: 'Skip without answering',
@@ -53,7 +55,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.9 of 25 December 2026', test: 'test link', curve: 'drawing', number: 'number',
+      version: 'public site, version 5.9.1 of 25 December 2026', test: 'test link', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
@@ -126,7 +128,8 @@ window.TRJ_AVIS = (function () {
         part.innerHTML = `<p class="avis-label" id="avis-question" tabindex="-1"><span>${esc(S.step(step + 1, last + 1))}</span> ${esc(S.questions[step])}</p>
           <div class="choices" role="group" aria-labelledby="avis-question">${S.choices[step].map(c => `<button type="button" class="choice" aria-pressed="false">${esc(c)}<i aria-hidden="true"></i></button>`).join('')}</div>
           <button type="button" class="act main ${step < last ? 'avis-next' : 'avis-share'}">${step < last ? esc(S.next) : `${native ? SHARE : ''}${esc(testing ? label() : native ? S.share : S.copyOne)}`}</button>
-          <p class="avis-note">${esc(S.auto)}${testing && step === last ? ` ${esc(native ? S.toShare : S.toCopy)}` : ''}</p>
+          ${testing && step === last ? `<p class="avis-note">${esc(native ? S.toShare : S.toCopy)}</p>` : ''}
+          <p class="avis-note">${step === last ? `${esc(S.use)} ${window.TRJ_SCENE.privacy(language())}` : esc(S.auto)}</p>
           ${canceled && step === last ? `<button type="button" class="send-link avis-copy">${esc(testing ? S.copy : S.copyOne)}</button>` : ''}
           ${testing && step === last ? `<details class="send-text"><summary>${esc(S.view)}</summary><pre tabindex="0"></pre><p class="avis-note">${esc(S.includes)}</p></details>` : ''}
           <button type="button" class="send-link ${step < last ? 'avis-pass' : 'avis-back'}">${esc(step < last ? S.pass : S.back)}</button>`;
