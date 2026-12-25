@@ -17,6 +17,8 @@
 @keyframes avis-in { from { opacity: 0; } }
 .avis h2 + .avis-hint { margin-bottom: 14px; }
 .avis .avis-note { margin-top: 12px; font-size: .875rem; text-align: center; text-wrap: balance; color: var(--muted); }
+.avis .avis-note a { color: inherit; }
+.avis-note + .avis-note { margin-top: 6px; }
 .avis .act { width: 100%; height: 50px; margin-top: 14px; justify-content: center; font-size: 1.0625rem; font-weight: 600; }
 .avis .act .icon { width: 19px; height: 19px; }
 .avis .avis-done { margin-top: 10px; font-size: 1rem; line-height: 1.4; color: var(--text); }
@@ -45,3 +47,4 @@
 .avis .avis-done { text-wrap: pretty; }
 @media (max-height: 600px) { .avis .avis-step .avis-label { margin: 0 0 8px; font-size: 1.1875rem; line-height: 1.15; } .avis .sheet-body { padding-bottom: calc(6px + env(safe-area-inset-bottom)); } }
 @media (max-height: 480px) and (orientation: landscape) { .avis .act { margin-top: 10px; } .avis .avis-head { margin-top: -8px; } .avis .avis-note { margin-top: 2px; } .avis .avis-step .send-link { margin-top: -4px; } }
+@media (max-height: 600px) { .avis .sheet-body { padding-top: 0; } .avis .avis-head { margin-top: -12px; } .avis .avis-note { margin-top: 5px; line-height: 1.3; } .avis .avis-step .send-link { margin-top: -6px; } .avis .avis-step .choice { min-height: 42px; } }

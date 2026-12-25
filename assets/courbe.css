@@ -72,6 +72,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome .welcome-signature + p { margin-top: 6px; }
 .welcome .welcome-note { margin-top: 18px; font-size: .875rem; color: var(--muted); white-space: pre-line; }
 .welcome h2:focus { outline: none; }
+/* The two legal pages, under the first and the last screens */
+.welcome .legal-links, .status .legal-links { flex: none; margin: 0; font-size: .875rem; color: var(--muted); }
+:is(.welcome, .status) .legal-links a { display: inline-block; padding: 12px 4px; color: inherit; }
 #welcome-curves { width: 100%; max-width: 420px; margin: 26px 0 14px; }
 /* The journeys without a scale, on the welcome and last screens */
 .curves { display: block; width: 100%; overflow: visible; fill: var(--sim-strong); }
@@ -248,3 +251,4 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .large .welcome { justify-content: flex-start; }
 .large .end-row, .large .choice, .large .level { height: auto; padding-block: 8px; }
 @media (max-width: 300px) { .large .entry-ways, .large .example-people { grid-template-columns: 1fr; } }
+@media (max-height: 480px) and (orientation: landscape) { .welcome .legal-links, .status .legal-links { margin-block: -10px; } .welcome { padding-bottom: 6px; } }
