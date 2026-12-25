@@ -28,7 +28,6 @@ window.TRJ_SOURCES = (function () {
       `Licence: ${LICENCE}`,
     ] },
   };
-  // `heading`: the level that fits the page, h2 or h3
-  const html = (lang, heading) => `<${heading} id="sources">${TEXTS[lang].title}</${heading}>\n${TEXTS[lang].lines.map(line => `<p>${line}</p>`).join('\n')}`;
+  const html = lang => `<h4>${TEXTS[lang].title}</h4>\n${TEXTS[lang].lines.map(line => `<p>${line}</p>`).join('\n')}`;
   return { html };
 })();

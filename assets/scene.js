@@ -376,7 +376,7 @@ window.TRJ_SCENE = (function () {
     fr: [['mentions-legales.html', 'Mentions légales'], ['confidentialite.html', 'Confidentialité']],
     en: [['legal-notice.html', 'Legal notice'], ['privacy.html', 'Privacy']],
   };
-  const legal = (lang, pages = LEGAL[lang]) => pages.map(([page, name]) => `<a href="${page}" target="_blank" rel="noopener">${name}</a>`).join(' · ');
+  const legal = (lang, pages = LEGAL[lang]) => pages.map(([page, name]) => `<a href="${page}${testing ? '?test' : ''}" target="_blank" rel="noopener">${name}</a>`).join(' · ');
   const privacy = lang => legal(lang, LEGAL[lang].slice(1));
 
   const scene = {

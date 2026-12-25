@@ -358,3 +358,5 @@ summary.row .icon:last-child { transition: transform .25s; }
 .large .remember.whole .below-arrow { position: static; flex: none; order: 1; align-self: flex-end; margin: 0 8px 8px; }   /* no buttons beside it: under the page, not over it */
 .large .page .row { gap: 8px; }
 @media (max-width: 300px) { .page .row > .icon:first-child { display: none; } }
+/* With the test link, the button of the answers takes some room */
+@media (min-height: 541px) and (max-height: 600px) and (orientation: portrait) { .end .curves:has(~ .end-rows .end-row:only-child) { max-width: 220px; } }

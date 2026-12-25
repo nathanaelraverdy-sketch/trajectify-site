@@ -43,3 +43,9 @@
   if (system.addEventListener) system.addEventListener('change', apply);
   else system.addListener(apply);
 })();
+// The legal pages opened with the test link (?test) lead back to it
+if (new URLSearchParams(location.search).has('test')) addEventListener('DOMContentLoaded', () => document.querySelectorAll('nav a, footer a').forEach(link => {
+  const to = new URL(link.href);
+  to.searchParams.set('test', '');
+  link.href = to.href;
+}));

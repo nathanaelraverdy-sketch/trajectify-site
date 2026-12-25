@@ -324,7 +324,7 @@ window.TRJ_RETENIR = (function () {
           ${fold('book', 'study', paragraphs([...S.contexts[lang].average[1].slice(0, -1), S.figures[lang]]) + `<h4>${escapeHTML(differ[0])}</h4>${paragraphs([differ[1]])}`)}
           ${fold('line', 'built', paragraphs([...kindsOf[1].split('\n'), S.sources[lang].note]))}${page('bars', 'people')}
           ${fold('shield', 'limits', paragraphs(limits[1].split('\n')))}${page('library', 'studies')}
-          ${fold('file', 'rights', window.TRJ_SOURCES.html(lang, 'h4'))}</div>`;
+          ${fold('file', 'rights', window.TRJ_SOURCES.html(lang))}</div>`;
     },
     // One card per publication: the reference study open, the others on request
     studies(lang) {

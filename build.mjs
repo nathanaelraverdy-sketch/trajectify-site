@@ -41,7 +41,6 @@ const checked = (path, reason, text) => (
     .replace('deux médicaments, le sémaglutide et le tirzépatide', '').replace('two medications, semaglutide and tirzepatide', '')
   : text);
 
-
 rmSync('dist', { recursive: true, force: true });
 const published = new Set(FILES.map(entry => entry.split(':')[1] || entry));
 const problems = [];
