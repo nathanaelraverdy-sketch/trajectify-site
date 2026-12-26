@@ -1,4 +1,4 @@
-// One question about what an average says, between the six curves and the example of two people (texts and mock-ups of 2026-12-26).
+// One question about what an average says, between the six curves and the example of two people.
 // It is a screen of the path like the others, shown by retenir.js, and it is optional: an answer, or "Skip this question", makes way at once for
 // the example of two people. It opens with a few words that suit the answer, then the picture is the same for everybody: no score, no colour for
 // right or wrong. The first answer stays: the example would change it. It lives in this page's memory, and is in the text that the reader may share;

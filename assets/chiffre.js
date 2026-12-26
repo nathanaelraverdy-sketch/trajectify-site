@@ -2,7 +2,6 @@
 // The visitor gives the weight change they imagine after one year: loss or gain, then a number typed on the keyboard.
 // The next screen (retenir.js) shows it as a point at one year, beside the average of the study; "Back" leads here again,
 // with the number still there. Nothing is sent or stored.
-// Earlier version: archives/courbe-v1/.
 (function () {
   'use strict';
 
@@ -41,14 +40,14 @@
       confirm: 'Continue', draw: 'I’d rather draw a curve',
       method: 'Full method and sources',
       sections: [
-        ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
+        ['The project', 'Trajectify is an independent health education project, based on published data. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
         ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your answer is compared with a group average, never with a person.'],
         ['Your number', 'It stays on your device. It is neither sent nor stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', window.TRJ_SCENE.figures.en],
       ],
-      footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
+      footerNote: 'This visualisation does not assess a person or a treatment. No health data is requested. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       close: 'Close',
     },
   };

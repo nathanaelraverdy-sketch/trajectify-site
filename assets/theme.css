@@ -1,4 +1,4 @@
-/* The palette (2026-12-24): mineral white, night blue, soft blue, slate grey. No red, no orange, no relief: nothing may read as an alert or a clinical limit.
+/* The palette: mineral white, night blue, soft blue, slate grey. No red, no orange, no relief: nothing may read as an alert or a clinical limit.
    The media query also covers disabled scripts. */
 :root {
   color-scheme: light;

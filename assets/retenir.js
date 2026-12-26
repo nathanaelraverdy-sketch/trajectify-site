@@ -1,14 +1,14 @@
-// "Le test de la courbe": the screens after the drawing or the number (audit of 5.7.1, 2026-12-24). The path is a line: the average,
+// "Le test de la courbe": the screens after the drawing or the number. The path is a line: the average,
 // six example journeys on the same chart, one question (quiz.js), then the message to remember. Each screen has one button
 // to go on and one to go back, and a link to a few lines about what it shows (the sheet of scene.js).
-// Then only, on the last screen, "Going further" opens five optional subjects, away from the path (Violeta, 2026-12-25).
+// Then only, on the last screen, "Going further" opens five optional subjects, away from the path.
 window.TRJ_RETENIR = (function () {
   'use strict';
 
   const S = window.TRJ_SCENE, { escapeHTML } = S;
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // Away from the simulated lines: none of those shows who stopped treatment. Three cards, each with its unit: a bar would read
-  // as a share of the people (Violeta, 2026-12-25). One year after the START of treatment, no cause, no prediction
+  // as a share of the people. One year after the START of treatment, no cause, no prediction
   const STATUS = [3.6, 6.8, 11.9];
   const statusText = {
     fr: { title: 'Poursuite ou arrêt du\u00a0traitement', sub: 'Qu’a\u2011t\u2011on observé après un\u00a0an\u00a0?',
@@ -22,7 +22,7 @@ window.TRJ_RETENIR = (function () {
       cause: 'This observation does not prove cause and effect, and does not predict your own\u00a0result.',
       doctor: 'Do not change your treatment without talking to your\u00a0doctor.', about: 'About these results' },
   };
-  // The page `why` (texts and mock-up of 2026-12-25). Two lists that must not be confused: what results varied with in the study
+  // The page `why`. Two lists that must not be confused: what results varied with in the study
   // (associations, not causes), then general factors, which it did not weigh. Biology and health come before habits, so that nobody feels blamed
   const reasons = {
     fr: { title: 'Pourquoi les résultats diffèrent\u2011ils\u00a0?', sub: 'Plusieurs facteurs peuvent influencer l’évolution du\u00a0poids.',
@@ -66,7 +66,7 @@ window.TRJ_RETENIR = (function () {
     illustrative: '<path d="M2 5c5 0 4 7 9 8s5 6 11 6"/>',
     heart: '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
   };
-  // "Understanding the average" (mock-up of 2026-12-25): the figure, then what it means for a made-up weight, always 100 kg. Never the reader's own weight:
+  // "Understanding the average": the figure, then what it means for a made-up weight, always 100 kg. Never the reader's own weight:
   // it would read as a personal prediction
   const averageText = {
     fr: { title: 'Comprendre la\u00a0moyenne', lead: 'Perte de poids moyenne à un\u00a0an', figure: '8,7\u00a0%', unit: 'du poids de\u00a0départ', head: 'Concrètement',
@@ -76,7 +76,7 @@ window.TRJ_RETENIR = (function () {
       example: [['100\u00a0kg', 'At the start'], ['91.3\u00a0kg', 'After losing 8.7%']], made: 'An illustration, not a\u00a0prediction.',
       but: 'An average, not an individual\u00a0result.', others: 'Some people lost more weight, others less. The average does not say which result you will\u00a0have.', about: 'About the study' },
   };
-  // "Behind the data" (mock-ups of 2026-12-25): where the figures come from in ten seconds, then six subjects to open, and all the method
+  // "Behind the data": where the figures come from in ten seconds, then six subjects to open, and all the method
   // in them. The results at one year and the publications have pages of their own; the texts are those of scene.js and sources.js
   const dataText = {
     fr: { title: 'Derrière les\u00a0données.', sub: 'Comprendre les sources scientifiques et la construction des\u00a0simulations.',
@@ -92,7 +92,7 @@ window.TRJ_RETENIR = (function () {
         limits: ['The scientific limits', 'What these data do not allow us to\u00a0conclude.'], studies: ['The scientific publications', '6\u00a0references and what they\u00a0contributed.'], rights: ['Sources and rights of use', 'Transparency, licences and\u00a0independence.'] },
       basis: 'The scientific basis', count: '6\u00a0scientific publications', given: 'What it gives Trajectify', read: 'Read the publication' },
   };
-  // The space "Going further", away from the path (Violeta, 2026-12-25): five independent subjects, in any order, from the results to the data. It holds all the science
+  // The space "Going further", away from the path: five independent subjects, in any order, from the results to the data. It holds all the science
   // that the path leaves out: simple in front, rich behind
   const moreText = {
     fr: { title: 'Aller plus loin', text: 'Mieux comprendre les différentes réponses aux traitements de\u00a0l’obésité.', cards: [
@@ -104,51 +104,51 @@ window.TRJ_RETENIR = (function () {
       ['why', 'branch', 'Why do results\u00a0differ?', 'What the study observed, and other possible\u00a0factors.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'The average weight losses observed at one\u00a0year.'],
       ['data', 'book', 'Behind the\u00a0data', 'Studies, references and\u00a0simulations.']] },
   };
-  // The screens of the path (texts and mock-ups of 2026-12-24). The first two share one chart (`drawPaths`): the reader's expectation, dashed, and the
+  // The screens of the path. The first two share one chart (`drawPaths`): the reader's expectation, dashed, and the
   // average, a point; then six simulated journeys, as the expectation fades, and the 94 other lines, on request
   const pathText = {
     fr: { back: 'Retour', toMenu: 'Retour au menu', toData: 'Retour aux données', toEnd: 'Retour à la conclusion',
-      real: 'Et dans la réalité\u00a0?', after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes ayant commencé un traitement médicamenteux pour perdre du\u00a0poids.', unit: 'Variation du poids initial (%)', study: 'À propos de l’étude',
+      real: 'Et dans la réalité\u00a0?', after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes, un\u00a0an après le début d’un traitement médicamenteux pour perdre du poids, qu’ils l’aient poursuivi ou\u00a0arrêté.', unit: 'Variation du poids initial (%)', study: 'À propos de l’étude',
       ask: 'Que se cache\u2011t\u2011il derrière cette\u00a0moyenne\u00a0?', go: 'Découvrir les parcours',
       sum: ['Une moyenne.', 'Des parcours différents.'],
       start: 'Départ', end: '1\u00a0an', from: ['Poids', 'de départ'], gain: 'Prise de poids', loss: 'Perte de poids',
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: ['de perte', 'de poids'], gained: ['de prise', 'de poids'], same: 'Poids stable',
-      note: ['Parcours simulés,', 'et non parcours de patients\u00a0réels.'], count: '100\u00a0parcours synthétiques construits à partir des statistiques\u00a0publiées.',
+      note: ['Exemples simulés\u00a0:', 'ni de vrais patients, ni la fréquence des\u00a0résultats.'], count: ['100\u00a0parcours simulés', 'Résultats à un an simulés à partir des statistiques\u00a0publiées. Trajectoires intermédiaires\u00a0hypothétiques.'],
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', others: ['Afficher tous les parcours', 'Afficher moins de parcours'], next: 'Continuer',
       two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
-      shown: 'Parcours simulés à titre\u00a0illustratif.', keep: ['La moyenne décrit un groupe.', 'Elle ne définit pas votre\u00a0parcours.'],
+      shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: ['La moyenne décrit un groupe.', 'Elle ne définit pas votre\u00a0parcours.'],
       again: 'Recommencer l’expérience', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
-      real: 'And in real\u00a0life?', after: 'A real-world study of 6,477\u00a0adults who had started medication to lose\u00a0weight.', unit: 'Change from starting weight (%)', study: 'About the study',
+      real: 'And in real\u00a0life?', after: 'A real-world study of 6,477\u00a0adults, one\u00a0year after starting medication to lose weight, whether they had continued or stopped\u00a0it.', unit: 'Change from starting weight (%)', study: 'About the study',
       ask: 'What lies behind this\u00a0average?', go: 'Discover the journeys',
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year', from: ['Starting', 'weight'], gain: 'Weight gain', loss: 'Weight loss',
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: ['weight', 'loss'], gained: ['weight', 'gain'], same: 'Stable weight',
-      note: ['Simulated journeys,', 'not the journeys of real\u00a0patients.'], count: '100\u00a0synthetic journeys built from the published\u00a0statistics.',
-      spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down, more or less. They are examples: they do not say how common these results are.', others: ['Show all journeys', 'Show fewer journeys'], next: 'Continue',
+      note: ['Simulated examples:', 'not real patients, nor how common each result\u00a0is.'], count: ['100\u00a0simulated journeys', 'One-year results simulated from the published\u00a0statistics. Paths in between are\u00a0hypothetical.'],
+      spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', others: ['Show all journeys', 'Show fewer journeys'], next: 'Continue',
       two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
-      shown: 'Simulated journeys, for illustration\u00a0only.', keep: ['An average describes a group.', 'It does not define your\u00a0journey.'],
+      shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: ['An average describes a group.', 'It does not define your\u00a0journey.'],
       again: 'Start again', more: 'Go further' },
   };
-  // The 100 people at one year, one of the optional subjects since 5.8.6 (Violeta, 2026-12-25): one figure, one sentence, 100 shapes, four levels.
+  // The 100 people at one year, one of the optional subjects: one figure, one sentence, 100 shapes, four levels.
   // All the shapes are full, a darker and a paler blue: full and empty would read as success and failure. It opens on the first level, the lowest:
   // a higher one would read as a target. The whole spread is in a part that opens under them.
   // Shares of Gasoyan et al., Table S3, all patients together: 60.7, 40.4, 24.5 (1,586 of 6,477, so 24.49) and 13.2 %, that is 61, 40, 24 and 13 people,
   // the sums of the groups of the engine
   const GROUPS = window.TRJ_COURBE.GROUPS, LEVELS = [5, 10, 15, 20], REACHED = LEVELS.map((_, i) => GROUPS.slice(i + 1).reduce((a, b) => a + b));
   const peopleText = {
-    fr: { title: 'Et après un\u00a0an\u00a0?', of: 'personnes sur\u00a0100', said: 'avaient perdu au moins {v} de leur poids de\u00a0départ.', rest: 'Les autres avaient perdu moins de\u00a0{v}, gardé un poids stable ou pris du\u00a0poids.',
+    fr: { title: 'Les résultats à un\u00a0an', of: 'personnes sur\u00a0100', said: 'avaient perdu au moins {v} de leur poids de\u00a0départ.', rest: 'Les autres avaient perdu moins de\u00a0{v}, gardé un poids stable ou pris du\u00a0poids.',
       ask: 'Explorer les niveaux de perte de poids', least: 'Au moins {v}', note: 'Résultats de l’étude, ramenés à 100\u00a0personnes. Aucun niveau n’est un\u00a0objectif.', about: 'À propos de ces résultats',
       whole: 'Voir la répartition complète', axis: 'Nombre de personnes sur\u00a0100, selon leur perte de\u00a0poids.', star: '* Inclut le poids stable et la prise de\u00a0poids.',
       ranges: ['Moins de 5\u00a0%*', '5 à moins de\u00a010\u00a0%', '10 à moins de\u00a015\u00a0%', '15 à moins de\u00a020\u00a0%', '20\u00a0% ou\u00a0plus'] },
-    en: { title: 'And after one\u00a0year?', of: 'people in\u00a0100', said: 'had lost at least {v} of their starting\u00a0weight.', rest: 'The others had lost less than\u00a0{v}, kept a stable weight or gained\u00a0weight.',
+    en: { title: 'Results at one\u00a0year', of: 'people in\u00a0100', said: 'had lost at least {v} of their starting\u00a0weight.', rest: 'The others had lost less than\u00a0{v}, kept a stable weight or gained\u00a0weight.',
       ask: 'Explore the levels of weight loss', least: 'At least {v}', note: 'Study results, scaled to 100\u00a0people. No level is a\u00a0target.', about: 'About these results',
       whole: 'See the full spread', axis: 'Number of people in\u00a0100, by weight\u00a0loss.', star: '* Includes stable weight and weight\u00a0gain.',
       ranges: ['Less than 5%*', '5 to under 10%', '10 to under 15%', '15 to under 20%', '20% or\u00a0more'] },
   };
-  // One chart in three steps ("graphique 2.5", mock-ups of 2026-12-24). The scale, the axes and the average never move: a step only adds to
+  // One chart in three steps. The scale, the axes and the average never move: a step only adds to
   // the drawing or fades a part of it. The six journeys are lines of the engine, unchanged, chosen for paths that differ; one ends close
-  // to the average, as some people do, without touching its point: it would read as the path of the average (audit of 5.8.2). All the lines keep the engine's values at the start and every three months, joined smoothly: only the drawing is softer
+  // to the average, as some people do, without touching its point: it would read as the path of the average. All the lines keep the engine's values at the start and every three months, joined smoothly: only the drawing is softer
   const quarters = line => [0, 1, 2, 3, 4].map(k => line[k * (line.length - 1) / 4]);
   const PICKED = [82, 20, 63, 37, 4, 94], SIX = PICKED.map(i => quarters(S.chartData.sims[i])), OTHERS = S.chartData.sims.filter((_, i) => !PICKED.includes(i)).map(quarters);
   const MEAN = -window.TRJ_COURBE.MEAN_12, TOP = 15, LOW = -40;
@@ -166,7 +166,7 @@ window.TRJ_RETENIR = (function () {
   const FADE = 900, STEP = 420;   // ms: the expectation fades; between two lines
   let step = 1, addLines;   // addLines: draws the lines of the step on the chart already there
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
-  // `glide`: the reader's line comes from where it was drawn, in the geometry of that screen, and its dashes open on the way (audit of 5.8.6)
+  // `glide`: the reader's line comes from where it was drawn, in the geometry of that screen, and its dashes open on the way
   const GLIDE = 750;
   let gliding = 0;
   function drawPaths(glide) {
@@ -197,7 +197,7 @@ window.TRJ_RETENIR = (function () {
     write(grid, wide ? x1 : x1 + 6, y1 + 19, words.end, { 'text-anchor': wide ? 'middle' : 'end' });   // clear of the names beside it
     write(grid, (x0 + x1) / 2, y1 + 38, words.unit, { 'text-anchor': 'middle' });
     const others = layer('others'), mine = layer('own'), six = layer('six'), mean = layer('mean');
-    // A name and its figure, then what it measures, beside the end of a line, centred on `y`. The two figures are what the eye meets first (Violeta, 2026-12-25)
+    // A name and its figure, then what it measures, beside the end of a line, centred on `y`. The two figures are what the eye meets first
     const long = Math.max(S.loss(MEAN).length, own?.expected ? S.loss(own.expected).length : 0) > 5;
     const line = h < 250 ? 12 : wide ? 19 : 14, size = h < 250 ? (long ? 19 : 21) : wide ? 36 : (long ? 22 : 28);
     const label = (parent, y, names, figure, unit) => {
@@ -258,7 +258,7 @@ window.TRJ_RETENIR = (function () {
     const mean = `${words.average.join(' ')} ${S.loss(MEAN)} ${words.lost.join(' ')}`, own = S.own;
     const mine = own && `${words.own.join(' ')} ${own.expected ? `${S.loss(own.expected)} ${(own.expected < 0 ? words.lost : words.gained).join(' ')}` : words.same}`;
     for (const n of [1, 2, 3]) status.classList.toggle(`step-${n}`, n === step);
-    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.unit}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.note.join(' ')} ${step > 2 ? `${words.count} ` : ''}${names}. ${words.spoken} ${mean}`}`);
+    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.unit}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.note.join(' ')} ${step > 2 ? `${words.count.join('. ')} ` : ''}${names}. ${words.spoken} ${mean}`}`);
     status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, own.expected ? S.loss(own.expected) : words.same, own.expected ? (own.expected < 0 ? words.lost : words.gained) : [], 'mine'], [words.average, S.loss(MEAN), words.lost, 'theirs']]
       .filter(Boolean).map(([name, figure, unit, cls]) => `<p class="${cls}">${escapeHTML(name.join(' '))} <b>${escapeHTML(figure)}</b> ${escapeHTML(unit.join(' '))}</p>`).join('');
     status.querySelector('.others-link').innerHTML = `${escapeHTML(words.others[step > 2 ? 1 : 0])}${icon('down')}`;
@@ -284,7 +284,7 @@ window.TRJ_RETENIR = (function () {
           <h2 class="then" tabindex="-1">${sentences(sum)}</h2></div>
         <svg class="chart paths-chart" role="img"></svg><div class="paths-legend" aria-hidden="true"></div>
         <div class="paths-feet"><div class="paths-foot first"><button type="button" class="learn-link about-study" data-info="average">${icon('info')}${escapeHTML(study)}</button><p class="paths-sum">${escapeHTML(ask)}</p></div>
-        <div class="paths-foot then"><p class="paths-note">${sentences(note)}</p><button type="button" class="learn-link others-link"></button><p class="paths-count">${escapeHTML(count)}</p></div></div>`;
+        <div class="paths-foot then"><div class="paths-notes"><p class="paths-note">${sentences(note)}</p><p class="paths-count"><strong>${escapeHTML(count[0])}</strong> ${escapeHTML(count[1])}</p></div><button type="button" class="learn-link others-link"></button></div></div>`;
     },
     people(lang) {
       const { title, ask, least, note, about, whole, axis, star, ranges } = peopleText[lang];
@@ -300,7 +300,7 @@ window.TRJ_RETENIR = (function () {
     },
     question: lang => window.TRJ_QUIZ.html(lang),
     // What an average is, to be seen rather than read: a made-up example of two people, whose average is nobody's result. The words above it suit the
-    // answer to the question, the picture is the same for everybody (Violeta, 2026-12-26). Both are in the title, so that they are read aloud together
+    // answer to the question, the picture is the same for everybody. Both are in the title, so that they are read aloud together
     example(lang) {
       const [name, said] = window.TRJ_QUIZ.reply(lang), [title, one, other, unit, average, figure, end, made] = pathText[lang].two.map(escapeHTML);
       const person = value => `<span class="example-person">${icon('person')}<b>${value}</b> <span>${unit}</span></span>`;
@@ -312,8 +312,8 @@ window.TRJ_RETENIR = (function () {
           <p><strong>${end}</strong></p><p class="example-made">${made}</p></div>`;
     },
     end(lang) {
-      const { sum, shown, keep, more, again } = pathText[lang], [title, said, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
-      return `<div class="end-said"><h2 tabindex="-1">${sentences(sum)}</h2>${JOURNEYS}<p class="end-note">${escapeHTML(shown)}</p><p class="end-keep">${sentences(keep)}</p></div>
+      const { sum, shown, dot, keep, more, again } = pathText[lang], [title, said, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
+      return `<div class="end-said"><h2 tabindex="-1">${sentences(sum)}</h2>${JOURNEYS}<p class="end-note"><span class="sentence">${escapeHTML(shown)}</span> <span class="sentence"><i aria-hidden="true"></i>${escapeHTML(dot)}</span></p><p class="end-keep">${sentences(keep)}</p></div>
         <div class="end-next">${title ? `<div class="end-ask"><h3>${escapeHTML(title)}</h3><p>${escapeHTML(said)}</p><p class="end-time">${escapeHTML(time)}</p><button type="button" class="end-give" data-act="opinion">${escapeHTML(act)}${icon('next')}</button></div>` : ''}
           <div class="end-links"><button type="button" data-panel="more">${escapeHTML(more)}${icon('next')}</button><button type="button" class="end-again" data-act="again">${escapeHTML(again)}</button></div>
           <p class="legal-links">${S.legal(lang)}</p></div>`;
@@ -403,7 +403,7 @@ window.TRJ_RETENIR = (function () {
   let shown = 0;   // when the screen came: a press just after is the second half of a double click on the one before
   next.addEventListener('click', event => {
     const pressed = event.target.closest('button');
-    if (!pressed || event.detail > 1 || performance.now() - shown < 400) return;
+    if (!pressed || event.detail > 1 || performance.now() - shown < 700) return;   // a slow double tap included: the same place holds another button
     if (pressed === back) S.back(); else onward[S.screen()][1]();
   });
   status.addEventListener('click', event => {
@@ -421,7 +421,7 @@ window.TRJ_RETENIR = (function () {
     else if (subject) S.visit(subject);
     else if (answer) window.TRJ_QUIZ.answer(Number(answer), status);
     else if (pressed.dataset.act === 'skip') window.TRJ_QUIZ.leave();
-    else if (pressed.dataset.act === 'again') { if (window.TRJ_AVIS?.waiting()) window.TRJ_AVIS.opinion(true).then(() => pressed.isConnected && pressed.focus()); else window.TRJ_QUIZ.restart(); }
+    else if (pressed.dataset.act === 'again') { if (window.TRJ_AVIS?.unsent()) window.TRJ_AVIS.opinion({ restart: window.TRJ_QUIZ.restart }).then(() => pressed.isConnected && pressed.focus()); else window.TRJ_QUIZ.restart(); }
     else if (pressed.dataset.act === 'opinion') window.TRJ_AVIS.opinion().then(() => pressed.isConnected && pressed.focus());
   });
   // A held Enter key does not open again what it has just closed
@@ -450,7 +450,7 @@ window.TRJ_RETENIR = (function () {
     unfold(open);
     status.scrollTop = top;
   });
-  // Where a page does not fit, an arrow says that it goes on, until its end is reached (Violeta, 2026-12-24). It is only a sign for the eyes:
+  // Where a page does not fit, an arrow says that it goes on, until its end is reached. It is only a sign for the eyes:
   // the keyboard and screen readers go through the page itself
   const arrow = document.createElement('button');
   arrow.type = 'button'; arrow.className = 'below-arrow'; arrow.tabIndex = -1; arrow.hidden = true;

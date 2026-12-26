@@ -1,9 +1,8 @@
 {
   "name": "trajectify-site",
   "private": true,
-  "description": "Trajectify V0 : le test de la courbe (site statique) ; outils e-mail de l'ancienne bêta",
+  "description": "Trajectify V0 : le test de la courbe (site statique)",
   "scripts": {
-    "dev": "node emails/serveur.mjs",
     "build": "node build.mjs"
   }
 }
