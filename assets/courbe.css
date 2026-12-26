@@ -2,7 +2,7 @@
 /* --soft: the soft blue of the palette, for shapes. Thin lines use a darker one, --sim-strong: the soft blue has 2.7:1 on the ground, too pale for a line */
 :root {
   --soft: #709bc7;
-  --sim-strong: #4c7dae;
+  --sim-strong: #4c7dae;  --sim-first: #2c68a4;
   --grid: rgba(36, 73, 107, .15);
   --field: #7d8b9c;
   --scrim: rgba(20, 34, 54, .35);
@@ -13,7 +13,7 @@
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px), (max-width: 300px) { :root { --title: min(1.25rem, 30px); } }
 [data-theme="dark"] {
   --soft: #7fabd9;
-  --sim-strong: #7fabd9;
+  --sim-strong: #7fabd9;  --sim-first: #a4ccf6;
   --grid: rgba(180, 197, 219, .16);
   --field: #6f8096;
   --scrim: rgba(0, 0, 0, .6);
@@ -21,7 +21,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --soft: #7fabd9;
-    --sim-strong: #7fabd9;
+    --sim-strong: #7fabd9;  --sim-first: #a4ccf6;
     --grid: rgba(180, 197, 219, .16);
     --field: #6f8096;
     --scrim: rgba(0, 0, 0, .6);
