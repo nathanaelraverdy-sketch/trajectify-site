@@ -27,16 +27,6 @@ window.TRJ_SOURCES = (function () {
       `Original article: ${ARTICLE}`,
       `Licence: ${LICENCE}`,
     ] },
-    ro: { title: 'Surse științifice și drepturi de utilizare', lines: [
-      'Trajectify este o experiență educativă independentă, menită să ilustreze variabilitatea răspunsurilor la tratamentele obezității.',
-      `Trajectify folosește rezultate statistice agregate din publicații științifice, în special: ${cited}.`,
-      'Această publicație, semnată de Gasoyan et\u00a0al., este disponibilă în acces liber, sub licență Creative Commons Attribution-NonCommercial (CC\u00a0BY-NC).',
-      'Vizualizările, simulările și conținutul educativ sunt creații independente, dezvoltate pornind de la aceste rezultate. Proporțiile au fost rotunjite, iar traiectoriile sunt sintetice. Nu este reprodusă nicio dată individuală a vreunui pacient și nicio figură originală din studiu.',
-      'Trajectify nu a avut acces la datele individuale din studiul original.',
-      'Citarea acestei publicații nu implică nicio afiliere, aprobare sau validare a Trajectify de către autori, Cleveland Clinic, The Obesity Society sau Wiley.',
-      `Articolul original: ${ARTICLE}`,
-      `Licența: ${LICENCE}`,
-    ] },
   };
   const html = lang => `<h4>${TEXTS[lang].title}</h4>\n${TEXTS[lang].lines.map(line => `<p>${line}</p>`).join('\n')}`;
   return { html };

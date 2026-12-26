@@ -7,21 +7,21 @@ import { cpSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync } fr
 const FEEDBACK = true;
 
 const FILES = [
-  'index.html', 'chiffre.html', 'courbe.html',
-  'mentions-legales.html', 'confidentialite.html', 'legal-notice.html', 'privacy.html', 'mentiuni-legale.html', 'confidentialitate.html',
+  'index.html', 'chiffre.html', 'courbe.html', 'ro.html',
+  'mentions-legales.html', 'confidentialite.html', 'legal-notice.html', 'privacy.html',
   'assets/theme.js', 'assets/theme.css',
   'assets/courbe.css', 'assets/legal.css', 'assets/fonts.css',
   'assets/courbe-commun.js', 'assets/sources.js', 'assets/scene.js', 'assets/courbe.js', 'assets/chiffre.js',
   'assets/redirect.js', 'assets/retenir.js', 'assets/retenir.css',
-  'assets/trajectify-logo.svg', 'assets/apercu-lien.png', 'assets/apercu-lien-ro.png',
-  'assets/fonts/InterTight-var.woff2', 'assets/fonts/InterTight-ro.woff2', 'assets/fonts/OFL-InterTight.txt',
+  'assets/trajectify-logo.svg', 'assets/apercu-lien.png',
+  'assets/fonts/InterTight-var.woff2', 'assets/fonts/OFL-InterTight.txt',
   'public-extra/_headers:_headers', 'public-extra/robots.txt:robots.txt',
 ];
 if (FEEDBACK) FILES.push('avis/avis.js:assets/avis.js', 'avis/avis.css:assets/avis.css');
 
 // Apart from the published titles of the studies and one sentence of "About the study", the public site names no medicine. It collects nothing and sends nothing.
 const FORBIDDEN = [
-  [/s[ée]maglutid|tirz[ée]patid|liraglutid|orforglipron|wegovy|ozempic|mounjaro|zepbound|saxenda|GLP.?1|\bSTEP 1\b/i, 'medicine or trial name'],
+  [/s[ée]maglutide|tirz[ée]patide|liraglutide|orforglipron|wegovy|ozempic|mounjaro|zepbound|saxenda|GLP.?1|\bSTEP 1\b/i, 'medicine or trial name'],
   [/Monitra/i, 'name that must not appear'],
   [/<form(?! method="dialog")|<input|<textarea|<select/i, 'form'],
   [/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(|new Image\b|script\.google/, 'network request'],
@@ -37,7 +37,7 @@ const checked = (path, reason, text) => (
   // The list of studies keeps their published titles, which may name medicines
   : ['assets/scene.js', 'assets/sources.js'].includes(path) && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '')
     // and "About the study" names the two it covers, once in each language
-    .replace('deux médicaments, le sémaglutide et le tirzépatide', '').replace('two medications, semaglutide and tirzepatide', '').replace('două medicamente, semaglutida și tirzepatida', '')
+    .replace('deux médicaments, le sémaglutide et le tirzépatide', '').replace('two medications, semaglutide and tirzepatide', '')
   : text);
 
 rmSync('dist', { recursive: true, force: true });
@@ -67,31 +67,10 @@ if (FEEDBACK && !problems.length) {
     writeFileSync(`dist/${path}`, text);
   }); } catch (e) { problems.push(e.message); }
 }
-// ro.html: the home page at an address of its own in Romanian, so that a link sent by message shows its preview in Romanian too.
-// The page is index.html, whole: only what the apps and browsers read before the texts are written changes
-const ROMANIAN = [
-  ['<html lang="fr">', '<html lang="ro">'],
-  ['<title>Le test de la courbe - Trajectify</title>', '<title>Testul curbei - Trajectify</title>'],
-  ['Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du poids. Aucune donnée de santé demandée.', 'Explorați modurile diferite în care poate evolua greutatea după începerea unui tratament medicamentos pentru slăbire. Nu se cer date de sănătate.'],
-  ['content="fr_FR"', 'content="ro_RO"'],
-  ['Et si le poids n’évoluait pas de la même façon pour tout le monde ?', 'Și dacă greutatea nu ar evolua la fel pentru toată lumea?'],
-  ['Imaginer. Découvrir. Comprendre. Une expérience éducative. Aucune donnée de santé demandée.', 'Imaginați-vă. Descoperiți. Înțelegeți. O experiență educativă. Nu se cer date de sănătate.'],
-  ['<meta property="og:url" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/">', '<meta property="og:url" content="https://nathanaelraverdy-sketch.github.io/trajectify-site/ro.html">'],
-  ['assets/apercu-lien.png', 'assets/apercu-lien-ro.png'],
-  ['Le logo de Trajectify. Imaginer. Découvrir. Comprendre.', 'Logoul Trajectify. Imaginați-vă. Descoperiți. Înțelegeți.'],
-  ['<link rel="canonical" href="https://nathanaelraverdy-sketch.github.io/trajectify-site/">', '<link rel="canonical" href="https://nathanaelraverdy-sketch.github.io/trajectify-site/ro.html">'],
-];
-if (!problems.length) {
-  writeFileSync('dist/ro.html', ROMANIAN.reduce((text, [from, to]) => {
-    if (text.split(from).length !== 2) problems.push(`ro.html: text to adapt not found once: ${from}`);
-    return text.replace(from, () => to);
-  }, readFileSync('dist/index.html', 'utf8')));
-  published.add('ro.html');
-}
 if (problems.length) {
   rmSync('dist', { recursive: true, force: true });
   throw new Error(`Not published:\n- ${problems.join('\n- ')}`);
 }
-console.log(`dist/ ready: ${published.size} files published:`);
+console.log(`dist/ ready: ${FILES.length} files published:`);
 for (const dest of published) console.log('  ' + dest);
 console.log('Nothing else is published.');

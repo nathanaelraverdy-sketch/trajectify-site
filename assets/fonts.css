@@ -7,12 +7,3 @@
   font-style: normal;
   font-display: swap;
 }
-/* The six Romanian letters the file above lacks (Ă ă Ș ș Ț ț), same font and version. Only a page that shows one of them loads it */
-@font-face {
-  font-family: 'Inter Tight';
-  src: url('fonts/InterTight-ro.woff2') format('woff2');
-  font-weight: 400 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0102-0103, U+0218-021B;
-}
