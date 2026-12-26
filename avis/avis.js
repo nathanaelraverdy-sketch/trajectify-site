@@ -1,7 +1,7 @@
 // Added to the site by build.mjs, as long as FEEDBACK is on.
 // "Your experience" (Violeta, 2026-12-25): two optional questions, one at a time and no free text, for the readers who ask for it on the
-// conclusion; nothing opens by itself. The reader shares or copies the text. With the test link (?test) only, an open question comes before the last question, and the
-// last screen has a button to pass on the answers. The answers live in this page's memory: nothing is sent, nothing is stored.
+// conclusion; nothing opens by itself. The reader shares or copies the text. With the test link (?test) only, an open question comes before the question of the path, the
+// last screen has a button to pass on the answers, and a third question there asks what to improve (Violeta, 2026-12-26). The answers live in this page's memory: nothing is sent, nothing is stored.
 window.TRJ_AVIS = (function () {
   'use strict';
 
@@ -17,6 +17,10 @@ window.TRJ_AVIS = (function () {
       hint: 'N’écrivez aucune information personnelle ou médicale.',
       auto: 'Aucune réponse n’est transmise automatiquement.', close: 'Fermer', thanks: 'Merci pour votre avis',
       use: 'Vous choisissez à qui envoyer vos réponses. L’équipe Trajectify s’en sert pour améliorer l’expérience et les supprime au plus tard le 31\u00a0mars\u00a02027.',
+      improve: 'Que pourrions\u2011nous améliorer\u00a0?',
+      whatsapp: 'Envoyer par WhatsApp', begin: 'Mes réponses Trajectify\u00a0:', meta: '«\u00a0Envoyer par WhatsApp\u00a0» transmet le texte à WhatsApp (Meta) dès que vous touchez ce\u00a0bouton.',
+      opened: ['WhatsApp s’ouvre avec vos réponses.', 'Choisissez à qui les envoyer, puis envoyez le message. Si WhatsApp ne s’ouvre pas, copiez vos réponses et collez\u2011les dans un message ou un e\u2011mail.'],
+      long: ['Votre texte est long\u00a0: il est copié.', 'Dans WhatsApp, choisissez à qui l’envoyer, puis collez\u2011le dans le message. Si WhatsApp ne s’ouvre pas, collez\u2011le dans un autre message ou un e\u2011mail.'],
       kept: 'Qu’avez-vous retenu de cette expérience\u00a0?',
       note: 'Le site n’envoie pas votre réponse. À la fin, vous pourrez la transmettre vous-même.',
       invite: 'Donner mon avis', next: 'Continuer', stop: 'Passer sans répondre',
@@ -30,7 +34,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'site public, version 5.9.2 du 26 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
+      version: 'site public, version 5.9.3 du 26 décembre 2026', test: 'lien de test', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your experience',
@@ -42,6 +46,10 @@ window.TRJ_AVIS = (function () {
       hint: 'Do not write any personal or medical information.',
       auto: 'No answer is sent automatically.', close: 'Close', thanks: 'Thank you for your feedback',
       use: 'You choose who to send your answers to. The Trajectify team uses them to improve the experience and deletes them by 31\u00a0March\u00a02027 at the latest.',
+      improve: 'What could we\u00a0improve?',
+      whatsapp: 'Send with WhatsApp', begin: 'My Trajectify responses:', meta: '“Send with WhatsApp” passes the text to WhatsApp (Meta) as soon as you press the\u00a0button.',
+      opened: ['WhatsApp opens with your responses.', 'Choose who to send them to, then send the message. If WhatsApp does not open, copy your responses and paste them into a message or email.'],
+      long: ['Your text is long, so it has been copied.', 'In WhatsApp, choose who to send it to, then paste it into the message. If WhatsApp does not open, paste it into another message or email.'],
       kept: 'What did you take away from this\u00a0experience?',
       note: 'The site does not send your answer. At the end, you can pass it on yourself.',
       invite: 'Give my feedback', next: 'Continue', stop: 'Skip without answering',
@@ -55,11 +63,11 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'public site, version 5.9.2 of 26 December 2026', test: 'test link', curve: 'drawing', number: 'number',
+      version: 'public site, version 5.9.3 of 26 December 2026', test: 'test link', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
-  const answers = { kept: '', opinion: [null, null] };
+  const answers = { kept: '', improve: '', opinion: [null, null] };
   const testing = window.TRJ_SCENE.testing;
 
   // A sheet like the others. Resolves when it is closed (Escape included)
@@ -76,10 +84,27 @@ window.TRJ_AVIS = (function () {
     dlg.addEventListener('click', event => { if (event.target.closest('.close') && event.detail < 2) dlg.close(); });   // not the second half of a double click on the screen before
     dlg.showModal();
     dlg.querySelector('h2').focus();
-    return new Promise(ok => dlg.addEventListener('close', () => { dlg.remove(); ok(); }));
+    const leave = overKeyboard(dlg);
+    return new Promise(ok => dlg.addEventListener('close', () => { leave(); dlg.remove(); ok(); }));
+  }
+  // The keyboard of a phone covers the bottom of the page without resizing it: the sheet then sits on top of it, as tall as what is left
+  function overKeyboard(dlg) {
+    const seen = window.visualViewport;
+    if (!seen) return () => {};
+    const place = () => {
+      const open = seen.scale < 1.05 && innerHeight - seen.height > 120 && dlg.contains(document.activeElement) && document.activeElement.matches('textarea');
+      const body = dlg.querySelector('.sheet-body');
+      dlg.style.marginBottom = open ? `${Math.max(0, innerHeight - seen.height - seen.offsetTop)}px` : '';
+      dlg.style.maxHeight = body.style.maxHeight = open ? `${seen.height}px` : '';
+      return open;
+    };
+    const fit = () => { if (place()) document.activeElement.scrollIntoView({ block: 'nearest' }); };
+    seen.addEventListener('resize', fit);
+    seen.addEventListener('scroll', place);
+    return () => { seen.removeEventListener('resize', fit); seen.removeEventListener('scroll', place); };
   }
   // A free text, kept as it is written; the field grows with it, borders included
-  const field = name => `<textarea id="avis-${name}" rows="1" maxlength="1000" autocomplete="off" aria-labelledby="avis-${name}-label" aria-describedby="avis-hint"></textarea>`;
+  const field = (name, label) => `<textarea id="avis-${name}" rows="1" maxlength="1000" autocomplete="off" aria-labelledby="${label}" aria-describedby="avis-hint"></textarea>`;
   function follow(dlg, name, changed) {
     const area = dlg.querySelector(`#avis-${name}`);
     area.value = answers[name];
@@ -95,14 +120,14 @@ window.TRJ_AVIS = (function () {
     new ResizeObserver(([{ contentRect: { width } }]) => { if (width !== area.seen) { area.seen = width; fit(); } }).observe(area);   // once it is shown, with what was written before
   }
 
-  // With the test link, before the last question, which would influence the answer. False for "Back" and Escape
+  // With the test link, before the question of the path, which would influence the answer. False for "Back" and Escape
   async function kept() {
     if (document.querySelector('dialog.quiz')) return false;
     const S = STRINGS[language()];
     let done = false;
     await sheet(`<h2 id="avis-title" tabindex="-1"><span id="avis-kept-label">${esc(S.kept)}</span></h2>
       <p class="avis-hint" id="avis-hint">${esc(S.hint)}</p>
-      ${field('kept')}
+      ${field('kept', 'avis-kept-label')}
       <p class="avis-note">${esc(S.note)}</p>
       <button type="button" class="act main close avis-next">${esc(S.next)}</button>
       <button type="button" class="send-link close avis-stop">${esc(S.stop)}</button>`, dlg => {
@@ -115,29 +140,30 @@ window.TRJ_AVIS = (function () {
     return done;
   }
 
-  // "Your experience", from the conclusion: two questions, one at a time, each can be skipped, then the text goes to the app that the reader chooses
+  // "Your experience", from the conclusion: two questions (three with the test link), one at a time, each can be skipped, then the text goes to the app that the reader chooses
   async function opinion() {
     if (document.querySelector('dialog.quiz')) return;
-    const S = STRINGS[language()], native = !!navigator.share, last = S.questions.length - 1;
+    const S = STRINGS[language()], native = !!navigator.share, questions = [...S.questions, ...(testing ? [S.improve] : [])], last = questions.length - 1;
     await sheet(`<div class="avis-head"><h2 id="avis-title" tabindex="-1">${esc(S.title)}</h2>
         <button type="button" class="close avis-x" aria-label="${esc(S.close)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
       <div class="avis-step"></div>`, dlg => {
       const part = dlg.querySelector('.avis-step');
       let step = testing && given() ? last : 0, canceled = false;
       const show = () => {
-        part.innerHTML = `<p class="avis-label" id="avis-question" tabindex="-1"><span>${esc(S.step(step + 1, last + 1))}</span> ${esc(S.questions[step])}</p>
-          <div class="choices" role="group" aria-labelledby="avis-question">${S.choices[step].map(c => `<button type="button" class="choice" aria-pressed="false">${esc(c)}<i aria-hidden="true"></i></button>`).join('')}</div>
+        part.innerHTML = `<p class="avis-label" id="avis-question" tabindex="-1"><span>${esc(S.step(step + 1, last + 1))}</span> ${esc(questions[step])}</p>
+          ${S.choices[step] ? `<div class="choices" role="group" aria-labelledby="avis-question">${S.choices[step].map(c => `<button type="button" class="choice" aria-pressed="false">${esc(c)}<i aria-hidden="true"></i></button>`).join('')}</div>` : `<p class="avis-hint" id="avis-hint">${esc(S.hint)}</p>${field('improve', 'avis-question')}`}
           <button type="button" class="act main ${step < last ? 'avis-next' : 'avis-share'}">${step < last ? esc(S.next) : `${native ? SHARE : ''}${esc(testing ? label() : native ? S.share : S.copyOne)}`}</button>
-          ${testing && step === last ? `<p class="avis-note">${esc(native ? S.toShare : S.toCopy)}</p>` : ''}
-          <p class="avis-note">${step === last ? `${esc(S.use)} ${window.TRJ_SCENE.privacy(language())}` : esc(S.auto)}</p>
-          ${canceled && step === last ? `<button type="button" class="send-link avis-copy">${esc(testing ? S.copy : S.copyOne)}</button>` : ''}
+          ${testing && step === last ? `<button type="button" class="act avis-whatsapp">${TALK}${esc(S.whatsapp)}</button><p class="avis-note">${esc(native ? S.toShare : S.toCopy)}</p>` : ''}
+          <p class="avis-note">${step === last ? `${testing ? `${esc(S.meta)} ` : ''}${esc(S.use)} ${window.TRJ_SCENE.privacy(language())}` : esc(S.auto)}</p>
+          ${canceled && !testing && step === last ? `<button type="button" class="send-link avis-copy">${esc(S.copyOne)}</button>` : ''}
           ${testing && step === last ? `<details class="send-text"><summary>${esc(S.view)}</summary><pre tabindex="0"></pre><p class="avis-note">${esc(S.includes)}</p></details>` : ''}
-          <button type="button" class="send-link ${step < last ? 'avis-pass' : 'avis-back'}">${esc(step < last ? S.pass : S.back)}</button>`;
+          <div class="avis-ways">${step && (testing || step === last) ? `<button type="button" class="send-link avis-back">${esc(S.back)}</button>` : ''}${testing && native && step === last ? `<button type="button" class="send-link avis-copy">${esc(S.copy)}</button>` : ''}${step < last ? `<button type="button" class="send-link avis-pass">${esc(S.pass)}</button>` : ''}</div>`;
+        if (!S.choices[step]) follow(dlg, 'improve', () => { changed(); write(); });
         write();
       };
       const write = () => {
         part.querySelectorAll('.choice').forEach((c, i) => c.setAttribute('aria-pressed', String(i === answers.opinion[step])));
-        part.querySelector('.act').disabled = step < last ? answers.opinion[step] === null : answers.opinion.every(a => a === null) && (!testing || nothing());
+        part.querySelectorAll('.act, .avis-copy').forEach(b => { b.disabled = step < last ? answers.opinion[step] === null : nothing(); });
         const text = part.querySelector('pre');
         if (text) text.textContent = summary();
       };
@@ -163,6 +189,7 @@ window.TRJ_AVIS = (function () {
         if (button.matches('.avis-back')) return go(step - 1);
         if (button.matches('.avis-share')) send(deliver);
         if (button.matches('.avis-copy')) send(copy);
+        if (button.matches('.avis-whatsapp')) send(whatsapp);
       });
       const send = async means => {
         if (busy) return;
@@ -173,10 +200,13 @@ window.TRJ_AVIS = (function () {
         if (!way) { canceled = true; if (dlg.open) { show(); part.querySelector('.avis-share').focus(); } return; }   // the reader closed the list of apps: offer to copy too
         state = way;
         if (!dlg.open) return;
+        const [strong, said] = { copied: [S.copied, S.paste], shared: ['', S.shared], failed: ['', S.select], opened: S.opened, long: S.long }[way];
         body.innerHTML = `<div class="grabber"></div><h2 id="avis-title" tabindex="-1">${esc(S.thanks)}</h2>
-          <p class="avis-done" role="status">${way === 'copied' ? `<strong>${esc(S.copied)}</strong> ${esc(S.paste)}` : esc(way === 'shared' ? S.shared : S.select)}</p>
+          <p class="avis-done" role="status">${strong ? `<strong>${esc(strong)}</strong> ` : ''}${esc(said)}</p>
           ${way === 'failed' ? `<div class="send-text"><pre tabindex="0">${esc(text)}</pre></div>` : ''}
-          <button type="button" class="act main close">${esc(S.close)}</button>`;
+          <button type="button" class="act main close">${esc(S.close)}</button>
+          ${way === 'opened' || way === 'long' ? `<button type="button" class="send-link avis-copy">${esc(S.copy)}</button>` : ''}`;
+        body.querySelector('.avis-copy')?.addEventListener('click', () => send(copy));
         dlg.querySelector('h2').focus();
         if (way === 'failed') getSelection().selectAllChildren(dlg.querySelector('pre'));
       };
@@ -190,6 +220,7 @@ window.TRJ_AVIS = (function () {
     const parts = [
       ...(testing ? [`${S.kept}\n${answers.kept.trim() || S.none}`, `${final.question}\n${final.answer ?? S.none}`] : []),
       ...S.questions.map((question, i) => `${question}\n${S.choices[i][answers.opinion[i]] ?? S.none}`),
+      ...(testing ? [`${S.improve}\n${answers.improve.trim() || S.none}`] : []),
     ];
     return [
       `Trajectify, ${S.version} (${[page, ...(testing ? [S.test] : [])].join(', ')})`,
@@ -199,7 +230,11 @@ window.TRJ_AVIS = (function () {
   }
 
   async function copy(text) {
-    try { await navigator.clipboard.writeText(text); return 'copied'; } catch (e) { /* refused here: the older way, from a field that is not seen */ }
+    try { await navigator.clipboard.writeText(text); return 'copied'; } catch (e) { /* refused here: the older way */ }
+    return copyNow(text);
+  }
+  // At once, from a field that is not seen
+  function copyNow(text) {
     const area = document.createElement('textarea'), from = document.activeElement;
     area.value = text;
     area.setAttribute('aria-hidden', 'true');
@@ -212,21 +247,30 @@ window.TRJ_AVIS = (function () {
     from?.focus({ preventScroll: true });
     return done ? 'copied' : 'failed';
   }
+  // With the test link: WhatsApp opens in another tab or in its app, with the text already written; the reader chooses who receives it and sends it. Nothing goes to
+  // WhatsApp before this press. An address has a limited length: a very long text is copied instead, to be pasted
+  function whatsapp(text) {
+    const to = words => `https://wa.me/?text=${encodeURIComponent(words)}`, long = to(text).length > 6000;
+    if (long && copyNow(text) === 'failed') return 'failed';
+    Object.assign(document.createElement('a'), { href: to(long ? `${STRINGS[language()].begin}\n` : text), target: '_blank', rel: 'noopener noreferrer' }).click();
+    return long ? 'long' : 'opened';
+  }
   // By the reader's own action: 'shared', 'copied', 'failed', or nothing when the list of apps was closed
   async function deliver(text) {
     if (!navigator.share) return copy(text);
     try { await navigator.share({ text }); return 'shared'; } catch (e) { return e.name === 'AbortError' ? undefined : copy(text); }
   }
 
-  // The last question belongs to the path: its answer is in the text to share only with the test link, and the question says so
-  const given = () => answers.opinion.some(answer => answer !== null);
-  const nothing = () => !answers.kept.trim() && !given() && (!testing || window.TRJ_QUIZ.final('fr').answer === undefined);
+  // The other question belongs to the path: its answer is in the text to share only with the test link, and the question says so
+  const given = () => answers.opinion.some(answer => answer !== null) || !!answers.improve.trim();
+  const nothing = () => !answers.kept.trim() && !answers.improve.trim() && !given() && (!testing || !window.TRJ_QUIZ.answered());
 
   const SHARE = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
-  // `state`: 'ask' or 'failed' (the text is shown) until the answers have left, then 'copied' or 'shared'
+  const TALK = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+  // `state`: 'ask' or 'failed' (the text is shown) until the answers have left, then the way they left
   let state = 'ask', busy = false, warned = false;
-  // With the test link, answers not yet passed on: "Start again" shows them once more before it erases them
-  const unsent = () => testing && !nothing() && (state === 'ask' || state === 'failed');
+  // With the test link, answers not yet passed on: "Start again" shows them once more before it erases them. WhatsApp does not say whether the message was sent
+  const unsent = () => testing && !nothing() && !['shared', 'copied'].includes(state);
   function waiting() {
     if (!unsent() || warned) return false;
     return warned = true;
@@ -244,7 +288,7 @@ window.TRJ_AVIS = (function () {
 
   // "Start again": nothing is left of the visit before
   function reset() {
-    Object.assign(answers, { kept: '', opinion: [null, null] });
+    Object.assign(answers, { kept: '', improve: '', opinion: [null, null] });
     changed();
   }
 

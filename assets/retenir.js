@@ -43,6 +43,7 @@ window.TRJ_RETENIR = (function () {
      AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
      PERFORMANCE OF THIS SOFTWARE. */
   const ICONS = {
+    person: '<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     bars: '<rect x="3" y="11" width="6" height="10" rx="1"/><rect x="9" y="3" width="6" height="18" rx="1"/><rect x="15" y="8" width="6" height="13" rx="1"/>',
     branch: '<path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',
     book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
@@ -116,7 +117,8 @@ window.TRJ_RETENIR = (function () {
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: ['de perte', 'de poids'], gained: ['de prise', 'de poids'], same: 'Poids stable',
       note: ['Parcours simulés,', 'et non parcours de patients\u00a0réels.'], count: '100\u00a0parcours synthétiques construits à partir des statistiques\u00a0publiées.',
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', others: ['Afficher tous les parcours', 'Afficher moins de parcours'], next: 'Continuer',
-      keep: ['La moyenne décrit un groupe.', 'À elle seule, elle ne prédit pas votre\u00a0résultat.'],
+      tells: 'Une moyenne ne raconte pas chaque\u00a0parcours.', two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
+      keep: ['La moyenne décrit un groupe.', 'Elle ne prédit pas votre propre\u00a0résultat.'],
       again: 'Recommencer l’expérience', thanks: 'Merci d’avoir découvert Trajectify.', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
       real: 'And in real\u00a0life?', after: 'A real-world study of 6,477\u00a0adults who had started medication to lose\u00a0weight.', unit: 'Change from starting weight (%)', study: 'About the study',
@@ -126,7 +128,8 @@ window.TRJ_RETENIR = (function () {
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: ['weight', 'loss'], gained: ['weight', 'gain'], same: 'Stable weight',
       note: ['Simulated journeys,', 'not the journeys of real\u00a0patients.'], count: '100\u00a0synthetic journeys built from the published\u00a0statistics.',
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down, more or less. They are examples: they do not say how common these results are.', others: ['Show all journeys', 'Show fewer journeys'], next: 'Continue',
-      keep: ['An average describes a group.', 'On its own, it does not predict your\u00a0result.'],
+      tells: 'An average does not tell every\u00a0journey.', two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
+      keep: ['An average describes a group.', 'It does not predict your own\u00a0result.'],
       again: 'Start again', thanks: 'Thank you for exploring Trajectify.', more: 'Go further' },
   };
   // The 100 people at one year, one of the optional subjects since 5.8.6 (Violeta, 2026-12-25): one figure, one sentence, 100 shapes, four levels.
@@ -291,6 +294,18 @@ window.TRJ_RETENIR = (function () {
         <button type="button" class="learn-link about-study" data-info="people">${icon('info')}${escapeHTML(about)}</button>`;
     },
     question: lang => window.TRJ_QUIZ.html(lang),
+    // What an average is, to be seen rather than read: a made-up example of two people, whose average is nobody's result. The same for everybody,
+    // whatever the answer to the question, or without one (Violeta, 2026-12-26)
+    example(lang) {
+      const { tells, two } = pathText[lang], [title, one, other, unit, average, figure, end, made] = two.map(escapeHTML);
+      const person = value => `<span class="example-person">${icon('person')}<b>${value}</b> <span>${unit}</span></span>`;
+      return `<h2 tabindex="-1">${escapeHTML(tells)}</h2>
+        <div class="example"><p>${title}</p>
+          <div class="example-people">${person(one)} ${person(other)}</div>
+          <svg class="example-brace" viewBox="2 0 156 26" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 2v6q0 6 6 6h62q10 0 10 10q0-10 10-10h62q6 0 6-6V2"/></svg>
+          <p class="example-average"><span>${average}</span> <b>${figure}</b></p>
+          <p><strong>${end}</strong></p><p class="example-made">${made}</p></div>`;
+    },
     end(lang) {
       const { sum, keep, more, again, thanks } = pathText[lang], opinion = !S.testing && window.TRJ_AVIS?.invite();
       return `${S.CURVES}<h2 tabindex="-1">${sentences(sum)}</h2><p class="end-keep">${sentences(keep)}</p>
@@ -352,12 +367,13 @@ window.TRJ_RETENIR = (function () {
   const onward = {
     average: [lang => pathText[lang].go, () => S.visit('paths')],
     paths: [lang => pathText[lang].next, () => window.TRJ_QUIZ.leavePath()],
-    question: [lang => pathText[lang].next, () => S.visit('end')],
+    question: [lang => pathText[lang].next, () => window.TRJ_QUIZ.leave()],
+    example: [lang => pathText[lang].next, () => S.visit('end')],
     // With the test link only: the answers to pass on. For everybody else, the last screen asks for nothing
     ...(S.testing ? { end: [() => window.TRJ_AVIS?.label(), () => window.TRJ_AVIS.opinion()] } : {}),
   };
 
-  const CLASSES = { chart: 'paths', people: 'people', question: 'question', end: 'end', more: 'explore', mean: 'mean', why: 'why', status: 'stopping', data: 'data', studies: 'publications' };
+  const CLASSES = { chart: 'paths', people: 'people', question: 'question', example: 'two', end: 'end', more: 'explore', mean: 'mean', why: 'why', status: 'stopping', data: 'data', studies: 'publications' };
   const PAGES = ['mean', 'why', 'status', 'data', 'studies'];
   function write(glide) {
     const lang = language();
@@ -371,14 +387,14 @@ window.TRJ_RETENIR = (function () {
     writeButtons();
   }
   function writeButtons() {
-    const lang = language(), name = S.screen(), last = name === 'end', main = last && !window.TRJ_AVIS ? undefined : onward[name];   // avis/ can be left out of the site
+    const lang = language(), name = S.screen(), last = name === 'end', waits = name === 'question' && !window.TRJ_QUIZ.answered();
+    const main = waits || last && !window.TRJ_AVIS ? undefined : onward[name];   // an answer goes on by itself; avis/ can be left out of the site
     next.hidden = last && !main;
     back.hidden = last;
     screen.classList.toggle('whole', next.hidden);   // the page takes the room of the buttons
     button.hidden = !main;
-    button.disabled = S.screen() === 'question' && !window.TRJ_QUIZ.answered();
     if (main) button.textContent = main[0](lang);
-    back.querySelector('span').textContent = pathText[lang][main ? 'back' : name === 'more' ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
+    back.querySelector('span').textContent = pathText[lang][main || waits ? 'back' : name === 'more' ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
     next.classList.toggle('alone', !main);
   }
 
@@ -401,18 +417,8 @@ window.TRJ_RETENIR = (function () {
     } else if (about) S.openAbout(about);
     else if (performance.now() - shown < 400) return;
     else if (subject) S.visit(subject);
-    else if (answer) {   // explained at once, on the same screen
-      window.TRJ_QUIZ.answer(Number(answer));
-      status.classList.remove('still');
-      window.TRJ_QUIZ.explain(status, language());
-      writeButtons();
-      const said = status.querySelector('.quiz-feedback'), mine = turn;
-      said.focus({ preventScroll: true });   // read aloud; not the button, so a held Enter key does not go on
-      wait(480).then(() => {   // once it is open
-        if (mine !== turn || !said.isConnected || status.scrollHeight <= status.clientHeight + 2) return;
-        said.scrollIntoView({ block: said.offsetHeight > status.clientHeight ? 'start' : 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
-      });
-    }
+    else if (answer) window.TRJ_QUIZ.answer(Number(answer), status);
+    else if (pressed.dataset.act === 'skip') window.TRJ_QUIZ.leave();
     else if (pressed.dataset.act === 'again') { if (window.TRJ_AVIS?.waiting()) window.TRJ_AVIS.opinion(); else window.TRJ_QUIZ.restart(); }
     else if (pressed.dataset.act === 'opinion') window.TRJ_AVIS.opinion().then(() => pressed.isConnected && pressed.focus());
   });
@@ -489,9 +495,11 @@ window.TRJ_RETENIR = (function () {
       writeButtons();
       return status.querySelector(step === 1 ? '.first h2' : 'h2.then').focus({ preventScroll: true });
     }
-    if (['average', 'paths', 'people', 'question', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
+    if (['average', 'paths', 'people', 'question', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
+      const quick = name === 'example' && !move.back;   // the example takes the place of the question in 300 ms
+      status.classList.toggle('quick', quick);
       status.classList.add('out');
-      await wait(250);
+      await wait(quick ? 150 : 250);
       if (mine !== turn) return;
     }
     // Back from the question or the end: the chart as it was left, the 94 other lines included
@@ -513,7 +521,7 @@ window.TRJ_RETENIR = (function () {
       await new Promise(ok => setTimeout(ok, 50));
     }
   }
-  for (const name of ['average', 'paths', 'people', 'question', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies']) S.screens[name] = show;
+  for (const name of ['average', 'paths', 'people', 'question', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies']) S.screens[name] = show;
 
   const reset = () => { opened.clear(); level = 0; panel = ''; status.innerHTML = ''; };   // "Start again"
   return { reset, learned: lang => opened.size > 0 && moreText[lang].cards.filter(([name]) => opened.has(name)).map(card => card[2]) };
