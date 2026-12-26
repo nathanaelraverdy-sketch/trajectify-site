@@ -8,7 +8,7 @@
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
       metaDescription: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du poids. Aucune donnée de santé demandée.',
-      about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
+      about: 'À propos et méthode',
       welcomeTitle: 'Et si le poids n’évoluait pas de la même façon pour tout le\u00a0monde\u00a0?',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
       welcomeText: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du\u00a0poids.',
@@ -34,7 +34,7 @@
     en: {
       metaTitle: 'The curve test - Trajectify',
       metaDescription: 'Explore the different ways weight can change after starting weight-loss medication. No health data requested.',
-      about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
+      about: 'About and method',
       welcomeTitle: 'What if weight didn’t change the same way for\u00a0everyone?',
       welcomeSignature: 'Imagine. Discover. Understand.',
       welcomeText: 'Explore the different ways weight can change after starting weight-\u2060loss\u00a0medication.',
@@ -56,6 +56,32 @@
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is requested. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       close: 'Close',
+    },
+    ro: {
+      metaTitle: 'Testul curbei - Trajectify',
+      metaDescription: 'Explorați modurile diferite în care poate evolua greutatea după începerea unui tratament medicamentos pentru slăbire. Nu se cer date de sănătate.',
+      about: 'Despre proiect și metodă',
+      welcomeTitle: 'Și dacă greutatea nu ar evolua la fel pentru toată\u00a0lumea?',
+      welcomeSignature: 'Imaginați‑vă. Descoperiți. Înțelegeți.',
+      welcomeText: 'Explorați modurile diferite în care poate evolua greutatea după începerea unui tratament medicamentos pentru\u00a0slăbire.',
+      welcomeStart: 'Descoperiți',
+      welcomeNote: 'O experiență educativă.\nNu se cer date de sănătate.',
+      prompt: 'Cum vă imaginați că v‑ar putea evolua\u00a0greutatea?',
+      promptSub: 'Imaginați‑vă că începeți un tratament medicamentos pentru\u00a0slăbire.',
+      chartLabel: 'Zonă de desen: evoluția greutății, de la o creștere de 15% la o scădere de 40%, pe parcursul unui an. Porniți de la punctul din stânga. Puteți indica și un număr, cu linkul care urmează.',
+      start: 'Desenați curba pe care v‑o imaginați pe parcursul unui\u00a0an.', number: 'Prefer să indic un număr', startHere: 'Începeți aici', again: 'De la capăt', confirm: 'Continuați',
+      keepGoing: 'Continuați curba până la un\u00a0an.', goOn: 'Continuați →',
+      method: 'Metoda completă și sursele',
+      sections: [
+        ['Proiectul', 'Trajectify este un proiect independent de educație pentru sănătate, bazat pe date publicate. Explorează noi moduri de a arăta variabilitatea rezultatelor unui tratament, cu vizualizări interactive. Prototip educativ gratuit și necomercial: nicio predicție individuală, niciun sfat medical.'],
+        ...window.TRJ_SCENE.study.ro,
+        ['Ce nu arată vizualizarea', 'Ea nu prezice parcursul unei persoane și nu spune nimic despre eficacitatea unui tratament. Desenul dumneavoastră este afișat lângă media unui grup. Nu este niciodată comparat cu curbele simulate și nici asociat cu profilul unei persoane.'],
+        ['Desenul dumneavoastră', 'Rămâne pe dispozitivul dumneavoastră.'],
+        ['Măsura', 'Variația greutății, ca procent din greutatea inițială, de la 0 la 12 luni.'],
+        ['Referință', window.TRJ_SCENE.figures.ro],
+      ],
+      footerNote: 'Această vizualizare nu evaluează nici persoane, nici tratamente. Nu se cer date de sănătate. Ea nu înlocuiește sfatul unui specialist în sănătate: nu opriți și nu modificați tratamentul fără să vorbiți cu medicul dumneavoastră.',
+      close: 'Închideți',
     },
   };
 
@@ -229,17 +255,15 @@
     document.querySelector('meta[name=description]').content = t('metaDescription');
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     document.querySelectorAll('[data-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.aria)); e.title = t(e.dataset.aria); });
-    $('lang').textContent = t('langCode');
-    $('lang').setAttribute('aria-label', t('langSwitch'));
+    S.writeLanguages(lang);
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
     $('prompt').innerHTML = `${S.escapeHTML(t('prompt'))} <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`;
   }
 
-  $('lang').addEventListener('click', () => {
-    lang = lang === 'fr' ? 'en' : 'fr';
-    S.saveLanguage(lang);
+  S.onLanguage(chosen => {
+    lang = chosen;
     applyTexts();
     renderDraw();
   });

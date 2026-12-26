@@ -4,6 +4,8 @@ Une expérience éducative, indépendante et gratuite, sur la diversité des év
 
 Trajectify ne prédit aucun résultat individuel et ne donne aucun avis médical.
 
+Le site existe en français, en anglais et en roumain, avec les mêmes écrans, les mêmes graphiques et les mêmes questions. `ro.html` ouvre directement la version roumaine.
+
 ## Méthode
 
 - **Observé** : la perte de poids moyenne à un an (8,7 %), les moyennes selon l'arrêt ou la poursuite du traitement et la répartition des résultats viennent de l'étude de référence.
