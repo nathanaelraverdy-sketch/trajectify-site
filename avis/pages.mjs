@@ -29,7 +29,7 @@ const PAGES = {
 
   <h3>Destinataires et transferts`],
     ['Pour le site, le seul destinataire est notre hébergeur,', 'Pour le site, le destinataire est notre hébergeur,'],
-    ['vos données avec aucun autre tiers.', 'vos données avec aucun autre tiers. Seule exception\u00a0: si vous touchez « Envoyer par WhatsApp », votre navigateur transmet votre texte et votre adresse IP à WhatsApp (groupe Meta), qui peut les traiter hors de l’Union européenne.'],
+    ["Nous ne les partageons qu'avec les prestataires indiqués dans cette partie.", "Nous ne les partageons qu'avec les prestataires indiqués dans cette partie. Et si vous touchez «\u00a0Envoyer par WhatsApp\u00a0», votre navigateur transmet votre texte et votre adresse IP à WhatsApp (groupe Meta), qui peut les traiter hors de l’Union européenne."],
     ['Comme nous ne tenons aucun fichier de personnes et que le site ne compte pas ses visites,', 'Pour des réponses que vous avez transmises, adressez-vous à la personne à qui vous les avez envoyées ou à l\'adresse ci-dessus. Pour le reste, comme nous ne tenons aucun fichier de visiteurs et que le site ne compte pas ses visites,'],
   ],
   'privacy.html': [
@@ -49,7 +49,7 @@ const PAGES = {
 
   <h3>Recipients and transfers`],
     ['For the site, the only recipient is our host,', 'For the site, the recipient is our host,'],
-    ['your data with any other third party.', 'your data with any other third party. The one exception: if you press “Send with WhatsApp”, your browser passes on your text and your IP address to WhatsApp (Meta group), which may process them outside the European Union.'],
+    ['We share them only with the service providers named in this section.', 'We share them only with the service providers named in this section. And if you press “Send with WhatsApp”, your browser passes on your text and your IP address to WhatsApp (Meta group), which may process them outside the European Union.'],
     ['As we keep no file on individuals and the site does not count visits,', 'For answers that you have passed on, contact the person you sent them to or the address above. For the rest, as we keep no file on visitors and the site does not count visits,'],
   ],
 };
