@@ -99,7 +99,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
 .draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 1rem; }
-.other-way { padding: 14px 8px; border-top: 1px solid var(--grid); font-size: .9375rem; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.other-way { text-wrap: balance; padding: 14px 8px; border-top: 1px solid var(--grid); font-size: .9375rem; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .draw-next + .other-way { margin-top: 4px; padding: 12px 8px 11px; border: 0; }
 .draw-next { width: 100%; max-width: 400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
@@ -241,10 +241,12 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .large .app:has(.away) { overflow: hidden; }
 .large .away { display: none; }
 .large .app:has(.entry) { grid-template-rows: auto auto auto auto; }
+.large .area:has(.entry) { min-height: auto; touch-action: auto; }   /* else the row is squeezed and the button covers the field */
 .large .act { height: auto !important; min-height: 48px; padding-block: 8px !important; white-space: normal !important; line-height: 1.2; }
 .large .slot, .large .foot, .large .entry-ways button, .large .entry-number input { height: auto; }
 .large .slot > *, .large .draw-foot, .large .entry { position: static; }
 .large .draw-foot { min-height: 9.5rem; }
+.large .slot:has(~ .area .entry), .large .foot:has(#number-foot) { height: auto; } .large #number-foot { min-height: 0; }
 .large .area { margin-block: 8px; }
 .large .draw-next { flex-wrap: wrap; } .large .draw-next .act { flex: 1 1 auto; }
 .large .entry { padding-block: 12px; } .large .entry-ways button { min-height: 48px; padding: 6px; } .large .entry-number input { min-width: 0; padding-block: 6px; }
