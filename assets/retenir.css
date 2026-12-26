@@ -133,7 +133,6 @@
 /* Beside "Back" alone, in the same row: it covers no text */
 .remember .next.alone, .remember .next.alone .back { max-width: none; }
 .remember .next .act { max-width: none; }
-.status.question ~ .next.alone { max-width: 440px; }   /* as wide as the answers, and as the buttons before and after */
 .next.alone ~ .below-arrow { right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 50px; height: 50px; }
 .remember .below-arrow[hidden] { display: none; }
 .below-arrow .icon { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--primary); transform: rotate(90deg); }
@@ -193,34 +192,10 @@
 /* High contrast: backgrounds are gone, so an outline shows the people who are not counted */
 @media (forced-colors: active) { .level[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .status .people-shapes i { border: 1px solid CanvasText; } .status .people-shapes .counted, .status .people-chart li > i { background: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .level, .people-shapes i, .others-link .icon { transition: none; } }
-/* The answers to a question, one list: here and in the feedback sheet */
-.choices { flex: none; width: 100%; border-radius: 18px; background: var(--surface); border: 1px solid var(--grid); overflow: hidden; }
-.choice { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: 1.0625rem; text-align: left; color: var(--text); cursor: pointer; }
-.choice + .choice { border-top: 1px solid var(--grid); }
-.choice i, .status .choice i { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--field); border-radius: 50%; background: none; }
-.choice[aria-pressed=true] { font-weight: 600; color: var(--primary); }
-.choice[aria-pressed=true] i, .status .choice[aria-pressed=true] i { border: 6px solid var(--primary); }
-.choice:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; border-radius: 16px; }
-.choice:disabled { cursor: default; opacity: 1; }
-.choice:disabled:not([aria-pressed=true]) { color: var(--muted); }
-.choice:disabled:not([aria-pressed=true]) i { opacity: .4; }
-/* The question of the path, a screen like the others (quiz.js) */
-.status.question { text-align: center; }
-.status.question > * { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
-.status .quiz-title { margin-top: 0; font-size: .9375rem; }
-.status.question h2 { margin-top: 4px; font-size: var(--title); }
-.status.question h2 span { display: block; }
-.status.question h2 span + span { margin-top: 10px; }
-.status.question .choices { margin-top: 20px; }
-.status.question .choice { min-height: 60px; gap: 14px; padding-block: 10px; line-height: 1.3; text-wrap: pretty; }
-.status .quiz-privacy { margin-top: 14px; font-size: .875rem; }
-.status.question .quiz-skip { width: auto; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.status.question .quiz-skip[hidden] { display: block; visibility: hidden; }   /* its place is kept */
-/* Two people, a brace, and their average, which neither of them reached, after the question */
+/* Two people, a brace, and their average, which neither of them reached */
 .status.two { text-align: center; }
 .status.two > * { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
 .status.two h2 { font-size: var(--title); }
-.status.two h2 span { display: block; margin-top: 8px; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.35; color: var(--text); text-wrap: balance; }
 .example { margin-top: 22px; padding: 20px 16px; border-radius: 22px; background: var(--band); }
 .status .example p { margin: 0; font-size: 1rem; line-height: 1.3; }
 .status .example p strong { font-size: 1.125rem; font-weight: 600; color: var(--primary); }
@@ -234,25 +209,14 @@
 .status .example .example-average b { font-size: min(2.75rem, 54px); }
 .status .example .example-made { margin-top: 12px; font-size: .875rem; }
 @media (max-width: 480px) { .status .example p strong { font-size: 1.0625rem; letter-spacing: -.01em; } }
-.status.quick { transition-duration: .15s; }
-@media (max-height: 700px) { .status.question .choices { margin-top: 14px; } .status.question .choice { min-height: 52px; padding-block: 8px; } }
-@media (max-height: 600px) and (orientation: portrait) {
-  .status .quiz-title { font-size: .875rem; line-height: 1.2; } .status.question h2 { margin-top: 1px; line-height: 1.15; } .status.question h2 span + span { margin-top: 6px; } .status.question .choices { margin-top: 10px; }
-  .status.question .choice { min-height: 48px; font-size: 1rem; } .status .quiz-privacy { margin-top: 8px; } .status.question .quiz-skip { margin-top: 0; }
-}
 @media (max-height: 700px) { .example { margin-top: 14px; padding: 14px 12px; } .example-people { margin-top: 10px; } .status .example .example-average { margin-bottom: 8px; } .status .example .example-made { margin-top: 6px; } }
 /* An iPhone with Safari's two bars: the whole example shows above the button */
 @media (max-height: 600px) and (orientation: portrait) {
-  .status.two h2 { line-height: 1.12; } .status.two h2 span { margin-top: 4px; font-size: 1rem; line-height: 1.3; } .example { margin-top: 10px; padding-block: 10px; } .example-person .icon { width: 26px; height: 26px; margin-bottom: 0; } .example-people { margin-top: 6px; }
+  .status.two h2 { line-height: 1.12; } .example { margin-top: 10px; padding-block: 10px; } .example-person .icon { width: 26px; height: 26px; margin-bottom: 0; } .example-people { margin-top: 6px; }
   .status .example b { font-size: min(1.75rem, 42px); } .status .example .example-average b { font-size: min(2.125rem, 46px); } .example-brace { height: 24px; margin: 4px auto 2px; }
 }
-/* Phone held sideways: the question beside its answers, the message beside its example */
+/* Phone held sideways: the message beside its example */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
-  .status.question { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto auto; align-content: safe center; column-gap: 24px; }
-  .status.question > * { grid-column: 1; margin-inline: 0; } .status.question h2 { margin-top: 4px; }
-  .status.question > .choices { grid-column: 2; grid-row: 1 / 5; align-self: center; margin-top: 0; } .status.question > .quiz-skip { justify-self: center; }
-  .status.question { grid-template-columns: 1fr 1fr; column-gap: 20px; } .status .quiz-title { font-size: .875rem; } .status.question h2 span + span { margin-top: 4px; }
-  .status .quiz-privacy { margin-top: 6px; font-size: .8125rem; line-height: 1.3; } .status.question .quiz-skip { margin-top: 0; } .status.question .choice { font-size: 1rem; }
   .status.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; align-content: safe center; column-gap: 24px; } .status.two > * { margin: 0; }
   .example { padding-block: 8px; } .example-people { margin-top: 2px; } .example-person { font-size: .875rem; } .example-person .icon { display: none; } .example-brace { height: 18px; margin-block: 2px; }
   .status .example b { font-size: min(1.5rem, 36px); } .status .example .example-average { margin-bottom: 2px; } .status .example .example-average b { font-size: min(1.75rem, 42px); } .status .example .example-made { margin-top: 2px; }

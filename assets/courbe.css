@@ -185,12 +185,12 @@ dialog:focus, dialog:focus-visible { outline: none; }
 .chart .end-dot.wait { animation: wait 1s ease-in-out 5; transform-box: fill-box; transform-origin: center; }
 @keyframes wait { 50% { transform: scale(1.8); } }
 /* The feedback sheets (avis/) */
-dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
-@media (max-height: 580px) and (orientation: portrait) { dialog.quiz, .quiz .sheet-body { max-height: 96dvh; } }
-.quiz h2 { line-height: 1.25; }
-.quiz h2:focus { outline: none; }
+dialog.avis, .avis .sheet-body { max-height: 92dvh; }
+@media (max-height: 580px) and (orientation: portrait) { dialog.avis, .avis .sheet-body { max-height: 96dvh; } }
+.avis h2 { line-height: 1.25; }
+.avis h2:focus { outline: none; }
 /* Phone held sideways */
-@media (min-height: 481px), (orientation: portrait) { .quiz .close { height: 50px; font-size: 1.0625rem; font-weight: 600; } }
+@media (min-height: 481px), (orientation: portrait) { .avis .close { height: 50px; font-size: 1.0625rem; font-weight: 600; } }
 /* A phone with the page enlarged (about 150%): held upright, so not the sideways layout above, but with very little room */
 @media (max-width: 300px) and (orientation: portrait) {
   .app { padding-inline: 12px; }

@@ -1,5 +1,5 @@
 // "Le test de la courbe": the screens after the drawing or the number. The path is a line: the average,
-// six example journeys on the same chart, one question (quiz.js), then the message to remember. Each screen has one button
+// six example journeys on the same chart, an example of two people, then the message to remember. Each screen has one button
 // to go on and one to go back, and a link to a few lines about what it shows (the sheet of scene.js).
 // Then only, on the last screen, "Going further" opens five optional subjects, away from the path.
 window.TRJ_RETENIR = (function () {
@@ -115,7 +115,7 @@ window.TRJ_RETENIR = (function () {
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: ['de perte', 'de poids'], gained: ['de prise', 'de poids'], same: 'Poids stable',
       note: ['Exemples simulés\u00a0:', 'ni de vrais patients, ni la fréquence des\u00a0résultats.'], count: ['100\u00a0parcours simulés', 'Résultats à un an simulés à partir des statistiques\u00a0publiées. Trajectoires intermédiaires\u00a0hypothétiques.'],
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', others: ['Afficher tous les parcours', 'Afficher moins de parcours'], next: 'Continuer',
-      two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
+      tells: 'Une moyenne ne raconte pas chaque\u00a0parcours.', two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: ['La moyenne décrit un groupe.', 'Elle ne définit pas votre\u00a0parcours.'],
       again: 'Recommencer l’expérience', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
@@ -126,7 +126,7 @@ window.TRJ_RETENIR = (function () {
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: ['weight', 'loss'], gained: ['weight', 'gain'], same: 'Stable weight',
       note: ['Simulated examples:', 'not real patients, nor how common each result\u00a0is.'], count: ['100\u00a0simulated journeys', 'One-year results simulated from the published\u00a0statistics. Paths in between are\u00a0hypothetical.'],
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', others: ['Show all journeys', 'Show fewer journeys'], next: 'Continue',
-      two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
+      tells: 'An average does not show every\u00a0journey.', two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
       shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: ['An average describes a group.', 'It does not define your\u00a0journey.'],
       again: 'Start again', more: 'Go further' },
   };
@@ -298,13 +298,11 @@ window.TRJ_RETENIR = (function () {
           <p class="people-star"><span>${escapeHTML(axis)}</span> ${escapeHTML(star)}</p></details>
         <button type="button" class="learn-link about-study" data-info="people">${icon('info')}${escapeHTML(about)}</button>`;
     },
-    question: lang => window.TRJ_QUIZ.html(lang),
-    // What an average is, to be seen rather than read: a made-up example of two people, whose average is nobody's result. The words above it suit the
-    // answer to the question, the picture is the same for everybody. Both are in the title, so that they are read aloud together
+    // What an average is, to be seen rather than read: a made-up example of two people, whose average is nobody's result
     example(lang) {
-      const [name, said] = window.TRJ_QUIZ.reply(lang), [title, one, other, unit, average, figure, end, made] = pathText[lang].two.map(escapeHTML);
+      const { tells, two } = pathText[lang], [title, one, other, unit, average, figure, end, made] = two.map(escapeHTML);
       const person = value => `<span class="example-person">${icon('person')}<b>${value}</b> <span>${unit}</span></span>`;
-      return `<h2 tabindex="-1">${escapeHTML(name)} <span>${escapeHTML(said)}</span></h2>
+      return `<h2 tabindex="-1">${escapeHTML(tells)}</h2>
         <div class="example"><p>${title}</p>
           <div class="example-people">${person(one)} ${person(other)}</div>
           <svg class="example-brace" viewBox="2 0 156 26" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 2v6q0 6 6 6h62q10 0 10 10q0-10 10-10h62q6 0 6-6V2"/></svg>
@@ -371,12 +369,11 @@ window.TRJ_RETENIR = (function () {
   // The main button of each screen of the path, and where it leads. The optional subjects only have "Back"
   const onward = {
     average: [lang => pathText[lang].go, () => S.visit('paths')],
-    paths: [lang => pathText[lang].next, () => S.visit('question')],
-    question: [lang => pathText[lang].next, () => window.TRJ_QUIZ.leave()],
+    paths: [lang => pathText[lang].next, () => S.visit('example')],
     example: [lang => pathText[lang].next, () => S.visit('end')],
   };
 
-  const CLASSES = { chart: 'paths', people: 'people', question: 'question', example: 'two', end: 'end', more: 'explore', mean: 'mean', why: 'why', status: 'stopping', data: 'data', studies: 'publications' };
+  const CLASSES = { chart: 'paths', people: 'people', example: 'two', end: 'end', more: 'explore', mean: 'mean', why: 'why', status: 'stopping', data: 'data', studies: 'publications' };
   const PAGES = ['mean', 'why', 'status', 'data', 'studies'];
   function write(glide) {
     const lang = language();
@@ -390,13 +387,12 @@ window.TRJ_RETENIR = (function () {
     writeButtons();
   }
   function writeButtons() {
-    const lang = language(), name = S.screen(), last = name === 'end', waits = name === 'question' && !window.TRJ_QUIZ.answered();
-    const main = waits ? undefined : onward[name];   // an answer goes on by itself
+    const lang = language(), name = S.screen(), last = name === 'end', main = onward[name];
     next.hidden = last;   // its buttons are on the page
     screen.classList.toggle('whole', next.hidden);   // the page takes the room of the buttons
     button.hidden = !main;
     if (main) button.textContent = main[0](lang);
-    back.querySelector('span').textContent = pathText[lang][main || waits ? 'back' : name === 'more' ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
+    back.querySelector('span').textContent = pathText[lang][main ? 'back' : name === 'more' ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
     next.classList.toggle('alone', !main);
   }
 
@@ -409,7 +405,7 @@ window.TRJ_RETENIR = (function () {
   status.addEventListener('click', event => {
     const pressed = event.target.closest('button');
     if (!pressed || event.detail > 1 && !pressed.matches('.level')) return;
-    const { info: about, panel: subject, answer } = pressed.dataset;
+    const { info: about, panel: subject } = pressed.dataset;
     if (pressed.matches('.level')) { level = Number(pressed.dataset.level); writeLevel(); }
     else if (pressed.matches('.others-link')) {   // the 94 other lines, on request, on the same chart
       step = step > 2 ? 2 : 3;
@@ -419,9 +415,7 @@ window.TRJ_RETENIR = (function () {
     } else if (about) S.openAbout(about);
     else if (performance.now() - shown < 400) return;
     else if (subject) S.visit(subject);
-    else if (answer) window.TRJ_QUIZ.answer(Number(answer), status);
-    else if (pressed.dataset.act === 'skip') window.TRJ_QUIZ.leave();
-    else if (pressed.dataset.act === 'again') { if (window.TRJ_AVIS?.unsent()) window.TRJ_AVIS.opinion({ restart: window.TRJ_QUIZ.restart }).then(() => pressed.isConnected && pressed.focus()); else window.TRJ_QUIZ.restart(); }
+    else if (pressed.dataset.act === 'again') { if (window.TRJ_AVIS?.unsent()) window.TRJ_AVIS.opinion({ restart }).then(() => pressed.isConnected && pressed.focus()); else restart(); }
     else if (pressed.dataset.act === 'opinion') window.TRJ_AVIS.opinion().then(() => pressed.isConnected && pressed.focus());
   });
   // A held Enter key does not open again what it has just closed
@@ -497,14 +491,12 @@ window.TRJ_RETENIR = (function () {
       writeButtons();
       return status.querySelector(step === 1 ? '.first h2' : 'h2.then').focus({ preventScroll: true });
     }
-    if (['average', 'paths', 'people', 'question', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
-      const quick = name === 'example' && !move.back;   // the example takes the place of the question in 300 ms
-      status.classList.toggle('quick', quick);
+    if (['average', 'paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
       status.classList.add('out');
-      await wait(quick ? 150 : 250);
+      await wait(250);
       if (mine !== turn) return;
     }
-    // Back from the question or the end: the chart as it was left, the 94 other lines included
+    // Back from the example or the end: the chart as it was left, the 94 other lines included
     if (chart && !(name === 'paths' && move.back && step > 1)) step = name === 'average' ? 1 : 2;
     if (name === 'people' && !move.back) level = 0;
     // From the drawing: its line glides to its place on the new chart, then the average appears. From elsewhere, the screen fades in
@@ -523,8 +515,17 @@ window.TRJ_RETENIR = (function () {
       await new Promise(ok => setTimeout(ok, 50));
     }
   }
-  for (const name of ['average', 'paths', 'people', 'question', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies']) S.screens[name] = show;
+  for (const name of ['average', 'paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies']) S.screens[name] = show;
 
-  const reset = () => { opened.clear(); level = 0; panel = ''; status.innerHTML = ''; };   // "Start again"
-  return { reset, learned: lang => opened.size > 0 && moreText[lang].cards.filter(([name]) => opened.has(name)).map(card => card[2]) };
+  // "Start again": nothing is left of the visit before
+  function restart() {
+    window.TRJ_AVIS?.reset();
+    opened.clear();
+    level = 0;
+    panel = '';
+    status.innerHTML = '';
+    S.restart();
+    S.rewind();
+  }
+  return { learned: lang => opened.size > 0 && moreText[lang].cards.filter(([name]) => opened.has(name)).map(card => card[2]) };
 })();
