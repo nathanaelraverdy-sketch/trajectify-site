@@ -54,8 +54,8 @@ window.TRJ_SCENE = (function () {
       en: { line: 'How much weight responses\u00a0vary.', who: '20,678\u00a0people, health records, United\u00a0States.', use: 'Variety of results and of the pace of weight loss. Its proportions were not used.' } },
     { article: 'Tirzepatide Once Weekly for the Treatment of Obesity.',
       by: 'Jastreboff et\u00a0al.', journal: 'New England Journal of Medicine', year: 2022, reference: 'Jastreboff AM, et al. New England Journal of Medicine, 2022;387:205‑216.', doi: '10.1056/NEJMoa2206038',
-      fr: { line: 'Dynamique pondérale dans un essai\u00a0randomisé.', who: '2\u00a0539\u00a0participants, essai randomisé.', use: 'Appréciation qualitative de la plausibilité des formes\u00a0: une perte de poids qui ralentit avec le temps. Il n’a pas servi à fixer les résultats à un an.' },
-      en: { line: 'How weight changed in a randomised\u00a0trial.', who: '2,539\u00a0participants, randomised trial.', use: 'A qualitative look at whether the shapes are plausible: weight loss that slows over time. It was not used to set the one-year results.' } },
+      fr: { line: 'Dynamique pondérale dans un essai\u00a0randomisé.', who: '2\u00a0539\u00a0participants, essai randomisé.', use: 'Documentation scientifique des formes illustratives\u00a0: une perte de poids qui ralentit avec le temps. Il n’a pas servi à fixer les résultats à un an, et il ne valide pas les parcours simulés.' },
+      en: { line: 'How weight changed in a randomised\u00a0trial.', who: '2,539\u00a0participants, randomised trial.', use: 'Scientific documentation for the illustrative shapes: weight loss that slows over time. It was not used to set the one-year results, and it does not validate the simulated journeys.' } },
   ];
   // General factors, which the reference study did not weigh (Violeta, 2026-12-25): reviews read in full, for the page "Why results differ"
   const general = [
