@@ -90,17 +90,6 @@
 @media (max-height: 640px) { .paths-foot .learn-link { min-height: 36px; } }
 /* An iPhone with Safari's two bars */
 @media (max-height: 580px) and (orientation: portrait) { .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .paths-foot .learn-link { min-height: 32px; } .status.paths .paths-note { font-size: .8125rem; } .chart.paths-chart { margin-top: 8px; } }
-/* The message to remember, and what may follow it */
-.end { text-align: center; }
-.end .curves { flex: none; max-width: 400px; margin: 0 auto 26px; }
-.status.end h2 { font-size: min(2rem, 42px); }
-.status .end-keep { margin-top: 12px; font-size: 1.125rem; color: var(--text); }
-.end-row { display: grid; grid-template-columns: 22px 1fr 18px; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 1.0625rem; font-weight: 500; text-align: left; color: var(--primary); cursor: pointer; }
-.end-row + .end-row { border-top: 1px solid var(--grid); }
-.end-row .icon { width: 22px; height: 22px; }
-.end-row .icon:last-child { width: 18px; height: 18px; color: var(--muted); }
-@media (max-height: 700px) { .status.end h2 { font-size: min(1.625rem, 39px); } .end .curves { max-width: 280px; margin-bottom: 14px; } .status .end-keep { margin-top: 8px; font-size: 1rem; }  .end-row { min-height: 50px; font-size: 1rem; } }
-@media (max-height: 540px) and (orientation: portrait) { .end .curves { max-width: 180px; } }
 /* The menu of the optional subjects */
 .status.explore h2 { font-size: min(1.875rem, 45px); font-weight: 600; line-height: 1.1; text-align: center; }
 .status.explore > p { margin: 8px 0 6px; text-align: center; }
@@ -157,11 +146,6 @@
   .chart.paths-chart { grid-area: 1 / 2 / 3 / 3; align-self: start; height: 206px; margin: 0; }
   .status.paths h2 { margin: 0; }
   .status .paths-sum { font-size: 1rem; }
-  .status.end { display: grid; grid-template-columns: 1fr 1.3fr; align-content: safe center; column-gap: 24px; }
-  .status.end > * { grid-column: 2; }
-  .end .curves { grid-area: 1 / 1 / 5 / 2; align-self: center; margin: 0; }
-  .status.end h2 { font-size: min(1.375rem, 33px); }
-   .end-row { min-height: 44px; }
 }
 @media (max-height: 480px) and (orientation: landscape) { .status.paths .paths-note, .status .paths-count { margin-top: 0; font-size: .75rem; } .paths-foot.then .learn-link { min-height: 32px; } }
 @media (max-width: 359px) { .remember .next .main { padding: 0 8px; font-size: .9375rem; } }
@@ -232,6 +216,7 @@
 .status.two { text-align: center; }
 .status.two > * { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
 .status.two h2 { font-size: var(--title); }
+.status.two h2 span { display: block; margin-top: 8px; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.35; color: var(--text); text-wrap: balance; }
 .example { margin-top: 22px; padding: 20px 16px; border-radius: 22px; background: var(--band); }
 .status .example p { margin: 0; font-size: 1rem; line-height: 1.3; }
 .status .example p strong { font-size: 1.125rem; font-weight: 600; color: var(--primary); }
@@ -254,7 +239,7 @@
 @media (max-height: 700px) { .example { margin-top: 14px; padding: 14px 12px; } .example-people { margin-top: 10px; } .status .example .example-average { margin-bottom: 8px; } .status .example .example-made { margin-top: 6px; } }
 /* An iPhone with Safari's two bars: the whole example shows above the button */
 @media (max-height: 600px) and (orientation: portrait) {
-  .status.two h2 { line-height: 1.12; } .example { margin-top: 10px; padding-block: 10px; } .example-person .icon { width: 26px; height: 26px; margin-bottom: 0; } .example-people { margin-top: 6px; }
+  .status.two h2 { line-height: 1.12; } .status.two h2 span { margin-top: 4px; font-size: 1rem; line-height: 1.3; } .example { margin-top: 10px; padding-block: 10px; } .example-person .icon { width: 26px; height: 26px; margin-bottom: 0; } .example-people { margin-top: 6px; }
   .status .example b { font-size: min(1.75rem, 42px); } .status .example .example-average b { font-size: min(2.125rem, 46px); } .example-brace { height: 24px; margin: 4px auto 2px; }
 }
 /* Phone held sideways: the question beside its answers, the message beside its example */
@@ -287,7 +272,7 @@
 .large .chart.paths-chart { flex: none; height: 240px; }
 .large .others-link { text-align: center; }
 .large .status li { grid-template-columns: 1fr; } 
-.large .end-row { grid-template-columns: 22px minmax(0, 1fr) 18px; } .large .card { grid-template-columns: 44px minmax(0, 1fr) 20px; }
+.large .card { grid-template-columns: 44px minmax(0, 1fr) 20px; }
 .large .levels { grid-template-columns: 1fr 1fr; }
 .large .status .people-chart { grid-template-columns: 1fr; } .large .status .people-chart li, .large .status .people-chart li:last-child { display: flex; align-items: baseline; gap: 12px; } .large .people-chart li > i { display: none; } .large .status .people-chart b { min-width: 2.2em; margin: 0; } .large .status .people-chart li span { min-height: 0; text-align: left; font-size: 1rem; }
 .large .people-whole summary { text-align: center; }
@@ -350,17 +335,41 @@ summary.row .icon:last-child { transition: transform .25s; }
 .large .status.page .kilos, .large .status.page .facts { grid-template-columns: 1fr; } .large .kilos .icon { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { summary.row .icon:last-child { transition: none; } }
 
-/* The last screen (mock-up of 2026-12-25): the journeys, the message, two rows, and nothing after it */
+/* The last screen (mock-up of 2026-12-26): the message leads, with the six journeys; the feedback card and the links stay in the background */
 .whole .status { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 .remember .next[hidden], .remember .next [hidden] { display: none; }
-.end-rows { flex: none; width: 100%; max-width: 440px; margin: 24px auto 0; padding: 0 16px; border: 1px solid var(--grid); border-radius: 18px; background: var(--surface); }
-.end-again { flex: none; align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 18px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; color: var(--primary); cursor: pointer; }
-.end-again .icon { width: 18px; height: 18px; }
-.status .end-thanks { margin-top: 6px; font-size: .9375rem; }
-@media (max-height: 700px) { .end-rows { margin-top: 14px; } .end-again { margin-top: 6px; } .status .end-thanks { margin-top: 0; font-size: .875rem; } }
-@media (max-height: 480px) and (orientation: landscape) { .end-rows { margin-top: 6px; } .end-again { margin-top: 0; justify-self: center; } .status .end-thanks { margin-top: 0; } .end .curves { grid-row: 1 / 7; } }
+.status.end { text-align: center; }
+.end-said, .end-next { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
+.status.end h2 { font-size: min(2rem, 42px); }
+.journeys { display: block; width: 100%; max-width: 400px; margin: 16px auto 0; overflow: visible; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linecap: round; }
+.journeys circle { fill: var(--sim-strong); stroke: none; }
+.journeys .journeys-mean { fill: var(--logo); }   /* the average, black as on the chart */
+.status .end-note { margin-top: 8px; font-size: .875rem; }
+.status .end-keep { margin-top: 14px; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: var(--primary); }
+.end-next { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--grid); }
+.end-ask { position: relative; padding: 14px 16px 4px; border: 1px solid var(--grid); border-radius: 18px; background: var(--surface); text-align: left; }
+.end-ask h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
+.status .end-ask p { margin-top: 3px; font-size: .9375rem; line-height: 1.3; text-wrap: pretty; }
+.status .end-ask .end-time { font-size: .8125rem; }
+.end-give { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; text-align: left; color: var(--primary); cursor: pointer; }
+.end-give::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }   /* the whole card can be pressed */
+.end-give:focus-visible { outline: none; } .end-give:focus-visible::after { outline: 2px solid var(--primary); outline-offset: 2px; }
+.end-next .icon { flex: none; width: 18px; height: 18px; }
+.end-links { display: grid; justify-items: center; margin-top: 8px; }
+.end-links button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; color: var(--primary); cursor: pointer; }
+.end-links .end-again { font-size: .9375rem; font-weight: 400; color: var(--muted); }
+@media (max-height: 760px) { .status.end h2 { font-size: min(1.625rem, 39px); } .journeys { max-width: 300px; margin-top: 12px; } .status .end-note { margin-top: 4px; } .status .end-keep { margin-top: 8px; font-size: 1.125rem; } .end-next { margin-top: 14px; padding-top: 14px; } .end-ask { padding-top: 12px; } .end-links { margin-top: 2px; } }
+/* An iPhone with Safari's two bars: the two links share a line */
+@media (max-height: 620px) and (orientation: portrait) {
+  .journeys { max-width: 220px; margin-top: 6px; } .status .end-note { margin-top: 2px; font-size: .8125rem; } .status .end-keep { margin-top: 6px; } .end-next { margin-top: 10px; padding-top: 10px; } .end-ask { padding-top: 10px; }
+  :root:not(.large) .end-links { display: flex; justify-content: space-evenly; } :root:not(.large) .end-links button { padding: 0 6px; font-size: .9375rem; white-space: nowrap; }
+}
+@media (max-height: 620px) and (max-width: 340px) { :root:not(.large) .end-links button { gap: 3px; padding: 0 4px; font-size: .875rem; } }
+/* Phone held sideways: the message beside the card */
+@media (max-height: 480px) and (orientation: landscape) {
+  .status.end { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; align-content: safe center; column-gap: 28px; } .end-next { margin-top: 0; padding-top: 0; border: 0; } .end-ask h3 { font-size: .9375rem; }
+  .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { max-width: 220px; margin-top: 8px; } .status .end-keep { font-size: 1rem; }
+}
 .large .remember.whole .below-arrow { position: static; flex: none; order: 1; align-self: flex-end; margin: 0 8px 8px; }   /* no buttons beside it: under the page, not over it */
 .large .page .row { gap: 8px; }
 @media (max-width: 300px) { .page .row > .icon:first-child { display: none; } }
-/* With the test link, the button of the answers takes some room */
-@media (min-height: 541px) and (max-height: 600px) and (orientation: portrait) { .end .curves:has(~ .end-rows .end-row:only-child) { max-width: 220px; } }

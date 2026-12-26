@@ -3,7 +3,7 @@
 // and notes are never published.
 import { cpSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync } from 'node:fs';
 
-// The optional feedback, on the conclusion or, with the test link, around the question of the path, and the screen to send one's own answers (avis/).
+// The optional feedback, on the last screen, with the buttons to pass on one's own answers (avis/).
 // false: the site goes without them and its privacy policy says so, for a presentation such as Pitchfest.
 const FEEDBACK = true;
 

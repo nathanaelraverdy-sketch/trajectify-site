@@ -251,6 +251,6 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .large .draw-next { flex-wrap: wrap; } .large .draw-next .act { flex: 1 1 auto; }
 .large .entry { padding-block: 12px; } .large .entry-ways button { min-height: 48px; padding: 6px; } .large .entry-number input { min-width: 0; padding-block: 6px; }
 .large .welcome { justify-content: flex-start; }
-.large .end-row, .large .choice, .large .level { height: auto; padding-block: 8px; }
+.large .choice, .large .level { height: auto; padding-block: 8px; }
 @media (max-width: 300px) { .large .entry-ways, .large .example-people { grid-template-columns: 1fr; } }
 @media (max-height: 480px) and (orientation: landscape) { .welcome .legal-links, .status .legal-links { margin-block: -10px; } .welcome { padding-bottom: 6px; } }
