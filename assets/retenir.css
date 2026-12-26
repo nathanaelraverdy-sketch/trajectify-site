@@ -54,6 +54,8 @@
 .paths [class*="on-"] { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .step-1 .on-1, .step-2 .on-2, .step-3 .on-3, .step-4 .on-4 { opacity: 1; visibility: visible; transition: opacity .5s .3s; }   /* once the words of the step before are gone */
 .still [class*="on-"] { transition: none; }
+.status:not(.step-4) .replay { display: none; }   /* what is alone in its row stays in the middle */
+.arrive.step-1 .on-1 { animation: fadein .5s .9s ease-out backwards; }   /* with the point it names */
 .paths-links { flex: none; display: flex; flex-wrap: wrap; justify-content: center; }
 .status .paths-text { margin-top: 4px; font-size: .9375rem; text-align: center; }
 .status .paths-name { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; color: var(--primary); }
@@ -61,6 +63,7 @@
 .learn-link.about-study .icon, .replay .icon { width: 16px; height: 16px; }
 .status .paths-note, .status .paths-count { margin: 3px 0 0; font-size: .875rem; line-height: 1.3; text-wrap: balance; color: var(--text); }
 .paths-chart .landmark { font-weight: 500; }
+.paths-chart .clear { stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
 .paths-chart .small { font-size: 12.5px; }
 .paths-chart .figure { font-weight: 700; letter-spacing: -.02em; }
@@ -76,7 +79,7 @@
 .path path { fill: none; stroke: var(--sim-strong); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
 .path circle { fill: var(--sim-strong); }
 .path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
-.still .path path, .still .path > g, .still .others path { animation: none; }
+.still .path path, .still .path > g, .still .others path, .path.drawn path, .path.drawn > g, .others .drawn { animation: none; }
 @keyframes path-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
 .learn-link { flex: none; align-self: center; display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none;
   font: inherit; font-size: .9375rem; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
@@ -231,6 +234,7 @@
 .large .status .paths-legend { display: block; margin-top: 8px; } .large .paths-legend p { margin-top: 4px; font-size: 1.0625rem; text-align: center; color: var(--logo); } .large .paths-legend .mine, .large .paths-legend .mine b { color: var(--own); }
 .large .status .paths-legend b { font-size: 1.25em; }
 .large .chart.paths-chart { flex: none; height: 240px; }
+.large .paths-links { grid-area: 5 / 1 / auto / -1; }
 .large .status li { grid-template-columns: 1fr; } 
 .large .card { grid-template-columns: 44px minmax(0, 1fr) 20px; }
 .large .levels { grid-template-columns: 1fr 1fr; }

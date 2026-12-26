@@ -1,5 +1,5 @@
 // "Le test de la courbe": the screens after the drawing or the number. The path is a line: the average,
-// six example journeys on the same chart, an example of two people, then the message to remember. Each screen has one button
+// then six and 100 simulated journeys on the same chart, an example of two people, then the message to remember. Each screen has one button
 // to go on and one to go back, and a link to a few lines about what it shows (the sheet of scene.js).
 // Then only, on the last screen, "Going further" opens five optional subjects, away from the path.
 window.TRJ_RETENIR = (function () {
@@ -114,7 +114,7 @@ window.TRJ_RETENIR = (function () {
       sum: ['Une moyenne.', 'Des parcours différents.'],
       start: 'Départ', end: '1\u00a0an', from: ['Poids', 'de départ'], gain: 'Prise de poids', loss: 'Perte de poids',
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: ['de perte', 'de poids'], gained: ['de prise', 'de poids'], same: 'Poids stable',
-      note: ['Exemples simulés\u00a0:', 'ni de vrais patients, ni la fréquence des\u00a0résultats.'], count: ['100\u00a0parcours simulés', 'Résultats à un an construits à partir des statistiques\u00a0publiées. Trajectoires intermédiaires\u00a0hypothétiques.'],
+      note: ['Exemples simulés, pas de vrais\u00a0patients.', 'Ils ne montrent pas la fréquence des\u00a0résultats.'], count: ['100\u00a0parcours simulés', 'Résultats à un an construits à partir des statistiques\u00a0publiées. Trajectoires intermédiaires\u00a0hypothétiques.'],
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', next: 'Continuer',
       tells: 'Une moyenne ne raconte pas chaque\u00a0parcours.', two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: ['La moyenne décrit un groupe.', 'Elle ne définit pas votre\u00a0parcours.'],
@@ -125,7 +125,7 @@ window.TRJ_RETENIR = (function () {
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year', from: ['Starting', 'weight'], gain: 'Weight gain', loss: 'Weight loss',
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: ['weight', 'loss'], gained: ['weight', 'gain'], same: 'Stable weight',
-      note: ['Simulated examples:', 'not real patients, nor how common each result\u00a0is.'], count: ['100\u00a0simulated journeys', 'One-year results built from the published\u00a0statistics. Paths in between are\u00a0hypothetical.'],
+      note: ['Simulated examples, not real\u00a0patients.', 'They do not show how common each result\u00a0is.'], count: ['100\u00a0simulated journeys', 'One-year results built from the published\u00a0statistics. Paths in between are\u00a0hypothetical.'],
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', next: 'Continue',
       tells: 'An average does not show every\u00a0journey.', two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
       shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: ['An average describes a group.', 'It does not define your\u00a0journey.'],
@@ -147,7 +147,7 @@ window.TRJ_RETENIR = (function () {
       whole: 'See the full spread', axis: 'Number of people out of\u00a0100, by weight\u00a0loss.', star: '*Includes stable weight and weight\u00a0gain.',
       ranges: ['Under 5%*', '5–10%', '10–15%', '15–20%', '20%+'], read: ['Under 5%', '5 to 10%', '10 to 15%', '15 to 20%', '20% or more'] },
   };
-  // One chart in three steps. The scale, the axes and the average never move: a step only adds to
+  // One chart in four steps. The scale, the axes and the average never move: a step only adds to
   // the drawing or fades a part of it. The six journeys are lines of the engine, unchanged, chosen for paths that differ; one ends close
   // to the average, as some people do, without touching its point: it would read as the path of the average. All the lines keep the engine's values at the start and every three months, joined smoothly: only the drawing is softer
   const quarters = line => [0, 1, 2, 3, 4].map(k => line[k * (line.length - 1) / 4]);
@@ -193,11 +193,11 @@ window.TRJ_RETENIR = (function () {
       if (!v && Y(-10) - Y(0) >= 42) words.from.forEach((word, i) => write(grid, x0 - 8, Y(0) - (wide ? 30 : 25) + i * (wide ? 15 : 13), word, { 'text-anchor': 'end', class: 'landmark' }));
     }
     write(grid, x0 + 4, Y(10) - 6, words.gain, { class: 'landmark' });
-    write(grid, x0 + 4, Y(-40) - 8, words.loss, { class: 'landmark' });
     write(grid, x0, y1 + 19, words.start);
     write(grid, wide ? x1 : x1 + 6, y1 + 19, words.end, { 'text-anchor': wide ? 'middle' : 'end' });   // clear of the names beside it
     write(grid, (x0 + x1) / 2, y1 + 38, words.unit, { 'text-anchor': 'middle' });
-    const others = layer('others'), mine = layer('own'), six = layer('six'), mean = layer('mean');
+    const others = layer('others'), mine = layer('own'), six = layer('six'), over = layer('grid'), mean = layer('mean');
+    write(over, x0 + 4, Y(-40) - 8, words.loss, { class: 'landmark clear' });   // over the pale lines, which end lower than the six
     // A name and its figure, then what it measures, beside the end of a line, centred on `y`. The two figures are what the eye meets first
     const long = Math.max(S.loss(MEAN).length, own?.expected ? S.loss(own.expected).length : 0) > 5;
     const line = h < 250 ? 12 : wide ? 19 : 14, size = h < 250 ? (long ? 19 : 21) : wide ? 36 : (long ? 22 : 28);
@@ -209,7 +209,7 @@ window.TRJ_RETENIR = (function () {
     };
     const tall = lines => lines * line + size + 3;
     // Under both figures, what they measure. The names may go down to the last line of the chart, beside "1 year"
-    const names = wide ? 1 : 2, between = h < 250 ? 5 : 8, rows = parts => (wide ? [parts.join(' ')] : parts), said = rows(words.lost), floor = y1 + 30;
+    const names = wide ? 1 : 2, between = h < 250 ? 9 : 10, rows = parts => (wide ? [parts.join(' ')] : parts), said = rows(words.lost), floor = y1 + 30;
     const unit = own?.expected > 0 ? rows(words.gained) : said, height = own?.expected ? tall(names * 2) : (wide ? 2 : 4) * line, side = own?.expected > MEAN ? -1 : 1;
     // The name of the average is beside its point, a little lower where the reader's own name needs the room above it
     const half = tall(names * 2) / 2, middle = Math.max(Y(MEAN), own && side < 0 ? height + between + half : 0);
@@ -398,11 +398,11 @@ window.TRJ_RETENIR = (function () {
     next.classList.toggle('alone', !main);
   }
 
-  let shown = 0;   // when the screen came: a press just after is the second half of a double click on the one before
+  let shown = 0, stepped = 0;   // when the screen came, and the last step of the chart: a press just after is the second half of a double click on the one before
   next.addEventListener('click', event => {
     const pressed = event.target.closest('button');
     if (!pressed || event.detail > 1 || performance.now() - shown < 700) return;   // a slow double tap included: the same place holds another button
-    if (pressed === back) S.back(); else onward[S.screen()][1]();
+    if (pressed === back) S.back(); else if (performance.now() - stepped > 700) onward[S.screen()][1]();
   });
   status.addEventListener('click', event => {
     const pressed = event.target.closest('button');
@@ -439,11 +439,13 @@ window.TRJ_RETENIR = (function () {
   const HOLD = [0, 6500, 8000, 6500];
   function plan(after = HOLD[step]) {
     clearTimeout(timer);
-    if (!reducedMotion && step < 4) timer = setTimeout(() => (document.hidden || document.querySelector('dialog[open]') ? plan(1500) : unfoldChart()), after);
+    if (!reducedMotion && step < 4) timer = setTimeout(() => S.screen() === 'paths' && (document.hidden || document.querySelector('dialog[open]') ? plan(1500) : unfoldChart()), after);
   }
   function unfoldChart() {
     step = reducedMotion && step === 2 ? 4 : step + 1;   // the third only accompanies the lines as they come
-    shown = performance.now();
+    stepped = performance.now();
+    // Lines already there do not come a second time once the animations are back
+    if (status.classList.contains('still')) status.querySelectorAll('.path, .others path').forEach(line => line.classList.add('drawn'));
     status.classList.remove('arrive', 'still');
     addLines();
     writeStep();
