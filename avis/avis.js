@@ -5,7 +5,7 @@
 window.TRJ_AVIS = (function () {
   'use strict';
 
-  const { escapeHTML: esc } = window.TRJ_SCENE;
+  const { escapeHTML: esc, language } = window.TRJ_SCENE;
   const STRINGS = {
     fr: {
       title: 'Votre expérience',
@@ -33,7 +33,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'version 5.9.6 du 26 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
+      version: 'version 5.9.7 du 26 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your experience',
@@ -61,10 +61,37 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'version 5.9.6 of 26 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
+      version: 'version 5.9.7 of 26 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
+    },
+    ro: {
+      title: 'Experiența dumneavoastră',
+      intro: 'Părerea dumneavoastră ne ajută să îmbunătățim\u00a0Trajectify.',
+      questions: ['Ce v‑a atras cel mai mult atenția în această\u00a0experiență?',
+        'Această experiență v‑a schimbat felul în care vedeți rezultatele unui tratament pentru\u00a0slăbire?',
+        'Ce am fi putut face mai clar sau mai\u00a0interesant?'],
+      choices: ['Da, mult', 'Da, puțin', 'Nu, nu prea', 'Nu, deloc'],
+      free: 'Toate răspunsurile sunt\u00a0facultative.', hint: 'Nu scrieți informații personale sau\u00a0medicale.', write: ['Câteva cuvinte…', null, 'Sugestia dumneavoastră…'],
+      auto: 'Niciun răspuns nu este trimis automat.', close: 'Închideți', thanks: 'Vă mulțumim pentru părere',
+      use: 'Dumneavoastră alegeți cui trimiteți răspunsurile. Echipa Trajectify le folosește pe cele pe care le primește pentru a îmbunătăți experiența și le șterge cel târziu la 31\u00a0martie\u00a02027.',
+      warn: ['Este posibil ca răspunsurile dumneavoastră să nu fi fost încă\u00a0trimise.', 'Dacă reluați experiența, ele vor fi\u00a0șterse.', 'Dacă părăsiți această pagină, ele vor fi\u00a0șterse.'],
+      keep: 'Trimiteți răspunsurile', erase: ['Reluați și ștergeți', 'Ieșiți și ștergeți'],
+      whatsapp: 'Trimiteți prin WhatsApp', begin: 'Răspunsurile mele Trajectify:', meta: '„Trimiteți prin WhatsApp” transmite textul către WhatsApp (Meta) imediat ce atingeți acest\u00a0buton.',
+      opened: ['WhatsApp se deschide cu răspunsurile dumneavoastră.', 'Alegeți cui le trimiteți, apoi trimiteți mesajul. Dacă WhatsApp nu se deschide, copiați răspunsurile și lipiți‑le într‑un mesaj sau într‑un e‑mail.'],
+      long: ['Textul dumneavoastră este lung: a fost copiat.', 'În WhatsApp, alegeți cui îl trimiteți, apoi lipiți‑l în mesaj. Dacă WhatsApp nu se deschide, lipiți‑l într‑un alt mesaj sau într‑un e‑mail.'],
+      invite: ['Ajutați‑ne să îmbunătățim Trajectify.', 'Ne interesează ce părere\u00a0aveți.', '3\u00a0întrebări\u00a0· Facultativ', 'Spuneți‑vă părerea'],
+      toShare: 'Trimiteți‑le prin mesaj sau prin e‑mail persoanei de la care ați aflat despre\u00a0Trajectify.',
+      toCopy: 'Copiați răspunsurile, apoi lipiți‑le într‑un mesaj sau într‑un e‑mail către persoana de la care ați aflat despre\u00a0Trajectify.',
+      share: 'Partajați răspunsurile', copy: 'Copiați răspunsurile',
+      learned: 'Partea facultativă („Aflați mai multe”) deschisă înainte de a vă spune părerea', yes: 'da', unread: 'da, nicio rubrică citită', no: 'nu',
+      includes: 'Textul indică și limba, versiunea site‑ului și a testului, precum și rubricile facultative deschise înainte de a vă spune părerea.',
+      view: 'Vedeți răspunsurile',
+      copied: 'Răspunsurile au fost copiate.', paste: 'Lipiți‑le acum într‑un mesaj sau într‑un e‑mail către persoana de la care ați aflat despre\u00a0Trajectify.',
+      shared: 'Verificați dacă părerea dumneavoastră a fost trimisă în aplicația aleasă.',
+      select: 'Copierea nu a funcționat: textul este selectat, copiați‑l manual.',
+      none: '(niciun răspuns)',
+      version: 'în română, versiunea 5.9.7 din 26 decembrie 2026', test: 'link de test', open: 'site public', curve: 'desen', number: 'număr',
     },
   };
-  const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   // One place per question: a text, or the choice made in the second one
   const CHOICE = 1, NONE = ['', null, ''];
   let answers = [...NONE];

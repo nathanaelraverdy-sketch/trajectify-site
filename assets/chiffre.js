@@ -9,7 +9,7 @@
     fr: {
       metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
       metaDescription: 'Indiquez le changement de poids que vous imaginez un an après le début d’un médicament pour perdre du poids, puis découvrez les résultats d’une étude en vie réelle.',
-      about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
+      about: 'À propos et méthode',
       prompt: 'Quel changement de poids imaginez-vous après un\u00a0an\u00a0?',
       promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
       direction: 'Perte ou prise de poids', loss: 'Perte de poids', gain: 'Prise de poids', field: 'Votre chiffre après un an, en %',
@@ -31,7 +31,7 @@
     en: {
       metaTitle: 'The curve test, number version - Trajectify',
       metaDescription: 'Give the weight change you imagine one year after starting weight-loss medication, then discover the findings of a real-world study.',
-      about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
+      about: 'About and method',
       prompt: 'What weight change do you imagine after one\u00a0year?',
       promptSub: 'Imagine starting weight-\u2060loss medication.',
       direction: 'Weight loss or gain', loss: 'Weight loss', gain: 'Weight gain', field: 'Your number after one year, in %',
@@ -49,6 +49,28 @@
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is requested. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       close: 'Close',
+    },
+    ro: {
+      metaTitle: 'Testul curbei, versiunea cu număr - Trajectify',
+      metaDescription: 'Indicați schimbarea de greutate pe care v-o imaginați la un an după începerea unui tratament medicamentos pentru slăbire, apoi descoperiți rezultatele unui studiu în condiții reale.',
+      about: 'Despre proiect și metodă',
+      prompt: 'Ce schimbare de greutate vă imaginați după un\u00a0an?',
+      promptSub: 'Imaginați‑vă că începeți un tratament medicamentos pentru\u00a0slăbire.',
+      direction: 'Scădere sau creștere în greutate', loss: 'Scădere', gain: 'Creștere', field: 'Răspunsul dumneavoastră după un an, în %',
+      ask: 'Din greutatea inițială', notNumber: 'Indicați un număr, de exemplu 12 sau 7,5.',
+      rangeLoss: 'Pentru o scădere, un număr între 0 și\u00a040.', rangeGain: 'Pentru o creștere, un număr între 0 și\u00a015.',
+      confirm: 'Continuați', draw: 'Prefer să desenez o curbă',
+      method: 'Metoda completă și sursele',
+      sections: [
+        ['Proiectul', 'Trajectify este un proiect independent de educație pentru sănătate, bazat pe date publicate. Explorează noi moduri de a arăta variabilitatea rezultatelor unui tratament, cu vizualizări interactive. Prototip educativ gratuit și necomercial: nicio predicție individuală, niciun sfat medical.'],
+        ...window.TRJ_SCENE.study.ro,
+        ['Ce nu arată vizualizarea', 'Ea nu prezice parcursul unei persoane și nu spune nimic despre eficacitatea unui tratament. Răspunsul dumneavoastră este comparat cu media unui grup, niciodată cu o persoană.'],
+        ['Numărul indicat', 'Rămâne pe dispozitivul dumneavoastră. Nu este nici trimis, nici înregistrat.'],
+        ['Măsura', 'Variația greutății, ca procent din greutatea inițială, de la 0 la 12 luni.'],
+        ['Referință', window.TRJ_SCENE.figures.ro],
+      ],
+      footerNote: 'Această vizualizare nu evaluează nici persoane, nici tratamente. Nu se cer date de sănătate. Ea nu înlocuiește sfatul unui specialist în sănătate: nu opriți și nu modificați tratamentul fără să vorbiți cu medicul dumneavoastră.',
+      close: 'Închideți',
     },
   };
 
@@ -103,8 +125,7 @@
     document.querySelector('meta[name=description]').content = t('metaDescription');
     document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     document.querySelectorAll('[data-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.aria)); e.title = t(e.dataset.aria); });
-    $('lang').textContent = t('langCode');
-    $('lang').setAttribute('aria-label', t('langSwitch'));
+    S.writeLanguages(lang);
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
@@ -113,9 +134,8 @@
     field.setAttribute('aria-label', t('field'));
     check();
   }
-  $('lang').addEventListener('click', () => {
-    lang = lang === 'fr' ? 'en' : 'fr';
-    S.saveLanguage(lang);
+  S.onLanguage(chosen => {
+    lang = chosen;
     applyTexts();
   });
 

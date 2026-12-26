@@ -5,7 +5,7 @@
 window.TRJ_RETENIR = (function () {
   'use strict';
 
-  const S = window.TRJ_SCENE, { escapeHTML } = S;
+  const S = window.TRJ_SCENE, { escapeHTML, language } = S;
   // Mean loss at 12 months by treatment status, observed in the study (Gasoyan et al., 2025; n = 6,477).
   // Away from the simulated lines: none of those shows who stopped treatment. Three cards, each with its unit: a bar would read
   // as a share of the people. One year after the START of treatment, no cause, no prediction
@@ -21,6 +21,11 @@ window.TRJ_RETENIR = (function () {
       found: 'People who had stopped treatment had, on average, lost less weight at one\u00a0year.',
       cause: 'This observation does not prove cause and effect, and does not predict your own\u00a0result.',
       doctor: 'Do not change your treatment without talking to your\u00a0doctor.', about: 'About these results' },
+    ro: { title: 'Tratament continuat sau\u00a0oprit', sub: 'Ce s‑a observat după un\u00a0an?',
+      labels: ['Oprire în primele 3\u00a0luni', 'Oprire între 3 și 12\u00a0luni', 'Fără oprirea\u00a0tratamentului'], unit: 'scădere medie în\u00a0greutate',
+      found: 'Persoanele care opriseră tratamentul slăbiseră, în medie, mai puțin la un\u00a0an.',
+      cause: 'Această observație nu dovedește o relație de cauză și efect și nu prezice rezultatul\u00a0dumneavoastră.',
+      doctor: 'Nu modificați tratamentul fără să vorbiți cu medicul\u00a0dumneavoastră.', about: 'Despre aceste rezultate' },
   };
   // The page `why`. Two lists that must not be confused: what results varied with in the study
   // (associations, not causes), then general factors, which it did not weigh. Biology and health come before habits, so that nobody feels blamed
@@ -33,6 +38,10 @@ window.TRJ_RETENIR = (function () {
       studied: ['What the study\u00a0observed', [['pill', 'The medication and its\u00a0dose'], ['calendar', 'Continuing or stopping\u00a0treatment']], 'Observed associations, not proven cause and\u00a0effect.'],
       general: ['Other factors may play a\u00a0part', [['dna', 'Our biology'], ['heart', 'Our\u00a0health'], ['food', 'Our eating\u00a0habits'], ['steps', 'Our physical\u00a0activity']], 'Eating habits and physical activity were not measured in this\u00a0study.'],
       end: 'On its own, weight loss does not reflect the effort a person puts\u00a0in.', about: 'Sources and limits of the study' },
+    ro: { title: 'De ce diferă\u00a0rezultatele?', sub: 'Mai mulți factori pot influența evoluția\u00a0greutății.',
+      studied: ['Ce a observat\u00a0studiul', [['pill', 'Medicamentul și doza\u00a0lui'], ['calendar', 'Continuarea sau oprirea\u00a0tratamentului']], 'Asocieri observate, nu relații dovedite de cauză și\u00a0efect.'],
+      general: ['Pot interveni și alți\u00a0factori', [['dna', 'Biologia\u00a0noastră'], ['heart', 'Starea noastră de\u00a0sănătate'], ['food', 'Alimentația\u00a0noastră'], ['steps', 'Activitatea noastră\u00a0fizică']], 'Alimentația și activitatea fizică nu au fost măsurate în acest\u00a0studiu.'],
+      end: 'Scăderea în greutate nu reflectă, în sine, eforturile unei\u00a0persoane.', about: 'Sursele și limitele studiului' },
   };
   /* Icons: Lucide (lucide.dev). ISC License. Copyright (c) 2026 Lucide Icons and Contributors.
      Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
@@ -75,6 +84,9 @@ window.TRJ_RETENIR = (function () {
     en: { title: 'Understanding the\u00a0average', lead: 'Average weight loss at one\u00a0year', figure: '8.7%', unit: 'of starting\u00a0weight', head: 'In practice',
       example: [['100\u00a0kg', 'At the start'], ['91.3\u00a0kg', 'After losing 8.7%']], made: 'An illustration, not a\u00a0prediction.',
       but: 'An average, not an individual\u00a0result.', others: 'Some people lost more weight, others less. The average does not say which result you will\u00a0have.', about: 'About the study' },
+    ro: { title: 'Să înțelegem\u00a0media', lead: 'Scăderea medie în greutate la un\u00a0an', figure: '8,7%', unit: 'din greutatea\u00a0inițială', head: 'Concret',
+      example: [['100\u00a0kg', 'La început'], ['91,3\u00a0kg', 'După o scădere de 8,7%']], made: 'Exemplu ilustrativ, nu o\u00a0predicție.',
+      but: 'O medie, nu un rezultat\u00a0individual.', others: 'Unele persoane au slăbit mai mult, altele mai puțin. Media nu spune ce rezultat veți obține\u00a0dumneavoastră.', about: 'Despre studiu' },
   };
   // "Behind the data": where the figures come from in ten seconds, then six subjects to open, and all the method
   // in them. The results at one year and the publications have pages of their own; the texts are those of scene.js and sources.js
@@ -91,6 +103,12 @@ window.TRJ_RETENIR = (function () {
       explore: 'Explore in\u00a0detail', parts: { study: ['The reference study', 'Population, treatments studied and results at one\u00a0year.'], built: ['How the journeys are built', 'How the simulations were made.'], people: ['Results at one\u00a0year', 'How weight loss was\u00a0spread.'],
         limits: ['The scientific limits', 'What these data do not allow us to\u00a0conclude.'], studies: ['The scientific publications', '6\u00a0references and what they\u00a0contributed.'], rights: ['Sources and rights of use', 'Transparency, licences and\u00a0independence.'] },
       basis: 'The scientific basis', count: '6\u00a0scientific publications', given: 'What it gives Trajectify', read: 'Read the publication' },
+    ro: { title: 'În spatele\u00a0datelor.', sub: 'Să înțelegem sursele științifice și modul în care au fost construite\u00a0simulările.',
+      study: 'Studiul de\u00a0referință', adults: '6.477\u00a0de\u00a0adulți', real: 'Un studiu în condiții reale despre tratamentele medicamentoase ale obezității.', facts: [['1\u00a0an', 'Urmărirea greutății'], ['8,7%', 'Scădere medie în greutate']], source: 'Gasoyan et\u00a0al. · Obesity · 2025',
+      seen: 'Să înțelegem\u00a0vizualizările', kinds: [['observed', 'Observat', 'Rezultatele publicate în studiu.'], ['simulated', 'Simulat', 'Cele 100\u00a0de\u00a0rezultate la un an, construite pornind de la statisticile publicate.'], ['illustrative', 'Ilustrativ', 'Forma parcursurilor între început și un\u00a0an.']],
+      explore: 'Explorați în\u00a0detaliu', parts: { study: ['Studiul de referință', 'Participanți, tratamente studiate și rezultate la un\u00a0an.'], built: ['Cum sunt construite parcursurile', 'Metodologia simulărilor.'], people: ['Rezultatele la un\u00a0an', 'Distribuția scăderilor în\u00a0greutate.'],
+        limits: ['Limitele științifice', 'Ce nu putem concluziona din aceste\u00a0date.'], studies: ['Publicațiile științifice', '6\u00a0referințe și contribuția\u00a0lor.'], rights: ['Surse și drepturi de utilizare', 'Transparență, licențe și\u00a0independență.'] },
+      basis: 'Bazele științifice', count: '6\u00a0publicații științifice', given: 'Contribuția la Trajectify', read: 'Consultați publicația' },
   };
   // The space "Going further", away from the path: five independent subjects, in any order, from the results to the data. It holds all the science
   // that the path leaves out: simple in front, rich behind
@@ -103,6 +121,10 @@ window.TRJ_RETENIR = (function () {
       ['people', 'bars', 'Results at one\u00a0year', 'Explore how much weight loss\u00a0varied.'], ['mean', 'average', 'Understanding the\u00a0average', 'What the 8.7% figure says, and what it does\u00a0not.'],
       ['why', 'branch', 'Why do results\u00a0differ?', 'What the study observed, and other possible\u00a0factors.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'The average weight losses observed at one\u00a0year.'],
       ['data', 'book', 'Behind the\u00a0data', 'Studies, references and\u00a0simulations.']] },
+    ro: { title: 'Aflați mai multe', text: 'Pentru a înțelege mai bine răspunsurile diferite la tratamentele\u00a0obezității.', cards: [
+      ['people', 'bars', 'Rezultatele la un\u00a0an', 'Explorați diversitatea scăderilor în\u00a0greutate.'], ['mean', 'average', 'Să înțelegem\u00a0media', 'Ce spune cifra de 8,7% și ce nu\u00a0spune.'],
+      ['why', 'branch', 'De ce diferă\u00a0rezultatele?', 'Ce a observat studiul și alți factori\u00a0posibili.'], ['status', 'pill', 'Tratament continuat sau\u00a0oprit', 'Scăderile medii în greutate observate la un\u00a0an.'],
+      ['data', 'book', 'În spatele\u00a0datelor', 'Studii, referințe și\u00a0simulări.']] },
   };
   // The screens of the path. The first two share one chart (`drawPaths`): the reader's expectation, dashed, and the
   // average, a point; then six simulated journeys, as the expectation fades, and the 94 other lines, on request
@@ -129,6 +151,17 @@ window.TRJ_RETENIR = (function () {
       tells: 'An average does not show every\u00a0journey.', two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
       shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: ['An average describes a group.', 'It does not define your\u00a0journey.'],
       again: 'Start again', more: 'Go further' },
+    ro: { back: 'Înapoi', toMenu: 'Înapoi la meniu', toData: 'Înapoi la date', toEnd: 'Înapoi la concluzie',
+      real: 'Și în\u00a0realitate?', after: 'Un studiu în condiții reale pe 6.477\u00a0de\u00a0adulți, la un\u00a0an după începerea unui tratament medicamentos pentru slăbire, fie că l‑au continuat, fie că l‑au\u00a0oprit.', unit: 'Variație față de greutatea inițială (%)', study: 'Despre studiu',
+      ask: 'Ce se ascunde în spatele acestei\u00a0medii?', go: 'Descoperiți parcursurile',
+      sum: ['O medie.', 'Atâtea parcursuri diferite.'],
+      start: 'Început', end: '1\u00a0an', from: ['Greutate', 'inițială'], gain: 'Creștere în greutate', loss: 'Scădere în greutate',
+      own: ['V‑ați', 'imaginat'], average: ['Media', 'observată'], lost: ['scădere', 'în greutate'], gained: ['creștere', 'în greutate'], same: 'Greutate stabilă',
+      note: ['Exemple simulate:', 'nu sunt pacienți reali și nu arată cât de frecvente sunt\u00a0rezultatele.'], count: ['100\u00a0de\u00a0parcursuri simulate', 'Rezultate la un an simulate pe baza statisticilor\u00a0publicate. Traiectorii intermediare\u00a0ipotetice.'],
+      spoken: 'Cele șase parcursuri sunt diferite: unul se încheie deasupra greutății inițiale, altul rămâne stabil, altul crește din nou, parțial, după o scădere, iar trei coboară mai mult sau mai puțin. Sunt exemple: ele nu arată dacă aceste rezultate sunt frecvente.', others: ['Afișați toate parcursurile', 'Afișați mai puține parcursuri'], next: 'Continuați',
+      tells: 'O medie nu arată fiecare parcurs în\u00a0parte.', two: ['Să ne imaginăm două persoane.', '2%', '16%', 'scădere în greutate', 'Media lor', '9%', 'Totuși, niciuna nu a pierdut\u00a09%.', 'Exemplu fictiv'],
+      shown: 'Parcursuri simulate, cu titlu\u00a0ilustrativ.', dot: 'Media\u00a0observată', keep: ['Media descrie un grup.', 'Ea nu vă definește\u00a0parcursul.'],
+      again: 'Reluați experiența', more: 'Aflați mai multe' },
   };
   // The 100 people at one year, one of the optional subjects: one figure, one sentence, 100 shapes, four levels.
   // All the shapes are full, a darker and a paler blue: full and empty would read as success and failure. It opens on the first level, the lowest:
@@ -145,6 +178,10 @@ window.TRJ_RETENIR = (function () {
       ask: 'Explore the levels of weight loss', least: 'At least {v}', note: 'Study results, scaled to 100\u00a0people. No level is a\u00a0target.', about: 'About these results',
       whole: 'See the full spread', axis: 'Number of people in\u00a0100, by weight\u00a0loss.', star: '* Includes stable weight and weight\u00a0gain.',
       ranges: ['Less than 5%*', '5 to under 10%', '10 to under 15%', '15 to under 20%', '20% or\u00a0more'] },
+    ro: { title: 'Rezultatele la un\u00a0an', of: 'din 100\u00a0de\u00a0persoane', said: 'pierduseră cel puțin {v} din greutatea\u00a0inițială.', rest: 'Celelalte pierduseră mai puțin de\u00a0{v}, își păstraseră greutatea sau crescuseră în\u00a0greutate.',
+      ask: 'Explorați nivelurile de scădere în greutate', least: 'Cel puțin {v}', note: 'Rezultatele studiului, raportate la 100\u00a0de\u00a0persoane. Niciun nivel nu este un\u00a0obiectiv.', about: 'Despre aceste rezultate',
+      whole: 'Vedeți distribuția completă', axis: 'Numărul de persoane din\u00a0100, în funcție de scăderea în\u00a0greutate.', star: '* Include greutatea stabilă și creșterea în\u00a0greutate.',
+      ranges: ['Sub\u00a05%*', '5% – sub\u00a010%', '10% – sub\u00a015%', '15% – sub\u00a020%', '20% sau mai\u00a0mult'] },
   };
   // One chart in three steps. The scale, the axes and the average never move: a step only adds to
   // the drawing or fades a part of it. The six journeys are lines of the engine, unchanged, chosen for paths that differ; one ends close
@@ -165,7 +202,6 @@ window.TRJ_RETENIR = (function () {
   })();
   const FADE = 900, STEP = 420;   // ms: the expectation fades; between two lines
   let step = 1, addLines;   // addLines: draws the lines of the step on the chart already there
-  const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   // `glide`: the reader's line comes from where it was drawn, in the geometry of that screen, and its dashes open on the way
   const GLIDE = 750;
   let gliding = 0;
@@ -330,7 +366,7 @@ window.TRJ_RETENIR = (function () {
     },
     data(lang) {
       const { title, sub, study, adults, real, facts, source, seen, kinds, explore, parts } = dataText[lang], [, kindsOf, limits, differ] = S.study[lang];
-      const paragraphs = lines => lines.map(line => `<p>${escapeHTML(line).replace(/^(Observé|Simulé|Illustratif|Observed|Simulated|Illustrative)/, '<strong>$1</strong>')}</p>`).join('');
+      const paragraphs = lines => lines.map(line => `<p>${escapeHTML(line).replace(S.KIND, '<strong>$1</strong>')}</p>`).join('');
       const head = (picture, [name, line]) => `${icon(picture)}<span><strong>${escapeHTML(name)}</strong> ${escapeHTML(line)}</span>`;
       const fold = (picture, part, text) => `<details><summary class="row">${head(picture, parts[part])}${icon('down')}</summary><div class="row-text">${text}</div></details>`;
       const page = (picture, part) => `<button type="button" class="row" data-panel="${part}">${head(picture, parts[part])}${icon('next')}</button>`;
@@ -435,7 +471,7 @@ window.TRJ_RETENIR = (function () {
   const parts = () => [...status.querySelectorAll('details')].map(part => part.open);
   const unfold = open => status.querySelectorAll('details').forEach((part, i) => { part.open = !!open[i]; });
   // After the page's own listener: the language is already changed
-  document.getElementById('lang').addEventListener('click', () => {
+  S.onLanguage(() => {
     if (screen.hidden) return;
     status.classList.remove('arrive');
     status.classList.add('still');
