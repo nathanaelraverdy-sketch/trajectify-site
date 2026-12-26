@@ -13,6 +13,7 @@
 .avis-label span { display: block; margin-bottom: 4px; font-size: .875rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .avis-step .avis-label { outline: none; text-wrap: pretty; }
 .avis-step .send-link { display: block; margin: 2px auto 0; }
+.avis-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; } .avis-ways .send-link { margin-inline: 0; }
 .avis-in { animation: avis-in .28s ease; }
 @keyframes avis-in { from { opacity: 0; } }
 .avis h2 + .avis-hint { margin-bottom: 14px; }
@@ -45,6 +46,21 @@
 .avis .avis-step .avis-label { margin: 6px 0 16px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.025em; }
 .large .avis .avis-step .avis-label { font-size: 1.0625rem; }
 .avis .avis-done { text-wrap: pretty; }
+.avis .avis-done ~ .close { margin-top: 18px; }
+.avis-whatsapp ~ .avis-note { text-align: start; text-wrap: pretty; }
 @media (max-height: 600px) { .avis .avis-step .avis-label { margin: 0 0 8px; font-size: 1.1875rem; line-height: 1.15; } .avis .sheet-body { padding-bottom: calc(6px + env(safe-area-inset-bottom)); } }
 @media (max-height: 480px) and (orientation: landscape) { .avis .act { margin-top: 10px; } .avis .avis-head { margin-top: -8px; } .avis .avis-note { margin-top: 2px; } .avis .avis-step .send-link { margin-top: -4px; } }
-@media (max-height: 600px) { .avis .sheet-body { padding-top: 0; } .avis .avis-head { margin-top: -12px; } .avis .avis-note { margin-top: 5px; line-height: 1.3; } .avis .avis-step .send-link { margin-top: -6px; } .avis .avis-step .choice { min-height: 42px; } }
+@media (max-height: 600px) { .avis .sheet-body { padding-top: 0; } .avis .grabber { margin-top: -6px; margin-bottom: -2px; } .avis .avis-head { margin-top: -12px; } .avis .avis-note { margin-top: 5px; line-height: 1.3; } .avis .avis-step .send-link { margin-top: -6px; } .avis .avis-step .choice { min-height: 42px; } }
+.avis .avis-step p.avis-hint { margin: -6px 0 10px; }
+@media (max-height: 600px) { .avis .avis-step p.avis-hint { margin: 0 0 8px; } }
+/* The three ways to pass on the answers, with the test link: share, WhatsApp, copy */
+.avis .avis-whatsapp { margin-top: 8px; border: 1px solid var(--field); background: var(--surface); color: var(--primary); }
+.avis .avis-whatsapp:disabled { color: var(--muted); }
+.avis .avis-done ~ .avis-copy { display: block; margin: 6px auto 0; }
+.avis .send-link:disabled { opacity: .5; cursor: default; }
+.avis .send-text { max-width: none; }
+.avis .send-text summary { display: flex; width: fit-content; margin-inline: auto; }
+.avis .avis-step .avis-ways .send-link { margin-top: 0; }
+@media (max-height: 600px) { .avis-ways { margin-top: -6px; } .avis .send-text + .avis-ways { margin-top: 0; } }
+@media (max-height: 480px) and (orientation: landscape) { .avis .avis-step p.avis-hint { margin: -6px 0 4px; } .avis .avis-step .send-text + .avis-ways { margin-top: -4px; } .avis .avis-step .avis-label { margin-bottom: 6px; } }
+.large .avis .act .icon { display: none; }

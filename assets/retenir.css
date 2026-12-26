@@ -140,6 +140,8 @@
 .next.alone.long .back { margin-right: 62px; }
 /* Beside "Back" alone, in the same row: it covers no text */
 .remember .next.alone, .remember .next.alone .back { max-width: none; }
+.remember .next .act { max-width: none; }
+.status.question ~ .next.alone { max-width: 440px; }   /* as wide as the answers, and as the buttons before and after */
 .next.alone ~ .below-arrow { right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); width: 50px; height: 50px; }
 .remember .below-arrow[hidden] { display: none; }
 .below-arrow .icon { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--primary); transform: rotate(90deg); }
@@ -214,55 +216,57 @@
 .choice:disabled { cursor: default; opacity: 1; }
 .choice:disabled:not([aria-pressed=true]) { color: var(--muted); }
 .choice:disabled:not([aria-pressed=true]) i { opacity: .4; }
-/* The question of the path, a screen like the others (quiz.js). It starts at the top: once answered, nothing above the answer moves */
-.status.question { justify-content: flex-start; text-align: center; }
+/* The question of the path, a screen like the others (quiz.js) */
+.status.question { text-align: center; }
 .status.question > * { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
 .status .quiz-title { margin-top: 0; font-size: .9375rem; }
 .status.question h2 { margin-top: 4px; font-size: var(--title); }
+.status.question h2 span { display: block; }
+.status.question h2 span + span { margin-top: 10px; }
 .status.question .choices { margin-top: 20px; }
-.status.question .choice { min-height: 56px; max-height: 9rem; }
+.status.question .choice { min-height: 60px; gap: 14px; padding-block: 10px; line-height: 1.3; text-wrap: pretty; }
 .status .quiz-privacy { margin-top: 14px; font-size: .875rem; }
-.quiz-feedback { min-height: 0; overflow: hidden; outline: none; }
-.quiz-open { display: grid; grid-template-rows: 1fr; animation: quiz-open .45s .1s ease-out both; }
-.still .quiz-open { animation: none; }
-@keyframes quiz-open { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
-.status .quiz-feedback > p { margin-top: 18px; font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; color: var(--primary); }
-/* Two people, a brace, and their average, which neither of them reached (mock-up of 2026-12-24) */
-.example { margin-top: 14px; padding: 14px 16px; border-radius: 18px; background: var(--band); }
-.status .example p { margin: 0; font-size: .875rem; line-height: 1.3; }
-.status .example p strong { font-size: 1rem; }
-.example-people { display: grid; grid-template-columns: 1fr 1fr; max-width: 320px; margin: 8px auto 0; }
-.example-person { display: grid; justify-items: center; font-size: .875rem; line-height: 1.2; color: var(--text); }
-.example-person .icon { width: 28px; height: 28px; margin-bottom: 2px; color: var(--sim-strong); }
-.status .example b { font-size: min(1.75rem, 42px); line-height: 1.1; letter-spacing: -.02em; color: var(--primary); }
-.example-brace { display: block; width: 160px; height: 26px; margin: 6px auto 2px; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.status .example .example-average { margin-bottom: 8px; }
+.status.question .quiz-skip { width: auto; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.status.question .quiz-skip[hidden] { display: block; visibility: hidden; }   /* its place is kept */
+/* Two people, a brace, and their average, which neither of them reached (mock-ups of 2026-12-24 and 2026-12-26), after the question */
+.status.two { text-align: center; }
+.status.two > * { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
+.status.two h2 { font-size: var(--title); }
+.example { margin-top: 22px; padding: 20px 16px; border-radius: 22px; background: var(--band); }
+.status .example p { margin: 0; font-size: 1rem; line-height: 1.3; }
+.status .example p strong { font-size: 1.125rem; font-weight: 600; color: var(--primary); }
+.example-people { display: grid; grid-template-columns: 1fr 1fr; max-width: 360px; margin: 16px auto 0; }
+.example-person { display: grid; justify-items: center; font-size: .9375rem; line-height: 1.25; color: var(--muted); }
+.example-person .icon { width: 32px; height: 32px; margin-bottom: 4px; color: var(--sim-strong); }
+.status .example b { font-size: min(2.125rem, 46px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--primary); }
+.example-brace { display: block; overflow: visible; width: 50%; max-width: 180px; height: 30px; margin: 10px auto 6px; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.status .example .example-average { margin-bottom: 14px; }
 .example-average span { display: block; }
-.status .example .example-average b { font-size: min(2.25rem, 47px); }
-/* Once answered, on most phones, the other answers fold away and leave room for the explanation */
-@media (max-height: 780px) {
-  .status.question .choice { transition: min-height .35s ease-out, max-height .35s ease-out, opacity .2s, border-width .35s; }
-  .status.question .answered .choice:not([aria-pressed=true]) { min-height: 0; max-height: 0; padding-block: 0; border-width: 0; opacity: 0; visibility: hidden; overflow: hidden; }
-  .status.question .answered [aria-pressed=true] { border-width: 0; }
+.status .example .example-average b { font-size: min(2.75rem, 54px); }
+.status .example .example-made { margin-top: 12px; font-size: .875rem; }
+@media (max-width: 480px) { .status .example p strong { font-size: 1.0625rem; letter-spacing: -.01em; } }
+.status.quick { transition-duration: .15s; }
+@media (max-height: 700px) { .status.question .choices { margin-top: 14px; } .status.question .choice { min-height: 52px; padding-block: 8px; } }
+@media (max-height: 600px) and (orientation: portrait) {
+  .status .quiz-title { font-size: .875rem; line-height: 1.2; } .status.question h2 { margin-top: 1px; line-height: 1.15; } .status.question h2 span + span { margin-top: 6px; } .status.question .choices { margin-top: 10px; }
+  .status.question .choice { min-height: 48px; font-size: 1rem; } .status .quiz-privacy { margin-top: 8px; } .status.question .quiz-skip { margin-top: 0; }
 }
-@media (max-height: 700px) {
-  .status.question .choices { margin-top: 14px; } .status.question .choice { min-height: 50px; }
-  .status .quiz-feedback > p { margin-top: 12px; font-size: 1rem; } .example { margin-top: 10px; padding: 10px 12px; } .example-person .icon { width: 22px; height: 22px; }
-  .status .example b { font-size: min(1.5rem, 36px); } .status .example .example-average { margin-bottom: 4px; } .status .example .example-average b { font-size: min(1.875rem, 45px); } .example-brace { width: 135px; height: 22px; margin-top: 3px; }
-}
+@media (max-height: 700px) { .example { margin-top: 14px; padding: 14px 12px; } .example-people { margin-top: 10px; } .status .example .example-average { margin-bottom: 8px; } .status .example .example-made { margin-top: 6px; } }
 /* An iPhone with Safari's two bars: the whole example shows above the button */
 @media (max-height: 600px) and (orientation: portrait) {
-  .status .quiz-title { font-size: .875rem; line-height: 1.2; } .status.question h2 { margin-top: 1px; line-height: 1.12; } .status.question .choices { margin-top: 8px; } .status.question .choice { min-height: 44px; }
-  .status .quiz-feedback > p { margin-top: 6px; font-size: .9375rem; line-height: 1.25; } .example { margin-top: 6px; padding-block: 4px; } .example-person .icon { display: none; } .example-people { margin-top: 2px; }
-  .status .example .example-average { margin-bottom: 2px; } .status .example .example-average b { font-size: min(1.5rem, 36px); }
+  .status.two h2 { line-height: 1.12; } .example { margin-top: 10px; padding-block: 10px; } .example-person .icon { width: 26px; height: 26px; margin-bottom: 0; } .example-people { margin-top: 6px; }
+  .status .example b { font-size: min(1.75rem, 42px); } .status .example .example-average b { font-size: min(2.125rem, 46px); } .example-brace { height: 24px; margin: 4px auto 2px; }
 }
-/* Phone held sideways: the question beside its answers */
+/* Phone held sideways: the question beside its answers, the message beside its example */
 @media (max-height: 480px) and (orientation: landscape) {
-  .status.question { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto 1fr; align-content: safe center; column-gap: 24px; }
+  .status.question { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto auto; align-content: safe center; column-gap: 24px; }
   .status.question > * { grid-column: 1; margin-inline: 0; } .status.question h2 { margin-top: 4px; }
-  .status.question > .choices { grid-column: 2; grid-row: 1 / 4; align-self: center; margin-top: 0; } .status.question:has(.quiz-feedback) > .choices { grid-column: 1; grid-row: auto; margin-top: 10px; }
-  .status.question .choice { min-height: 46px; } .status.question > .quiz-open { grid-column: 2; grid-row: 1 / 5; align-self: safe center; } .status .quiz-feedback > p { margin-top: 0; font-size: .9375rem; }
-  .example { margin-top: 5px; padding-block: 5px; }   .example-brace { height: 16px; } .example-person .icon { display: none; } .example-people { margin-top: 2px; } .status .example .example-average { margin-bottom: 2px; } .status .example .example-average b { font-size: min(1.5rem, 36px); }
+  .status.question > .choices { grid-column: 2; grid-row: 1 / 5; align-self: center; margin-top: 0; } .status.question > .quiz-skip { justify-self: center; }
+  .status.question { grid-template-columns: 1fr 1fr; column-gap: 20px; } .status .quiz-title { font-size: .875rem; } .status.question h2 span + span { margin-top: 4px; }
+  .status .quiz-privacy { margin-top: 6px; font-size: .8125rem; line-height: 1.3; } .status.question .quiz-skip { margin-top: 0; } .status.question .choice { font-size: 1rem; }
+  .status.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; align-content: safe center; column-gap: 24px; } .status.two > * { margin: 0; }
+  .example { padding-block: 8px; } .example-people { margin-top: 2px; } .example-person { font-size: .875rem; } .example-person .icon { display: none; } .example-brace { height: 18px; margin-block: 2px; }
+  .status .example b { font-size: min(1.5rem, 36px); } .status .example .example-average { margin-bottom: 2px; } .status .example .example-average b { font-size: min(1.75rem, 42px); } .status .example .example-made { margin-top: 2px; }
 }
 @media (max-height: 600px) and (orientation: portrait) { .status.people.below { -webkit-mask-image: none; mask-image: none; } }
 /* From the drawing to the average: the reader's line glides (retenir.js), the words and the scale come with it, its name and the average last */
@@ -270,7 +274,7 @@
 .arrive .paths-head, .arrive .paths-feet, .arrive .grid, .arrive .paths-legend { animation: fadein .5s .1s ease-out both; }
 .arrive .own > :not(.user) { animation: fadein .35s .65s ease-out both; }
 .arrive .mean { animation: fadein .5s .95s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .quiz-open { animation-name: fadein; } .status.question .choice, .paths-foot.first { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .paths-foot.first { transition: none; } }
 /* Large texts (`large`, theme.js): the buttons under the page instead of over it, the names of the chart under it, one column */
 .paths-legend { display: none; }
 .large .remember:not([hidden]) { display: flex; flex-direction: column; }
