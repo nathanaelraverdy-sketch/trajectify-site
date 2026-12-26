@@ -360,7 +360,7 @@ window.TRJ_SCENE = (function () {
   // a preference the visitor asked for, nothing persistent (TRJ-V0-004).
   function saveLanguage(lang) { try { sessionStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ } }
 
-  // The test link (?test): the same path, with the questions of the user test before the closing message. Nothing more is recorded or sent.
+  // The test link (?test): the same site; only the first line of the text that the reader may share tells the two apart. Nothing more is recorded or sent.
   // It follows the reader to the other version, and the legal pages open beside it
   const testing = new URLSearchParams(location.search).has('test');
   if (testing) document.querySelectorAll('.brand, .other-way').forEach(link => {
@@ -369,7 +369,7 @@ window.TRJ_SCENE = (function () {
     link.href = to.href;
   });
 
-  // A picture, not a chart: journeys without a scale or a figure, on the welcome and last screens. One goes up, one stays level: not every journey is a loss
+  // A picture, not a chart: journeys without a scale or a figure, on the welcome screen. One goes up, one stays level: not every journey is a loss
   const CURVES = `<svg class="curves" viewBox="0 0 320 130" aria-hidden="true"><path class="curves-grid" d="M6 34H314M6 62H314M6 90H314M6 118H314"/>${
     ['C90 40 180 46 312 10', 'C100 40 210 30 312 37', 'C90 52 190 66 312 64', 'C80 66 180 92 312 92', 'C70 80 170 118 312 122'].map(d => `<path d="M8 34${d}"/><circle cx="312" cy="${d.split(' ').at(-1)}" r="4"/>`).join('')}<circle cx="8" cy="34" r="5"/></svg>`;
 
