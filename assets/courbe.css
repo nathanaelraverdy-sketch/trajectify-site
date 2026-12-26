@@ -51,9 +51,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .top, .top-end { gap: 4px }
   .brand { gap: 5px }
 }
-/* Two languages beside "i": they stand closer together than the other buttons */
-.pick-lang + .pick-lang { margin-left: -8px; }
-@media (max-width: 389px) { .pick-lang + .pick-lang { margin-left: -4px; } }
 @media (max-width: 300px) { .brand span { display: none } .brand { min-width: 44px; } }
 /* Text slot: the question, then the result, in the same place (fixed height, so the chart never moves) */
 .slot { position: relative; height: 6.875rem; margin-top: 6px; }
