@@ -109,26 +109,26 @@ window.TRJ_RETENIR = (function () {
   // average, a point; then six simulated journeys, as the expectation fades; then the 94 other lines, a few at a time, and what to keep of them
   const pathText = {
     fr: { back: 'Retour', toMenu: 'Retour au menu', toData: 'Retour aux données', toEnd: 'Retour à la conclusion',
-      after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes, un\u00a0an après le début d’un traitement médicamenteux pour perdre du poids, qu’ils l’aient poursuivi ou\u00a0arrêté.', unit: 'Variation du poids initial (%)', study: 'À propos de l’étude',
-      names: ['La moyenne observée', 'Quelques parcours différents', 'Toute la diversité des résultats\u00a0simulés'], first: '8,7\u00a0% à un\u00a0an', replay: 'Revoir',
+      after: '6\u00a0477\u00a0adultes suivis en vie\u00a0réelle', unit: 'Variation du\u00a0poids', scale: 'Variation du poids initial (%)', study: 'À propos de l’étude',
+      names: ['La moyenne observée', 'Quelques parcours différents', 'Toute la diversité des résultats\u00a0simulés'], first: 'Un\u00a0an après le début d’un traitement médicamenteux pour perdre du poids, poursuivi ou\u00a0arrêté.', replay: 'Revoir',
       sum: ['Une moyenne.', 'Des parcours différents.'],
-      start: 'Départ', end: '1\u00a0an', from: ['Poids', 'de départ'], gain: 'Prise de poids', loss: 'Perte de poids',
+      start: 'Départ', end: '1\u00a0an',
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: ['de perte', 'de poids'], gained: ['de prise', 'de poids'], same: 'Poids stable',
-      note: ['Exemples simulés, pas de vrais\u00a0patients.', 'Ils ne montrent pas la fréquence des\u00a0résultats.'], count: ['100\u00a0parcours simulés', 'Résultats à un an construits à partir des statistiques\u00a0publiées. Trajectoires intermédiaires\u00a0hypothétiques.'],
+      note: ['Exemples simulés, pas de vrais\u00a0patients.', 'Ils ne montrent pas la fréquence des\u00a0résultats.'], count: '100\u00a0parcours simulés à partir de résultats publiés à un\u00a0an. Trajectoires intermédiaires\u00a0hypothétiques.',
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', next: 'Continuer',
       tells: 'Une moyenne ne raconte pas chaque\u00a0parcours.', two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
-      shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: ['La moyenne décrit un groupe.', 'Elle ne définit pas votre\u00a0parcours.'],
+      shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: 'La moyenne ne définit pas votre\u00a0parcours.',
       again: 'Recommencer l’expérience', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
-      after: 'A real-world study of 6,477\u00a0adults, one\u00a0year after starting medication to lose weight, whether they had continued or stopped\u00a0it.', unit: 'Change from starting weight (%)', study: 'About the study',
-      names: ['The observed average', 'A few different journeys', 'The full range of simulated\u00a0results'], first: '8.7% at one\u00a0year', replay: 'Watch again',
+      after: '6,477\u00a0adults in a real-world\u00a0study', unit: 'Weight\u00a0change', scale: 'Change from starting weight (%)', study: 'About the study',
+      names: ['The observed average', 'A few different journeys', 'The full range of simulated\u00a0results'], first: 'One\u00a0year after starting medication to lose weight, whether continued or\u00a0stopped.', replay: 'Watch again',
       sum: ['One average.', 'Many journeys.'],
-      start: 'Start', end: '1\u00a0year', from: ['Starting', 'weight'], gain: 'Weight gain', loss: 'Weight loss',
+      start: 'Start', end: '1\u00a0year',
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: ['weight', 'loss'], gained: ['weight', 'gain'], same: 'Stable weight',
-      note: ['Simulated examples, not real\u00a0patients.', 'They do not show how common each result\u00a0is.'], count: ['100\u00a0simulated journeys', 'One-year results built from the published\u00a0statistics. Paths in between are\u00a0hypothetical.'],
+      note: ['Simulated examples, not real\u00a0patients.', 'They do not show how common each result\u00a0is.'], count: '100\u00a0journeys simulated from published one\u2011year\u00a0results. Paths in between are\u00a0hypothetical.',
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', next: 'Continue',
       tells: 'An average does not show every\u00a0journey.', two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
-      shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: ['An average describes a group.', 'It does not define your\u00a0journey.'],
+      shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: 'The average does not define your\u00a0journey.',
       again: 'Start again', more: 'Go further' },
   };
   // The 100 people at one year, one of the optional subjects: one figure, one sentence, 100 shapes, four levels.
@@ -179,25 +179,21 @@ window.TRJ_RETENIR = (function () {
     const { width: w, height: h, left, top } = svg.getBoundingClientRect(), large = document.documentElement.classList.contains('large'), wide = w > 480;
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     // As wide as the names at its sides allow: they stay out of it, so that they never hide a line
-    const x0 = 66, x1 = w - (large ? 24 : wide ? 140 : 88), y1 = h - 44, name = x1 + 18;
+    const x0 = 66, x1 = w - (large ? 24 : wide ? 140 : 88), y1 = h - 24, name = x1 + 18;
     const Y = v => 4 + (TOP - v) / (TOP - LOW) * (y1 - 4);
     const layer = cls => el('g', { class: cls }, svg);
     const write = (parent, x, y, text, attrs = {}) => { el('text', { x, y, ...attrs }, parent).textContent = text; };
     const curve = values => drawn(values.map(Y), x0, x1);
-    // Scale. The three landmarks are words of the scale, away from the lines: weight gain, starting weight, weight loss
+    // Scale: the percentages, and once what they measure, above them, away from the lines
     const grid = layer('grid'), space = language() === 'fr' ? '\u00a0' : '';
     for (const v of [10, 0, -10, -20, -30, -40]) {
       el('line', { x1: x0, x2: x1, y1: Y(v), y2: Y(v), class: v ? 'gridline' : 'zero' }, grid);
       write(grid, x0 - 8, Y(v) + 4, `${v > 0 ? '+' : v ? '−' : ''}${Math.abs(v)}${space}%`, { 'text-anchor': 'end' });
-      // The starting weight is named above its 0 %, where the lines of the scale leave the room
-      if (!v && Y(-10) - Y(0) >= 42) words.from.forEach((word, i) => write(grid, x0 - 8, Y(0) - (wide ? 30 : 25) + i * (wide ? 15 : 13), word, { 'text-anchor': 'end', class: 'landmark' }));
     }
-    write(grid, x0 + 4, Y(10) - 6, words.gain, { class: 'landmark' });
+    write(grid, 0, Y(10) - 12, words.unit);
     write(grid, x0, y1 + 19, words.start);
     write(grid, wide ? x1 : x1 + 6, y1 + 19, words.end, { 'text-anchor': wide ? 'middle' : 'end' });   // clear of the names beside it
-    write(grid, (x0 + x1) / 2, y1 + 38, words.unit, { 'text-anchor': 'middle' });
-    const others = layer('others'), mine = layer('own'), six = layer('six'), over = layer('grid'), mean = layer('mean');
-    write(over, x0 + 4, Y(-40) - 8, words.loss, { class: 'landmark clear' });   // over the pale lines, which end lower than the six
+    const others = layer('others'), mine = layer('own'), six = layer('six'), mean = layer('mean');
     // A name and its figure, then what it measures, beside the end of a line, centred on `y`. The two figures are what the eye meets first
     const long = Math.max(S.loss(MEAN).length, own?.expected ? S.loss(own.expected).length : 0) > 5;
     const line = h < 250 ? 12 : wide ? 19 : 14, size = h < 250 ? (long ? 19 : 21) : wide ? 36 : (long ? 22 : 28);
@@ -209,7 +205,7 @@ window.TRJ_RETENIR = (function () {
     };
     const tall = lines => lines * line + size + 3;
     // Under both figures, what they measure. The names may go down to the last line of the chart, beside "1 year"
-    const names = wide ? 1 : 2, between = h < 250 ? 9 : 10, rows = parts => (wide ? [parts.join(' ')] : parts), said = rows(words.lost), floor = y1 + 30;
+    const names = wide ? 1 : 2, between = h < 250 ? 9 : 10, rows = parts => (wide ? [parts.join(' ')] : parts), said = rows(words.lost), floor = y1 + 20;
     const unit = own?.expected > 0 ? rows(words.gained) : said, height = own?.expected ? tall(names * 2) : (wide ? 2 : 4) * line, side = own?.expected > MEAN ? -1 : 1;
     // The name of the average is beside its point, a little lower where the reader's own name needs the room above it
     const half = tall(names * 2) / 2, middle = Math.max(Y(MEAN), own && side < 0 ? height + between + half : 0);
@@ -255,12 +251,12 @@ window.TRJ_RETENIR = (function () {
   }
   // What the step says around the chart, which stays where it is
   function writeStep() {
-    const words = pathText[language()], names = [words.gain, words.from.join(' '), words.loss].join(', ');
+    const words = pathText[language()];
     const mean = `${words.average.join(' ')} ${S.loss(MEAN)} ${words.lost.join(' ')}`, own = S.own;
     const mine = own && `${words.own.join(' ')} ${own.expected ? `${S.loss(own.expected)} ${(own.expected < 0 ? words.lost : words.gained).join(' ')}` : words.same}`;
     for (const n of [1, 2, 3, 4]) status.classList.toggle(`step-${n}`, n === step);
-    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.unit}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.note.join(' ')} ${step > 2 ? `${words.count.join('. ')} ` : ''}${names}. ${words.spoken} ${mean}`}`);
-    status.querySelector('.paths-said').textContent = [`${words.names[0]}. ${words.first}`, `${words.names[1]}. ${words.note.join(' ')}`, `${words.names[2]}. ${words.count.join('. ')}`, words.keep.join(' ')][step - 1];
+    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.scale}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.note.join(' ')} ${step > 2 ? `${words.count} ` : ''}${words.spoken} ${mean}`}`);
+    status.querySelector('.paths-said').textContent = [`${words.names[0]}. ${words.first}`, `${words.names[1]}. ${words.note.join(' ')}`, `${words.names[2]}. ${words.count}`, words.keep][step - 1];
     status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, own.expected ? S.loss(own.expected) : words.same, own.expected ? (own.expected < 0 ? words.lost : words.gained) : [], 'mine'], [words.average, S.loss(MEAN), words.lost, 'theirs']]
       .filter(Boolean).map(([name, figure, unit, cls]) => `<p class="${cls}">${escapeHTML(name.join(' '))} <b>${escapeHTML(figure)}</b> ${escapeHTML(unit.join(' '))}</p>`).join('');
   }
@@ -284,8 +280,8 @@ window.TRJ_RETENIR = (function () {
       const at = (steps, html, cls) => `<p class="${cls} ${steps.map(n => `on-${n}`).join(' ')}">${html}</p>`;
       return `<div class="paths-head"><h2 tabindex="-1">${sentences(sum)}</h2><p class="paths-text">${escapeHTML(after)}</p></div>
         <svg class="chart paths-chart" role="img"></svg><div class="paths-legend" aria-hidden="true"></div>
-        <div class="paths-feet" aria-hidden="true"><div>${names.map((name, i) => at([i + 1], escapeHTML(name), 'paths-name')).join('')}${at([4], sentences(keep), 'paths-name')}</div>
-          <div>${at([1], escapeHTML(first), 'paths-note')}${at([2], sentences(note), 'paths-note')}${at([3, 4], `<strong>${escapeHTML(count[0])}.</strong> ${escapeHTML(count[1])}`, 'paths-count')}</div></div>
+        <div class="paths-feet" aria-hidden="true"><div>${names.map((name, i) => at([i + 1], escapeHTML(name), 'paths-name')).join('')}${at([4], escapeHTML(keep), 'paths-name')}</div>
+          <div>${at([1], escapeHTML(first), 'paths-note')}${at([2], sentences(note), 'paths-note')}${at([3, 4], escapeHTML(count), 'paths-count')}</div></div>
         <p class="spoken paths-said" aria-live="polite"></p>
         <div class="paths-links"><button type="button" class="learn-link about-study" data-info="average">${icon('info')}${escapeHTML(study)}</button><button type="button" class="learn-link replay on-4" data-act="replay">${icon('replay')}${escapeHTML(replay)}</button></div>`;
     },
