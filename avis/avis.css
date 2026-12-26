@@ -34,7 +34,7 @@
   font: inherit; line-height: 1.4; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
 .send-link { flex: none; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-height: 700px) { .send-text { margin-top: 0; } }
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .avis .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--grid); } .avis .choice { border: 0; background: var(--surface); } .avis .choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .avis .act { margin-top: 4px; height: 44px; } .avis .avis-note { margin-top: 6px; }
 }
@@ -48,7 +48,7 @@
 .avis-whatsapp ~ .avis-note { text-align: start; text-wrap: pretty; }
 @media (max-height: 700px) { .avis .avis-step .avis-label { margin: 0 0 12px; font-size: 1.25rem; } .avis .avis-intro { margin-bottom: 8px; } .avis .avis-step textarea { min-height: 46px; } }
 @media (max-height: 600px) { .avis .avis-step .avis-label { margin: 0 0 8px; font-size: 1.1875rem; line-height: 1.15; } .avis .sheet-body { padding-bottom: calc(6px + env(safe-area-inset-bottom)); } }
-@media (max-height: 480px) and (orientation: landscape) { .avis .act { margin-top: 10px; } .avis .avis-head { margin-top: -8px; } .avis .avis-note { margin-top: 2px; } .avis .avis-step .send-link { margin-top: -4px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .avis .act { margin-top: 10px; } .avis .avis-head { margin-top: -8px; } .avis .avis-note { margin-top: 2px; } .avis .avis-step .send-link { margin-top: -4px; } }
 @media (max-height: 600px) { .avis .sheet-body { padding-top: 0; } .avis .grabber { margin-top: -6px; margin-bottom: -2px; } .avis .avis-head { margin-top: -12px; } .avis .avis-note { margin-top: 5px; line-height: 1.3; } .avis .avis-step .send-link { margin-top: -6px; } .avis .avis-step .choice { min-height: 44px; } }
 .avis .avis-intro { margin: 2px 0 14px; font-size: .9375rem; color: var(--muted); }
 .avis .avis-step textarea { min-height: 72px; } .avis textarea::placeholder { color: var(--muted); opacity: 1; }
@@ -63,7 +63,7 @@
 .avis .send-text summary { display: flex; width: fit-content; margin-inline: auto; }
 .avis .avis-step .avis-ways .send-link { margin-top: 0; }
 @media (max-height: 600px) { .avis-ways { margin-top: -6px; } .avis .send-text + .avis-ways { margin-top: 0; } }
-@media (max-height: 480px) and (orientation: landscape) { .avis .avis-step .send-text + .avis-ways { margin-top: -4px; } .avis .avis-step .avis-label { margin-bottom: 6px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .avis .avis-step .send-text + .avis-ways { margin-top: -4px; } .avis .avis-step .avis-label { margin-bottom: 6px; } }
 .large .avis .act .icon { display: none; }
 /* Between two contents, the sheet slides: its own colour goes on under it, never a shadow */
 dialog.avis { box-shadow: 0 160px 0 var(--bg), 0 320px 0 var(--bg), 0 480px 0 var(--bg), 0 640px 0 var(--bg), 0 800px 0 var(--bg), 0 960px 0 var(--bg), 0 1120px 0 var(--bg); }
@@ -77,3 +77,5 @@ dialog.avis { box-shadow: 0 160px 0 var(--bg), 0 320px 0 var(--bg), 0 480px 0 va
   .avis .avis-step:has(textarea) .act { height: 44px; margin-top: 6px; } .avis .avis-step:has(textarea) .avis-note { margin-top: 4px; line-height: 1.25; }
   .avis .avis-step .send-text { margin-block: -6px; } .avis .sheet-body:has(.avis-done) { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
 }
+.avis .avis-erase { margin-top: 8px; border: 1px solid var(--field); background: var(--surface); color: var(--primary); }
+@media (max-height: 600px) and (orientation: portrait) { .avis .avis-step:has(.send-text) .avis-label { line-height: 1.1; } .avis .avis-step .send-text { margin-block: -10px; } .avis .avis-step .send-text + .avis-ways { margin-top: -6px; } .avis .avis-step:has(.send-text) .avis-note { line-height: 1.2; } }

@@ -1,4 +1,4 @@
-// "Scientific sources and reuse" (Violeta's text of 2026-12-25). Shown on the page "Behind the data"
+// "Scientific sources and reuse". Shown on the page "Behind the data"
 // (retenir.js). The title of the article names two medicines: only there (build.mjs)
 window.TRJ_SOURCES = (function () {
   'use strict';

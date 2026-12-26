@@ -1,14 +1,13 @@
-# Public repository (GitHub Pages): only the public site is tracked.
-# Everything else in this folder (notes, e-mails, data, archives, essais, documents) stays local.
+# Only the files of the public site are tracked
 /*
 !/.gitignore
 !/.github/
+!/README.md
 !/package.json
 !/build.mjs
 !/preview.mjs
 !/preview/
 !/avis/
-!/CLAUDE.md
 !/index.html
 !/chiffre.html
 !/courbe.html

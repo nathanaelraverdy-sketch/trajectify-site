@@ -10,7 +10,7 @@
 }
 @media (max-height: 700px) { :root { --title: min(1.5rem, 36px); } }
 @media (max-height: 640px), (max-width: 359px) { :root { --title: min(1.375rem, 33px); } }
-@media (max-height: 480px) and (orientation: landscape), (max-width: 300px) { :root { --title: min(1.25rem, 30px); } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px), (max-width: 300px) { :root { --title: min(1.25rem, 30px); } }
 [data-theme="dark"] {
   --soft: #7fabd9;
   --sim-strong: #7fabd9;
@@ -31,6 +31,8 @@
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
 body { background: var(--bg); color: var(--text); font-family: 'Inter Tight', system-ui, sans-serif; font-size: 1rem; line-height: 1.4;
   -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; }
+.status, .welcome { -webkit-user-select: text; user-select: text; }   /* what can be read can be copied; not the buttons nor the charts */
+:is(.status, .welcome) :is(button, summary, svg) { -webkit-user-select: none; user-select: none; }
 [hidden] { display: none !important; }
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* The single screen */
@@ -61,7 +63,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .prompt-do:is(.strong, .warn) { color: var(--own); }
 /* Short screens: smaller texts, so that they end above the chart */
 @media (max-width: 359px) { .slot { height: 100px; } }
-@media (max-height: 480px) and (orientation: landscape) { .slot { height: 62px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .slot { height: 62px; } }
 /* The welcome screen, in place of everything under the header */
 .welcome { position: absolute; z-index: 2; inset: 60px 0 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text);
   display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; overflow-y: auto; }
@@ -95,7 +97,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .area > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .foot { height: 9.375rem; display: grid; align-content: center; gap: 8px; position: relative; }
 .next { position: absolute; inset: 0; display: grid; place-items: end center; }
-@media (max-height: 480px) and (orientation: landscape) { .foot { height: 84px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .foot { height: 84px; } }
 /* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
 .draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 1rem; }
@@ -132,7 +134,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .chart .start { fill: var(--own); }
 @media (min-width: 900px) { .chart text { font-size: 14px; } }
 .chart .tag { font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; transition: opacity .5s; }
-.chart .pulse { fill: none; stroke: var(--own); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
+.chart .pulse { fill: none; stroke: var(--own); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out 3 both; }
 @keyframes pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(2.3); opacity: 0; } }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chart .pulse { animation: none; opacity: 0; } }
@@ -140,12 +142,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 dialog.sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 86dvh; background: var(--bg); color: var(--text);
   border-radius: 24px 24px 0 0; -webkit-user-select: text; user-select: text; }
 dialog.sheet::backdrop { background: var(--scrim); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-dialog.sheet[open] { animation: rise .28s ease-out; }
-dialog.sheet.leaving { transform: translateY(40px); opacity: 0; transition: transform .2s ease-in, opacity .2s ease-in; }
-dialog.sheet::backdrop { animation: fadein .28s ease-out; transition: opacity .2s; }
+/* It comes from below the screen and goes back there, never see-through: two texts would show at once */
+dialog.sheet[open] { animation: rise .3s cubic-bezier(.2, .7, .3, 1); }
+dialog.sheet.leaving { transform: translateY(100%); transition: transform .24s ease-in; }
+dialog.sheet::backdrop { animation: fadein .3s ease-out; transition: opacity .24s; }
 dialog.sheet.leaving::backdrop { opacity: 0; }
 dialog:focus, dialog:focus-visible { outline: none; }
-@keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { transform: translateY(100%); } }
 .sheet-body { padding: 18px 20px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; max-height: 86dvh; overscroll-behavior: contain; }
 .grabber { width: 120px; height: 29px; margin: -12px auto 2px; border: solid transparent; border-width: 12px 40px; border-radius: 0; background: linear-gradient(var(--grid), var(--grid)) content-box; background-clip: padding-box; touch-action: none; cursor: grab; }   /* a small bar, a large place for the finger */
 .sheet h2 { font-size: min(1.375rem, 33px); font-weight: 600; letter-spacing: -.02em; color: var(--primary); margin: 0 0 4px; }
@@ -179,7 +182,7 @@ dialog:focus, dialog:focus-visible { outline: none; }
 .chart .goal.wait { stroke-width: 2.4; opacity: 1; }
 .chart .go-on { fill: var(--own); font-size: 15px; }
 .chart .end-dot { fill: var(--own); }
-.chart .end-dot.wait { animation: wait 1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.chart .end-dot.wait { animation: wait 1s ease-in-out 5; transform-box: fill-box; transform-origin: center; }
 @keyframes wait { 50% { transform: scale(1.8); } }
 /* The feedback sheets (avis/) */
 dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
@@ -220,9 +223,13 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
   .foot:has(#number-foot) { height: 62px; }
 }
 @media (max-height: 520px) and (orientation: portrait) { .slot:has(~ .area .entry) { height: 62px; } .slot:has(~ .area .entry) .prompt-sub { display: none; } }
-@media (max-height: 480px) and (orientation: landscape) { .entry-ways button { height: 44px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .entry-ways button { height: 44px; } }
+/* A very low window: the drawing keeps its height, and the page scrolls around it */
+@media (max-height: 360px) { :root:not(.large) .app:not(:has(.away, .entry)) { grid-template-rows: auto auto 170px auto; overflow-y: auto; } }
+/* High contrast: backgrounds are gone, so an outline shows what is chosen */
+@media (forced-colors: active) { .entry-ways [aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .act { border: 1px solid ButtonText; } .grabber { border-color: Canvas; background: CanvasText content-box; } }
 /* The welcome screen on a phone held sideways: its button first, the picture beside the words */
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   #welcome:not([hidden]) { display: grid; grid-template-columns: 1fr 1.3fr; align-content: safe center; column-gap: 28px; }
   #welcome > * { grid-column: 2; justify-self: center; }
   #welcome-curves { grid-area: 1 / 1 / 6 / 2; align-self: center; margin: 0; }
@@ -232,7 +239,7 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .slot:not(.away), .area:not(.away), .foot:not(.away) { animation: fadein .35s ease-out; }
 /* Reduced motion: light fades only */
 @media (prefers-reduced-motion: reduce) {
-  dialog.sheet[open] { animation: fadein .2s ease-out; } dialog.sheet.leaving { transform: none; }
+  dialog.sheet[open] { animation: fadein .2s ease-out; } dialog.sheet.leaving { transform: none; opacity: 0; transition: none; }
   .chart .end-dot.wait { animation: none; }
 }
 /* Large texts, or a page enlarged to 150 % and more (`large`, theme.js): every screen may scroll, buttons grow with their words */
@@ -253,4 +260,4 @@ dialog.quiz, .quiz .sheet-body { max-height: 92dvh; }
 .large .welcome { justify-content: flex-start; }
 .large .choice, .large .level { height: auto; padding-block: 8px; }
 @media (max-width: 300px) { .large .entry-ways, .large .example-people { grid-template-columns: 1fr; } }
-@media (max-height: 480px) and (orientation: landscape) { .welcome .legal-links, .status .legal-links { margin-block: -10px; } .welcome { padding-bottom: 6px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .welcome .legal-links, .status .legal-links { margin-block: -10px; } .welcome { padding-bottom: 6px; } }

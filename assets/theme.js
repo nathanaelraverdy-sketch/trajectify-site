@@ -1,5 +1,5 @@
-// The text follows the size set on the device (audit of 5.8.6). Browsers apply theirs to `rem`; on an iPhone, only the system's own text style
-// knows it: 17 px at the usual size. Up to twice as large. From a sixth larger, or in a page enlarged to 150 %, `large` lets every screen scroll
+// The text follows the size set on the device. Browsers apply theirs to `rem`; on an iPhone, only the system's own text style
+// knows it: 17 px at the usual size. Up to twice as large. From a sixth larger, or in a page enlarged to 150 % and more, `large` lets every screen scroll
 (() => {
   const root = document.documentElement;
   function size() {
@@ -12,7 +12,7 @@
       probe.remove();
       if (scale > 1) root.style.fontSize = `${scale * 100}%`;
     }
-    root.classList.toggle('large', parseFloat(getComputedStyle(root).fontSize) > 18.5 || innerWidth <= 300);
+    root.classList.toggle('large', parseFloat(getComputedStyle(root).fontSize) > 18.5 || innerWidth <= 300 || innerHeight <= 260);
   }
   size();
   addEventListener('resize', size);

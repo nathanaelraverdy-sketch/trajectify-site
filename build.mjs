@@ -1,10 +1,9 @@
 // Builds dist/: the only folder that is published (GitHub Pages, .github/workflows/pages.yml).
-// Only the public pages and assets listed here are copied. E-mail tools, the Google script, archives
-// and notes are never published.
+// Only the public pages and assets listed here are copied.
 import { cpSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync } from 'node:fs';
 
 // The optional feedback, on the last screen, with the buttons to pass on one's own answers (avis/).
-// false: the site goes without them and its privacy policy says so, for a presentation such as Pitchfest.
+// false: the site goes without them and its privacy policy says so.
 const FEEDBACK = true;
 
 const FILES = [
@@ -37,7 +36,7 @@ const checked = (path, reason, text) => (
   : path === 'chiffre.html' && reason === 'form' ? text.replace('<input id="number" type="text" inputmode="decimal"', '')
   // The list of studies keeps their published titles, which may name medicines
   : ['assets/scene.js', 'assets/sources.js'].includes(path) && reason === 'medicine or trial name' ? text.replace(/\barticle: '[^'\n]*'/g, '')
-    // and "About the study" names the two it covers, once in each language (audit of 5.8.2)
+    // and "About the study" names the two it covers, once in each language
     .replace('deux médicaments, le sémaglutide et le tirzépatide', '').replace('two medications, semaglutide and tirzepatide', '')
   : text);
 
@@ -74,4 +73,4 @@ if (problems.length) {
 }
 console.log(`dist/ ready: ${FILES.length} files published:`);
 for (const dest of published) console.log('  ' + dest);
-console.log('Nothing else is published (no conformite/, archives/, emails/, google/, notes).');
+console.log('Nothing else is published.');

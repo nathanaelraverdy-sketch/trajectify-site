@@ -1,7 +1,6 @@
 // "Le test de la courbe", curve version: one full screen, no scrolling, as few words as possible.
 // The visitor draws the weight curve they imagine over one year and goes on. The average of the study joins it on the
 // next screen (retenir.js); "Back" leads here again, with the drawing as it was left.
-// Earlier version (with the questionnaire, kept for later): archives/courbe-v1/.
 (function () {
   'use strict';
 
@@ -48,14 +47,14 @@
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       method: 'Full method and sources',
       sections: [
-        ['The project', 'Trajectify is an independent, evidence-based health education project. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
+        ['The project', 'Trajectify is an independent health education project, based on published data. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
         ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person\'s profile.'],
         ['Your drawing', 'It stays on your device.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', window.TRJ_SCENE.figures.en],
       ],
-      footerNote: 'This visualisation does not assess a person or a treatment. No health data is asked. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
+      footerNote: 'This visualisation does not assess a person or a treatment. No health data is requested. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
       close: 'Close',
     },
   };
@@ -198,6 +197,7 @@
     pointer = null;
     if (state.last >= NEARLY && !done()) { drawTo(N - 1, state.values[state.last]); redrawUser(); }
     askForRest();
+    if (done()) $('draw-next').scrollIntoView({ block: 'nearest' });   // in a very low window, the button is further down
   };
   svg.addEventListener('pointerup', endStroke);
   svg.addEventListener('pointercancel', endStroke);

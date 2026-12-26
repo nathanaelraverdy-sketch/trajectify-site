@@ -31,7 +31,7 @@
   .status li span { font-size: 1rem; }
 }
 @media (max-height: 600px) {  .status li { padding: 2px 0; } .status ul { margin: 7px 0; } }
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status h2 { margin-top: auto; }
   .status h2 { font-size: min(1.1875rem, 28px); }
   .status p { margin-top: 2px; font-size: .875rem; }
@@ -59,7 +59,7 @@
 .status .paths-sum { margin-top: 6px; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-align: center; text-wrap: balance; color: var(--primary); }
 .learn-link.about-study { gap: 6px; font-size: .875rem; color: var(--muted); text-decoration: none; }
 .learn-link.about-study .icon { width: 16px; height: 16px; }
-.status .paths-note { margin-top: 7px; font-size: .875rem; text-align: center; text-wrap: balance; color: var(--text); }
+.status .paths-note { font-size: .875rem; text-align: center; text-wrap: balance; color: var(--text); }
 .paths-chart .landmark { font-weight: 500; }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
 .paths-chart .small { font-size: 12.5px; }
@@ -73,11 +73,14 @@
 .paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: .9; opacity: .22; }
 .paths-chart .others { transition: opacity .8s; }
 .status.paths:not(.step-3) .others { opacity: 0; }
-/* How many there are, once they are all shown. Its room is kept before, so that the chart does not move */
-.status .paths-count { margin-top: 0; font-size: .8125rem; text-align: center; text-wrap: balance; color: var(--muted); }
-.status.paths:not(.step-3) .paths-count { visibility: hidden; }
+/* What the lines are: six examples, then all 100. The two notes share one cell, so that the chart does not move */
+.paths-notes { display: grid; align-items: center; margin-top: 7px; }
+.status .paths-notes > p { grid-area: 1 / 1; margin: 0; }
+.status .paths-count { font-size: .8125rem; line-height: 1.3; text-align: center; text-wrap: balance; color: var(--muted); }
+.paths-count strong { display: block; }
+.status.paths:not(.step-3) .paths-count, .status.paths.step-3 .paths-note { visibility: hidden; }
 .status.paths.step-3 .others { animation: fadein 1.2s ease-out; }
-/* One colour for all the lines: none of them stands for success or failure (2026-12-24) */
+/* One colour for all the lines: none of them stands for success or failure */
 .path path { fill: none; stroke: var(--sim-strong); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
 .path circle { fill: var(--sim-strong); }
 .path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
@@ -110,12 +113,12 @@
 @media (max-width: 359px) { .card { grid-template-columns: 36px 1fr 16px; } .card-icon { width: 36px; height: 36px; } }
 @media (max-height: 660px) { .status.explore h2 { font-size: min(1.375rem, 33px); } .card { margin-top: 6px; padding: 5px 8px; font-size: .8125rem; } .card b { font-size: .9375rem; } }
 /* Phone held sideways: the cards side by side */
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.explore { display: grid; grid-template-columns: 1fr 1fr; align-content: safe center; column-gap: 12px; }
   .explore > :not(.card) { grid-column: 1 / -1; justify-self: center; }
   .status.explore h2 { margin: 0; }
 }
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status { bottom: calc(62px + env(safe-area-inset-bottom)); }
   .remember .next { bottom: calc(10px + env(safe-area-inset-bottom)); }
   .remember .next .act, .remember .next .back { height: 44px; }
@@ -139,7 +142,7 @@
   .remember .next .main { padding: 0 8px; font-size: .9375rem; }
 }
 /* Phone held sideways: the chart beside the words */
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.paths { display: grid; grid-template-columns: 1fr 1.35fr; grid-template-rows: auto auto 1fr; align-content: start; column-gap: 20px; }
   .paths-head { align-items: start; }
   .paths-feet { grid-area: 2 / 1; }
@@ -147,7 +150,7 @@
   .status.paths h2 { margin: 0; }
   .status .paths-sum { font-size: 1rem; }
 }
-@media (max-height: 480px) and (orientation: landscape) { .status.paths .paths-note, .status .paths-count { margin-top: 0; font-size: .75rem; } .paths-foot.then .learn-link { min-height: 32px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .paths-notes { margin-top: 0; } .status.paths .paths-note, .status .paths-count { font-size: .75rem; } .paths-foot.then .learn-link { min-height: 32px; } :root:not(.large) .others-link { padding: 0; white-space: nowrap; } }
 @media (max-width: 359px) { .remember .next .main { padding: 0 8px; font-size: .9375rem; } }
 /* 100 people at one year: one figure, one sentence, 100 shapes, four levels. All the shapes are full, in two blues: none is empty */
 .status.people h2 { font-size: min(1.625rem, 39px); text-align: center; }
@@ -179,7 +182,7 @@
 .people-star span { margin-right: 6px; font-weight: 600; color: var(--text); }
 .status.people .learn-link { margin-top: 0; font-size: .875rem; }
 @media (max-height: 700px) { .status.people h2 { font-size: min(1.375rem, 33px); } .status .people-figure { margin-top: 0; font-size: min(1.25rem, 30px); } .people-figure b { font-size: min(2.875rem, 60px); } .status .people-said p + p { font-size: .9375rem; } .people-shapes { margin-top: 10px; gap: 6px 0; } .status .people-rest { margin-top: 8px; font-size: .8125rem; } .status .people-ask { margin-top: 6px; } .levels { margin-top: 2px; } .status .people-note { margin-top: 6px; } .people-whole { margin-top: 0; } }
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.people { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; column-gap: 24px; }
   .status.people > :is(h2, .people-whole, .learn-link) { grid-column: 1 / -1; justify-self: center; }
   .status.people > :is(.people-said, .people-ask, .levels, .people-note) { grid-column: 1; }
@@ -187,9 +190,10 @@
   .status.people > .people-shapes { grid-row: 2; align-self: start; }
   .status.people > .people-rest { grid-row: 3 / 6; }
 }
-@media (forced-colors: active) { .level[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .people-shapes .counted, .status .people-chart li > i { background: CanvasText; } }
+/* High contrast: backgrounds are gone, so an outline shows the people who are not counted */
+@media (forced-colors: active) { .level[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .status .people-shapes i { border: 1px solid CanvasText; } .status .people-shapes .counted, .status .people-chart li > i { background: CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .level, .people-shapes i, .others-link .icon { transition: none; } }
-/* The answers to a question, one list (mock-ups of 2026-12-25): here and in the feedback sheet */
+/* The answers to a question, one list: here and in the feedback sheet */
 .choices { flex: none; width: 100%; border-radius: 18px; background: var(--surface); border: 1px solid var(--grid); overflow: hidden; }
 .choice { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: 1.0625rem; text-align: left; color: var(--text); cursor: pointer; }
 .choice + .choice { border-top: 1px solid var(--grid); }
@@ -212,7 +216,7 @@
 .status .quiz-privacy { margin-top: 14px; font-size: .875rem; }
 .status.question .quiz-skip { width: auto; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .status.question .quiz-skip[hidden] { display: block; visibility: hidden; }   /* its place is kept */
-/* Two people, a brace, and their average, which neither of them reached (mock-ups of 2026-12-24 and 2026-12-26), after the question */
+/* Two people, a brace, and their average, which neither of them reached, after the question */
 .status.two { text-align: center; }
 .status.two > * { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
 .status.two h2 { font-size: var(--title); }
@@ -243,7 +247,7 @@
   .status .example b { font-size: min(1.75rem, 42px); } .status .example .example-average b { font-size: min(2.125rem, 46px); } .example-brace { height: 24px; margin: 4px auto 2px; }
 }
 /* Phone held sideways: the question beside its answers, the message beside its example */
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.question { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto auto; align-content: safe center; column-gap: 24px; }
   .status.question > * { grid-column: 1; margin-inline: 0; } .status.question h2 { margin-top: 4px; }
   .status.question > .choices { grid-column: 2; grid-row: 1 / 5; align-self: center; margin-top: 0; } .status.question > .quiz-skip { justify-self: center; }
@@ -281,7 +285,7 @@
 .large .next:not(.alone) ~ .below-arrow { position: static; flex: none; align-self: flex-end; margin: 0 8px -4px; }
 @media (max-width: 230px) { .remember .next.alone .back { padding: 8px; gap: 4px; font-size: .875rem; } }
 
-/* The pages of "Going further" (mock-ups of 2026-12-25): one model for all. Words at the left, one idea per card, space instead of lines */
+/* The pages of "Going further": one model for all. Words at the left, one idea per card, space instead of lines */
 .status.page { justify-content: flex-start; text-align: left; padding-bottom: 20px; }
 .status.page > * { flex: none; width: 100%; max-width: 560px; margin-inline: auto; }
 .status.page h2 { font-size: min(1.75rem, 42px); }
@@ -335,7 +339,7 @@ summary.row .icon:last-child { transition: transform .25s; }
 .large .status.page .kilos, .large .status.page .facts { grid-template-columns: 1fr; } .large .kilos .icon { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { summary.row .icon:last-child { transition: none; } }
 
-/* The last screen (mock-up of 2026-12-26): the message leads, with the six journeys; the feedback card and the links stay in the background */
+/* The last screen: the message leads, with the six journeys; the feedback card and the links stay in the background */
 .whole .status { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 .remember .next[hidden], .remember .next [hidden] { display: none; }
 .status.end { text-align: center; }
@@ -345,6 +349,8 @@ summary.row .icon:last-child { transition: transform .25s; }
 .journeys circle { fill: var(--sim-strong); stroke: none; }
 .journeys .journeys-mean { fill: var(--logo); }   /* the average, black as on the chart */
 .status .end-note { margin-top: 8px; font-size: .875rem; }
+.end-note .sentence + .sentence { margin-left: .4em; }
+.status .end-note i { display: inline-block; height: 0; margin-right: .4em; border: .3em solid var(--logo); }   /* the point of the drawing, black or light with the theme */
 .status .end-keep { margin-top: 14px; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: var(--primary); }
 .end-next { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--grid); }
 .end-ask { position: relative; padding: 14px 16px 4px; border: 1px solid var(--grid); border-radius: 18px; background: var(--surface); text-align: left; }
@@ -366,7 +372,7 @@ summary.row .icon:last-child { transition: transform .25s; }
 }
 @media (max-height: 620px) and (max-width: 340px) { :root:not(.large) .end-links button { gap: 3px; padding: 0 4px; font-size: .875rem; } }
 /* Phone held sideways: the message beside the card */
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.end { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; align-content: safe center; column-gap: 28px; } .end-next { margin-top: 0; padding-top: 0; border: 0; } .end-ask h3 { font-size: .9375rem; }
   .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { max-width: 220px; margin-top: 8px; } .status .end-keep { font-size: 1rem; }
 }
