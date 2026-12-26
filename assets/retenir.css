@@ -21,6 +21,7 @@
 .status li span { font-size: 1.125rem; line-height: 1.25; text-wrap: balance; }
 .status i { display: block; height: 12px; border-radius: 6px; background: var(--band); }
 .status strong { font-weight: 600; color: var(--primary); }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* read aloud only */
 .status small { font-size: .8125rem; color: var(--muted); white-space: nowrap; }
 @media (max-height: 700px) {
   .status h2 { font-size: min(1.3125rem, 32px); }
@@ -39,28 +40,30 @@
   .status li span { font-size: .875rem; }
 }
 .explore { text-align: center; }
-/* The average, then six example journeys, on one chart: what surrounds it changes, the chart does not move.
-   Both titles share one cell, so that its place stays the same */
+/* The average, then six example journeys, then all 100, on one chart (steps 1 to 4, retenir.js): the title and the study stay, the words under it
+   take each other's place in one cell, the chart does not move */
 .status.paths, .status.people { justify-content: flex-start; }
 .status.paths h2 { font-size: var(--title); text-align: center; text-wrap: balance; }
 .sentence { display: inline-block; }
 .chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 520px; margin-top: 12px; overflow: visible; }   /* what the words leave: nothing to scroll for */
-.paths-head { flex: none; display: grid; align-items: start; }
-.paths-head > * { grid-area: 1 / 1; margin: 0; transition: opacity .5s .3s; }
-.paths-feet { flex: none; display: grid; }   /* like the titles, in one cell: the chart keeps its size from one step to the next */
-.paths-foot { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; }
-.learn-link.others-link { gap: 6px; margin-top: 0; font-weight: 500; text-decoration: none; }
-.others-link .icon { width: 16px; height: 16px; transition: transform .3s; }
-.step-3 .others-link .icon { transform: rotate(180deg); }
-.status.paths:not(.step-1) .first, .status.paths.step-1 .then { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.paths-foot.first { transition: opacity .3s .3s; }
-.status.paths:not(.step-1) .paths-foot.then { animation: fadein .5s .35s ease-out both; }   /* once the words of the step before are gone */
+.paths-head { flex: none; }
+.paths-feet { flex: none; display: grid; align-content: center; margin-top: 8px; text-align: center; }
+.paths-feet > div { display: grid; align-items: end; }
+.paths-feet p { grid-area: 1 / 1; }
+.paths-feet > div + div { align-items: start; }
+.paths [class*="on-"] { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.step-1 .on-1, .step-2 .on-2, .step-3 .on-3, .step-4 .on-4 { opacity: 1; visibility: visible; transition: opacity .5s .3s; }   /* once the words of the step before are gone */
+.still [class*="on-"] { transition: none; }
+.status:not(.step-4) .replay { display: none; }   /* what is alone in its row stays in the middle */
+.arrive.step-1 .on-1 { animation: fadein .5s .9s ease-out backwards; }   /* with the point it names */
+.paths-links { flex: none; display: flex; flex-wrap: wrap; justify-content: center; }
 .status .paths-text { margin-top: 4px; font-size: .9375rem; text-align: center; }
-.status .paths-sum { margin-top: 6px; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-align: center; text-wrap: balance; color: var(--primary); }
-.learn-link.about-study { gap: 6px; font-size: .875rem; color: var(--muted); text-decoration: none; }
-.learn-link.about-study .icon { width: 16px; height: 16px; }
-.status .paths-note { font-size: .875rem; text-align: center; text-wrap: balance; color: var(--text); }
+.status .paths-name { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; color: var(--primary); }
+.learn-link.about-study, .learn-link.replay { gap: 6px; font-size: .875rem; color: var(--muted); text-decoration: none; }
+.learn-link.about-study .icon, .replay .icon { width: 16px; height: 16px; }
+.status .paths-note, .status .paths-count { margin: 3px 0 0; font-size: .875rem; line-height: 1.3; text-wrap: balance; color: var(--text); }
 .paths-chart .landmark { font-weight: 500; }
+.paths-chart .clear { stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
 .paths-chart .small { font-size: 12.5px; }
 .paths-chart .figure { font-weight: 700; letter-spacing: -.02em; }
@@ -71,28 +74,20 @@
 .status.paths.step-1 .own { transition: opacity .5s; }
 .status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; }
 .paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: .9; opacity: .22; }
-.paths-chart .others { transition: opacity .8s; }
-.status.paths:not(.step-3) .others { opacity: 0; }
-/* What the lines are: six examples, then all 100. The two notes share one cell, so that the chart does not move */
-.paths-notes { display: grid; align-items: center; margin-top: 7px; }
-.status .paths-notes > p { grid-area: 1 / 1; margin: 0; }
-.status .paths-count { font-size: .8125rem; line-height: 1.3; text-align: center; text-wrap: balance; color: var(--muted); }
-.paths-count strong { display: block; }
-.status.paths:not(.step-3) .paths-count, .status.paths.step-3 .paths-note { visibility: hidden; }
-.status.paths.step-3 .others { animation: fadein 1.2s ease-out; }
+.others path { animation: fadein .7s var(--at) ease-out backwards; }
 /* One colour for all the lines: none of them stands for success or failure */
 .path path { fill: none; stroke: var(--sim-strong); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
 .path circle { fill: var(--sim-strong); }
 .path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
-.status.paths.still .paths-foot.then, .still .path path, .still .path > g { animation: none; }
+.still .path path, .still .path > g, .still .others path, .path.drawn path, .path.drawn > g, .others .drawn { animation: none; }
 @keyframes path-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
 .learn-link { flex: none; align-self: center; display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none;
   font: inherit; font-size: .9375rem; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .paths-head > *, .status.paths .paths-chart .own, .paths-chart .others { transition: none; } .status.paths:not(.step-1) .paths-foot.then, .path path, .path > g, .status.paths.step-3 .others { animation: none; } }
-@media (max-height: 700px) { .chart.paths-chart { margin-top: 8px; } .status .paths-sum { margin-top: 2px; font-size: 1rem; } }
-@media (max-height: 640px) { .paths-foot .learn-link { min-height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .status.paths .paths-chart .own, .status.paths [class*="on-"] { transition: none; } .path path, .path > g, .others path { animation: none; } }
+@media (max-height: 700px) { .chart.paths-chart { margin-top: 8px; } .paths-feet { margin-top: 6px; } .status .paths-name { font-size: 1rem; } }
+@media (max-height: 640px) { .paths-links .learn-link { min-height: 36px; margin-top: 0; } }
 /* An iPhone with Safari's two bars */
-@media (max-height: 580px) and (orientation: portrait) { .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .paths-foot .learn-link { min-height: 32px; } .status.paths .paths-note { font-size: .8125rem; } .chart.paths-chart { margin-top: 8px; } }
+@media (max-height: 580px) and (orientation: portrait) { .status.paths h2 { font-size: min(1.1875rem, 5.3vw); } .chart.paths-chart { min-height: 186px; } .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .paths-links .learn-link { min-height: 32px; } .status .paths-note, .status .paths-count { font-size: .8125rem; line-height: 1.25; } .chart.paths-chart { margin-top: 8px; } }
 /* The menu of the optional subjects */
 .status.explore h2 { font-size: min(1.875rem, 45px); font-weight: 600; line-height: 1.1; text-align: center; }
 .status.explore > p { margin: 8px 0 6px; text-align: center; }
@@ -142,14 +137,16 @@
 }
 /* Phone held sideways: the chart beside the words */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
-  .status.paths { display: grid; grid-template-columns: 1fr 1.35fr; grid-template-rows: auto auto 1fr; align-content: start; column-gap: 20px; }
-  .paths-head { align-items: start; }
-  .paths-feet { grid-area: 2 / 1; }
-  .chart.paths-chart { grid-area: 1 / 2 / 3 / 3; align-self: start; height: 206px; margin: 0; }
-  .status.paths h2 { margin: 0; }
-  .status .paths-sum { font-size: 1rem; }
+  .status.paths { display: grid; grid-template-columns: 1fr 1.15fr; grid-template-rows: auto auto auto 1fr; align-content: start; column-gap: 20px; }
+  .paths-head { display: contents; }
+  .status.paths h2 { grid-column: 1 / -1; margin: 0; }
+  .paths-text { grid-area: 2 / 1; }
+  .paths-feet { grid-area: 3 / 1; align-self: start; }
+  .chart.paths-chart { grid-area: 2 / 2 / 4 / 3; align-self: start; min-height: 0; height: clamp(150px, 100dvh - 190px, 196px); margin: 0; }
+  .status .paths-name { font-size: .9375rem; }
+  .paths-links { grid-area: 4 / 2; align-self: start; }
 }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .paths-notes { margin-top: 0; } .status.paths .paths-note, .status .paths-count { font-size: .75rem; } .paths-foot.then .learn-link { min-height: 32px; } :root:not(.large) .others-link { padding: 0; white-space: nowrap; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .status .paths-text { font-size: .8125rem; line-height: 1.25; } .status .paths-note, .status .paths-count { font-size: .75rem; } .paths-links .learn-link { min-height: 32px; padding: 0 8px; } }
 @media (max-width: 359px) { .remember .next .main { padding: 0 8px; font-size: .9375rem; } }
 /* 100 people at one year: one figure, one sentence, 100 shapes, four levels. All the shapes are full, in two blues: none is empty */
 .status.people h2 { font-size: min(1.625rem, 39px); text-align: center; }
@@ -191,7 +188,7 @@
 }
 /* High contrast: backgrounds are gone, so an outline shows the people who are not counted */
 @media (forced-colors: active) { .level[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .status .people-shapes i { border: 1px solid CanvasText; } .status .people-shapes .counted, .status .people-chart li > i { background: CanvasText; } }
-@media (prefers-reduced-motion: reduce) { .level, .people-shapes i, .others-link .icon { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .level, .people-shapes i { transition: none; } }
 /* Two people, a brace, and their average, which neither of them reached */
 .status.two { text-align: center; }
 .status.two > * { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
@@ -224,10 +221,9 @@
 @media (max-height: 600px) and (orientation: portrait) { .status.people.below { -webkit-mask-image: none; mask-image: none; } }
 /* From the drawing to the average: the reader's line glides (retenir.js), the words and the scale come with it, its name and the average last */
 .status.arrive { transition: none; }
-.arrive .paths-head, .arrive .paths-feet, .arrive .grid, .arrive .paths-legend { animation: fadein .5s .1s ease-out both; }
+.arrive .paths-head, .arrive .paths-feet, .arrive .paths-links, .arrive .grid, .arrive .paths-legend { animation: fadein .5s .1s ease-out both; }
 .arrive .own > :not(.user) { animation: fadein .35s .65s ease-out both; }
 .arrive .mean { animation: fadein .5s .95s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .paths-foot.first { transition: none; } }
 /* Large texts (`large`, theme.js): the buttons under the page instead of over it, the names of the chart under it, one column */
 .paths-legend { display: none; }
 .large .remember:not([hidden]) { display: flex; flex-direction: column; }
@@ -238,7 +234,7 @@
 .large .status .paths-legend { display: block; margin-top: 8px; } .large .paths-legend p { margin-top: 4px; font-size: 1.0625rem; text-align: center; color: var(--logo); } .large .paths-legend .mine, .large .paths-legend .mine b { color: var(--own); }
 .large .status .paths-legend b { font-size: 1.25em; }
 .large .chart.paths-chart { flex: none; height: 240px; }
-.large .others-link { text-align: center; }
+.large .paths-links { grid-area: 5 / 1 / auto / -1; }
 .large .status li { grid-template-columns: 1fr; } 
 .large .card { grid-template-columns: 44px minmax(0, 1fr) 20px; }
 .large .levels { grid-template-columns: 1fr 1fr; }
@@ -315,7 +311,6 @@ summary.row .icon:last-child { transition: transform .25s; }
 .status .end-note { margin-top: 8px; font-size: .875rem; }
 .end-note .sentence + .sentence { margin-left: .4em; }
 .status .end-note i { display: inline-block; height: 0; margin-right: .4em; border: .3em solid var(--logo); }   /* the point of the drawing, black or light with the theme */
-.status .end-keep { margin-top: 14px; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: var(--primary); }
 .end-next { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--grid); }
 .end-ask { position: relative; padding: 14px 16px 4px; border: 1px solid var(--grid); border-radius: 18px; background: var(--surface); text-align: left; }
 .end-ask h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
@@ -328,17 +323,17 @@ summary.row .icon:last-child { transition: transform .25s; }
 .end-links { display: grid; justify-items: center; margin-top: 8px; }
 .end-links button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; color: var(--primary); cursor: pointer; }
 .end-links .end-again { font-size: .9375rem; font-weight: 400; color: var(--muted); }
-@media (max-height: 760px) { .status.end h2 { font-size: min(1.625rem, 39px); } .journeys { max-width: 300px; margin-top: 12px; } .status .end-note { margin-top: 4px; } .status .end-keep { margin-top: 8px; font-size: 1.125rem; } .end-next { margin-top: 14px; padding-top: 14px; } .end-ask { padding-top: 12px; } .end-links { margin-top: 2px; } }
+@media (max-height: 760px) { .status.end h2 { font-size: min(1.625rem, 39px); } .journeys { max-width: 300px; margin-top: 12px; } .status .end-note { margin-top: 4px; } .end-next { margin-top: 14px; padding-top: 14px; } .end-ask { padding-top: 12px; } .end-links { margin-top: 2px; } }
 /* An iPhone with Safari's two bars: the two links share a line */
 @media (max-height: 620px) and (orientation: portrait) {
-  .journeys { max-width: 220px; margin-top: 6px; } .status .end-note { margin-top: 2px; font-size: .8125rem; } .status .end-keep { margin-top: 6px; } .end-next { margin-top: 10px; padding-top: 10px; } .end-ask { padding-top: 10px; }
+  .journeys { max-width: 220px; margin-top: 6px; } .status .end-note { margin-top: 2px; font-size: .8125rem; } .end-next { margin-top: 10px; padding-top: 10px; } .end-ask { padding-top: 10px; }
   :root:not(.large) .end-links { display: flex; justify-content: space-evenly; } :root:not(.large) .end-links button { padding: 0 6px; font-size: .9375rem; white-space: nowrap; }
 }
 @media (max-height: 620px) and (max-width: 340px) { :root:not(.large) .end-links button { gap: 3px; padding: 0 4px; font-size: .875rem; } }
 /* Phone held sideways: the message beside the card */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.end { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; align-content: safe center; column-gap: 28px; } .end-next { margin-top: 0; padding-top: 0; border: 0; } .end-ask h3 { font-size: .9375rem; }
-  .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { max-width: 220px; margin-top: 8px; } .status .end-keep { font-size: 1rem; }
+  .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { max-width: 220px; margin-top: 8px; }
 }
 .large .remember.whole .below-arrow { position: static; flex: none; order: 1; align-self: flex-end; margin: 0 8px 8px; }   /* no buttons beside it: under the page, not over it */
 .large .page .row { gap: 8px; }

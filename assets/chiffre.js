@@ -92,7 +92,7 @@
     const change = (gain ? 1 : -1) * typed();   // a loss of 15 % is a change of −15 %
     field.blur();
     S.own = { expected: change, values: [change] };
-    S.visit('average');
+    S.visit('paths');
   }
 
   // ---------------------------------------------------------------- Language, start

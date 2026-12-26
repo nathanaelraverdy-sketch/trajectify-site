@@ -216,7 +216,7 @@
   $('draw-done').addEventListener('click', event => {
     if (!done() || event.detail > 1) return;
     S.own = { expected: Math.round(userCurve()[N - 1]), values: userCurve() };   // what the drawing says at one year, to the nearest whole %
-    S.visit('average');
+    S.visit('paths');
   });
 
   function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }

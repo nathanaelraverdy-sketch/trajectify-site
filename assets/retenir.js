@@ -1,5 +1,5 @@
 // "Le test de la courbe": the screens after the drawing or the number. The path is a line: the average,
-// six example journeys on the same chart, an example of two people, then the message to remember. Each screen has one button
+// then six and 100 simulated journeys on the same chart, an example of two people, then the message to remember. Each screen has one button
 // to go on and one to go back, and a link to a few lines about what it shows (the sheet of scene.js).
 // Then only, on the last screen, "Going further" opens five optional subjects, away from the path.
 window.TRJ_RETENIR = (function () {
@@ -43,6 +43,7 @@ window.TRJ_RETENIR = (function () {
      AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
      PERFORMANCE OF THIS SOFTWARE. */
   const ICONS = {
+    replay: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     person: '<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     bars: '<rect x="3" y="11" width="6" height="10" rx="1"/><rect x="9" y="3" width="6" height="18" rx="1"/><rect x="15" y="8" width="6" height="13" rx="1"/>',
     branch: '<path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',
@@ -104,28 +105,28 @@ window.TRJ_RETENIR = (function () {
       ['why', 'branch', 'Why do results\u00a0differ?', 'What the study observed, and other possible\u00a0factors.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'The average weight losses observed at one\u00a0year.'],
       ['data', 'book', 'Behind the\u00a0data', 'Studies, references and\u00a0simulations.']] },
   };
-  // The screens of the path. The first two share one chart (`drawPaths`): the reader's expectation, dashed, and the
-  // average, a point; then six simulated journeys, as the expectation fades, and the 94 other lines, on request
+  // The screens of the path. The first is one chart that unfolds where it stands (`drawPaths`): the reader's expectation, dashed, and the
+  // average, a point; then six simulated journeys, as the expectation fades; then the 94 other lines, a few at a time, and what to keep of them
   const pathText = {
     fr: { back: 'Retour', toMenu: 'Retour au menu', toData: 'Retour aux données', toEnd: 'Retour à la conclusion',
-      real: 'Et dans la réalité\u00a0?', after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes, un\u00a0an après le début d’un traitement médicamenteux pour perdre du poids, qu’ils l’aient poursuivi ou\u00a0arrêté.', unit: 'Variation du poids initial (%)', study: 'À propos de l’étude',
-      ask: 'Que se cache\u2011t\u2011il derrière cette\u00a0moyenne\u00a0?', go: 'Découvrir les parcours',
+      after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes, un\u00a0an après le début d’un traitement médicamenteux pour perdre du poids, qu’ils l’aient poursuivi ou\u00a0arrêté.', unit: 'Variation du poids initial (%)', study: 'À propos de l’étude',
+      names: ['La moyenne observée', 'Quelques parcours différents', 'Toute la diversité des résultats\u00a0simulés'], first: '8,7\u00a0% à un\u00a0an', replay: 'Revoir',
       sum: ['Une moyenne.', 'Des parcours différents.'],
       start: 'Départ', end: '1\u00a0an', from: ['Poids', 'de départ'], gain: 'Prise de poids', loss: 'Perte de poids',
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: ['de perte', 'de poids'], gained: ['de prise', 'de poids'], same: 'Poids stable',
-      note: ['Exemples simulés\u00a0:', 'ni de vrais patients, ni la fréquence des\u00a0résultats.'], count: ['100\u00a0parcours simulés', 'Résultats à un an simulés à partir des statistiques\u00a0publiées. Trajectoires intermédiaires\u00a0hypothétiques.'],
-      spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', others: ['Afficher tous les parcours', 'Afficher moins de parcours'], next: 'Continuer',
+      note: ['Exemples simulés, pas de vrais\u00a0patients.', 'Ils ne montrent pas la fréquence des\u00a0résultats.'], count: ['100\u00a0parcours simulés', 'Résultats à un an construits à partir des statistiques\u00a0publiées. Trajectoires intermédiaires\u00a0hypothétiques.'],
+      spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', next: 'Continuer',
       tells: 'Une moyenne ne raconte pas chaque\u00a0parcours.', two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: ['La moyenne décrit un groupe.', 'Elle ne définit pas votre\u00a0parcours.'],
       again: 'Recommencer l’expérience', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
-      real: 'And in real\u00a0life?', after: 'A real-world study of 6,477\u00a0adults, one\u00a0year after starting medication to lose weight, whether they had continued or stopped\u00a0it.', unit: 'Change from starting weight (%)', study: 'About the study',
-      ask: 'What lies behind this\u00a0average?', go: 'Discover the journeys',
+      after: 'A real-world study of 6,477\u00a0adults, one\u00a0year after starting medication to lose weight, whether they had continued or stopped\u00a0it.', unit: 'Change from starting weight (%)', study: 'About the study',
+      names: ['The observed average', 'A few different journeys', 'The full range of simulated\u00a0results'], first: '8.7% at one\u00a0year', replay: 'Watch again',
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year', from: ['Starting', 'weight'], gain: 'Weight gain', loss: 'Weight loss',
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: ['weight', 'loss'], gained: ['weight', 'gain'], same: 'Stable weight',
-      note: ['Simulated examples:', 'not real patients, nor how common each result\u00a0is.'], count: ['100\u00a0simulated journeys', 'One-year results simulated from the published\u00a0statistics. Paths in between are\u00a0hypothetical.'],
-      spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', others: ['Show all journeys', 'Show fewer journeys'], next: 'Continue',
+      note: ['Simulated examples, not real\u00a0patients.', 'They do not show how common each result\u00a0is.'], count: ['100\u00a0simulated journeys', 'One-year results built from the published\u00a0statistics. Paths in between are\u00a0hypothetical.'],
+      spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', next: 'Continue',
       tells: 'An average does not show every\u00a0journey.', two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
       shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: ['An average describes a group.', 'It does not define your\u00a0journey.'],
       again: 'Start again', more: 'Go further' },
@@ -139,14 +140,14 @@ window.TRJ_RETENIR = (function () {
   const peopleText = {
     fr: { title: 'Les résultats à un\u00a0an', of: 'personnes sur\u00a0100', said: 'avaient perdu au moins {v} de leur poids de\u00a0départ.', rest: 'Les autres avaient perdu moins de\u00a0{v}, gardé un poids stable ou pris du\u00a0poids.',
       ask: 'Explorer les niveaux de perte de poids', least: 'Au moins {v}', note: 'Résultats de l’étude, ramenés à 100\u00a0personnes. Aucun niveau n’est un\u00a0objectif.', about: 'À propos de ces résultats',
-      whole: 'Voir la répartition complète', axis: 'Nombre de personnes sur\u00a0100, selon leur perte de\u00a0poids.', star: '* Inclut le poids stable et la prise de\u00a0poids.',
-      ranges: ['Moins de 5\u00a0%*', '5 à moins de\u00a010\u00a0%', '10 à moins de\u00a015\u00a0%', '15 à moins de\u00a020\u00a0%', '20\u00a0% ou\u00a0plus'] },
+      whole: 'Voir la répartition complète', axis: 'Nombre de personnes sur\u00a0100, selon leur perte de\u00a0poids.', star: '*Inclut le poids stable et la prise de\u00a0poids.',
+      ranges: ['Moins de 5\u00a0%*', '5–10\u00a0%', '10–15\u00a0%', '15–20\u00a0%', '20\u00a0% et\u00a0plus'], read: ['Moins de 5\u00a0%', 'De 5 à 10\u00a0%', 'De 10 à 15\u00a0%', 'De 15 à 20\u00a0%', '20\u00a0% et plus'] },
     en: { title: 'Results at one\u00a0year', of: 'people in\u00a0100', said: 'had lost at least {v} of their starting\u00a0weight.', rest: 'The others had lost less than\u00a0{v}, kept a stable weight or gained\u00a0weight.',
       ask: 'Explore the levels of weight loss', least: 'At least {v}', note: 'Study results, scaled to 100\u00a0people. No level is a\u00a0target.', about: 'About these results',
-      whole: 'See the full spread', axis: 'Number of people in\u00a0100, by weight\u00a0loss.', star: '* Includes stable weight and weight\u00a0gain.',
-      ranges: ['Less than 5%*', '5 to under 10%', '10 to under 15%', '15 to under 20%', '20% or\u00a0more'] },
+      whole: 'See the full spread', axis: 'Number of people out of\u00a0100, by weight\u00a0loss.', star: '*Includes stable weight and weight\u00a0gain.',
+      ranges: ['Under 5%*', '5–10%', '10–15%', '15–20%', '20%+'], read: ['Under 5%', '5 to 10%', '10 to 15%', '15 to 20%', '20% or more'] },
   };
-  // One chart in three steps. The scale, the axes and the average never move: a step only adds to
+  // One chart in four steps. The scale, the axes and the average never move: a step only adds to
   // the drawing or fades a part of it. The six journeys are lines of the engine, unchanged, chosen for paths that differ; one ends close
   // to the average, as some people do, without touching its point: it would read as the path of the average. All the lines keep the engine's values at the start and every three months, joined smoothly: only the drawing is softer
   const quarters = line => [0, 1, 2, 3, 4].map(k => line[k * (line.length - 1) / 4]);
@@ -163,8 +164,8 @@ window.TRJ_RETENIR = (function () {
     const ends = SIX.flat(), top = Math.max(...ends), low = Math.min(...ends), Y = v => (8 + (top - v) / (top - low) * 154).toFixed(2);
     return `<svg class="journeys" viewBox="0 0 360 170" aria-hidden="true">${SIX.map(values => `<path d="${drawn(values.map(v => Number(Y(v))), 6, 348)}"/><circle cx="348" cy="${Y(values[4])}" r="2.75"/>`).join('')}<circle class="journeys-mean" cx="348" cy="${Y(MEAN)}" r="5.5"/></svg>`;
   })();
-  const FADE = 900, STEP = 420;   // ms: the expectation fades; between two lines
-  let step = 1, addLines;   // addLines: draws the lines of the step on the chart already there
+  const FADE = 900, STEP = 420, SPREAD = 42;   // ms: the expectation fades; between two of the six lines; between two of the others
+  let step = 1, addLines, timer;   // addLines: draws the lines of the step on the chart already there
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   // `glide`: the reader's line comes from where it was drawn, in the geometry of that screen, and its dashes open on the way
   const GLIDE = 750;
@@ -192,11 +193,11 @@ window.TRJ_RETENIR = (function () {
       if (!v && Y(-10) - Y(0) >= 42) words.from.forEach((word, i) => write(grid, x0 - 8, Y(0) - (wide ? 30 : 25) + i * (wide ? 15 : 13), word, { 'text-anchor': 'end', class: 'landmark' }));
     }
     write(grid, x0 + 4, Y(10) - 6, words.gain, { class: 'landmark' });
-    write(grid, x0 + 4, Y(-40) - 8, words.loss, { class: 'landmark' });
     write(grid, x0, y1 + 19, words.start);
     write(grid, wide ? x1 : x1 + 6, y1 + 19, words.end, { 'text-anchor': wide ? 'middle' : 'end' });   // clear of the names beside it
     write(grid, (x0 + x1) / 2, y1 + 38, words.unit, { 'text-anchor': 'middle' });
-    const others = layer('others'), mine = layer('own'), six = layer('six'), mean = layer('mean');
+    const others = layer('others'), mine = layer('own'), six = layer('six'), over = layer('grid'), mean = layer('mean');
+    write(over, x0 + 4, Y(-40) - 8, words.loss, { class: 'landmark clear' });   // over the pale lines, which end lower than the six
     // A name and its figure, then what it measures, beside the end of a line, centred on `y`. The two figures are what the eye meets first
     const long = Math.max(S.loss(MEAN).length, own?.expected ? S.loss(own.expected).length : 0) > 5;
     const line = h < 250 ? 12 : wide ? 19 : 14, size = h < 250 ? (long ? 19 : 21) : wide ? 36 : (long ? 22 : 28);
@@ -208,7 +209,7 @@ window.TRJ_RETENIR = (function () {
     };
     const tall = lines => lines * line + size + 3;
     // Under both figures, what they measure. The names may go down to the last line of the chart, beside "1 year"
-    const names = wide ? 1 : 2, between = h < 250 ? 5 : 8, rows = parts => (wide ? [parts.join(' ')] : parts), said = rows(words.lost), floor = y1 + 30;
+    const names = wide ? 1 : 2, between = h < 250 ? 9 : 10, rows = parts => (wide ? [parts.join(' ')] : parts), said = rows(words.lost), floor = y1 + 30;
     const unit = own?.expected > 0 ? rows(words.gained) : said, height = own?.expected ? tall(names * 2) : (wide ? 2 : 4) * line, side = own?.expected > MEAN ? -1 : 1;
     // The name of the average is beside its point, a little lower where the reader's own name needs the room above it
     const half = tall(names * 2) / 2, middle = Math.max(Y(MEAN), own && side < 0 ? height + between + half : 0);
@@ -248,7 +249,7 @@ window.TRJ_RETENIR = (function () {
         el('path', { d: curve(values), pathLength: 1 }, group);
         el('circle', { cx: x1, cy: Y(values[4]), r: h < 250 ? 2 : 3.5 }, el('g', {}, group));
       });
-      if (step > 2 && !others.firstChild) for (const values of OTHERS) el('path', { d: curve(values) }, others);
+      if (step > 2 && !others.firstChild) OTHERS.forEach((values, i) => el('path', { d: curve(values), style: `--at:${i * SPREAD}ms` }, others));
     };
     addLines();
   }
@@ -257,11 +258,11 @@ window.TRJ_RETENIR = (function () {
     const words = pathText[language()], names = [words.gain, words.from.join(' '), words.loss].join(', ');
     const mean = `${words.average.join(' ')} ${S.loss(MEAN)} ${words.lost.join(' ')}`, own = S.own;
     const mine = own && `${words.own.join(' ')} ${own.expected ? `${S.loss(own.expected)} ${(own.expected < 0 ? words.lost : words.gained).join(' ')}` : words.same}`;
-    for (const n of [1, 2, 3]) status.classList.toggle(`step-${n}`, n === step);
+    for (const n of [1, 2, 3, 4]) status.classList.toggle(`step-${n}`, n === step);
     status.querySelector('.paths-chart').setAttribute('aria-label', `${words.unit}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.note.join(' ')} ${step > 2 ? `${words.count.join('. ')} ` : ''}${names}. ${words.spoken} ${mean}`}`);
+    status.querySelector('.paths-said').textContent = [`${words.names[0]}. ${words.first}`, `${words.names[1]}. ${words.note.join(' ')}`, `${words.names[2]}. ${words.count.join('. ')}`, words.keep.join(' ')][step - 1];
     status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, own.expected ? S.loss(own.expected) : words.same, own.expected ? (own.expected < 0 ? words.lost : words.gained) : [], 'mine'], [words.average, S.loss(MEAN), words.lost, 'theirs']]
       .filter(Boolean).map(([name, figure, unit, cls]) => `<p class="${cls}">${escapeHTML(name.join(' '))} <b>${escapeHTML(figure)}</b> ${escapeHTML(unit.join(' '))}</p>`).join('');
-    status.querySelector('.others-link').innerHTML = `${escapeHTML(words.others[step > 2 ? 1 : 0])}${icon('down')}`;
   }
 
   const sentences = list => list.map(text => `<span class="sentence">${escapeHTML(text)}</span>`).join(' ');
@@ -279,39 +280,41 @@ window.TRJ_RETENIR = (function () {
         <p class="lesson">${escapeHTML(but)}</p><p class="plain">${escapeHTML(others)}</p>${aboutRow('mean', about)}`;
     },
     chart(lang) {
-      const { real, after, study, ask, sum, note, count } = pathText[lang];
-      return `<div class="paths-head"><div class="first"><h2 tabindex="-1">${escapeHTML(real)}</h2><p class="paths-text">${escapeHTML(after)}</p></div>
-          <h2 class="then" tabindex="-1">${sentences(sum)}</h2></div>
+      const { after, study, sum, names, first, note, count, keep, replay } = pathText[lang];
+      const at = (steps, html, cls) => `<p class="${cls} ${steps.map(n => `on-${n}`).join(' ')}">${html}</p>`;
+      return `<div class="paths-head"><h2 tabindex="-1">${sentences(sum)}</h2><p class="paths-text">${escapeHTML(after)}</p></div>
         <svg class="chart paths-chart" role="img"></svg><div class="paths-legend" aria-hidden="true"></div>
-        <div class="paths-feet"><div class="paths-foot first"><button type="button" class="learn-link about-study" data-info="average">${icon('info')}${escapeHTML(study)}</button><p class="paths-sum">${escapeHTML(ask)}</p></div>
-        <div class="paths-foot then"><div class="paths-notes"><p class="paths-note">${sentences(note)}</p><p class="paths-count"><strong>${escapeHTML(count[0])}</strong> ${escapeHTML(count[1])}</p></div><button type="button" class="learn-link others-link"></button></div></div>`;
+        <div class="paths-feet" aria-hidden="true"><div>${names.map((name, i) => at([i + 1], escapeHTML(name), 'paths-name')).join('')}${at([4], sentences(keep), 'paths-name')}</div>
+          <div>${at([1], escapeHTML(first), 'paths-note')}${at([2], sentences(note), 'paths-note')}${at([3, 4], `<strong>${escapeHTML(count[0])}.</strong> ${escapeHTML(count[1])}`, 'paths-count')}</div></div>
+        <p class="spoken paths-said" aria-live="polite"></p>
+        <div class="paths-links"><button type="button" class="learn-link about-study" data-info="average">${icon('info')}${escapeHTML(study)}</button><button type="button" class="learn-link replay on-4" data-act="replay">${icon('replay')}${escapeHTML(replay)}</button></div>`;
     },
     people(lang) {
-      const { title, ask, least, note, about, whole, axis, star, ranges } = peopleText[lang];
+      const { title, ask, least, note, about, whole, axis, star, ranges, read } = peopleText[lang];
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2><div class="people-said" aria-live="polite"></div>
         <div class="people-shapes" aria-hidden="true">${'<i></i>'.repeat(100)}</div><p class="people-rest"></p>
         <p class="people-ask" id="people-question">${escapeHTML(ask)}</p>
         <div class="levels" role="group" aria-labelledby="people-question">${LEVELS.map((v, i) => `<button type="button" class="level" data-level="${i}" aria-label="${escapeHTML(least.replace('{v}', S.loss(v)))}">${S.loss(v)}</button>`).join('')}</div>
         <p class="people-note">${escapeHTML(note)}</p>
         <details class="people-whole"><summary>${escapeHTML(whole)}${icon('down')}</summary>
-          <ul class="people-chart" role="list">${GROUPS.map((n, i) => `<li style="--n:${n}"><b>${n}</b><i aria-hidden="true"></i><span>${escapeHTML(ranges[i])}</span></li>`).join('')}</ul>
+          <ul class="people-chart" role="list">${GROUPS.map((n, i) => `<li style="--n:${n}"><b>${n}</b><i aria-hidden="true"></i><span aria-hidden="true">${escapeHTML(ranges[i])}</span><span class="spoken">${escapeHTML(read[i])}</span></li>`).join('')}</ul>
           <p class="people-star"><span>${escapeHTML(axis)}</span> ${escapeHTML(star)}</p></details>
         <button type="button" class="learn-link about-study" data-info="people">${icon('info')}${escapeHTML(about)}</button>`;
     },
     // What an average is, to be seen rather than read: a made-up example of two people, whose average is nobody's result
     example(lang) {
-      const { tells, two } = pathText[lang], [title, one, other, unit, average, figure, end, made] = two.map(escapeHTML);
+      const [title, one, other, unit, average, figure, end, made] = pathText[lang].two.map(escapeHTML);
       const person = value => `<span class="example-person">${icon('person')}<b>${value}</b> <span>${unit}</span></span>`;
-      return `<h2 tabindex="-1">${escapeHTML(tells)}</h2>
-        <div class="example"><p>${title}</p>
+      return `<h2 tabindex="-1">${title}</h2>
+        <div class="example">
           <div class="example-people">${person(one)} ${person(other)}</div>
           <svg class="example-brace" viewBox="2 0 156 26" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 2v6q0 6 6 6h62q10 0 10 10q0-10 10-10h62q6 0 6-6V2"/></svg>
           <p class="example-average"><span>${average}</span> <b>${figure}</b></p>
           <p><strong>${end}</strong></p><p class="example-made">${made}</p></div>`;
     },
     end(lang) {
-      const { sum, shown, dot, keep, more, again } = pathText[lang], [title, said, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
-      return `<div class="end-said"><h2 tabindex="-1">${sentences(sum)}</h2>${JOURNEYS}<p class="end-note"><span class="sentence">${escapeHTML(shown)}</span> <span class="sentence"><i aria-hidden="true"></i>${escapeHTML(dot)}</span></p><p class="end-keep">${sentences(keep)}</p></div>
+      const { tells, shown, dot, more, again } = pathText[lang], [title, said, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
+      return `<div class="end-said"><h2 tabindex="-1">${escapeHTML(tells)}</h2>${JOURNEYS}<p class="end-note"><span class="sentence">${escapeHTML(shown)}</span> <span class="sentence"><i aria-hidden="true"></i>${escapeHTML(dot)}</span></p></div>
         <div class="end-next">${title ? `<div class="end-ask"><h3>${escapeHTML(title)}</h3><p>${escapeHTML(said)}</p><p class="end-time">${escapeHTML(time)}</p><button type="button" class="end-give" data-act="opinion">${escapeHTML(act)}${icon('next')}</button></div>` : ''}
           <div class="end-links"><button type="button" data-panel="more">${escapeHTML(more)}${icon('next')}</button><button type="button" class="end-again" data-act="again">${escapeHTML(again)}</button></div>
           <p class="legal-links">${S.legal(lang)}</p></div>`;
@@ -363,13 +366,12 @@ window.TRJ_RETENIR = (function () {
   const status = screen.querySelector('.status'), next = screen.querySelector('.next'), button = next.querySelector('.main'), back = next.querySelector('.back');
   const reducedMotion = S.reducedMotion;
   const wait = ms => new Promise(ok => setTimeout(ok, reducedMotion ? 0 : ms));
-  let panel = '';   // what is on screen; the average and the journeys are two steps of the same one, 'chart'
+  let panel = '';   // what is on screen; 'chart' for the path's own
   const opened = new Set();   // the menu and the optional subjects opened before any answer
 
   // The main button of each screen of the path, and where it leads. The optional subjects only have "Back"
   const onward = {
-    average: [lang => pathText[lang].go, () => S.visit('paths')],
-    paths: [lang => pathText[lang].next, () => S.visit('example')],
+    paths: [lang => pathText[lang].next, () => (step < 4 ? unfoldChart() : S.visit('example'))],   // while the chart unfolds, straight to its next step
     example: [lang => pathText[lang].next, () => S.visit('end')],
   };
 
@@ -377,12 +379,12 @@ window.TRJ_RETENIR = (function () {
   const PAGES = ['mean', 'why', 'status', 'data', 'studies'];
   function write(glide) {
     const lang = language();
-    panel = ['average', 'paths'].includes(S.screen()) ? 'chart' : S.screen();
+    panel = S.screen() === 'paths' ? 'chart' : S.screen();
     for (const name in CLASSES) status.classList.toggle(CLASSES[name], name === panel);
     status.classList.toggle('page', PAGES.includes(panel));
     status.innerHTML = PANELS[panel](lang);
     if (panel === 'chart') { writeStep(); drawPaths(glide); }   // the words first: the chart takes the room they leave
-    else for (const n of [1, 2, 3]) status.classList.remove(`step-${n}`);
+    else for (const n of [1, 2, 3, 4]) status.classList.remove(`step-${n}`);
     if (panel === 'people') writeLevel();
     writeButtons();
   }
@@ -396,22 +398,23 @@ window.TRJ_RETENIR = (function () {
     next.classList.toggle('alone', !main);
   }
 
-  let shown = 0;   // when the screen came: a press just after is the second half of a double click on the one before
+  let shown = 0, stepped = 0;   // when the screen came, and the last step of the chart: a press just after is the second half of a double click on the one before
   next.addEventListener('click', event => {
     const pressed = event.target.closest('button');
     if (!pressed || event.detail > 1 || performance.now() - shown < 700) return;   // a slow double tap included: the same place holds another button
-    if (pressed === back) S.back(); else onward[S.screen()][1]();
+    if (pressed === back) S.back(); else if (performance.now() - stepped > 700) onward[S.screen()][1]();
   });
   status.addEventListener('click', event => {
     const pressed = event.target.closest('button');
     if (!pressed || event.detail > 1 && !pressed.matches('.level')) return;
     const { info: about, panel: subject } = pressed.dataset;
     if (pressed.matches('.level')) { level = Number(pressed.dataset.level); writeLevel(); }
-    else if (pressed.matches('.others-link')) {   // the 94 other lines, on request, on the same chart
-      step = step > 2 ? 2 : 3;
-      addLines();
-      writeStep();
-      status.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });   // back to the chart, to see them come or go
+    else if (pressed.dataset.act === 'replay') {
+      step = 0;
+      status.querySelectorAll('.six, .others').forEach(layer => { layer.textContent = ''; });
+      unfoldChart();
+      status.scrollTop = 0;
+      status.querySelector('h2').focus({ preventScroll: true });
     } else if (about) S.openAbout(about);
     else if (performance.now() - shown < 400) return;
     else if (subject) S.visit(subject);
@@ -429,6 +432,24 @@ window.TRJ_RETENIR = (function () {
     status.querySelectorAll('.people-shapes i').forEach((shape, i) => shape.classList.toggle('counted', i < REACHED[level]));
     status.querySelector('.people-said').innerHTML = `<p class="people-figure"><b>${REACHED[level]}</b> ${escapeHTML(words.of)}</p> <p>${escapeHTML(words.said).replace('{v}', v)}</p>`;
     status.querySelector('.people-rest').textContent = words.rest.replace('{v}', v);
+  }
+
+  // The chart unfolds by itself, one step after the other, with the time to read each (`HOLD`, ms); "Continue" goes to the next step at once.
+  // It waits while a sheet is open or the page is out of sight. Without animations, nothing changes until "Continue"
+  const HOLD = [0, 6500, 8000, 6500];
+  function plan(after = HOLD[step]) {
+    clearTimeout(timer);
+    if (!reducedMotion && step < 4) timer = setTimeout(() => S.screen() === 'paths' && (document.hidden || document.querySelector('dialog[open]') ? plan(1500) : unfoldChart()), after);
+  }
+  function unfoldChart() {
+    step = reducedMotion && step === 2 ? 4 : step + 1;   // the third only accompanies the lines as they come
+    stepped = performance.now();
+    // Lines already there do not come a second time once the animations are back
+    if (status.classList.contains('still')) status.querySelectorAll('.path, .others path').forEach(line => line.classList.add('drawn'));
+    status.classList.remove('arrive', 'still');
+    addLines();
+    writeStep();
+    plan();
   }
 
   // The parts of a page that the reader has opened
@@ -474,33 +495,21 @@ window.TRJ_RETENIR = (function () {
   let turn = 0, nested = false, unfolded = [];
   async function show(move) {
     status.classList.remove('arrive');
-    const mine = ++turn, name = S.screen(), chart = name === 'average' || name === 'paths';
+    clearTimeout(timer);
+    const mine = ++turn, name = S.screen(), chart = name === 'paths';
     shown = performance.now();
     if (move.from === 'data' && panel === 'data') unfolded = parts();
     if (name === 'people' && !move.back) nested = move.from === 'data';
     if ((name === 'more' || ['people', 'mean', 'why', 'status', 'data'].includes(name)) && window.TRJ_AVIS && !window.TRJ_AVIS.given()) opened.add(name);
-    // From the average to the journeys, and back: the same chart, only its lines change
-    if (chart && panel === 'chart' && ['average', 'paths'].includes(move.from)) {
-      step = name === 'average' ? 1 : 2;
-      status.classList.toggle('still', !!move.back);
-      status.classList.remove('out');
-      status.scrollTop = 0;
-      if (step === 1) status.querySelectorAll('.six, .others').forEach(layer => { layer.textContent = ''; });
-      addLines();
-      writeStep();
-      writeButtons();
-      return status.querySelector(step === 1 ? '.first h2' : 'h2.then').focus({ preventScroll: true });
-    }
-    if (['average', 'paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
+    if (['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
       status.classList.add('out');
       await wait(250);
       if (mine !== turn) return;
     }
-    // Back from the example or the end: the chart as it was left, the 94 other lines included
-    if (chart && !(name === 'paths' && move.back && step > 1)) step = name === 'average' ? 1 : 2;
+    if (chart && !move.back) step = 1;   // on the way back, the chart as it was left
     if (name === 'people' && !move.back) level = 0;
     // From the drawing: its line glides to its place on the new chart, then the average appears. From elsewhere, the screen fades in
-    const arriving = name === 'average' && move.from === 'draw' && !move.back && !reducedMotion;
+    const arriving = chart && move.from === 'draw' && !move.back && !reducedMotion;
     status.classList.toggle('arrive', arriving);
     write(arriving && S.own?.values.length > 1 ? S.geometry(document.getElementById('chart')) : undefined);
     if (name === 'data' && move.back) unfold(unfolded);
@@ -509,13 +518,14 @@ window.TRJ_RETENIR = (function () {
     status.scrollTop = 0;
     status.classList.remove('out');
     next.classList.remove('out');
-    const target = () => (move.back && status.querySelector(`[data-panel="${move.from}"]`)) || status.querySelector(name === 'paths' ? 'h2.then' : 'h2');
+    if (chart) plan();
+    const target = () => (move.back && status.querySelector(`[data-panel="${move.from}"]`)) || status.querySelector('h2');
     for (let i = 0; i < 10 && mine === turn && !status.contains(document.activeElement); i++) {   // it can only take the focus once visible
       target().focus({ preventScroll: !move.back });
       await new Promise(ok => setTimeout(ok, 50));
     }
   }
-  for (const name of ['average', 'paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies']) S.screens[name] = show;
+  for (const name of ['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies']) S.screens[name] = show;
 
   // "Start again": nothing is left of the visit before
   function restart() {
