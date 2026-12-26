@@ -205,10 +205,11 @@ window.TRJ_RETENIR = (function () {
     };
     const tall = lines => lines * line + size + 3;
     // Under both figures, what they measure. The names may go down to the last line of the chart, beside "1 year"
-    const names = wide ? 1 : 2, between = h < 250 ? 9 : 10, rows = parts => (wide ? [parts.join(' ')] : parts), said = rows(words.lost), floor = y1 + 20;
-    const unit = own?.expected > 0 ? rows(words.gained) : said, height = own?.expected ? tall(names * 2) : (wide ? 2 : 4) * line, side = own?.expected > MEAN ? -1 : 1;
+    // A very low chart has room for the names and the figures only: the scale says the rest
+    const names = wide ? 1 : 2, between = h < 250 ? 9 : 10, rows = parts => (wide ? [parts.join(' ')] : parts), short = h < 185, said = short ? [] : rows(words.lost), floor = y1 + 20;
+    const unit = own?.expected > 0 && !short ? rows(words.gained) : said, height = own?.expected ? tall(names + said.length) : (wide ? 2 : 4) * line, side = own?.expected > MEAN ? -1 : 1;
     // The name of the average is beside its point, a little lower where the reader's own name needs the room above it
-    const half = tall(names * 2) / 2, middle = Math.max(Y(MEAN), own && side < 0 ? height + between + half : 0);
+    const half = tall(names + said.length) / 2, middle = Math.max(Y(MEAN), own && side < 0 ? height + between + half : 0);
     label(mean, middle, wide ? [words.average.join(' ')] : words.average, S.loss(MEAN), said);
     el('circle', { cx: x1, cy: Y(MEAN), r: h < 250 ? 5 : 7, class: 'mean-dot' }, mean);
     const tie = (parent, y, at, r = 7) => el('path', { d: `M${x1 + r} ${y}h${Math.max(2, 11 - r)}V${at}h${Math.min(4, 15 - r)}`, class: 'tie' }, parent);

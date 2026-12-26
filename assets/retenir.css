@@ -73,21 +73,22 @@
 .paths-chart .own { transition: opacity .9s ease-in-out, visibility 0s .9s; }
 .status.paths.step-1 .own { transition: opacity .5s; }
 .status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; }
-.paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: 1; opacity: .3; }
-.others path { animation: fadein .7s var(--at) ease-out backwards; }
+.paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: 1; opacity: .38; }
+@keyframes come { from { opacity: 0; } }   /* up to its own paleness, never above */
+.others path { animation: come .7s var(--at) ease-out backwards; }
 /* One colour for all the lines: none of them stands for success or failure */
-.path path { fill: none; stroke: var(--sim-first); stroke-width: 2.6; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
-.path circle { fill: var(--sim-first); transform-box: fill-box; transform-origin: center; transition: transform 3.5s ease-in-out, fill 3.5s; }
+.path path { fill: none; stroke: var(--sim-first); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
+.path circle { fill: var(--sim-first); transform-box: fill-box; transform-origin: center; }
 /* The six help to understand; once the 94 others come they thin out among them, and none counts more than another */
-.step-3 .path path, .step-4 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .8; }
-.step-3 .path circle, .step-4 .path circle { fill: var(--sim-strong); transform: scale(.7); }
-.still .path path, .still .path circle { transition: none; }
+.step-3 .path path, .step-4 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .68; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; }
+.step-3 .path circle, .step-4 .path circle { fill: var(--sim-strong); transform: scale(.65); transition: transform 3.5s ease-in-out, fill 3.5s; }
+.still.paths .path path, .still.paths .path circle { transition: none; }
 .path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
 .still .path path, .still .path > g, .still .others path, .path.drawn path, .path.drawn > g, .others .drawn { animation: none; }
 @keyframes path-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
 .learn-link { flex: none; align-self: center; display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none;
   font: inherit; font-size: .9375rem; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .status.paths .paths-chart .own, .status.paths [class*="on-"], .path path, .path circle { transition: none; } .path path, .path > g, .others path { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .status.paths .paths-chart .own, .status.paths [class*="on-"], .status.paths .path path, .status.paths .path circle { transition: none; } .path path, .path > g, .others path { animation: none; } }
 @media (max-height: 700px) { .chart.paths-chart { margin-top: 8px; } .paths-feet { margin-top: 6px; } .status .paths-name { font-size: 1rem; } }
 @media (max-height: 640px) { .paths-links .learn-link { min-height: 36px; margin-top: 0; } }
 /* An iPhone with Safari's two bars */
