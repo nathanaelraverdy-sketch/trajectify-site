@@ -308,14 +308,14 @@ summary.row .icon:last-child { transition: transform .25s; }
 .large .status.page .kilos, .large .status.page .facts { grid-template-columns: 1fr; } .large .kilos .icon { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { summary.row .icon:last-child { transition: none; } }
 
-/* The last screen: the message leads, with the six journeys; the feedback card and the links stay in the background */
+/* The last screen: the message leads, under it the picture of the welcome screen; the feedback card and the links stay in the background */
 .whole .status { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 .remember .next[hidden], .remember .next [hidden] { display: none; }
 .status.end { justify-content: safe center; text-align: center; }
 .end-said, .end-next { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
 .status.end h2 { font-size: var(--title); }
-.journeys { display: block; width: 84%; max-width: 340px; height: 170px; margin: 32px auto 0; overflow: visible; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linecap: round; }
-.journeys path { vector-effect: non-scaling-stroke; }
+.journeys { width: 84%; max-width: 340px; margin: 32px auto 0; }
+.journeys circle { display: none; }   /* the curves alone */
 .status .end-means { max-width: 380px; margin: 14px auto 0; font-size: 1.0625rem; line-height: 1.4; color: var(--text); text-wrap: balance; }   /* as on the welcome screen */
 .status .journeys + .end-means { margin-top: 28px; }
 .end-next { margin-top: 28px; }
@@ -326,15 +326,15 @@ summary.row .icon:last-child { transition: transform .25s; }
 .end-next .card b { margin: 0; font-size: 1rem; text-wrap: wrap; }
 .card > .icon { width: 18px; height: 18px; }
 .end-again { min-height: 44px; margin-top: 6px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); cursor: pointer; }
-@media (max-height: 900px) { .journeys { height: 150px; margin-top: 24px; } .status .journeys + .end-means { margin-top: 22px; } .end-next { margin-top: 24px; } .end-next .card { margin-top: 8px; } .end-again { margin-top: 2px; } }
+@media (max-height: 900px) { .journeys { max-width: 316px; margin-top: 24px; } .status .journeys + .end-means { margin-top: 22px; } .end-next { margin-top: 24px; } .end-next .card { margin-top: 8px; } .end-again { margin-top: 2px; } }
 @media (max-height: 800px) { .status.end .legal-links { margin-block: -8px; } }
-@media (max-height: 760px) { .journeys { height: 120px; margin-top: 16px; } .status .journeys + .end-means { margin-top: 16px; } .status .end-means { margin-top: 10px; } .end-next { margin-top: 18px; } }
+@media (max-height: 760px) { .journeys { max-width: 253px; margin-top: 16px; } .status .journeys + .end-means { margin-top: 16px; } .status .end-means { margin-top: 10px; } .end-next { margin-top: 18px; } }
 /* An iPhone with Safari's two bars */
 @media (max-height: 700px) and (orientation: portrait) {
-  .journeys { height: 104px; margin-top: 12px; } .status .end-means { margin-top: 8px; font-size: .9375rem; line-height: 1.35; } .status .journeys + .end-means { margin-top: 12px; } .end-next { margin-top: 14px; }
+  .journeys { max-width: 219px; margin-top: 12px; } .status .end-means { margin-top: 8px; font-size: .9375rem; line-height: 1.35; } .status .journeys + .end-means { margin-top: 12px; } .end-next { margin-top: 14px; }
 }
 @media (max-height: 620px) and (orientation: portrait) {
-  .journeys { height: 76px; margin-top: 8px; } .status .journeys + .end-means { margin-top: 8px; } .status .end-means { margin-top: 6px; } .end-next { margin-top: 10px; }
+  .journeys { max-width: 160px; margin-top: 8px; } .status .journeys + .end-means { margin-top: 8px; } .status .end-means { margin-top: 6px; } .end-next { margin-top: 10px; }
 }
 @media (max-width: 480px) { .end-next .card { grid-template-columns: 36px 1fr 16px; gap: 9px; padding-inline: 10px; font-size: .8125rem; } .end-next .card-icon { width: 36px; height: 36px; } .end-next .card-line { text-wrap: pretty; } }
 @media (max-width: 370px) { :root:not(.large) .end-next .card b { font-size: .9375rem; } }
@@ -346,7 +346,7 @@ summary.row .icon:last-child { transition: transform .25s; }
 /* Phone held sideways: the message beside the card */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.end { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; align-content: safe center; column-gap: 20px; } .end-next { margin-top: 0; } .status .end-means { margin-top: 8px; font-size: .9375rem; line-height: 1.35; } .status .journeys + .end-means { margin-top: 10px; }
-  .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { height: 90px; margin-top: 10px; }
+  .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { max-width: 190px; margin-top: 10px; }
 }
 .large .remember.whole .below-arrow { position: static; flex: none; order: 1; align-self: flex-end; margin: 0 8px 8px; }   /* no buttons beside it: under the page, not over it */
 .large .page .row { gap: 8px; }
