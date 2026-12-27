@@ -71,7 +71,7 @@ window.TRJ_RETENIR = (function () {
   // "Understanding the average": the figure, then what it means for a made-up weight, always 100 kg. Never the reader's own weight:
   // it would read as a personal prediction
   const averageText = {
-    fr: { title: 'Comprendre la\u00a0moyenne', lead: 'Perte de poids moyenne à un\u00a0an', figure: '8,7\u00a0%', unit: 'du poids\u00a0initial', head: 'À quoi cela correspond\u2011il en\u00a0kilos\u00a0?',
+    fr: { title: 'Comprendre la\u00a0moyenne', lead: 'Perte de poids moyenne à un\u00a0an', figure: '8,7\u00a0%', unit: 'du poids de\u00a0départ', head: 'À quoi cela correspond\u2011il en\u00a0kilos\u00a0?',
       example: [['100\u00a0kg', 'Poids de départ'], ['91,3\u00a0kg', 'Après une perte de 8,7\u00a0%']], made: 'Un exemple, pas une\u00a0prédiction.',
       but: 'Une moyenne n’est pas une prédiction\u00a0individuelle.', others: 'Certaines personnes ont perdu davantage de poids, d’autres moins. La moyenne seule ne permet pas de savoir combien de poids vous pourriez\u00a0perdre.', about: 'À propos de l’étude' },
     en: { title: 'Understanding the\u00a0average', lead: 'Average weight loss at one\u00a0year', figure: '8.7%', unit: 'of starting\u00a0weight', head: 'What does this mean in\u00a0kilograms?',
@@ -83,8 +83,8 @@ window.TRJ_RETENIR = (function () {
   const dataText = {
     fr: { title: 'Derrière les\u00a0chiffres', sub: 'Explorez les bases scientifiques de Trajectify et la façon dont les simulations ont été\u00a0créées.',
       study: 'L’étude\u00a0principale', adults: '6\u00a0477\u00a0adultes', real: 'Une étude en vie réelle sur des médicaments pour perdre du\u00a0poids.', facts: [['1\u00a0an', 'Suivi'], ['8,7\u00a0%', 'Perte de poids moyenne']], source: 'Gasoyan et\u00a0al. · Obesity · 2025',
-      seen: 'Comprendre les\u00a0visualisations', kinds: [['observed', 'Données observées', 'Résultats rapportés dans l’étude\u00a0d’origine.'], ['simulated', 'Résultats simulés', '100\u00a0résultats simulés à un an, à partir de statistiques\u00a0publiées.'], ['illustrative', 'Trajectoires illustratives', 'Évolutions hypothétiques du poids au cours de\u00a0l’année.']],
-      explore: 'Explorer les données\u00a0scientifiques', parts: { study: ['L’étude principale', 'Qui a participé, quels traitements ont été étudiés et ce que l’étude a\u00a0montré.'], built: ['Comment les trajectoires ont été construites', 'Des statistiques publiées aux trajectoires\u00a0simulées.'], people: ['Les résultats à un\u00a0an', 'Comment la perte de poids variait d’un participant à\u00a0l’autre.'],
+      seen: 'Comprendre les\u00a0visualisations', kinds: [['observed', 'Données observées', 'Résultats rapportés dans l’étude\u00a0d’origine.'], ['simulated', 'Résultats simulés', '100\u00a0résultats simulés à un an, à partir de statistiques\u00a0publiées.'], ['illustrative', 'Parcours illustratifs', 'Évolutions hypothétiques du poids au cours de\u00a0l’année.']],
+      explore: 'Explorer les données\u00a0scientifiques', parts: { study: ['L’étude principale', 'Qui a participé, quels traitements ont été étudiés et ce que l’étude a\u00a0montré.'], built: ['Comment les parcours ont été construits', 'Des statistiques publiées aux parcours\u00a0simulés.'], people: ['Les résultats à un\u00a0an', 'Comment la perte de poids variait d’un participant à\u00a0l’autre.'],
         limits: ['Limites des données scientifiques', 'Ce que les données permettent ou non de\u00a0conclure.'], studies: ['Références scientifiques', 'Six études et leur contribution à\u00a0Trajectify.'], rights: ['Sources et licences d’utilisation', 'Origine des données, licences et\u00a0indépendance.'] },
       basis: 'Références\u00a0scientifiques', count: '6\u00a0publications scientifiques', given: 'Contribution à Trajectify', read: 'Consulter la publication' },
     en: { title: 'Behind the\u00a0data', sub: 'Explore the scientific evidence behind Trajectify and how the simulations were\u00a0created.',
@@ -97,39 +97,39 @@ window.TRJ_RETENIR = (function () {
   // The space "Going further", away from the path: five independent subjects, in any order, from the results to the data. It holds all the science
   // that the path leaves out: simple in front, rich behind
   const moreText = {
-    fr: { title: 'Aller plus loin', text: 'Mieux comprendre les résultats des traitements pour perdre du poids et leur\u00a0variabilité.', cards: [
-      ['people', 'bars', 'Les résultats à un\u00a0an', 'Découvrez comment la perte de poids varie d’une personne à\u00a0l’autre.'], ['mean', 'average', 'Comprendre la\u00a0moyenne', 'Ce que nous dit la moyenne de 8,7\u00a0%, et ce qu’elle ne nous dit\u00a0pas.'],
-      ['why', 'branch', 'Pourquoi les résultats varient\u2011ils\u00a0?', 'Découvrez les facteurs qui pourraient expliquer ces\u00a0différences.'], ['status', 'pill', 'Poursuite ou arrêt du\u00a0traitement', 'Les différences de perte de poids observées à un\u00a0an entre ces\u00a0groupes.'],
-      ['data', 'book', 'Derrière les\u00a0chiffres', 'Les données scientifiques à l’origine des chiffres et des\u00a0simulations.']] },
-    en: { title: 'Explore further', text: 'Discover more about weight\u2011loss treatment outcomes and why they\u00a0vary.', cards: [
-      ['people', 'bars', 'Results at one\u00a0year', 'See how weight loss varied from person to\u00a0person.'], ['mean', 'average', 'Understanding the\u00a0average', 'What the 8.7% average tells us — and what it\u00a0doesn’t.'],
-      ['why', 'branch', 'Why do results\u00a0vary?', 'Explore factors that may help explain these\u00a0differences.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'How weight loss differed between these groups at one\u00a0year.'],
-      ['data', 'book', 'Behind the\u00a0data', 'The science behind the numbers and\u00a0simulations.']] },
+    fr: { title: 'Aller plus loin', text: 'Comprendre la science derrière des résultats\u00a0différents.', cards: [
+      ['people', 'bars', 'Les résultats à un\u00a0an', 'À quel point la perte de poids a\u2011t\u2011elle\u00a0varié\u00a0?'], ['mean', 'average', 'Comprendre la\u00a0moyenne', 'Que signifie vraiment 8,7\u00a0%\u00a0?'],
+      ['why', 'branch', 'Pourquoi les résultats varient\u2011ils\u00a0?', 'Les facteurs qui peuvent influencer la perte de\u00a0poids.'], ['status', 'pill', 'Poursuite ou arrêt du\u00a0traitement', 'Ce que montre\u00a0l’étude.'],
+      ['data', 'book', 'Derrière les\u00a0chiffres', 'La science derrière\u00a0Trajectify.']] },
+    en: { title: 'Explore further', text: 'Understand the science behind different treatment\u00a0outcomes.', cards: [
+      ['people', 'bars', 'Results at one\u00a0year', 'How much did weight loss\u00a0vary?'], ['mean', 'average', 'Understanding the\u00a0average', 'What does 8.7% really\u00a0mean?'],
+      ['why', 'branch', 'Why do results\u00a0vary?', 'Factors that may influence weight\u00a0loss.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'What the study\u00a0found.'],
+      ['data', 'book', 'Behind the\u00a0data', 'The science behind\u00a0Trajectify.']] },
   };
   // The screens of the path. The first is one chart that unfolds where it stands (`drawPaths`): the reader's expectation, dashed, and the
   // average, a point; then six simulated journeys, as the expectation fades; then the 94 other lines, a few at a time, and what to keep of them
   const pathText = {
     fr: { back: 'Retour', toMenu: 'Retour au menu', toData: 'Retour aux chiffres', toEnd: 'Retour au résumé',
-      after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes', real: 'Et dans la réalité\u00a0?', loss: ['de perte de poids moyenne à un\u00a0an,', 'soit {k} pour une personne de\u00a0100\u00a0kg.', 'Traitement poursuivi ou\u00a0arrêté.'], ask: 'Mais que se cache\u2011t\u2011il derrière cette\u00a0moyenne\u00a0?', discover: 'Découvrir les parcours', from: 'pour 100\u00a0kg au départ', scale: 'Poids d’une personne fictive de 100 kg', study: 'À propos de l’étude',
-      names: ['Six parcours\u00a0différents', 'Une même moyenne peut cacher des résultats individuels très\u00a0différents.'], replay: 'Revoir',
+      after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes', real: 'Et dans la réalité\u00a0?', loss: ['de perte de poids moyenne observée à un\u00a0an.', '*Pour une personne de 100\u00a0kg\u00a0: {k} perdus, soit un\u00a0poids de\u00a0{w}.', 'Traitement poursuivi ou\u00a0arrêté.'], ask: 'Mais que se cache\u2011t\u2011il derrière cette\u00a0moyenne\u00a0?', discover: 'Découvrir les parcours', from: 'pour 100\u00a0kg au départ', scale: 'Poids d’une personne fictive de 100 kg', study: 'À propos de l’étude',
+      names: ['Six parcours\u00a0différents', 'Une même moyenne peut cacher des résultats très\u00a0différents.'], replay: 'Revoir',
       sum: ['Une moyenne.', 'Des parcours différents.'],
       start: 'Départ', end: '1\u00a0an',
-      own: ['Vous', 'imaginiez'], average: ['Moyenne', 'à un\u00a0an'],
-      base: ['Perte de poids moyenne\u00a0: 8,7\u00a0%, illustrée à partir d’un poids de départ de\u00a0100\u00a0kg.', 'Perte de poids moyenne\u00a0: 8,7\u00a0%, illustrée à partir de\u00a0100\u00a0kg.'], note: ['Ces parcours simulés illustrent à quel point les réponses à un traitement peuvent varier d’une personne à\u00a0l’autre.', 'Ils ne représentent pas de vrais patients et n’indiquent pas la fréquence de chaque\u00a0résultat.'], count: ['100\u00a0parcours simulés à partir des résultats publiés à un\u00a0an. Les trajectoires pour parvenir à ces résultats sont\u00a0hypothétiques.', 'Aucun de ces parcours ne représente une personne\u00a0réelle.'],
+      own: ['Vous', 'imaginiez'], average: ['Moyenne', 'observée'],
+      base: '*Équivaut à la perte de poids moyenne observée de 8,7\u00a0%, pour un poids de départ de\u00a0100\u00a0kg.', note: ['Ces parcours simulés illustrent à quel point les réponses à un traitement peuvent varier d’une personne à\u00a0l’autre.', 'Ils ne représentent pas de vrais patients et n’indiquent pas la fréquence de chaque\u00a0résultat.'], count: ['100\u00a0parcours simulés à partir de statistiques\u00a0publiées.', 'Avant un\u00a0an, le tracé est\u00a0hypothétique.', 'Ils ne représentent ni de vrais patients, ni d’autres\u00a0utilisateurs.'],
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', others: 'Découvrir d’autres parcours', next: 'Continuer',
       means: 'La moyenne ne suffit pas à juger du résultat d’un traitement pour une\u00a0personne.', two: ['Deux personnes ont le même poids de\u00a0départ.', '100\u00a0kg\u00a0chacune', '2\u00a0kg', '16\u00a0kg', 'perdus', 'Perte de poids\u00a0moyenne', '9\u00a0kg', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
-      shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne de\u00a0l’étude', keep: ['Une moyenne décrit un\u00a0groupe.', 'Elle ne prédit pas votre résultat\u00a0individuel.'],
+      shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée',
       again: 'Recommencer', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to menu', toData: 'Back to the data', toEnd: 'Back to the summary',
-      after: 'A real-\u2060world study of 6,477\u00a0adults', real: 'What happens in real\u00a0life?', loss: ['average weight loss at one\u00a0year,', 'or {k} for a person weighing\u00a0100\u00a0kg.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Explore the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
-      names: ['Six different\u00a0journeys', 'The same average can hide very different individual\u00a0outcomes.'], replay: 'Replay',
+      after: 'A real-\u2060world study of 6,477\u00a0adults', real: 'What happens in real\u00a0life?', loss: ['observed average weight loss at one\u00a0year.', '*For a person starting at 100\u00a0kg: {k} lost, leaving\u00a0{w}.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Explore the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
+      names: ['Six different\u00a0journeys', 'The same average can hide very different\u00a0results.'], replay: 'Replay',
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year',
-      own: ['You', 'imagined'], average: ['Average', 'at 1\u00a0year'],
-      base: ['Average weight loss: 8.7% — illustrated from a starting weight of\u00a0100\u00a0kg.', '8.7% average weight loss, illustrated from\u00a0100\u00a0kg.'], note: ['These simulated journeys illustrate how differently people may respond to\u00a0treatment.', 'They do not represent actual patients or show how common each outcome\u00a0is.'], count: ['100\u00a0simulated journeys based on published one\u2011year\u00a0results. The paths leading to these outcomes are\u00a0hypothetical.', 'None of these journeys represents a real\u00a0person.'],
+      own: ['You', 'imagined'], average: ['Observed', 'average'],
+      base: '*Equivalent to the observed 8.7% average weight loss for a starting weight of\u00a0100\u00a0kg.', note: ['These simulated journeys illustrate how differently people may respond to\u00a0treatment.', 'They do not represent actual patients or show how common each outcome\u00a0is.'], count: ['100\u00a0simulated journeys based on published\u00a0statistics.', 'Before one\u00a0year, the curves are\u00a0hypothetical.', 'They do not represent real patients or other\u00a0users.'],
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', others: 'Explore more journeys', next: 'Continue',
-      means: 'An average alone cannot tell you how well a treatment has worked for an\u00a0individual.', two: ['Two people start at the same\u00a0weight.', '100\u00a0kg\u00a0each', '2\u00a0kg', '16\u00a0kg', 'lost', 'Average weight\u00a0loss', '9\u00a0kg', 'Yet neither person lost 9\u00a0kg.', 'Illustrative example'],
-      shown: 'Simulated journeys for illustration\u00a0only.', dot: 'Study\u00a0average', keep: ['An average describes a\u00a0group.', 'It does not predict your individual\u00a0outcome.'],
+      means: 'An average alone cannot tell you how well a treatment has worked for an\u00a0individual.', two: ['Two people start at the same\u00a0weight.', '100\u00a0kg\u00a0each', '2\u00a0kg', '16\u00a0kg', 'lost', 'Average weight\u00a0loss', '9\u00a0kg', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
+      shown: 'Simulated journeys for illustration\u00a0only.', dot: 'Observed\u00a0average',
       again: 'Start again', more: 'Explore further' },
   };
   // The 100 people at one year, one of the optional subjects: one figure, one sentence, 100 shapes, four levels.
@@ -139,7 +139,7 @@ window.TRJ_RETENIR = (function () {
   // the sums of the groups of the engine
   const GROUPS = window.TRJ_COURBE.GROUPS, LEVELS = [5, 10, 15, 20], REACHED = LEVELS.map((_, i) => GROUPS.slice(i + 1).reduce((a, b) => a + b));
   const peopleText = {
-    fr: { title: 'Les résultats à un\u00a0an', of: 'personnes sur\u00a0100', said: 'ont perdu au moins {v} de leur poids\u00a0initial.', kilos: 'Soit au moins {k} pour une personne pesant 100\u00a0kg au\u00a0départ.', rest: 'Les {n}\u00a0autres ont perdu moins de\u00a0{v}, ont conservé leur poids ou ont pris du\u00a0poids.',
+    fr: { title: 'Les résultats à un\u00a0an', of: 'personnes sur\u00a0100', said: 'ont perdu au moins {v} de leur poids de\u00a0départ.', kilos: 'Soit au moins {k} pour une personne pesant 100\u00a0kg au\u00a0départ.', rest: 'Les {n}\u00a0autres ont perdu moins de\u00a0{v}, ont conservé leur poids ou ont pris du\u00a0poids.',
       ask: 'Explorez différents niveaux de perte de\u00a0poids', least: 'Au moins {v}', equal: 'Équivalents en kilos pour un poids de départ de\u00a0100\u00a0kg.', note: 'Résultats de l’étude, ramenés à 100\u00a0personnes. Ces chiffres ne sont pas des objectifs\u00a0personnels.', about: 'À propos de ces résultats',
       whole: 'Voir la répartition complète', axis: 'Nombre de personnes sur\u00a0100 dans chaque tranche de perte de\u00a0poids.', star: '*Inclut les personnes ayant conservé leur poids ou pris du\u00a0poids.',
       ranges: ['Moins de 5\u00a0%*', '5–10\u00a0%', '10–15\u00a0%', '15–20\u00a0%', '20\u00a0% et\u00a0plus'], read: ['Moins de 5\u00a0%', 'De 5 à 10\u00a0%', 'De 10 à 15\u00a0%', 'De 15 à 20\u00a0%', '20\u00a0% et plus'] },
@@ -148,7 +148,7 @@ window.TRJ_RETENIR = (function () {
       whole: 'See the full distribution', axis: 'Number of people out of\u00a0100 in each weight\u2011loss\u00a0range.', star: '*Includes people who maintained or gained\u00a0weight.',
       ranges: ['Under 5%*', '5–10%', '10–15%', '15–20%', '20%+'], read: ['Under 5%', '5 to 10%', '10 to 15%', '15 to 20%', '20% or more'] },
   };
-  // One chart in four steps. The scale, the axes and the average never move: a step only adds to
+  // One chart in three steps. The scale, the axes and the average never move: a step only adds to
   // the drawing or fades a part of it. The six journeys are lines of the engine, unchanged, chosen for paths that differ; one ends close
   // to the average, as some people do, without touching its point: it would read as the path of the average. All the lines keep the engine's values at the start and every three months, joined smoothly: only the drawing is softer
   const quarters = line => [0, 1, 2, 3, 4].map(k => line[k * (line.length - 1) / 4]);
@@ -166,7 +166,7 @@ window.TRJ_RETENIR = (function () {
     return `<svg class="journeys" viewBox="0 0 360 170" aria-hidden="true">${SIX.map(values => `<path d="${drawn(values.map(v => Number(Y(v))), 6, 348)}"/><circle cx="348" cy="${Y(values[4])}" r="2.75"/>`).join('')}<circle class="journeys-mean" cx="348" cy="${Y(MEAN)}" r="5.5"/></svg>`;
   })();
   const LEAD = 1200, FADE = 800, STEP = 420, SPREAD = 42;   // ms: the words come alone (retenir.css too); the expectation fades; between two of the six lines; between two of the others
-  const lostKilos = () => S.kilos(-MEAN - 100);   // 8.7 kg, for a person of 100 kg
+  const kilos = text => text.replace('{k}', S.kilos(-MEAN - 100)).replace('{w}', S.kilos(MEAN));   // the average for a person of 100 kg: 8.7 kg lost, 91.3 kg left
   let step = 1, addLines;   // addLines: draws the lines of the step on the chart already there
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   // `glide`: the reader's line comes from where it was drawn, in the geometry of that screen, and its dashes open on the way
@@ -210,7 +210,7 @@ window.TRJ_RETENIR = (function () {
     const height = tall(names), side = own?.expected > MEAN ? -1 : 1;
     // The name of the average is beside its point, a little lower where the reader's own name needs the room above it
     const average = wide ? [words.average.join(' ')] : words.average, half = tall(average.length) / 2, middle = Math.max(Y(MEAN), own && side < 0 ? height + between + half : 0);
-    label(mean, middle, average, S.kilos(MEAN));
+    label(mean, middle, average, `${S.kilos(MEAN)}*`);   // the note under the chart says what it stands for
     el('circle', { cx: x1, cy: Y(MEAN), r: h < 250 ? 5 : 7, class: 'mean-dot' }, mean);
     const tie = (parent, y, at, r = 7) => el('path', { d: `M${x1 + r} ${y}h${Math.max(2, 11 - r)}V${at}h${Math.min(4, 15 - r)}`, class: 'tie' }, parent);
     if (!large && middle - Y(MEAN) > half - 4) tie(mean, Y(MEAN), middle);
@@ -254,10 +254,10 @@ window.TRJ_RETENIR = (function () {
     const words = pathText[language()];
     const mean = `${words.average.join(' ')} ${S.kilos(MEAN)} ${words.from}`, own = S.own;
     const mine = own && `${words.own.join(' ')} ${S.kilos(own.expected)}`;
-    for (const n of [1, 2, 3, 4]) status.classList.toggle(`step-${n}`, n === step);
+    for (const n of [1, 2, 3]) status.classList.toggle(`step-${n}`, n === step);
     status.querySelector('.paths-chart').setAttribute('aria-label', `${words.scale}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.names[0]}. ${words.note.join(' ')} ${step > 2 ? `${words.count.join(' ')} ` : ''}${words.spoken} ${mean}`}`);
-    status.querySelector('.paths-said').textContent = [`${S.loss(MEAN)} ${words.loss.join(' ').replace('{k}', lostKilos())} ${words.ask}`, `${words.base[0]} ${words.names[0]}. ${words.note.join(' ')}`, `${words.base[1]} ${words.names[1]} ${words.count.join(' ')}`, `${words.base[1]} ${words.keep.join(' ')} ${words.shown}`][step - 1];
-    status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, S.kilos(own.expected), '', 'mine'], [words.average, S.kilos(MEAN), words.from, 'theirs']]
+    status.querySelector('.paths-said').textContent = [`${S.loss(MEAN)} ${kilos(words.loss.join(' ')).replace('*', '')} ${words.ask}`, `${words.names[0]}. ${words.note.join(' ')} ${mean}. ${words.base.slice(1)}`, `${words.names[1]} ${words.count.join(' ')} ${mean}. ${words.base.slice(1)}`][step - 1];
+    status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, S.kilos(own.expected), '', 'mine'], [words.average, `${S.kilos(MEAN)}*`, words.from, 'theirs']]
       .filter(Boolean).map(([name, figure, unit, cls]) => `<p class="${cls}">${escapeHTML(name.join(' '))} <b>${escapeHTML(figure)}</b> ${escapeHTML(unit)}</p>`).join('');
   }
 
@@ -276,16 +276,15 @@ window.TRJ_RETENIR = (function () {
         <p class="lesson">${escapeHTML(but)}</p><p class="plain">${escapeHTML(others)}</p>${aboutRow('mean', about)}`;
     },
     chart(lang) {
-      const { after, study, real, loss, ask, sum, names, base, note, count, shown, keep, replay } = pathText[lang];
+      const { after, study, real, loss, ask, sum, names, base, note, count, replay } = pathText[lang];
       const at = (steps, html, cls) => `<p class="${cls} ${steps.map(n => `on-${n}`).join(' ')}">${html}</p>`;
-      return `<div class="paths-head"><h2 tabindex="-1"><span class="on-1">${escapeHTML(real)}</span> <span class="on-2 on-3 on-4">${sentences(sum)}</span></h2>
+      return `<div class="paths-head"><h2 tabindex="-1"><span class="on-1">${escapeHTML(real)}</span> <span class="on-2 on-3">${sentences(sum)}</span></h2>
           <button type="button" class="learn-link about-study paths-text" data-info="average" aria-label="${escapeHTML(`${after}. ${study}`)}">${escapeHTML(after)}${icon('info')}</button></div>
-        <svg class="chart paths-chart" role="img"></svg><div class="paths-legend" aria-hidden="true"></div>
-        <div class="paths-feet"><div class="paths-card on-1" aria-hidden="true"><div><p class="paths-loss">${S.loss(MEAN)}</p>${loss.map(line => `<p>${escapeHTML(line.replace('{k}', lostKilos()))}</p>`).join('')}</div><p class="paths-ask">${escapeHTML(ask)}</p></div>
-          <div><div class="paths-words"><div aria-hidden="true">${names.map((name, i) => at([i + 2], `<small>${escapeHTML(base[i])}</small>${escapeHTML(name)}`, 'paths-name')).join('')}</div>
-          <div aria-hidden="true">${at([2], sentences(note), 'paths-note')}${at([3], sentences(count), 'paths-count')}</div>
-            <div class="paths-kept on-4" aria-hidden="true"><p class="paths-name"><small>${escapeHTML(base[1])}</small>${sentences(keep)}</p><p class="paths-count">${escapeHTML(shown)}</p></div></div>
-          <button type="button" class="learn-link replay on-4" data-act="replay">${icon('replay')}${escapeHTML(replay)}</button></div></div>
+        <button type="button" class="learn-link replay on-3" data-act="replay">${icon('replay')}${escapeHTML(replay)}</button><svg class="chart paths-chart" role="img"></svg><div class="paths-legend" aria-hidden="true"></div>
+        <div class="paths-feet"><div class="paths-card on-1" aria-hidden="true"><div><p class="paths-loss">${S.loss(MEAN)}</p>${loss.map(line => `<p>${escapeHTML(kilos(line))}</p>`).join('')}</div><p class="paths-ask">${escapeHTML(ask)}</p></div>
+          <div><div class="paths-words"><div aria-hidden="true">${names.map((name, i) => at([i + 2], escapeHTML(name), 'paths-name')).join('')}</div>
+          <div aria-hidden="true">${at([2], sentences(note), 'paths-note')}${at([3], sentences(count), 'paths-count')}</div></div>
+          <p class="paths-base on-2 on-3" aria-hidden="true">${escapeHTML(base)}</p></div></div>
         <p class="spoken paths-said" aria-live="polite"></p>`;
     },
     people(lang) {
@@ -312,9 +311,9 @@ window.TRJ_RETENIR = (function () {
           <p><strong>${end}</strong></p></div>`;
     },
     end(lang) {
-      const { sum, means, shown, dot, more, again } = pathText[lang], [title, said, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
+      const { sum, means, shown, dot, more, again } = pathText[lang], [title, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
       return `<div class="end-said"><h2 tabindex="-1">${sentences(sum)}</h2><p class="end-means">${escapeHTML(means)}</p>${JOURNEYS}<p class="end-note"><span class="sentence">${escapeHTML(shown)}</span> <span class="sentence"><i aria-hidden="true"></i>${escapeHTML(dot)}</span></p></div>
-        <div class="end-next">${title ? `<div class="end-ask"><h3>${escapeHTML(title)}</h3><p>${escapeHTML(said)}</p><p class="end-time">${escapeHTML(time)}</p><button type="button" class="end-give" data-act="opinion">${escapeHTML(act)}${icon('next')}</button></div>` : ''}
+        <div class="end-next">${title ? `<div class="end-ask"><h3>${escapeHTML(title)}</h3><p class="end-time">${escapeHTML(time)}</p><button type="button" class="end-give" data-act="opinion">${escapeHTML(act)}${icon('next')}</button></div>` : ''}
           <div class="end-links"><button type="button" data-panel="more">${escapeHTML(more)}${icon('next')}</button><button type="button" class="end-again" data-act="again">${escapeHTML(again)}</button></div>
           <p class="legal-links">${S.legal(lang)}</p></div>`;
     },
@@ -370,7 +369,7 @@ window.TRJ_RETENIR = (function () {
 
   // The main button of each screen of the path, and where it leads. The optional subjects only have "Back"
   const onward = {
-    paths: [lang => pathText[lang][['discover', 'others'][step - 1] || 'next'], () => (step < 4 ? unfoldChart() : S.visit('example'))],
+    paths: [lang => pathText[lang][['discover', 'others'][step - 1] || 'next'], () => (step < 3 ? unfoldChart() : S.visit('example'))],
     example: [lang => pathText[lang].next, () => S.visit('end')],
   };
 
@@ -383,7 +382,7 @@ window.TRJ_RETENIR = (function () {
     status.classList.toggle('page', PAGES.includes(panel));
     status.innerHTML = PANELS[panel](lang);
     if (panel === 'chart') { writeStep(); drawPaths(glide); }   // the words first: the chart takes the room they leave
-    else for (const n of [1, 2, 3, 4]) status.classList.remove(`step-${n}`);
+    else for (const n of [1, 2, 3]) status.classList.remove(`step-${n}`);
     if (panel === 'people') writeLevel();
     writeButtons();
   }

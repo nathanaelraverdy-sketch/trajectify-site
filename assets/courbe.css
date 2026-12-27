@@ -74,7 +74,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome h2:focus { outline: none; }
 /* The two legal pages, under the first and the last screens */
 .welcome .legal-links, .status .legal-links { flex: none; margin: 0; font-size: .875rem; color: var(--muted); }
-:is(.welcome, .status) .legal-links a { display: inline-block; padding: 12px 4px; color: inherit; }
+:is(.welcome, .status) .legal-links a { display: inline-block; padding: 13px 4px; color: inherit; }
 #welcome-curves { width: 84%; max-width: 340px; margin: 36px 0 24px; }
 @media (max-height: 580px) and (orientation: portrait) { #welcome-curves { max-width: 150px; margin: 10px 0 0; } }
 /* The journeys without a scale, on the welcome and last screens */
@@ -87,7 +87,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .welcome p { margin-top: 10px; font-size: .9375rem; line-height: 1.35; }
   .welcome .act { margin-top: 14px; }
   .welcome .welcome-signature { margin-top: 12px; font-size: .9375rem; }
-  .welcome .welcome-note { margin-top: 6px; font-size: .75rem; }
+  .welcome .welcome-note { margin-top: 6px; font-size: .8125rem; }
 }
 @media (min-width: 360px) and (min-height: 600px) { .welcome .welcome-note { font-size: .875rem; } }
 @media (max-height: 580px) { .welcome p { margin-top: 8px; } .welcome .act { margin-top: 14px; } }
@@ -125,7 +125,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .act .icon { width: 17px; height: 17px; }
 /* Chart */
 .chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 13px; }
-@media (max-width: 359px) { .chart text { font-size: 12px; } }
 .chart .gridline { stroke: var(--grid); stroke-width: .75; }
 .chart .zero { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 5; opacity: .6; }
 .chart .from-here { font-weight: 700; fill: var(--primary); }
@@ -237,7 +236,7 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
   #welcome-curves { grid-area: 2 / 1 / 7 / 2; width: 100%; align-self: center; margin: 0; }
   :root:not(.large) .welcome p { margin-top: 8px; font-size: .875rem; }
   :root:not(.large) .welcome .act { height: 44px; margin-top: 12px; }
-  :root:not(.large) .welcome .welcome-note { margin-top: 4px; font-size: .75rem; }
+  :root:not(.large) .welcome .welcome-note { margin-top: 4px; font-size: .8125rem; }
 }
 /* Another screen covers the drawing: nothing of it shows, even while that screen fades in */
 .away { opacity: 0; visibility: hidden; }
@@ -270,10 +269,10 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 .prompt-sub { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); text-wrap: balance; }
 @media (max-width: 379px), (max-height: 600px) { .prompt-sub { margin-bottom: 3px; font-size: .875rem; line-height: 1.25; } }
 .draw-foot small { display: block; margin-top: 4px; font-size: .8125rem; font-weight: 400; color: var(--muted); }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .draw-foot small { margin: 0; font-size: .75rem; } .draw-foot .prompt-do { font-size: .9375rem; line-height: 1.15; } }
-@media (max-width: 359px) { .draw-foot .other-way { padding-block: 9px; } #draw-again { height: 38px; } .imagined b { font-size: 1.5rem; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .draw-foot small { margin: 0; font-size: .8125rem; } .draw-foot .prompt-do { font-size: .9375rem; line-height: 1.15; } }
+@media (max-width: 359px) { .draw-foot .other-way { padding-block: 12px; margin-block: -3px; } #draw-again { margin-block: -3px; } .imagined b { font-size: 1.5rem; } }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
-  .draw-foot .other-way { padding-block: 9px; }
+  .draw-foot .other-way { padding-block: 12px; margin-block: -3px; }
   .draw-next { flex-direction: row; gap: 10px; } .draw-next .act.main { flex: 1; } :root:not(.large) .draw-next .act { height: 44px; }
   .imagined b { display: inline; margin: 0 4px; font-size: 1.25rem; }
 }
