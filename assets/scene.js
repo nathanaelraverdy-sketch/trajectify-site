@@ -367,9 +367,9 @@ window.TRJ_SCENE = (function () {
     link.href = to.href;
   });
 
-  // A picture, not a chart: journeys without a scale or a figure, on the welcome screen. One goes up, one stays level: not every journey is a loss
-  const CURVES = `<svg class="curves" viewBox="0 0 320 130" aria-hidden="true"><path class="curves-grid" d="M6 34H314M6 62H314M6 90H314M6 118H314"/>${
-    ['C90 40 180 46 312 10', 'C100 40 210 30 312 37', 'C90 52 190 66 312 64', 'C80 66 180 92 312 92', 'C70 80 170 118 312 122'].map(d => `<path d="M8 34${d}"/><circle cx="312" cy="${d.split(' ').at(-1)}" r="4"/>`).join('')}<circle cx="8" cy="34" r="5"/></svg>`;
+  // A picture, not a chart: journeys without a scale or a figure, on the welcome screen. A regular fan: one goes up, one stays level, not every journey is a loss
+  const CURVES = `<svg class="curves" viewBox="0 0 320 138" aria-hidden="true"><path class="curves-grid" d="M8 62H312M8 90H312M8 118H312"/>${
+    [-28, 0, 30, 62, 96].map(way => `<path d="M8 34C108 ${34 + way * .55} 208 ${34 + way} 312 ${34 + way}"/><circle cx="312" cy="${34 + way}" r="3"/>`).join('')}<circle cx="8" cy="34" r="4"/></svg>`;
 
   // The two legal pages, on the first screen, on the last one and behind "i" everywhere. They open beside the test: the drawing and the answers stay here
   const LEGAL = {

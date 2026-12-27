@@ -10,7 +10,8 @@
       metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
       metaDescription: 'Indiquez le changement de poids que vous imaginez un an après le début d’un médicament pour perdre du poids, puis découvrez les résultats d’une étude en vie réelle.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
-      prompt: 'Avec un médicament pour perdre du\u00a0poids, quel résultat imaginez\u2011vous après un\u00a0an\u00a0?',
+      prompt: 'Quel changement de poids imaginez-vous après un\u00a0an\u00a0?',
+      promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
       direction: 'Perte ou prise de poids', loss: 'Perte de poids', gain: 'Prise de poids', field: 'Votre chiffre après un an, en %',
       ask: 'Du poids de départ', notNumber: 'Indiquez un nombre, par exemple 12 ou 7,5.',
       rangeLoss: 'Pour une perte, un nombre entre 0 et\u00a040.', rangeGain: 'Pour une prise, un nombre entre 0 et\u00a015.',
@@ -31,7 +32,8 @@
       metaTitle: 'The curve test, number version - Trajectify',
       metaDescription: 'Give the weight change you imagine one year after starting weight-loss medication, then discover the findings of a real-world study.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
-      prompt: 'With weight-\u2060loss medication, what result do you imagine after one\u00a0year?',
+      prompt: 'What weight change do you imagine after one\u00a0year?',
+      promptSub: 'Imagine starting weight-\u2060loss medication.',
       direction: 'Weight loss or gain', loss: 'Weight loss', gain: 'Weight gain', field: 'Your number after one year, in %',
       ask: 'Of starting weight', notNumber: 'Give a number, for example 12 or 7.5.',
       rangeLoss: 'For a loss, a number between 0 and\u00a040.', rangeGain: 'For a gain, a number between 0 and\u00a015.',
@@ -106,7 +108,7 @@
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
-    $('prompt').textContent = t('prompt');
+    $('prompt').innerHTML = `${S.escapeHTML(t('prompt'))} <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`;
     $('entry-ways').setAttribute('aria-label', t('direction'));
     field.setAttribute('aria-label', t('field'));
     check();
