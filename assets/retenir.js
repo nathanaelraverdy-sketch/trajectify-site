@@ -275,14 +275,14 @@ window.TRJ_RETENIR = (function () {
         <p class="lesson">${escapeHTML(but)}</p><p class="plain">${escapeHTML(others)}</p>${aboutRow('mean', about)}`;
     },
     chart(lang) {
-      const { after, study, real, loss, ask, sum, names, note, count, keep, replay } = pathText[lang];
+      const { after, study, real, loss, ask, sum, names, note, count, shown, keep, replay } = pathText[lang];
       const at = (steps, html, cls) => `<p class="${cls} ${steps.map(n => `on-${n}`).join(' ')}">${html}</p>`;
       return `<div class="paths-head"><h2 tabindex="-1"><span class="on-1">${escapeHTML(real)}</span> <span class="on-2 on-3 on-4">${sentences(sum)}</span></h2>
           <button type="button" class="learn-link about-study paths-text" data-info="average" aria-label="${escapeHTML(`${after}. ${study}`)}">${escapeHTML(after)}${icon('info')}</button></div>
         <svg class="chart paths-chart" role="img"></svg><div class="paths-legend" aria-hidden="true"></div>
         <div class="paths-feet"><div class="paths-card on-1" aria-hidden="true"><div><p class="paths-loss">${S.loss(MEAN)}</p>${loss.map(line => `<p>${escapeHTML(line.replace('{k}', lostKilos()))}</p>`).join('')}</div><p class="paths-ask">${escapeHTML(ask)}</p></div>
           <div><div class="paths-words"><div aria-hidden="true">${names.map((name, i) => at([i + 2], escapeHTML(name), 'paths-name')).join('')}${at([4], escapeHTML(keep), 'paths-name')}</div>
-          <div aria-hidden="true">${at([2], sentences(note), 'paths-note')}${at([3, 4], escapeHTML(count), 'paths-count')}</div></div>
+          <div aria-hidden="true">${at([2], sentences(note), 'paths-note')}${at([3], escapeHTML(count), 'paths-count')}${at([4], escapeHTML(shown), 'paths-count')}</div></div>
           <button type="button" class="learn-link replay on-4" data-act="replay">${icon('replay')}${escapeHTML(replay)}</button></div></div>
         <p class="spoken paths-said" aria-live="polite"></p>`;
     },

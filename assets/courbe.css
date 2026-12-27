@@ -99,8 +99,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
 .draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 1rem; }
-.other-way { text-wrap: balance; padding: 14px 8px; border-top: 1px solid var(--grid); font-size: .9375rem; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.draw-next + .other-way { margin-top: 4px; padding: 12px 8px 11px; border: 0; }
+.other-way { text-wrap: balance; padding: 14px 8px; font-size: .9375rem; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.draw-next + .other-way { margin-top: 4px; padding: 12px 8px 11px; }
 .draw-next { width: 100%; max-width: 400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
 .draw-next .act.main { flex: 1; font-size: 1.0625rem; font-weight: 600; }
@@ -109,9 +109,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .act.main:disabled { opacity: 1; background: var(--band); color: var(--muted); }
 /* Nothing moves on without this button: large */
 .next .act { width: 100%; max-width: 400px; height: 50px; justify-content: center; font-size: 1.0625rem; font-weight: 600; }
-.act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; font: inherit;
+.act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 14px; font: inherit;
   font-size: .875rem; font-weight: 500; color: var(--primary); background: var(--band); cursor: pointer; text-decoration: none; }
-.act:not(.main) { border: 1px solid var(--field); }   /* a flat button still has to look like one */
 .act:active { background: color-mix(in srgb, var(--primary) 18%, var(--bg)); }
 .act.main { background: var(--primary); color: var(--on-primary); }
 .act.main:active { background: color-mix(in srgb, var(--primary) 82%, var(--bg)); }
