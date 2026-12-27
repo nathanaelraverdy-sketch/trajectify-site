@@ -67,7 +67,7 @@ if (FEEDBACK && !problems.length) {
     writeFileSync(`dist/${path}`, text);
   }); } catch (e) { problems.push(e.message); }
 }
-// pitchfest/: the jury demonstration, a frozen copy of version 5.9.26 with its entry page. It is published as it is, and nothing on the site leads to it.
+// pitchfest/: the jury demonstration, a frozen copy of the site with its entry page. It is published as it is, and nothing on the site leads to it.
 // Only the rules about requests to other places apply: its texts were checked when the copy was made.
 cpSync('pitchfest', 'dist/pitchfest', { recursive: true });
 for (const file of readdirSync('pitchfest', { recursive: true })) {
