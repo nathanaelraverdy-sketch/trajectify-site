@@ -61,7 +61,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .prompt-do, .slot .prompt-do { display: block; margin: 7px 0 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0; color: var(--primary); text-wrap: balance; }
 .prompt-do:is(.strong, .warn) { color: var(--own); }
 /* Short screens: smaller texts, so that they end above the chart */
-@media (max-width: 359px) { .slot { height: 100px; } }
+@media (max-width: 359px) { .slot { height: 116px; } .slot:has(\u00a0 .area .entry) { height: 136px; } }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .slot { height: 62px; } }
 /* The welcome screen, in place of everything under the header */
 .welcome { position: absolute; z-index: 2; inset: 60px 0 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text);
@@ -76,7 +76,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome .legal-links, .status .legal-links { flex: none; margin: 0; font-size: .875rem; color: var(--muted); }
 :is(.welcome, .status) .legal-links a { display: inline-block; padding: 12px 4px; color: inherit; }
 #welcome-curves { width: 84%; max-width: 340px; margin: 36px 0 24px; }
-@media (max-height: 580px) and (orientation: portrait) { #welcome-curves { max-width: 170px; margin: 12px 0 2px; } }
+@media (max-height: 580px) and (orientation: portrait) { #welcome-curves { max-width: 150px; margin: 10px 0 0; } }
 /* The journeys without a scale, on the welcome and last screens */
 .curves { display: block; width: 100%; overflow: visible; fill: var(--sim-strong); }
 .curves path { fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linecap: round; }
@@ -85,7 +85,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .welcome { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .welcome h2 { font-size: min(1.4375rem, 34px); }
   .welcome p { margin-top: 10px; font-size: .9375rem; line-height: 1.35; }
-  .welcome .act { margin-top: 18px; }
+  .welcome .act { margin-top: 14px; }
   .welcome .welcome-signature { margin-top: 12px; font-size: .9375rem; }
   .welcome .welcome-note { margin-top: 6px; font-size: .75rem; }
 }
@@ -94,18 +94,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* Where you draw / write, then where the chart forms */
 .area { position: relative; min-height: 0; touch-action: none; }
 .area > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.foot { height: 9.375rem; display: grid; align-content: center; gap: 8px; position: relative; }
+.foot { height: 11.25rem; display: grid; align-content: center; gap: 8px; position: relative; }
 .next { position: absolute; inset: 0; display: grid; place-items: end center; }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .foot { height: 84px; } }
+.foot:has(#number-foot) { height: 9.375rem; }
+@media (max-width: 359px) { .foot { height: 162px; } .foot:has(#number-foot) { height: 108px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .foot { height: 92px; } }
 /* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
 .draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 1rem; }
 .other-way { text-wrap: balance; padding: 14px 8px; font-size: .9375rem; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .draw-next + .other-way { margin-top: 4px; padding: 12px 8px 11px; }
-.draw-next { width: 100%; max-width: 400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+.draw-next { width: 100%; max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
-.draw-next .act.main { flex: 1; font-size: 1.0625rem; font-weight: 600; }
+.draw-next .act.main { width: 100%; font-size: 1.0625rem; font-weight: 600; }
 @media (max-width: 359px) { .draw-next .act { padding: 0 10px; } .draw-next .act.main { font-size: 1rem; } }
+/* "Redraw": quieter than the way on */
+#draw-again { height: 44px; background: none; font-size: .9375rem; color: var(--muted); }
+/* A finished curve: the weight it says at one year. One colour whatever the figure */
+.draw-foot .imagined { font-size: .9375rem; font-weight: 400; color: var(--muted); }
+.imagined b { display: block; font-size: 1.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: var(--own); }
 .act:disabled { opacity: .6; cursor: default; }
 .act.main:disabled { opacity: 1; background: var(--band); color: var(--muted); }
 /* Nothing moves on without this button: large */
@@ -195,7 +202,6 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
   .app { padding-inline: 12px; }
   .slot { height: 112px; }
   .prompt-do, .slot .prompt-do { margin-top: 4px; font-size: .875rem; line-height: 1.2; }
-  .draw-next { gap: 6px; }
   .draw-next .act { padding: 0 6px; font-size: .8125rem; }
   .draw-next .act.main { font-size: .875rem; }
   .next .act { font-size: .9375rem; }
@@ -262,6 +268,12 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .welcome .legal-links, .status .legal-links { margin-block: -10px; } .welcome { padding-bottom: 6px; } }
 
 .prompt-sub { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); text-wrap: balance; }
-@media (max-width: 359px), (max-height: 600px) { .prompt-sub { margin-bottom: 3px; font-size: .875rem; line-height: 1.25; } }
+@media (max-width: 379px), (max-height: 600px) { .prompt-sub { margin-bottom: 3px; font-size: .875rem; line-height: 1.25; } }
 .draw-foot small { display: block; margin-top: 4px; font-size: .8125rem; font-weight: 400; color: var(--muted); }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .draw-foot small { margin: 0; font-size: .75rem; } .draw-foot small .sentence:nth-child(2) { display: none; } .draw-foot .prompt-do { font-size: .9375rem; line-height: 1.15; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .draw-foot small { margin: 0; font-size: .75rem; } .draw-foot .prompt-do { font-size: .9375rem; line-height: 1.15; } }
+@media (max-width: 359px) { .draw-foot .other-way { padding-block: 9px; } #draw-again { height: 38px; } .imagined b { font-size: 1.5rem; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
+  .draw-foot .other-way { padding-block: 9px; }
+  .draw-next { flex-direction: row; gap: 10px; } .draw-next .act.main { flex: 1; } :root:not(.large) .draw-next .act { height: 44px; }
+  .imagined b { display: inline; margin: 0 4px; font-size: 1.25rem; }
+}

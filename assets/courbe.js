@@ -7,16 +7,17 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
-      metaDescription: 'Découvrez les différents parcours au cours de l’année qui suit le début d’un traitement pour perdre du poids. Aucune donnée de santé demandée.',
+      metaDescription: 'Découvrez les différents parcours au cours de l’année qui suit le début d’un traitement pour perdre du poids. Aucune donnée personnelle de santé demandée.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
       welcomeTitle: 'Une moyenne n’est pas une\u00a0promesse.',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
-      welcomeText: 'Lorsqu’on entend parler du nombre de kilos perdus en moyenne avec un traitement, on peut s’attendre à obtenir le même\u00a0résultat.',
-      welcomeStart: 'Découvrir l’expérience', welcomeAim: 'Trajectify vous aide à découvrir à quel point les résultats peuvent varier d’une personne à l’autre et à mieux comprendre les chiffres\u00a0annoncés.',
-      welcomeLimit: 'Sans prédiction personnelle.', welcomeNote: 'Aucune donnée de santé demandée.',
-      prompt: 'Comment imaginez\u2011vous l’évolution de son\u00a0poids\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement pour perdre du\u00a0poids.', then: 'Vous découvrirez ensuite les résultats d’une étude\u00a0scientifique.', free: 'Il n’y a pas de bonne ou de mauvaise\u00a0réponse.', made: 'Exemple\u00a0fictif.',
-      chartLabel: 'Zone de dessin : évolution du poids d’une personne fictive de 100 kg, de 115 à 60 kg, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
-      start: 'Tracez la courbe que vous\u00a0imaginez.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
+      welcomeText: 'Lorsqu’on entend parler de la perte de poids moyenne obtenue avec un traitement, il est naturel de s’attendre à des résultats\u00a0similaires.',
+      welcomeStart: 'Commencer', welcomeAim: 'Trajectify vous aide à comprendre à quel point les résultats peuvent varier d’une personne à l’autre et ce que signifient réellement les\u00a0moyennes.',
+      welcomeLimit: 'Aucune prédiction individuelle.', welcomeNote: 'Aucune donnée personnelle de santé demandée.',
+      prompt: 'Comment son\u00a0poids pourrait\u2011il\u00a0évoluer\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement médicamenteux pour perdre du\u00a0poids.', then: 'Découvrez ensuite les résultats d’une étude en vie\u00a0réelle.', free: 'Il n’y a pas de bonne ou de mauvaise\u00a0réponse.', made: 'Il s’agit d’un exemple\u00a0fictif.',
+      chartLabel: 'Zone de dessin : évolution du poids d’une personne fictive de 100 kg qui commence un traitement médicamenteux, de 115 à 60 kg, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un poids, avec le lien qui suit.',
+      start: 'Tracez l’évolution du poids que vous\u00a0imaginez.', number: 'Je préfère indiquer un poids', startHere: 'Commencez ici', again: 'Retracer', confirm: 'Découvrir les résultats de l’étude',
+      imagined: 'Vous avez imaginé un poids\u00a0de', lost: ['{k}\u00a0kg perdu en un\u00a0an', '{k}\u00a0kg perdus en un\u00a0an'], gained: '{k}\u00a0kg pris en un\u00a0an', same: 'Poids inchangé en un\u00a0an',
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       method: 'Méthode complète et sources',
       sections: [
@@ -32,16 +33,17 @@
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
-      metaDescription: 'Discover the different journeys over the year after starting weight-loss treatment. No health data requested.',
+      metaDescription: 'Discover the different journeys over the year after starting weight-loss treatment. No personal health data requested.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
       welcomeTitle: 'An average is not a\u00a0promise.',
       welcomeSignature: 'Imagine. Discover. Understand.',
-      welcomeText: 'When we hear about the average amount of weight lost with a treatment, we may expect to get the same\u00a0result.',
-      welcomeStart: 'Discover the experience', welcomeAim: 'Trajectify helps you discover how much results can vary from one person to another, and better understand the figures you\u00a0hear.',
-      welcomeLimit: 'No personal prediction.', welcomeNote: 'No health data requested.',
-      prompt: 'How do you imagine their weight\u00a0changing?', person: 'Imagine a person weighing 100\u00a0kg who starts weight-\u2060loss\u00a0treatment.', then: 'You will then discover the findings of a scientific\u00a0study.', free: 'There is no right or wrong\u00a0answer.', made: 'Fictional\u00a0example.',
-      chartLabel: 'Drawing area: weight of a fictional person weighing 100 kg, from 115 to 60 kg, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
-      start: 'Draw the curve you\u00a0imagine.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
+      welcomeText: 'When we hear how much weight people lose on average with a treatment, it’s natural to expect similar results\u00a0ourselves.',
+      welcomeStart: 'Get started', welcomeAim: 'Trajectify helps you understand how treatment results can vary from person to person and what averages really\u00a0mean.',
+      welcomeLimit: 'No individual predictions.', welcomeNote: 'No personal health data requested.',
+      prompt: 'How might their weight change over\u00a0time?', person: 'Imagine someone who weighs 100\u00a0kg and starts taking a weight-\u2060loss\u00a0medication.', then: 'Then explore the results of a real-\u2060world\u00a0study.', free: 'There is no right or wrong\u00a0answer.', made: 'This is a fictional\u00a0example.',
+      chartLabel: 'Drawing area: weight of a fictional person who weighs 100 kg and starts taking a medication, from 115 to 60 kg, over one year. Start from the dot, on the left. You can also enter a number, with the link that follows.',
+      start: 'Draw a line to show how you think their weight might\u00a0change.', number: 'I’d rather enter a number', startHere: 'Start here', again: 'Redraw', confirm: 'See the study results',
+      imagined: 'You imagined a weight\u00a0of', lost: ['{k}\u00a0kg lost over one\u00a0year', '{k}\u00a0kg lost over one\u00a0year'], gained: '{k}\u00a0kg gained over one\u00a0year', same: 'No change over one\u00a0year',
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       method: 'Full method and sources',
       sections: [
@@ -74,7 +76,7 @@
 
   // ---------------------------------------------------------------- Drawing screen
 
-  let g, L, userPath, endDot, goal, goOn, pulse, startName;
+  let g, L, userPath, endDot, goal, goOn, pulse, startName, result;
   function renderDraw() {
     g = S.geometry(svg);
     L = S.axes(svg, g);
@@ -100,16 +102,30 @@
     $('number-link').hidden = started;
     $('draw-again').disabled = !started;
     $('draw-done').disabled = !done();
+    if (done()) writeResult();
+    else if ($('hint').classList.contains('imagined')) setHint(t('start'));   // a finger bends the end of a finished curve
     if (started && !done()) {
       const [x, y] = g.pt(state.last, state.values[state.last]);
       endDot.setAttribute('cx', x); endDot.setAttribute('cy', y); endDot.setAttribute('opacity', 1);
     } else endDot.setAttribute('opacity', 0);
   }
 
+  // A finished curve: the weight it says at one year, under the chart. The same whole number as on the next screen
+  const imagined = () => Math.round(userCurve()[N - 1]);
+  function writeResult() {
+    const change = imagined(), k = Math.abs(change), said = change < 0 ? t('lost')[k > 1 ? 1 : 0] : change ? t('gained') : t('same');
+    const html = `<span>${S.escapeHTML(t('imagined'))} <b>${S.kilos(change)}</b> <span class="sentence">${S.escapeHTML(said.replace('{k}', k))}</span></span>`;
+    if (result === html && $('hint').classList.contains('imagined')) return;   // read aloud once
+    result = html;
+    $('hint').innerHTML = html;
+    $('hint').className = 'prompt-do imagined';
+  }
+
   // Between two strokes: how to start, or that the curve is not finished and where to pick it up
   function askForRest() {
     const unfinished = state.last > 0 && !done();
-    setHint(done() ? '' : t(unfinished ? 'keepGoing' : 'start'), unfinished);
+    if (done()) writeResult();
+    else setHint(t(unfinished ? 'keepGoing' : 'start'), unfinished);
     endDot.classList.toggle('wait', unfinished);
     goal.classList.toggle('wait', unfinished);
     goOn.textContent = unfinished ? t('goOn') : '';
@@ -162,7 +178,7 @@
     e.preventDefault();
     pointer = e.pointerId;
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
-    setHint(t('start'));
+    if (!done()) setHint(t('start'));
     endDot.classList.remove('wait');
     goal.classList.remove('wait');
     const label = goOn.textContent && goOn.getBoundingClientRect();   // "Continuez →" may be touched like a button
@@ -209,15 +225,15 @@
     $('prompt').focus();   // the button has just become inactive
   }
   $('draw-again').addEventListener('click', clear);
-  // It comes where "Start over" was: not the second half of a double click
+  // It comes where "Redraw" was: not the second half of a double click
   $('number-link').addEventListener('click', event => { if (event.detail > 1) event.preventDefault(); });
   $('draw-done').addEventListener('click', event => {
     if (!done() || event.detail > 1) return;
-    S.own = { expected: Math.round(userCurve()[N - 1]), values: userCurve() };   // what the drawing says at one year, to the nearest whole %
+    S.own = { expected: imagined(), values: userCurve() };   // what the drawing says at one year, to the nearest whole %
     S.visit('paths');
   });
 
-  function setHint(text, strong = false) { $('hint').innerHTML = `<span>${S.escapeHTML(text)}${text === t('start') ? `<small>${['then', 'free', 'made'].map(key => `<span class="sentence">${S.escapeHTML(t(key))}</span>`).join(' ')}</small>` : ''}</span>`; $('hint').classList.toggle('strong', strong); }
+  function setHint(text, strong = false) { $('hint').innerHTML = `<span>${S.escapeHTML(text)}${text === t('start') ? `<small>${['then', 'made', 'free'].map(key => `<span class="sentence">${S.escapeHTML(t(key))}</span>`).join(' ')}</small>` : ''}</span>`; $('hint').classList.toggle('strong', strong); $('hint').classList.remove('imagined'); }
 
   // ---------------------------------------------------------------- Buttons, language, start
 

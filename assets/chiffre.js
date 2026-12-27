@@ -8,13 +8,13 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
-      metaDescription: 'Indiquez le poids que vous imaginez pour une personne fictive de 100 kg, un an après le début d’un traitement pour perdre du poids, puis découvrez les résultats d’une étude en vie réelle.',
+      metaDescription: 'Indiquez le poids que vous imaginez pour une personne fictive de 100 kg, un an après le début d’un traitement médicamenteux pour perdre du poids, puis découvrez les résultats d’une étude en vie réelle.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
-      prompt: 'Combien pèserait cette personne après un\u00a0an, selon\u00a0vous\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement pour perdre du\u00a0poids.',
+      prompt: 'Combien pèserait cette personne après un\u00a0an, selon\u00a0vous\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement médicamenteux pour perdre du\u00a0poids.',
       field: 'Poids après un an, en kilos',
-      ask: 'Vous découvrirez ensuite les résultats d’une étude\u00a0scientifique. Il n’y a pas de bonne ou de mauvaise\u00a0réponse. Exemple\u00a0fictif.', notNumber: 'Indiquez un nombre, par exemple 88 ou 92,5.',
+      ask: 'Découvrez ensuite les résultats d’une étude en vie\u00a0réelle. Il s’agit d’un exemple\u00a0fictif. Il n’y a pas de bonne ou de mauvaise\u00a0réponse.', notNumber: 'Indiquez un nombre, par exemple 88 ou 92,5.',
       range: 'Indiquez un poids entre 60 et\u00a0115\u00a0kg.',
-      confirm: 'Continuer', draw: 'Je préfère dessiner une courbe',
+      confirm: 'Découvrir les résultats de l’étude', draw: 'Je préfère dessiner une courbe',
       method: 'Méthode complète et sources',
       sections: [
         ['Le projet', 'Trajectify est un projet indépendant d’éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
@@ -29,13 +29,13 @@
     },
     en: {
       metaTitle: 'The curve test, number version - Trajectify',
-      metaDescription: 'Give the weight you imagine for a fictional person weighing 100 kg, one year after starting weight-loss treatment, then discover the findings of a real-world study.',
+      metaDescription: 'Enter the weight you imagine for a fictional person who weighs 100 kg, one year after starting a weight-loss medication, then explore the results of a real-world study.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
-      prompt: 'How much do you think this person would weigh after one\u00a0year?', person: 'Imagine a person weighing 100\u00a0kg who starts weight-\u2060loss\u00a0treatment.',
+      prompt: 'How much do you think this person would weigh after one\u00a0year?', person: 'Imagine someone who weighs 100\u00a0kg and starts taking a weight-\u2060loss\u00a0medication.',
       field: 'Weight after one year, in kilos',
-      ask: 'You will then discover the findings of a scientific\u00a0study. There is no right or wrong\u00a0answer. Fictional\u00a0example.', notNumber: 'Give a number, for example 88 or 92.5.',
-      range: 'Give a weight between 60 and\u00a0115\u00a0kg.',
-      confirm: 'Continue', draw: 'I’d rather draw a curve',
+      ask: 'Then explore the results of a real-\u2060world\u00a0study. This is a fictional\u00a0example. There is no right or wrong\u00a0answer.', notNumber: 'Enter a number, for example 88 or 92.5.',
+      range: 'Enter a weight between 60 and\u00a0115\u00a0kg.',
+      confirm: 'See the study results', draw: 'I’d rather draw a line',
       method: 'Full method and sources',
       sections: [
         ['The project', 'Trajectify is an independent health education project, based on published data. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],

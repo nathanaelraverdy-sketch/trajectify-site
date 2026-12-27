@@ -26,16 +26,15 @@ dialog.avis { box-shadow: 0 160px 0 var(--bg), 0 320px 0 var(--bg), 0 480px 0 va
 .choice:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
 .avis .avis-free { margin-top: 18px; font-size: .9375rem; text-align: center; color: var(--text); }
 .avis .avis-note { margin-top: 6px; font-size: .875rem; line-height: 1.4; text-align: center; text-wrap: pretty; color: var(--muted); }
-.avis #avis-hint, .avis #avis-hint + .avis-note, .avis .act + .avis-note { text-align: start; }
-.avis #avis-hint { margin-top: 12px; }
+.avis #avis-hint \u00a0 .avis-note { margin-top: 10px; }
+.avis .avis-to { margin: 14px 0 0; font-size: .9375rem; line-height: 1.4; text-align: center; text-wrap: balance; color: var(--text); }
 .avis .avis-note a { position: relative; z-index: 1; padding-block: 8px; color: inherit; }
 /* The three ways to pass on the answers: share, WhatsApp, copy */
 .avis .act { width: 100%; height: 50px; margin-top: 8px; justify-content: center; font-size: 1.0625rem; font-weight: 600; }
 .avis .act .icon { width: 19px; height: 19px; }
-.avis .act.main { margin-top: 18px; }
+.avis .act.main { margin-top: 18px; } .avis .avis-to + .act { margin-top: 12px; } .avis #avis-meta { margin: 6px 0 16px; }
 .avis .act:not(.main) { border: 1px solid var(--field); background: var(--surface); color: var(--primary); }
 .avis .act:not(.main):disabled { opacity: 1; border-color: var(--grid); background: none; color: var(--muted); }
-.avis .act + .avis-note { margin-top: 12px; }
 .large .avis .act .icon { display: none; }
 /* Before the answers are erased, and once they have left */
 .avis .avis-warn { margin: 4px 0 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: var(--primary); }

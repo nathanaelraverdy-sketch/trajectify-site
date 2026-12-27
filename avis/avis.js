@@ -10,58 +10,58 @@ window.TRJ_AVIS = (function () {
     fr: {
       title: 'Votre expérience',
       intro: 'Votre avis nous aide à améliorer\u00a0Trajectify.',
-      questions: ['Qu’est\u2011ce qui vous a le plus marqué dans cette expérience\u00a0?',
-        'Cette expérience a\u2011t\u2011elle changé votre façon de voir les résultats d’un traitement pour perdre du\u00a0poids\u00a0?',
-        'Qu’aurions\u2011nous pu rendre plus clair ou plus intéressant\u00a0?'],
+      questions: ['Qu’est\u2011ce qui vous a le plus\u00a0marqué\u00a0?',
+        'Cette expérience a\u2011t\u2011elle changé votre façon de voir les résultats des traitements pour perdre du\u00a0poids\u00a0?',
+        'Que pourrions\u2011nous rendre plus clair ou plus intéressant\u00a0?'],
       choices: ['Oui, beaucoup', 'Oui, un peu', 'Non, pas vraiment', 'Non, pas du tout'],
-      free: 'Toutes les réponses sont\u00a0facultatives.', hint: 'N’indiquez aucune information personnelle ou\u00a0médicale.', write: ['Quelques mots…', null, 'Votre suggestion…'],
+      free: 'Toutes les questions sont\u00a0facultatives.', hint: 'N’indiquez aucune information personnelle ou\u00a0médicale.', write: ['Avec vos propres mots…', null, 'Vos suggestions…'],
       auto: 'Aucune réponse n’est transmise automatiquement.', close: 'Fermer', thanks: 'Merci pour votre avis',
-      use: 'Vous choisissez à qui envoyer vos réponses. L’équipe Trajectify utilise celles qu’elle reçoit pour améliorer l’expérience et les supprime au plus tard le 31\u00a0mars\u00a02027.',
+      who: 'Vous choisissez à qui envoyer vos réponses.',
+      use: 'L’équipe Trajectify utilise celles qu’elle reçoit pour améliorer l’expérience et les supprime au plus tard le 31\u00a0mars\u00a02027.',
       warn: ['Vos réponses n’ont peut\u2011être pas encore été\u00a0envoyées.', 'Si vous recommencez, elles seront\u00a0effacées.', 'Si vous quittez cette page, elles seront\u00a0effacées.'],
       keep: 'Envoyer mes réponses', erase: ['Recommencer et effacer', 'Quitter et effacer'],
       whatsapp: 'Envoyer par WhatsApp', begin: 'Mes réponses Trajectify\u00a0:', meta: '«\u00a0Envoyer par WhatsApp\u00a0» transmet le texte à WhatsApp (Meta) dès que vous touchez ce\u00a0bouton.',
       opened: ['WhatsApp s’ouvre avec vos réponses.', 'Choisissez à qui les envoyer, puis envoyez le message. Si WhatsApp ne s’ouvre pas, copiez vos réponses et collez\u2011les dans un message ou un e\u2011mail.'],
       long: ['Votre texte est long\u00a0: il est copié.', 'Dans WhatsApp, choisissez à qui l’envoyer, puis collez\u2011le dans le message. Si WhatsApp ne s’ouvre pas, collez\u2011le dans un autre message ou un e\u2011mail.'],
-      invite: ['Aidez\u2011nous à améliorer Trajectify.', 'Votre regard nous\u00a0intéresse.', '3\u00a0questions\u00a0· Facultatif', 'Donner mon avis'],
-      toShare: 'Partagez\u2011les par message ou par e\u2011mail, avec la personne qui vous a fait découvrir\u00a0Trajectify.',
-      toCopy: 'Copiez vos réponses, puis collez\u2011les dans un message ou un e\u2011mail à la personne qui vous a fait découvrir\u00a0Trajectify.',
+      invite: ['Aidez\u2011nous à améliorer Trajectify', 'Votre avis nous\u00a0intéresse.', '3\u00a0questions\u00a0· Facultatif', 'Donner mon avis'],
+      to: 'Vous pouvez partager vos réponses avec la personne qui vous a fait découvrir\u00a0Trajectify.',
       share: 'Partager mes réponses', copy: 'Copier mes réponses',
       learned: 'Partie facultative («\u00a0Aller plus loin\u00a0») ouverte avant de donner votre avis', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
       includes: 'Le texte indique aussi la version du site et du test, et les rubriques facultatives ouvertes avant de donner votre avis.',
-      view: 'Voir mes réponses',
+      view: 'Relire mes réponses',
       copied: 'Réponses copiées.', paste: 'Collez\u2011les maintenant dans un message ou un e\u2011mail à la personne qui vous a fait découvrir\u00a0Trajectify.',
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'version 5.9.12 du 27 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
+      version: 'version 5.9.13 du 27 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your experience',
       intro: 'Your feedback helps us improve\u00a0Trajectify.',
-      questions: ['What struck you most in this experience?',
-        'Has this experience changed the way you see the results of weight\u2011loss\u00a0treatment?',
-        'What could we have made clearer or more\u00a0interesting?'],
+      questions: ['What stood out to you\u00a0most?',
+        'Has this experience changed how you view the results of weight\u2011loss\u00a0treatments?',
+        'What could we make clearer or more\u00a0interesting?'],
       choices: ['Yes, a lot', 'Yes, a little', 'No, not really', 'No, not at all'],
-      free: 'All answers are\u00a0optional.', hint: 'Do not give any personal or medical\u00a0information.', write: ['A few words…', null, 'Your suggestion…'],
-      auto: 'No answer is sent automatically.', close: 'Close', thanks: 'Thank you for your feedback',
-      use: 'You choose who to send your answers to. The Trajectify team uses those it receives to improve the experience and deletes them by 31\u00a0March\u00a02027 at the latest.',
+      free: 'All questions are\u00a0optional.', hint: 'Please do not include any personal or medical\u00a0information.', write: ['In your own words…', null, 'Your suggestions…'],
+      auto: 'Your answers are not sent automatically.', close: 'Close', thanks: 'Thank you for your feedback',
+      who: 'You decide whether to share them and with\u00a0whom.',
+      use: 'The Trajectify team will use any feedback it receives to improve the experience and delete it by 31\u00a0March\u00a02027.',
       warn: ['Your answers may not have been sent\u00a0yet.', 'If you start again, they will be\u00a0erased.', 'If you leave this page, they will be\u00a0erased.'],
       keep: 'Send my answers', erase: ['Start again and erase', 'Leave and erase'],
-      whatsapp: 'Send with WhatsApp', begin: 'My Trajectify answers:', meta: '“Send with WhatsApp” passes the text to WhatsApp (Meta) as soon as you press the\u00a0button.',
+      whatsapp: 'Share via WhatsApp', begin: 'My Trajectify answers:', meta: 'Selecting “Share via WhatsApp” passes your answers to WhatsApp\u00a0(Meta).',
       opened: ['WhatsApp opens with your answers.', 'Choose who to send them to, then send the message. If WhatsApp does not open, copy your answers and paste them into a message or email.'],
       long: ['Your text is long, so it has been copied.', 'In WhatsApp, choose who to send it to, then paste it into the message. If WhatsApp does not open, paste it into another message or email.'],
-      invite: ['Help us improve Trajectify.', 'We would like to know what you\u00a0think.', '3\u00a0questions\u00a0· Optional', 'Give my feedback'],
-      toShare: 'Share them by message or email with the person who told you about\u00a0Trajectify.',
-      toCopy: 'Copy your answers, then paste them into a message or email to the person who told you about\u00a0Trajectify.',
+      invite: ['Help us improve Trajectify', 'We’d love to hear what you\u00a0think.', '3\u00a0questions\u00a0· Optional', 'Share your feedback'],
+      to: 'You can share your answers with the person who introduced you to\u00a0Trajectify.',
       share: 'Share my answers', copy: 'Copy my answers',
-      learned: 'Optional part (“Go further”) opened before giving feedback', yes: 'yes', unread: 'yes, no topic read', no: 'no',
+      learned: 'Optional part (“Explore further”) opened before giving feedback', yes: 'yes', unread: 'yes, no topic read', no: 'no',
       includes: 'The text also gives the version of the site and of the test, and the optional topics opened before giving feedback.',
       view: 'Review my answers',
-      copied: 'Answers copied.', paste: 'Now paste them into a message or email to the person who told you about\u00a0Trajectify.',
+      copied: 'Answers copied.', paste: 'Now paste them into a message or email to the person who introduced you to\u00a0Trajectify.',
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'version 5.9.12 of 27 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
+      version: 'version 5.9.13 of 27 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
@@ -151,12 +151,14 @@ window.TRJ_AVIS = (function () {
             ? `<div class="choices" role="group" aria-labelledby="avis-question-${i}">${S.choices.map(c => `<button type="button" class="choice" aria-pressed="false">${esc(c)}<i aria-hidden="true"></i></button>`).join('')}</div>`
             : field(i)}</div>`).join('')}
           <p class="avis-free">${esc(S.free)}</p><p class="avis-note" id="avis-hint">${esc(S.hint)}</p>
-          <p class="avis-note">${esc(S.auto)} ${esc(S.use)} ${window.TRJ_SCENE.privacy(language())}</p>
+          <p class="avis-note">${esc(S.auto)} ${esc(S.who)}</p>
+          <p class="avis-note">${esc(S.use)} ${window.TRJ_SCENE.privacy(language())}</p>
+          <details class="send-text"><summary>${esc(S.view)}</summary><pre tabindex="0"></pre><p class="avis-note">${esc(S.includes)}</p></details>
+          <p class="avis-to">${esc(S.to)}</p>
           <button type="button" class="act main avis-share">${native ? SHARE : ''}${esc(native ? S.share : S.copy)}</button>
-          <button type="button" class="act avis-whatsapp">${TALK}${esc(S.whatsapp)}</button>
-          ${native ? `<button type="button" class="act avis-copy">${esc(S.copy)}</button>` : ''}
-          <p class="avis-note">${esc(native ? S.toShare : S.toCopy)} ${esc(S.meta)}</p>
-          <details class="send-text"><summary>${esc(S.view)}</summary><pre tabindex="0"></pre><p class="avis-note">${esc(S.includes)}</p></details>`;
+          <button type="button" class="act avis-whatsapp" aria-describedby="avis-meta">${TALK}${esc(S.whatsapp)}</button>
+          <p class="avis-note" id="avis-meta">${esc(S.meta)}</p>
+          ${native ? `<button type="button" class="act avis-copy">${esc(S.copy)}</button>` : ''}`;
         const areas = [...part.querySelectorAll('textarea')];
         S.questions.forEach((_, i) => { if (i !== CHOICE) follow(areas.shift(), i, () => { changed(); write(); }); });
         write();
