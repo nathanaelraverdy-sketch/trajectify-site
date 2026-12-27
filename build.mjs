@@ -1,6 +1,6 @@
 // Builds dist/: the only folder that is published (GitHub Pages, .github/workflows/pages.yml).
 // Only the public pages and assets listed here are copied.
-import { cpSync, mkdirSync, readFileSync, rmSync, existsSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, existsSync, writeFileSync } from 'node:fs';
 
 // The optional feedback, on the last screen, with the buttons to pass on one's own answers (avis/).
 // false: the site goes without them and its privacy policy says so.
@@ -67,10 +67,19 @@ if (FEEDBACK && !problems.length) {
     writeFileSync(`dist/${path}`, text);
   }); } catch (e) { problems.push(e.message); }
 }
+// pitchfest/: the jury demonstration, a frozen copy of version 5.9.26 with its entry page. It is published as it is, and nothing on the site leads to it.
+// Only the rules about requests to other places apply: its texts were checked when the copy was made.
+cpSync('pitchfest', 'dist/pitchfest', { recursive: true });
+for (const file of readdirSync('pitchfest', { recursive: true })) {
+  if (!/\.(html|js|css)$/.test(file)) continue;
+  const text = readFileSync(`pitchfest/${file}`, 'utf8');
+  for (const [pattern, reason] of FORBIDDEN.slice(3)) if (pattern.test(text)) problems.push(`pitchfest/${file}: ${reason}`);
+}
 if (problems.length) {
   rmSync('dist', { recursive: true, force: true });
   throw new Error(`Not published:\n- ${problems.join('\n- ')}`);
 }
 console.log(`dist/ ready: ${FILES.length} files published:`);
 for (const dest of published) console.log('  ' + dest);
+console.log('  pitchfest/ (the jury demonstration)');
 console.log('Nothing else is published.');
