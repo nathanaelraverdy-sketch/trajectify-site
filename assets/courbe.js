@@ -7,17 +7,16 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
-      metaDescription: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du poids. Aucune donnée de santé demandée.',
+      metaDescription: 'Explorez l’année qui suit le début d’un médicament pour perdre du poids. Aucune donnée de santé demandée.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
       welcomeTitle: 'Et si le poids n’évoluait pas de la même façon pour tout le\u00a0monde\u00a0?',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
-      welcomeText: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du\u00a0poids.',
+      welcomeText: 'Explorez l’année qui suit le début d’un médicament pour perdre du\u00a0poids.',
       welcomeStart: 'Découvrir',
-      welcomeNote: 'Une expérience éducative.\nAucune donnée de santé demandée.',
-      prompt: 'Comment imaginez-vous que votre poids pourrait\u00a0évoluer\u00a0?',
-      promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
+      welcomeNote: 'Pour mieux comprendre les résultats d’une\u00a0étude.\nAucune donnée de santé demandée.',
+      prompt: 'Avec un médicament pour perdre du\u00a0poids, quelle évolution imaginez\u2011vous\u00a0?',
       chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
-      start: 'Tracez la courbe que vous imaginez sur un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
+      start: 'Tracez votre courbe, du départ à un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       method: 'Méthode complète et sources',
       sections: [
@@ -33,17 +32,16 @@
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
-      metaDescription: 'Explore the different ways weight can change after starting weight-loss medication. No health data requested.',
+      metaDescription: 'Explore the year after starting weight-loss medication. No health data requested.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
       welcomeTitle: 'What if weight didn’t change the same way for\u00a0everyone?',
       welcomeSignature: 'Imagine. Discover. Understand.',
-      welcomeText: 'Explore the different ways weight can change after starting weight-\u2060loss\u00a0medication.',
+      welcomeText: 'Explore the year after starting weight-\u2060loss\u00a0medication.',
       welcomeStart: 'Discover',
-      welcomeNote: 'An educational experience.\nNo health data requested.',
-      prompt: 'How do you imagine your weight could\u00a0change?',
-      promptSub: 'Imagine starting weight-\u2060loss medication.',
+      welcomeNote: 'To better understand the results of a\u00a0study.\nNo health data requested.',
+      prompt: 'With weight-\u2060loss medication, what change do you\u00a0imagine?',
       chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
-      start: 'Draw the curve you imagine over one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
+      start: 'Draw your curve, from the start to one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       method: 'Full method and sources',
       sections: [
@@ -234,7 +232,7 @@
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
-    $('prompt').innerHTML = `${S.escapeHTML(t('prompt'))} <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`;
+    $('prompt').textContent = t('prompt');
   }
 
   $('lang').addEventListener('click', () => {

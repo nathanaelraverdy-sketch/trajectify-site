@@ -49,7 +49,7 @@
 .sentence { display: inline-block; }
 .chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 520px; margin-top: 12px; overflow: visible; }   /* what the words leave: nothing to scroll for */
 .paths-head { flex: none; }
-.paths-feet { flex: none; display: grid; align-content: center; margin-top: 8px; text-align: center; }
+.paths-feet { flex: none; padding: 4px 6px; border-radius: 12px; display: grid; align-content: center; margin-top: 8px; text-align: center; }
 .paths-feet > div { display: grid; align-items: end; }
 .paths-feet p { grid-area: 1 / 1; }
 .paths-feet > div + div { align-items: start; }
@@ -72,7 +72,7 @@
 .paths-chart .own .tie { stroke: var(--own); }
 .paths-chart .own { transition: opacity .9s ease-in-out, visibility 0s .9s; }
 .status.paths.step-1 .own { transition: opacity .5s; }
-.status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; }
+.status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; transition: opacity .8s 1.2s ease-in-out, visibility 0s 2s; }
 .paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: 1; opacity: .38; }
 @keyframes come { from { opacity: 0; } }   /* up to its own paleness, never above */
 .others path { animation: come .7s var(--at) ease-out backwards; }
@@ -80,8 +80,8 @@
 .path path { fill: none; stroke: var(--sim-first); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
 .path circle { fill: var(--sim-first); transform-box: fill-box; transform-origin: center; }
 /* The six help to understand; once the 94 others come they thin out among them, and none counts more than another */
-.step-3 .path path, .step-4 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .68; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; }
-.step-3 .path circle, .step-4 .path circle { fill: var(--sim-strong); transform: scale(.65); transition: transform 3.5s ease-in-out, fill 3.5s; }
+.step-3 .path path, .step-4 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .68; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; transition-delay: 1.2s; }
+.step-3 .path circle, .step-4 .path circle { fill: var(--sim-strong); transform: scale(.65); transition: transform 3.5s ease-in-out, fill 3.5s; transition-delay: 1.2s; }
 .still.paths .path path, .still.paths .path circle { transition: none; }
 .path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
 .still .path path, .still .path > g, .still .others path, .path.drawn path, .path.drawn > g, .others .drawn { animation: none; }
