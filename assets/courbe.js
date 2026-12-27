@@ -14,9 +14,9 @@
       welcomeText: 'Découvrez les différents parcours au cours de l’année qui suit le début d’un traitement pour perdre du\u00a0poids.',
       welcomeStart: 'Commencer',
       welcomeNote: 'Aucune donnée de santé demandée.',
-      prompt: 'Avec un médicament, comment imaginez\u2011vous l’évolution de votre\u00a0poids\u00a0?',
-      chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
-      start: 'Tracez votre courbe, du départ à un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
+      prompt: 'Comment imaginez\u2011vous l’évolution de son\u00a0poids\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement pour perdre du\u00a0poids.', made: 'Exemple fictif, non\u00a0personnalisé.',
+      chartLabel: 'Zone de dessin : évolution du poids d’une personne fictive de 100 kg, de 115 à 60 kg, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
+      start: 'Tracez l’évolution que vous imaginez sur un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       method: 'Méthode complète et sources',
       sections: [
@@ -39,9 +39,9 @@
       welcomeText: 'Discover the different journeys over the year after starting weight-\u2060loss\u00a0treatment.',
       welcomeStart: 'Start',
       welcomeNote: 'No health data requested.',
-      prompt: 'With medication, how do you imagine your weight\u00a0changing?',
-      chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
-      start: 'Draw your curve, from the start to one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
+      prompt: 'How do you imagine their weight\u00a0changing?', person: 'Imagine a person weighing 100\u00a0kg who starts weight-\u2060loss\u00a0treatment.', made: 'Fictional example, not\u00a0personalised.',
+      chartLabel: 'Drawing area: weight of a fictional person of 100 kg, from 115 to 60 kg, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
+      start: 'Draw the change you imagine over one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       method: 'Full method and sources',
       sections: [
@@ -217,7 +217,7 @@
     S.visit('paths');
   });
 
-  function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
+  function setHint(text, strong = false) { $('hint').innerHTML = `<span>${S.escapeHTML(text)}${text === t('start') ? `<small>${S.escapeHTML(t('made'))}</small>` : ''}</span>`; $('hint').classList.toggle('strong', strong); }
 
   // ---------------------------------------------------------------- Buttons, language, start
 
@@ -232,7 +232,7 @@
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
-    $('prompt').textContent = t('prompt');
+    $('prompt').innerHTML = `<span class="prompt-sub">${S.escapeHTML(t('person'))}</span> ${S.escapeHTML(t('prompt'))}`;
   }
 
   $('lang').addEventListener('click', () => {

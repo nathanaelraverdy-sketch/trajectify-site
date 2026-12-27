@@ -47,18 +47,16 @@
 .status.paths h2 { font-size: var(--title); text-align: center; text-wrap: balance; }
 @media (max-width: 480px) { :root:not(.large) .status.paths h2 { font-size: min(var(--title), 5.3vw); } }   /* one line */
 .sentence { display: inline-block; }
-.chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 520px; margin-top: 12px; overflow: visible; }   /* what the words leave: nothing to scroll for */
+.chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 520px; margin-top: 18px; overflow: visible; }   /* what the words leave: nothing to scroll for */
 .paths-head { flex: none; }
 .paths-feet { flex: none; padding: 4px 6px; border-radius: 12px; display: grid; align-content: center; margin-top: 8px; text-align: center; }
-.paths-feet > div { display: grid; align-items: end; }
-.paths-feet p { grid-area: 1 / 1; }
-.paths-feet > div + div { align-items: start; }
+.paths-words > div { display: grid; align-items: end; }
+.paths-words p { grid-area: 1 / 1; }
+.paths-words > div + div { align-items: start; }
 .paths [class*="on-"] { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .step-1 .on-1, .step-2 .on-2, .step-3 .on-3, .step-4 .on-4 { opacity: 1; visibility: visible; transition: opacity .5s .3s; }   /* once the words of the step before are gone */
 .still [class*="on-"] { transition: none; }
-.status:not(.step-4) .replay { display: none; }   /* what is alone in its row stays in the middle */
 .arrive.step-1 .on-1 { animation: fadein .5s .9s ease-out backwards; }   /* with the point it names */
-.paths-links { flex: none; display: flex; flex-wrap: wrap; justify-content: center; }
 .status .paths-text { margin-top: 4px; font-size: .9375rem; text-align: center; }
 .status .paths-name { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; color: var(--primary); }
 .learn-link.about-study, .learn-link.replay { gap: 6px; font-size: .875rem; color: var(--muted); text-decoration: none; }
@@ -89,9 +87,8 @@
   font: inherit; font-size: .9375rem; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .status.paths .paths-chart .own, .status.paths [class*="on-"], .status.paths .path path, .status.paths .path circle { transition: none; } .path path, .path > g, .others path { animation: none; } }
 @media (max-height: 700px) { .chart.paths-chart { margin-top: 8px; } .paths-feet { margin-top: 6px; } .status .paths-name { font-size: 1rem; } }
-@media (max-height: 640px) { .paths-links .learn-link { min-height: 36px; margin-top: 0; } }
 /* An iPhone with Safari's two bars */
-@media (max-height: 580px) and (orientation: portrait) { .chart.paths-chart { min-height: 186px; } .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .paths-links .learn-link { min-height: 32px; } .status .paths-note, .status .paths-count { font-size: .8125rem; line-height: 1.25; } .chart.paths-chart { margin-top: 8px; } }
+@media (max-height: 580px) and (orientation: portrait) { .chart.paths-chart { min-height: 186px; } .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .status .paths-note, .status .paths-count { font-size: .8125rem; line-height: 1.25; } .chart.paths-chart { margin-top: 8px; } }
 /* The menu of the optional subjects */
 .status.explore h2 { font-size: min(1.875rem, 45px); font-weight: 600; line-height: 1.1; text-align: center; }
 .status.explore > p { margin: 8px 0 6px; text-align: center; }
@@ -148,9 +145,8 @@
   .paths-feet { grid-area: 3 / 1; align-self: start; }
   .chart.paths-chart { grid-area: 2 / 2 / 4 / 3; align-self: start; min-height: 0; height: clamp(141px, 100dvh - 196px, 190px); margin: 8px 0 0; }
   .status .paths-name { font-size: .9375rem; }
-  .paths-links { grid-area: 4 / 2; align-self: start; }
 }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .status .paths-text { font-size: .8125rem; line-height: 1.25; } .status .paths-note, .status .paths-count { font-size: .75rem; } .paths-links .learn-link { min-height: 32px; padding: 0 8px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .status .paths-text { font-size: .8125rem; line-height: 1.25; } .status .paths-note, .status .paths-count { font-size: .75rem; } }
 @media (max-width: 359px) { .remember .next .main { padding: 0 8px; font-size: .9375rem; } }
 /* 100 people at one year: one figure, one sentence, 100 shapes, four levels. All the shapes are full, in two blues: none is empty */
 .status.people h2 { font-size: min(1.625rem, 39px); text-align: center; }
@@ -225,7 +221,7 @@
 @media (max-height: 600px) and (orientation: portrait) { .status.people.below { -webkit-mask-image: none; mask-image: none; } }
 /* From the drawing to the average: the reader's line glides (retenir.js), the words and the scale come with it, its name and the average last */
 .status.arrive { transition: none; }
-.arrive .paths-head, .arrive .paths-feet, .arrive .paths-links, .arrive .grid, .arrive .paths-legend { animation: fadein .5s .1s ease-out both; }
+.arrive .paths-head, .arrive .paths-feet, .arrive .grid, .arrive .paths-legend { animation: fadein .5s .1s ease-out both; }
 .arrive .own > :not(.user) { animation: fadein .35s .65s ease-out both; }
 .arrive .mean { animation: fadein .5s .95s ease-out both; }
 /* Large texts (`large`, theme.js): the buttons under the page instead of over it, the names of the chart under it, one column */
@@ -238,7 +234,6 @@
 .large .status .paths-legend { display: block; margin-top: 8px; } .large .paths-legend p { margin-top: 4px; font-size: 1.0625rem; text-align: center; color: var(--logo); } .large .paths-legend .mine, .large .paths-legend .mine b { color: var(--own); }
 .large .status .paths-legend b { font-size: 1.25em; }
 .large .chart.paths-chart { flex: none; height: 240px; }
-.large .paths-links { grid-area: 5 / 1 / auto / -1; }
 .large .status li { grid-template-columns: 1fr; } 
 .large .card { grid-template-columns: 44px minmax(0, 1fr) 20px; }
 .large .levels { grid-template-columns: 1fr 1fr; }
@@ -342,3 +337,31 @@ summary.row .icon:last-child { transition: transform .25s; }
 .large .remember.whole .below-arrow { position: static; flex: none; order: 1; align-self: flex-end; margin: 0 8px 8px; }   /* no buttons beside it: under the page, not over it */
 .large .page .row { gap: 8px; }
 @media (max-width: 300px) { .page .row > .icon:first-child { display: none; } }
+
+.status.paths h2 { display: grid; }
+.status.paths h2 > span { grid-area: 1 / 1; }
+.paths-head { text-align: center; }
+.learn-link.paths-text { margin: -6px 0 -8px; font-size: .9375rem; }
+.chart.paths-chart { margin-top: 12px; }
+.paths-feet { padding: 0; }
+.paths-feet > div { grid-area: 1 / 1; align-self: start; }
+.paths-feet .replay { min-height: 40px; margin: 2px auto 0; }
+.paths-card > div { padding: 10px 14px; border-radius: 18px; background: var(--surface); }
+.status .paths-card p { margin: 0; font-size: .9375rem; line-height: 1.3; }
+.status .paths-card p + p + p { font-size: .8125rem; color: var(--muted); }
+.status .paths-card .paths-loss { font-size: min(1.875rem, 45px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--logo); }
+.status .paths-card .paths-ask { margin-top: 12px; font-weight: 600; font-size: 1rem; letter-spacing: -.01em; text-wrap: balance; color: var(--primary); }
+.paths-chart .from { font-size: 12px; font-weight: 400; fill: var(--muted); }
+.paths-chart .own { --own: var(--sim-strong); }
+@media (max-height: 700px) {
+  .paths-card > div { padding: 7px 12px; }
+  .status .paths-card .paths-loss { font-size: min(1.5rem, 36px); }
+  .status .paths-card p { font-size: .875rem; line-height: 1.25; }
+  .status .paths-card .paths-ask { margin-top: 8px; font-size: .9375rem; }
+}
+@media (max-height: 580px) and (orientation: portrait) { .learn-link.paths-text { margin: -9px 0 -11px; font-size: .8438rem; } .chart.paths-chart { min-height: 160px; margin-top: 4px; } .paths-feet .replay { min-height: 34px; margin-top: 0; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { margin: -4px 0; justify-self: center; } .paths-card { padding: 0; } .status .paths-card .paths-loss { font-size: 1.25rem; } .status .paths-card p { font-size: .8125rem; } .status .paths-card p + p + p { font-size: .75rem; } .status .paths-card .paths-ask { margin-top: 6px; font-size: .8125rem; } .paths-feet .replay { min-height: 32px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { padding: 0; font-size: .8125rem; white-space: nowrap; } }
+.paths-feet > div { display: grid; }
+.paths-words { padding: 4px 6px; border-radius: 12px; }
+.status .people-said p + p + p { font-size: .875rem; color: var(--muted); }

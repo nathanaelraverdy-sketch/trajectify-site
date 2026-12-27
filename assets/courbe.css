@@ -201,9 +201,6 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 }
 /* The number version (chiffre.html): loss or gain, then the number. Nothing else to do */
 .entry { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; max-width: 400px; margin: 0 auto; }
-.entry-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--band); }
-.entry-ways button { height: 48px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 1.0625rem; font-weight: 500; color: var(--text); cursor: pointer; }
-.entry-ways [aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
 .entry-number { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: min(3.25rem, 68px); font-weight: 600; color: var(--own); }
 .entry-number input { width: 176px; height: 88px; padding: 0; border: 2px solid var(--field); border-radius: 20px; background: var(--surface); font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
   -webkit-user-select: text; user-select: text; }
@@ -221,11 +218,10 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 }
 @media (max-height: 520px) and (orientation: portrait) { .slot:has(~ .area .entry) { height: 62px; } }
 @media (max-height: 380px) and (max-width: 479px) { .slot:has(~ .area .entry) .prompt { font-size: min(1rem, 20px); } }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .entry-ways button { height: 44px; } }
 /* A very low window: the drawing keeps its height, and the page scrolls around it */
 @media (max-height: 360px) { :root:not(.large) .app:not(:has(.away, .entry)) { grid-template-rows: auto auto 170px auto; overflow-y: auto; } }
 /* High contrast: backgrounds are gone, so an outline shows what is chosen */
-@media (forced-colors: active) { .entry-ways [aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .act { border: 1px solid ButtonText; } .grabber { border-color: Canvas; background: CanvasText content-box; } }
+@media (forced-colors: active) { .act { border: 1px solid ButtonText; } .grabber { border-color: Canvas; background: CanvasText content-box; } }
 /* The welcome screen on a phone held sideways: its button first, the picture beside the words */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   #welcome:not([hidden]) { display: grid; grid-template-columns: 1fr 1.3fr; align-content: safe center; column-gap: 28px; }
@@ -248,14 +244,21 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 .large .app:has(.entry) { grid-template-rows: auto auto auto auto; }
 .large .area:has(.entry) { min-height: auto; touch-action: auto; }   /* else the row is squeezed and the button covers the field */
 .large .act { height: auto !important; min-height: 48px; padding-block: 8px !important; white-space: normal !important; line-height: 1.2; }
-.large .slot, .large .foot, .large .entry-ways button, .large .entry-number input { height: auto; }
+.large .slot, .large .foot, .large .entry-number input { height: auto; }
 .large .slot > *, .large .draw-foot, .large .entry { position: static; }
 .large .draw-foot { min-height: 9.5rem; }
 .large .slot:has(~ .area .entry), .large .foot:has(#number-foot) { height: auto; } .large #number-foot { min-height: 0; }
 .large .area { margin-block: 8px; }
 .large .draw-next { flex-wrap: wrap; } .large .draw-next .act { flex: 1 1 auto; }
-.large .entry { padding-block: 12px; } .large .entry-ways button { min-height: 48px; padding: 6px; } .large .entry-number input { min-width: 0; padding-block: 6px; }
+.large .entry { padding-block: 12px; } .large .entry-number input { min-width: 0; padding-block: 6px; }
 .large .welcome { justify-content: flex-start; }
 .large .choice, .large .level { height: auto; padding-block: 8px; }
-@media (max-width: 300px) { .large .entry-ways, .large .example-people { grid-template-columns: 1fr; } }
+@media (max-width: 300px) { .large .example-people { grid-template-columns: 1fr; } }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .welcome .legal-links, .status .legal-links { margin-block: -10px; } .welcome { padding-bottom: 6px; } }
+
+.prompt-sub { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); text-wrap: balance; }
+@media (max-width: 359px), (max-height: 600px) { .prompt-sub { margin-bottom: 3px; font-size: .875rem; line-height: 1.25; } }
+.draw-foot small { display: block; margin-top: 4px; font-size: .8125rem; font-weight: 400; color: var(--muted); }
+.kilos { font-size: 13px; font-weight: 600; }
+.share { font-size: 10.5px; }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .draw-foot small { display: inline; margin: 0 0 0 8px; } }

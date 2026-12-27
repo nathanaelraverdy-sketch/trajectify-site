@@ -10,10 +10,10 @@
       metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
       metaDescription: 'Indiquez le changement de poids que vous imaginez un an après le début d’un médicament pour perdre du poids, puis découvrez les résultats d’une étude en vie réelle.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
-      prompt: 'Avec un médicament pour perdre du\u00a0poids, quel résultat imaginez\u2011vous après un\u00a0an\u00a0?',
-      direction: 'Perte ou prise de poids', loss: 'Perte de poids', gain: 'Prise de poids', field: 'Votre chiffre après un an, en %',
-      ask: 'Du poids de départ', notNumber: 'Indiquez un nombre, par exemple 12 ou 7,5.',
-      rangeLoss: 'Pour une perte, un nombre entre 0 et\u00a040.', rangeGain: 'Pour une prise, un nombre entre 0 et\u00a015.',
+      prompt: 'Combien pèserait cette personne après un\u00a0an, selon\u00a0vous\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement pour perdre du\u00a0poids.',
+      field: 'Poids après un an, en kilos',
+      ask: 'Exemple fictif, non\u00a0personnalisé.', notNumber: 'Indiquez un nombre, par exemple 88 ou 92,5.',
+      range: 'Indiquez un poids entre 60 et\u00a0115\u00a0kg.',
       confirm: 'Continuer', draw: 'Je préfère dessiner une courbe',
       method: 'Méthode complète et sources',
       sections: [
@@ -31,10 +31,10 @@
       metaTitle: 'The curve test, number version - Trajectify',
       metaDescription: 'Give the weight change you imagine one year after starting weight-loss medication, then discover the findings of a real-world study.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
-      prompt: 'With weight-\u2060loss medication, what result do you imagine after one\u00a0year?',
-      direction: 'Weight loss or gain', loss: 'Weight loss', gain: 'Weight gain', field: 'Your number after one year, in %',
-      ask: 'Of starting weight', notNumber: 'Give a number, for example 12 or 7.5.',
-      rangeLoss: 'For a loss, a number between 0 and\u00a040.', rangeGain: 'For a gain, a number between 0 and\u00a015.',
+      prompt: 'How much do you think this person would weigh after one\u00a0year?', person: 'Imagine a person weighing 100\u00a0kg who starts weight-\u2060loss\u00a0treatment.',
+      field: 'Weight after one year, in kilos',
+      ask: 'Fictional example, not\u00a0personalised.', notNumber: 'Give a number, for example 88 or 92.5.',
+      range: 'Give a weight between 60 and\u00a0115\u00a0kg.',
       confirm: 'Continue', draw: 'I’d rather draw a curve',
       method: 'Full method and sources',
       sections: [
@@ -56,10 +56,8 @@
   let lang = 'fr';
   const t = key => STRINGS[lang][key];
 
-  // The same range as the drawing: from 15 % gain to 40 % loss
-  let gain = false;
+  // The same range as the drawing: from 60 to 115 kg, for a person of 100 kg
   const field = $('number');
-  const most = () => (gain ? V_MAX : -V_MIN);
   // What is in the field, or null when it is not a number: "12", "7,5" or "7.5"
   const typed = () => (/^\d{1,3}([.,]\d)?$/.test(field.value.trim()) ? Number(field.value.trim().replace(',', '.')) : null);
 
@@ -67,27 +65,20 @@
 
   // The button comes on with a number that the chart can show; otherwise the line under the field says what is expected
   function check() {
-    const v = typed(), fits = v !== null && v <= most(), text = field.value.trim();
-    const half = /^\d{1,3}[.,]$/.test(text);   // "7," on the way to "7,5" is not a mistake yet
+    const v = typed(), fits = v !== null && v >= 100 + V_MIN && v <= 100 + V_MAX, text = field.value.trim();
+    const half = /^([6-9]|1[01]?|\d{2,3}[.,])$/.test(text);   // "9" on the way to "92", or "92," to "92,5", is not a mistake yet
     $('number-done').disabled = !fits;
     field.setAttribute('aria-invalid', String(!!text && !fits && !half));
-    if (fits || half || !text) setHint(t('ask'));
-    else setHint(t(v === null ? 'notNumber' : gain ? 'rangeGain' : 'rangeLoss'), true);
+    if (fits && v !== 100) setHint(`${S.signed(v - 100)}`);
+    else if (fits || half || !text) setHint(t('ask'));
+    else setHint(t(v === null ? 'notNumber' : 'range'), true);
   }
   field.addEventListener('input', () => { S.own = null; check(); });   // changed since it was confirmed
   field.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.repeat && !$('number-done').disabled) { e.preventDefault(); confirm(); } });
-  const directions = [$('way-loss'), $('way-gain')];
-  function setDirection(up) {
-    gain = up;
-    S.own = null;
-    directions.forEach((button, i) => button.setAttribute('aria-pressed', String(!!i === gain)));
-    check();
-  }
-  directions.forEach((button, i) => button.addEventListener('click', () => setDirection(!!i)));
   $('number-done').addEventListener('click', event => { if (event.detail < 2) confirm(); });
 
   function confirm() {
-    const change = (gain ? 1 : -1) * typed();   // a loss of 15 % is a change of −15 %
+    const change = Math.round((typed() - 100) * 10) / 10;   // the data are in percent of the starting weight
     field.blur();
     S.own = { expected: change, values: [change] };
     S.visit('paths');
@@ -106,8 +97,7 @@
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
-    $('prompt').textContent = t('prompt');
-    $('entry-ways').setAttribute('aria-label', t('direction'));
+    $('prompt').innerHTML = `<span class="prompt-sub">${S.escapeHTML(t('person'))}</span> ${S.escapeHTML(t('prompt'))}`;
     field.setAttribute('aria-label', t('field'));
     check();
   }
@@ -119,7 +109,7 @@
 
   S.screens.draw = ({ first }) => { if (!first) $('prompt').focus(); };
   // "Start again", on the last screen: an empty field
-  S.restart = () => { field.value = ''; setDirection(false); };
+  S.restart = () => { field.value = ''; check(); };
 
   lang = S.detectLanguage();
   applyTexts();
