@@ -174,6 +174,9 @@ dialog:focus, dialog:focus-visible { outline: none; }
 .studies li + li { margin-top: 10px; }
 .studies cite { font-style: normal; font-weight: 500; }
 .studies span { display: block; }
+#source-context a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: var(--primary); overflow-wrap: anywhere; }
+#source-context h3 { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--grid); font-size: 1.0625rem; }   /* the general sources, apart from what the study observed */
+#source-context .studies a { display: flex; margin-block: -8px; }
 .studies a { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-block: -8px; color: var(--primary); overflow-wrap: anywhere; }
 .sheet .legal { margin-top: 20px; font-size: .8125rem; color: var(--muted); display: grid; gap: 8px; }
 .sheet .legal a { color: var(--primary); display: inline-block; padding-block: 13px; margin-block: -10px; }
