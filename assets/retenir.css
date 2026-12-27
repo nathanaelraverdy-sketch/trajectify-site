@@ -337,7 +337,7 @@ summary.row .icon:last-child { transition: transform .25s; }
 .card > .icon { width: 18px; height: 18px; }
 .end-again { min-height: 44px; margin-top: 6px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); cursor: pointer; }
 @media (max-height: 900px) { .journeys { --tall: 15.5em; } .status .end-means { margin-top: 14px; } .end-next { margin-top: 20px; } .end-next .card { margin-top: 8px; } .end-again { margin-top: 2px; } }
-@media (max-height: 800px) { .journeys { --tall: 13em; } }
+@media (max-height: 800px) { .journeys { --tall: 12.5em; } }
 @media (max-height: 760px) { .journeys { --tall: 11em; margin-top: 10px; } .status .end-means { margin-top: 12px; } .status :is(.end-use, .end-note) { margin-top: 5px; } .end-next { margin-top: 14px; } }
 /* An iPhone with Safari's two bars */
 @media (max-height: 700px) and (orientation: portrait) {
