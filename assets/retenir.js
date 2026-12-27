@@ -116,7 +116,7 @@ window.TRJ_RETENIR = (function () {
       own: ['Vous', 'imaginiez'], average: ['Moyenne'],
       note: ['Ils sont simulés\u00a0: aucun n’est celui d’un vrai\u00a0patient.', 'Ils ne disent pas quels résultats sont les plus\u00a0courants.'], count: '100\u00a0parcours simulés à partir de résultats publiés à un\u00a0an. Avant un\u00a0an, le tracé des courbes est\u00a0hypothétique. Ils ne représentent ni de vrais patients, ni d’autres utilisateurs de\u00a0Trajectify.',
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', next: 'Continuer',
-      means: 'Perdre plus ou moins que la moyenne n’est ni une réussite ni un\u00a0échec.', two: ['Deux personnes de 100\u00a0kg ont perdu du\u00a0poids.', '2\u00a0kg', '16\u00a0kg', 'En moyenne\u00a0:', '9\u00a0kg perdus', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
+      means: 'La moyenne ne suffit pas à juger du résultat d’un traitement pour une\u00a0personne.', two: ['Deux personnes de 100\u00a0kg ont perdu du\u00a0poids.', '2\u00a0kg', '16\u00a0kg', 'En moyenne\u00a0:', '9\u00a0kg perdus', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: 'La moyenne ne définit pas votre\u00a0parcours.',
       again: 'Recommencer l’expérience', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
@@ -127,7 +127,7 @@ window.TRJ_RETENIR = (function () {
       own: ['You', 'imagined'], average: ['Average'],
       note: ['They are simulated: none belongs to a real\u00a0patient.', 'They do not show which results are most\u00a0common.'], count: '100\u00a0journeys simulated from published one\u2011year\u00a0results. Before one\u00a0year, the shape of the curves is\u00a0hypothetical. They represent neither real patients nor other Trajectify\u00a0users.',
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', next: 'Continue',
-      means: 'Losing more or less than the average is neither a success nor a\u00a0failure.', two: ['Two people weighing 100\u00a0kg lost\u00a0weight.', '2\u00a0kg', '16\u00a0kg', 'On average:', '9\u00a0kg lost', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
+      means: 'The average is not enough to judge the result of a treatment for one\u00a0person.', two: ['Two people weighing 100\u00a0kg lost\u00a0weight.', '2\u00a0kg', '16\u00a0kg', 'On average:', '9\u00a0kg lost', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
       shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: 'The average does not define your\u00a0journey.',
       again: 'Start again', more: 'Go further' },
   };
