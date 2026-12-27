@@ -51,7 +51,7 @@
 .paths-head { flex: none; }
 .paths-feet { flex: none; display: grid; align-content: center; margin-top: 8px; text-align: center; }
 .paths-words > div { display: grid; align-items: end; }
-.paths-words p { grid-area: 1 / 1; }
+.paths-words > div > * { grid-area: 1 / 1; }
 .paths-words > div + div { align-items: start; }
 .paths [class*="on-"] { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .step-1 .on-1, .step-2 .on-2, .step-3 .on-3 { opacity: 1; visibility: visible; transition: opacity .5s .3s; }   /* once the words of the step before are gone */
@@ -63,6 +63,9 @@
 .learn-link.about-study .icon, .replay .icon { width: 16px; height: 16px; }
 .status .paths-base { margin: 6px 0 0; font-size: .8125rem; line-height: 1.3; text-wrap: balance; }   /* what 91.3 kg stands for: under the six journeys and the hundred, at the same place */
 .status .paths-note, .status .paths-count { margin: 3px 0 0; font-size: .875rem; line-height: 1.3; text-wrap: balance; }
+.status .paths-basis { margin: 3px 0 0; font-size: .9375rem; font-weight: 600; line-height: 1.3; text-wrap: balance; color: var(--text); }
+@media (max-height: 700px) { .status .paths-basis { font-size: .875rem; } }
+@media (max-height: 580px) and (max-width: 359px) { .status .paths-basis { font-size: .8125rem; line-height: 1.22; } }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
 .paths-chart .small { font-size: 13px; }
 .paths-chart .figure { font-weight: 700; letter-spacing: -.02em; }
@@ -90,6 +93,8 @@
 @media (max-height: 700px) { .chart.paths-chart { margin-top: 8px; } .paths-feet { margin-top: 6px; } }
 /* An iPhone with Safari's two bars */
 @media (max-height: 580px) and (orientation: portrait) { .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .status .paths-note, .status .paths-count { font-size: .8125rem; line-height: 1.25; } }
+/* Phone held sideways: the words closer together, all in view */
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { :root:not(.large) .paths-feet { margin-top: 0; } :root:not(.large) .status .paths-words p { margin-top: 0; font-size: .8125rem; line-height: 1.22; } :root:not(.large) .status .paths-base { margin-top: 1px; font-size: .75rem; line-height: 1.2; } }
 /* The menu of the optional subjects */
 .status.explore h2 { font-size: min(1.875rem, 45px); font-weight: 600; line-height: 1.1; text-align: center; }
 .status.explore > p { margin: 8px 0 6px; text-align: center; }
