@@ -26,7 +26,7 @@ dialog.avis { box-shadow: 0 160px 0 var(--bg), 0 320px 0 var(--bg), 0 480px 0 va
 .choice:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
 .avis .avis-free { margin-top: 18px; font-size: .9375rem; text-align: center; color: var(--text); }
 .avis .avis-note { margin-top: 6px; font-size: .875rem; line-height: 1.4; text-align: center; text-wrap: pretty; color: var(--muted); }
-.avis #avis-hint \u00a0 .avis-note { margin-top: 10px; }
+.avis #avis-hint ~ .avis-note { margin-top: 10px; }
 .avis .avis-to { margin: 14px 0 0; font-size: .9375rem; line-height: 1.4; text-align: center; text-wrap: balance; color: var(--text); }
 .avis .avis-note a { position: relative; z-index: 1; padding-block: 8px; color: inherit; }
 /* The three ways to pass on the answers: share, WhatsApp, copy */

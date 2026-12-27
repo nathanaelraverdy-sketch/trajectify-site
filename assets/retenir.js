@@ -120,7 +120,7 @@ window.TRJ_RETENIR = (function () {
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne de\u00a0l’étude', keep: ['Une moyenne décrit un\u00a0groupe.', 'Elle ne prédit pas votre résultat\u00a0individuel.'],
       again: 'Recommencer', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the summary',
-      after: 'A real-\u2060world study of 6,477\u00a0adults', real: 'What about in real\u00a0life?', loss: ['average weight loss at one\u00a0year,', 'or {k} for a person weighing\u00a0100\u00a0kg.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Explore the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
+      after: 'A real-\u2060world study of 6,477\u00a0adults', real: 'What happens in real\u00a0life?', loss: ['average weight loss at one\u00a0year,', 'or {k} for a person weighing\u00a0100\u00a0kg.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Explore the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
       names: ['Six different\u00a0journeys', 'The same average can hide very different individual\u00a0outcomes.'], replay: 'Replay',
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year',

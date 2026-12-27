@@ -61,7 +61,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .prompt-do, .slot .prompt-do { display: block; margin: 7px 0 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: 0; color: var(--primary); text-wrap: balance; }
 .prompt-do:is(.strong, .warn) { color: var(--own); }
 /* Short screens: smaller texts, so that they end above the chart */
-@media (max-width: 359px) { .slot { height: 116px; } .slot:has(\u00a0 .area .entry) { height: 136px; } }
+@media (max-width: 359px) { .slot { height: 116px; } .slot:has(~ .area .entry) { height: 136px; } }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .slot { height: 62px; } }
 /* The welcome screen, in place of everything under the header */
 .welcome { position: absolute; z-index: 2; inset: 60px 0 0; padding: 0 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--text);

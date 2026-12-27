@@ -379,3 +379,4 @@ summary.row .icon:last-child { transition: transform .25s; }
 .step-4 .paths-kept { transition: opacity 1s .4s; }
 @media (max-width: 379px) { .status .paths-kept .paths-name { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .paths-chart :is(.six, .others) { transition: none; } }
+@media (min-width: 360px) { .status .paths-kept small { display: block; } }
