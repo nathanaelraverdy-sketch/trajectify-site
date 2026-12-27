@@ -323,45 +323,49 @@ summary.row .icon:last-child { transition: transform .25s; }
 .journeys .journeys-end { stroke-width: 6; }
 .journeys .journeys-mean { stroke: var(--logo); stroke-width: 12; }   /* the average, black as on the chart */
 .status .journeys-time { grid-column: 2; display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; margin: 4px 0 0; font-size: 1em; line-height: 1.2; }
-.status .end-note { margin-top: 8px; font-size: .875rem; }
-.end-note .sentence + .sentence { margin-left: .4em; }
-.status .end-note i { display: inline-block; height: 0; margin-right: .4em; border: .3em solid var(--logo); }   /* the point of the drawing, black or light with the theme */
-.status .end-means { margin-top: 10px; font-size: 1rem; }
+.journeys-key i { display: inline-block; height: 0; margin-right: .4em; border: .3em solid var(--logo); }   /* the point of the drawing, black or light with the theme */
+.status .end-means { margin-top: 18px; font-size: 1.1875rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
+.status .end-use { margin-top: 8px; font-size: 1rem; text-wrap: balance; }
+@media (max-width: 480px) { :root:not(.large) .status .end-use, :root:not(.large) .end-card { font-size: .9rem; } }   /* two lines, and one, on a phone */
+.status .end-note { margin-top: 8px; font-size: .8125rem; }
 .end-next { margin-top: 28px; }
-/* The two cards: why results differ, then the feedback */
-.end-why { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--surface); font: inherit; font-size: .9375rem; line-height: 1.3; text-align: left; color: var(--muted); cursor: pointer; }
-.end-why > span { flex: 1; min-width: 0; }
-.end-why span span { display: block; margin-top: 3px; }
-.end-why strong { font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); }
-.end-why .icon { color: var(--primary); }
-.end-why:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.end-ask { position: relative; padding: 16px 16px 6px; border-radius: 20px; background: var(--surface); text-align: left; }
-.end-ask h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
-.status .end-ask p { margin-top: 3px; font-size: .9375rem; line-height: 1.3; text-wrap: pretty; }
-.status .end-ask .end-time { font-size: .8125rem; }
-.end-give { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; text-align: left; color: var(--primary); cursor: pointer; }
-.end-give::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }   /* the whole card can be pressed */
-.end-give:focus-visible { outline: none; } .end-give:focus-visible::after { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* The two cards, alike: why results differ, then the feedback */
+.end-card { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--surface); font: inherit; font-size: .9375rem; line-height: 1.3; text-align: left; color: var(--muted); cursor: pointer; }
+.end-card > span { flex: 1; min-width: 0; }
+.end-card span span { display: block; margin-top: 3px; }
+.end-card strong { font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); }
+.end-card .icon { color: var(--primary); }
+.end-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .end-next .icon { flex: none; width: 18px; height: 18px; }
 .end-links { display: grid; justify-items: center; margin-top: 8px; }
 .end-links button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; color: var(--primary); cursor: pointer; }
 .end-links .end-again { font-size: .9375rem; font-weight: 400; color: var(--muted); }
-@media (max-height: 760px) { .journeys { --tall: 11em; margin-top: 10px; } .status .end-note { margin-top: 4px; } .end-next { margin-top: 16px; } .end-why { margin-bottom: 8px; padding-block: 10px; } .end-ask { padding-top: 12px; } .end-links { margin-top: 2px; } }
-/* An iPhone with Safari's two bars: the two links share a line */
-@media (max-height: 700px) and (orientation: portrait) {
-  .journeys { --tall: 10em; }
+@media (max-height: 900px) { .journeys { --tall: 13.5em; } .status .end-means { margin-top: 14px; } .end-next { margin-top: 20px; } .end-card { margin-bottom: 10px; } .end-links { margin-top: 2px; } }
+@media (max-height: 800px) { .journeys { --tall: 11.5em; } }
+@media (max-height: 760px) { .journeys { --tall: 11em; margin-top: 10px; } .status .end-means { margin-top: 12px; } .status :is(.end-use, .end-note) { margin-top: 5px; } .end-next { margin-top: 14px; } .end-card { margin-bottom: 8px; padding-block: 10px; } }
+/* An iPhone with Safari's two bars, a smaller phone: the two links share a line */
+@media (max-height: 800px) and (orientation: portrait) {
   :root:not(.large) .end-links { display: flex; justify-content: space-evenly; } :root:not(.large) .end-links button { padding: 0 6px; font-size: .9375rem; white-space: nowrap; }
 }
-@media (max-height: 660px) { .journeys { --tall: 9em; } }
-@media (max-height: 620px) and (orientation: portrait) {
-  .status .end-means { margin-top: 6px; font-size: .9375rem; line-height: 1.3; } .journeys { --tall: 8em; margin-top: 8px; } .journeys .journeys-mean { stroke-width: 9; } .status .end-note { margin-top: 2px; font-size: .8125rem; } .end-next { margin-top: 10px; } .end-ask { padding-top: 10px; }
-  :root:not(.large) .end-why span span { display: none; }   /* the title says it */
+@media (max-height: 700px) and (orientation: portrait) {
+  .journeys { --tall: 8em; } .status .end-means { margin-top: 10px; font-size: 1.0625rem; } .status .end-use { margin-top: 4px; } .status .end-note { margin-top: 4px; } .end-next { margin-top: 10px; } .end-card { padding-block: 8px; }
 }
+@media (max-height: 660px) { .journeys { --tall: 8em; } }
+@media (max-height: 620px) and (orientation: portrait) {
+  .status .end-means { margin-top: 8px; font-size: 1rem; } .status .end-use { margin-top: 3px; } :root:not(.large) .status .end-use { font-size: .875rem; } .journeys { --tall: 7em; margin-top: 8px; } .journeys .journeys-mean { stroke-width: 9; } .status .end-note { margin-top: 3px; }
+  :root:not(.large) .end-links { padding-right: 36px; }   /* clear of the arrow */
+}
+/* No room for the three words side by side: the name of the point goes under them */
+@media (max-width: 340px), (max-height: 480px) and (orientation: landscape) { .status .journeys-time { flex-wrap: wrap; row-gap: 2px; } .journeys-key { order: 1; width: 100%; } }
+.large .status .journeys-time { flex-wrap: wrap; row-gap: 2px; } .large .journeys-key { order: 1; width: 100%; display: flex; justify-content: flex-end; align-items: center; }
+@media (max-height: 620px), (max-height: 660px) and (max-width: 370px) { :root:not(.large) .end-card[data-panel] span span { display: none; } }   /* the title says it */
+@media (max-width: 380px) { :root:not(.large) .end-card { gap: 8px; font-size: .875rem; } }
+@media (max-width: 340px), (max-height: 480px) and (orientation: landscape) { :root:not(.large) .end-card { gap: 6px; padding-inline: 12px; font-size: .8125rem; } :root:not(.large) .end-card strong { font-size: .9375rem; } }
 @media (max-height: 620px) and (max-width: 340px) { :root:not(.large) .end-links button { gap: 3px; padding: 0 4px; font-size: .875rem; } }
 /* Phone held sideways: the message beside the card */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
-  .status.end { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; align-content: safe center; column-gap: 28px; } .end-next { margin-top: 0; } .end-ask h3 { font-size: .9375rem; } :root:not(.large) .end-why span span { display: none; }
-  .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { --tall: 8em; margin-top: 10px; } .large .journeys { font-size: .6875rem; } .journeys .journeys-mean { stroke-width: 9; }
+  .status.end { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; align-content: safe center; column-gap: 20px; } .end-next { margin-top: 0; } .status .end-means { margin-top: 6px; font-size: 1rem; } .status .end-use { margin-top: 2px; font-size: .875rem; } .status .end-note { margin-top: 2px; }
+  .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { --tall: 7em; margin-top: 8px; } .large .journeys { font-size: .6875rem; } .journeys .journeys-mean { stroke-width: 9; }
 }
 .large .remember.whole .below-arrow { position: static; flex: none; order: 1; align-self: flex-end; margin: 0 8px 8px; }   /* no buttons beside it: under the page, not over it */
 .large .page .row { gap: 8px; }
