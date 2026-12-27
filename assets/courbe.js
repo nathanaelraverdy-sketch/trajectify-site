@@ -9,39 +9,39 @@
       metaTitle: 'Le test de la courbe - Trajectify',
       metaDescription: 'Découvrez les différents parcours au cours de l’année qui suit le début d’un traitement pour perdre du poids. Aucune donnée de santé demandée.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
-      welcomeTitle: 'Et si le poids n’évoluait pas de la même façon pour tout le\u00a0monde\u00a0?',
+      welcomeTitle: 'Une moyenne n’est pas une\u00a0promesse.',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
-      welcomeText: 'Découvrez les différents parcours au cours de l’année qui suit le début d’un traitement pour perdre du\u00a0poids.',
-      welcomeStart: 'Commencer',
-      welcomeNote: 'Aucune donnée de santé demandée.',
-      prompt: 'Avec un médicament, comment imaginez\u2011vous l’évolution de votre\u00a0poids\u00a0?',
-      chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
-      start: 'Tracez votre courbe, du départ à un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
+      welcomeText: 'Lorsqu’on entend parler du nombre de kilos perdus en moyenne avec un traitement, on peut s’attendre à obtenir le même\u00a0résultat.',
+      welcomeStart: 'Découvrir l’expérience', welcomeAim: 'Trajectify vous aide à découvrir à quel point les résultats peuvent varier d’une personne à l’autre et à mieux comprendre les chiffres\u00a0annoncés.',
+      welcomeLimit: 'Sans prédiction personnelle.', welcomeNote: 'Aucune donnée de santé demandée.',
+      prompt: 'Comment imaginez\u2011vous l’évolution de son\u00a0poids\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement pour perdre du\u00a0poids.', then: 'Vous découvrirez ensuite les résultats d’une étude\u00a0scientifique.', free: 'Il n’y a pas de bonne ou de mauvaise\u00a0réponse.', made: 'Exemple\u00a0fictif.',
+      chartLabel: 'Zone de dessin : évolution du poids d’une personne fictive de 100 kg, de 115 à 60 kg, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
+      start: 'Tracez la courbe que vous\u00a0imaginez.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       method: 'Méthode complète et sources',
       sections: [
-        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
+        ['Le projet', 'Trajectify est un projet indépendant d’éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d’une personne et ne dit rien de l’efficacité d’un traitement. Votre dessin est affiché à côté de la moyenne d’un groupe. Il n’est jamais comparé aux courbes simulées ni rapproché du profil d’une personne.'],
         ['Votre dessin', 'Il reste sur votre appareil.'],
-        ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
+        ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois. Les graphiques l’affichent en kilos pour une personne fictive de 100\u00a0kg : 1\u00a0% correspond à 1\u00a0kg.'],
         ['Référence', window.TRJ_SCENE.figures.fr],
       ],
-      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n’est demandée. Elle ne remplace pas l’avis d’un professionnel de santé : n’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
+      footerNote: 'Cette visualisation n’évalue ni une personne ni un traitement. Aucune donnée de santé n’est demandée. Elle ne remplace pas l’avis d’un professionnel de santé : n’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       close: 'Fermer',
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
       metaDescription: 'Discover the different journeys over the year after starting weight-loss treatment. No health data requested.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
-      welcomeTitle: 'What if weight didn’t change the same way for\u00a0everyone?',
+      welcomeTitle: 'An average is not a\u00a0promise.',
       welcomeSignature: 'Imagine. Discover. Understand.',
-      welcomeText: 'Discover the different journeys over the year after starting weight-\u2060loss\u00a0treatment.',
-      welcomeStart: 'Start',
-      welcomeNote: 'No health data requested.',
-      prompt: 'With medication, how do you imagine your weight\u00a0changing?',
-      chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
-      start: 'Draw your curve, from the start to one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
+      welcomeText: 'When we hear about the average amount of weight lost with a treatment, we may expect to get the same\u00a0result.',
+      welcomeStart: 'Discover the experience', welcomeAim: 'Trajectify helps you discover how much results can vary from one person to another, and better understand the figures you\u00a0hear.',
+      welcomeLimit: 'No personal prediction.', welcomeNote: 'No health data requested.',
+      prompt: 'How do you imagine their weight\u00a0changing?', person: 'Imagine a person weighing 100\u00a0kg who starts weight-\u2060loss\u00a0treatment.', then: 'You will then discover the findings of a scientific\u00a0study.', free: 'There is no right or wrong\u00a0answer.', made: 'Fictional\u00a0example.',
+      chartLabel: 'Drawing area: weight of a fictional person weighing 100 kg, from 115 to 60 kg, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
+      start: 'Draw the curve you\u00a0imagine.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       method: 'Full method and sources',
       sections: [
@@ -49,7 +49,7 @@
         ...window.TRJ_SCENE.study.en,
         ['What the visualisation does not show', 'It does not predict anyone’s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person’s profile.'],
         ['Your drawing', 'It stays on your device.'],
-        ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
+        ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months. The charts show it in kilos for a fictional person weighing 100\u00a0kg: 1% is 1\u00a0kg.'],
         ['Reference', window.TRJ_SCENE.figures.en],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is requested. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
@@ -95,7 +95,7 @@
   function redrawUser() {
     userPath.setAttribute('d', g.path(userCurve(), state.last));
     const started = state.last > 0;
-    pulse.style.display = startName.style.display = L.sides.style.display = started ? 'none' : '';
+    pulse.style.display = startName.style.display = started ? 'none' : '';
     $('draw-next').hidden = !started;   // the buttons take the place of the way to the other version
     $('number-link').hidden = started;
     $('draw-again').disabled = !started;
@@ -217,7 +217,7 @@
     S.visit('paths');
   });
 
-  function setHint(text, strong = false) { $('hint').textContent = text; $('hint').classList.toggle('strong', strong); }
+  function setHint(text, strong = false) { $('hint').innerHTML = `<span>${S.escapeHTML(text)}${text === t('start') ? `<small>${['then', 'free', 'made'].map(key => `<span class="sentence">${S.escapeHTML(t(key))}</span>`).join(' ')}</small>` : ''}</span>`; $('hint').classList.toggle('strong', strong); }
 
   // ---------------------------------------------------------------- Buttons, language, start
 
@@ -232,7 +232,7 @@
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
-    $('prompt').textContent = t('prompt');
+    $('prompt').innerHTML = `<span class="prompt-sub">${S.escapeHTML(t('person'))}</span> ${S.escapeHTML(t('prompt'))}`;
   }
 
   $('lang').addEventListener('click', () => {

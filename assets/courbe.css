@@ -69,15 +69,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .welcome h2 { margin: 0; max-width: 420px; font-size: min(1.75rem, 42px); font-weight: 600; letter-spacing: -.025em; line-height: 1.15; color: var(--primary); text-wrap: balance; }
 .welcome p { margin: 14px 0 0; max-width: 380px; font-size: 1.0625rem; line-height: 1.4; text-wrap: balance; }
 .welcome .act { flex: none; width: 100%; max-width: 400px; height: 50px; margin-top: 28px; justify-content: center; font-size: 1.0625rem; font-weight: 600; }
-.welcome .welcome-signature { font-weight: 500; color: var(--muted); }
-.welcome .welcome-signature + p { margin-top: 6px; }
-.welcome .welcome-note { margin-top: 18px; font-size: .875rem; color: var(--muted); }
+.welcome .welcome-signature { margin-top: 18px; font-size: 1rem; font-weight: 500; color: var(--muted); }
+.welcome .welcome-note { margin-top: 8px; font-size: .875rem; color: var(--muted); }
 .welcome h2:focus { outline: none; }
 /* The two legal pages, under the first and the last screens */
 .welcome .legal-links, .status .legal-links { flex: none; margin: 0; font-size: .875rem; color: var(--muted); }
 :is(.welcome, .status) .legal-links a { display: inline-block; padding: 12px 4px; color: inherit; }
 #welcome-curves { width: 84%; max-width: 340px; margin: 36px 0 24px; }
-@media (max-height: 580px) and (orientation: portrait) { #welcome-curves { max-width: 250px; margin: 24px 0 14px; } }
+@media (max-height: 580px) and (orientation: portrait) { #welcome-curves { max-width: 170px; margin: 12px 0 2px; } }
 /* The journeys without a scale, on the welcome and last screens */
 .curves { display: block; width: 100%; overflow: visible; fill: var(--sim-strong); }
 .curves path { fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linecap: round; }
@@ -87,9 +86,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
   .welcome h2 { font-size: min(1.4375rem, 34px); }
   .welcome p { margin-top: 10px; font-size: .9375rem; line-height: 1.35; }
   .welcome .act { margin-top: 18px; }
-  .welcome .welcome-note { margin-top: 12px; font-size: .75rem; }
+  .welcome .welcome-signature { margin-top: 12px; font-size: .9375rem; }
+  .welcome .welcome-note { margin-top: 6px; font-size: .75rem; }
 }
 @media (min-width: 360px) and (min-height: 600px) { .welcome .welcome-note { font-size: .875rem; } }
+@media (max-height: 580px) { .welcome p { margin-top: 8px; } .welcome .act { margin-top: 14px; } }
 /* Where you draw / write, then where the chart forms */
 .area { position: relative; min-height: 0; touch-action: none; }
 .area > svg.chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -99,8 +100,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* Under the drawing: what to do, then the way to the other version, replaced by the buttons once the curve is started */
 .draw-foot { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .draw-foot .prompt-do { flex: 1; display: grid; place-items: center; margin: 0; text-align: center; font-size: 1rem; }
-.other-way { text-wrap: balance; padding: 14px 8px; border-top: 1px solid var(--grid); font-size: .9375rem; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.draw-next + .other-way { margin-top: 4px; padding: 12px 8px 11px; border: 0; }
+.other-way { text-wrap: balance; padding: 14px 8px; font-size: .9375rem; text-align: center; color: var(--primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.draw-next + .other-way { margin-top: 4px; padding: 12px 8px 11px; }
 .draw-next { width: 100%; max-width: 400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .draw-next .act { height: 50px; padding: 0 14px; justify-content: center; white-space: nowrap; }
 .draw-next .act.main { flex: 1; font-size: 1.0625rem; font-weight: 600; }
@@ -109,20 +110,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .act.main:disabled { opacity: 1; background: var(--band); color: var(--muted); }
 /* Nothing moves on without this button: large */
 .next .act { width: 100%; max-width: 400px; height: 50px; justify-content: center; font-size: 1.0625rem; font-weight: 600; }
-.act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 12px; font: inherit;
+.act { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 0; border-radius: 14px; font: inherit;
   font-size: .875rem; font-weight: 500; color: var(--primary); background: var(--band); cursor: pointer; text-decoration: none; }
-.act:not(.main) { border: 1px solid var(--field); }   /* a flat button still has to look like one */
 .act:active { background: color-mix(in srgb, var(--primary) 18%, var(--bg)); }
 .act.main { background: var(--primary); color: var(--on-primary); }
 .act.main:active { background: color-mix(in srgb, var(--primary) 82%, var(--bg)); }
 .act .icon { width: 17px; height: 17px; }
 /* Chart */
-.chart .zone-name { font-weight: 500; }
 .chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 13px; }
 @media (max-width: 359px) { .chart text { font-size: 12px; } }
-.chart .gridline { stroke: var(--grid); stroke-width: 1; }
-.chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.chart .gridline { stroke: var(--grid); stroke-width: .75; }
+.chart .zero { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 5; opacity: .6; }
+.chart .from-here { font-weight: 700; fill: var(--primary); }
 .chart .axis-text { transition: opacity .6s; }
+@media (min-width: 360px) { .chart .axis-text { font-size: 14px; } }
 .chart .user { fill: none; stroke: var(--own); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 /* Told apart by their form as much as their colour: the published average is a black point (light in dark mode), the reader's expectation is night blue,
    dashed with a hollow point once it is confirmed, the examples are plain soft-blue lines */
@@ -199,11 +200,8 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
   .draw-next .act.main { font-size: .875rem; }
   .next .act { font-size: .9375rem; }
 }
-/* The number version (chiffre.html): loss or gain, then the number. Nothing else to do */
+/* The number version (chiffre.html): the weight after one year, typed. Nothing else to do */
 .entry { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; max-width: 400px; margin: 0 auto; }
-.entry-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--band); }
-.entry-ways button { height: 48px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 1.0625rem; font-weight: 500; color: var(--text); cursor: pointer; }
-.entry-ways [aria-pressed=true] { background: var(--primary); color: var(--on-primary); font-weight: 600; }
 .entry-number { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: min(3.25rem, 68px); font-weight: 600; color: var(--own); }
 .entry-number input { width: 176px; height: 88px; padding: 0; border: 2px solid var(--field); border-radius: 20px; background: var(--surface); font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
   -webkit-user-select: text; user-select: text; }
@@ -221,16 +219,19 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 }
 @media (max-height: 520px) and (orientation: portrait) { .slot:has(~ .area .entry) { height: 62px; } }
 @media (max-height: 380px) and (max-width: 479px) { .slot:has(~ .area .entry) .prompt { font-size: min(1rem, 20px); } }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .entry-ways button { height: 44px; } }
 /* A very low window: the drawing keeps its height, and the page scrolls around it */
 @media (max-height: 360px) { :root:not(.large) .app:not(:has(.away, .entry)) { grid-template-rows: auto auto 170px auto; overflow-y: auto; } }
 /* High contrast: backgrounds are gone, so an outline shows what is chosen */
-@media (forced-colors: active) { .entry-ways [aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; } .act { border: 1px solid ButtonText; } .grabber { border-color: Canvas; background: CanvasText content-box; } }
+@media (forced-colors: active) { .act { border: 1px solid ButtonText; } .grabber { border-color: Canvas; background: CanvasText content-box; } }
 /* The welcome screen on a phone held sideways: its button first, the picture beside the words */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
-  #welcome:not([hidden]) { display: grid; grid-template-columns: 1fr 1.3fr; align-content: safe center; column-gap: 28px; }
+  #welcome:not([hidden]) { display: grid; grid-template-columns: 1fr 2.3fr; align-content: safe center; column-gap: 28px; }
   #welcome > * { grid-column: 2; justify-self: center; }
-  #welcome-curves { grid-area: 1 / 1 / 6 / 2; width: 100%; align-self: center; margin: 0; }
+  #welcome > h2 { grid-column: 1 / -1; }
+  #welcome-curves { grid-area: 2 / 1 / 7 / 2; width: 100%; align-self: center; margin: 0; }
+  :root:not(.large) .welcome p { margin-top: 8px; font-size: .875rem; }
+  :root:not(.large) .welcome .act { height: 44px; margin-top: 12px; }
+  :root:not(.large) .welcome .welcome-note { margin-top: 4px; font-size: .75rem; }
 }
 /* Another screen covers the drawing: nothing of it shows, even while that screen fades in */
 .away { opacity: 0; visibility: hidden; }
@@ -248,14 +249,19 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 .large .app:has(.entry) { grid-template-rows: auto auto auto auto; }
 .large .area:has(.entry) { min-height: auto; touch-action: auto; }   /* else the row is squeezed and the button covers the field */
 .large .act { height: auto !important; min-height: 48px; padding-block: 8px !important; white-space: normal !important; line-height: 1.2; }
-.large .slot, .large .foot, .large .entry-ways button, .large .entry-number input { height: auto; }
+.large .slot, .large .foot, .large .entry-number input { height: auto; }
 .large .slot > *, .large .draw-foot, .large .entry { position: static; }
 .large .draw-foot { min-height: 9.5rem; }
 .large .slot:has(~ .area .entry), .large .foot:has(#number-foot) { height: auto; } .large #number-foot { min-height: 0; }
 .large .area { margin-block: 8px; }
 .large .draw-next { flex-wrap: wrap; } .large .draw-next .act { flex: 1 1 auto; }
-.large .entry { padding-block: 12px; } .large .entry-ways button { min-height: 48px; padding: 6px; } .large .entry-number input { min-width: 0; padding-block: 6px; }
+.large .entry { padding-block: 12px; } .large .entry-number input { min-width: 0; padding-block: 6px; }
 .large .welcome { justify-content: flex-start; }
 .large .choice, .large .level { height: auto; padding-block: 8px; }
-@media (max-width: 300px) { .large .entry-ways, .large .example-people { grid-template-columns: 1fr; } }
+@media (max-width: 300px) { .large .example-people { grid-template-columns: 1fr; } }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .welcome .legal-links, .status .legal-links { margin-block: -10px; } .welcome { padding-bottom: 6px; } }
+
+.prompt-sub { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); text-wrap: balance; }
+@media (max-width: 359px), (max-height: 600px) { .prompt-sub { margin-bottom: 3px; font-size: .875rem; line-height: 1.25; } }
+.draw-foot small { display: block; margin-top: 4px; font-size: .8125rem; font-weight: 400; color: var(--muted); }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .draw-foot small { margin: 0; font-size: .75rem; } .draw-foot small .sentence:nth-child(2) { display: none; } .draw-foot .prompt-do { font-size: .9375rem; line-height: 1.15; } }
