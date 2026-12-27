@@ -117,12 +117,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 .act.main:active { background: color-mix(in srgb, var(--primary) 82%, var(--bg)); }
 .act .icon { width: 17px; height: 17px; }
 /* Chart */
-.chart .zone-name { font-weight: 500; }
 .chart text { font-family: 'Inter Tight', system-ui, sans-serif; fill: var(--muted); font-size: 13px; }
 @media (max-width: 359px) { .chart text { font-size: 12px; } }
-.chart .gridline { stroke: var(--grid); stroke-width: 1; }
-.chart .zero { stroke: var(--grid); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.chart .gridline { stroke: var(--grid); stroke-width: .75; }
+.chart .zero { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 5; opacity: .6; }
+.chart .from-here { font-weight: 700; fill: var(--primary); }
 .chart .axis-text { transition: opacity .6s; }
+@media (min-width: 360px) { .chart .axis-text { font-size: 14px; } }
 .chart .user { fill: none; stroke: var(--own); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 /* Told apart by their form as much as their colour: the published average is a black point (light in dark mode), the reader's expectation is night blue,
    dashed with a hollow point once it is confirmed, the examples are plain soft-blue lines */
@@ -199,7 +200,7 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
   .draw-next .act.main { font-size: .875rem; }
   .next .act { font-size: .9375rem; }
 }
-/* The number version (chiffre.html): loss or gain, then the number. Nothing else to do */
+/* The number version (chiffre.html): the weight after one year, typed. Nothing else to do */
 .entry { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; max-width: 400px; margin: 0 auto; }
 .entry-number { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: min(3.25rem, 68px); font-weight: 600; color: var(--own); }
 .entry-number input { width: 176px; height: 88px; padding: 0; border: 2px solid var(--field); border-radius: 20px; background: var(--surface); font: inherit; letter-spacing: -.02em; text-align: center; color: inherit;
@@ -259,6 +260,4 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 .prompt-sub { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; color: var(--muted); text-wrap: balance; }
 @media (max-width: 359px), (max-height: 600px) { .prompt-sub { margin-bottom: 3px; font-size: .875rem; line-height: 1.25; } }
 .draw-foot small { display: block; margin-top: 4px; font-size: .8125rem; font-weight: 400; color: var(--muted); }
-.kilos { font-size: 13px; font-weight: 600; }
-.share { font-size: 10.5px; }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .draw-foot small { display: inline; margin: 0 0 0 8px; } }

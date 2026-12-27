@@ -47,9 +47,9 @@
 .status.paths h2 { font-size: var(--title); text-align: center; text-wrap: balance; }
 @media (max-width: 480px) { :root:not(.large) .status.paths h2 { font-size: min(var(--title), 5.3vw); } }   /* one line */
 .sentence { display: inline-block; }
-.chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 520px; margin-top: 18px; overflow: visible; }   /* what the words leave: nothing to scroll for */
+.chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 520px; margin-top: 12px; overflow: visible; }   /* what the words leave: nothing to scroll for */
 .paths-head { flex: none; }
-.paths-feet { flex: none; padding: 4px 6px; border-radius: 12px; display: grid; align-content: center; margin-top: 8px; text-align: center; }
+.paths-feet { flex: none; display: grid; align-content: center; margin-top: 8px; text-align: center; }
 .paths-words > div { display: grid; align-items: end; }
 .paths-words p { grid-area: 1 / 1; }
 .paths-words > div + div { align-items: start; }
@@ -88,7 +88,7 @@
 @media (prefers-reduced-motion: reduce) { .status.paths .paths-chart .own, .status.paths [class*="on-"], .status.paths .path path, .status.paths .path circle { transition: none; } .path path, .path > g, .others path { animation: none; } }
 @media (max-height: 700px) { .chart.paths-chart { margin-top: 8px; } .paths-feet { margin-top: 6px; } .status .paths-name { font-size: 1rem; } }
 /* An iPhone with Safari's two bars */
-@media (max-height: 580px) and (orientation: portrait) { .chart.paths-chart { min-height: 186px; } .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .status .paths-note, .status .paths-count { font-size: .8125rem; line-height: 1.25; } .chart.paths-chart { margin-top: 8px; } }
+@media (max-height: 580px) and (orientation: portrait) { .status .paths-text { margin-top: 3px; font-size: .8438rem; line-height: 1.25; text-wrap: balance; } .status .paths-note, .status .paths-count { font-size: .8125rem; line-height: 1.25; } }
 /* The menu of the optional subjects */
 .status.explore h2 { font-size: min(1.875rem, 45px); font-weight: 600; line-height: 1.1; text-align: center; }
 .status.explore > p { margin: 8px 0 6px; text-align: center; }
@@ -342,17 +342,14 @@ summary.row .icon:last-child { transition: transform .25s; }
 .status.paths h2 > span { grid-area: 1 / 1; }
 .paths-head { text-align: center; }
 .learn-link.paths-text { margin: -6px 0 -8px; font-size: .9375rem; }
-.chart.paths-chart { margin-top: 12px; }
-.paths-feet { padding: 0; }
 .paths-feet > div { grid-area: 1 / 1; align-self: start; }
 .paths-feet .replay { min-height: 40px; margin: 2px auto 0; }
 .paths-card > div { padding: 10px 14px; border-radius: 18px; background: var(--surface); }
 .status .paths-card p { margin: 0; font-size: .9375rem; line-height: 1.3; }
-.status .paths-card p + p + p { font-size: .8125rem; color: var(--muted); }
+.status .paths-card p:nth-child(4) { font-size: .8125rem; color: var(--muted); }
 .status .paths-card .paths-loss { font-size: min(1.875rem, 45px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--logo); }
 .status .paths-card .paths-ask { margin-top: 12px; font-weight: 600; font-size: 1rem; letter-spacing: -.01em; text-wrap: balance; color: var(--primary); }
-.paths-chart .from { font-size: 12px; font-weight: 400; fill: var(--muted); }
-.paths-chart .own { --own: var(--sim-strong); }
+.paths-chart .own, .paths-legend .mine { --own: var(--sim-first); }
 @media (max-height: 700px) {
   .paths-card > div { padding: 7px 12px; }
   .status .paths-card .paths-loss { font-size: min(1.5rem, 36px); }
@@ -360,8 +357,8 @@ summary.row .icon:last-child { transition: transform .25s; }
   .status .paths-card .paths-ask { margin-top: 8px; font-size: .9375rem; }
 }
 @media (max-height: 580px) and (orientation: portrait) { .learn-link.paths-text { margin: -9px 0 -11px; font-size: .8438rem; } .chart.paths-chart { min-height: 160px; margin-top: 4px; } .paths-feet .replay { min-height: 34px; margin-top: 0; } }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { margin: -4px 0; justify-self: center; } .paths-card { padding: 0; } .status .paths-card .paths-loss { font-size: 1.25rem; } .status .paths-card p { font-size: .8125rem; } .status .paths-card p + p + p { font-size: .75rem; } .status .paths-card .paths-ask { margin-top: 6px; font-size: .8125rem; } .paths-feet .replay { min-height: 32px; } }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { padding: 0; font-size: .8125rem; white-space: nowrap; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { margin: -4px 0; justify-self: center; } .paths-card { padding: 0; } .status .paths-card .paths-loss { font-size: 1.25rem; } .status .paths-card p { font-size: .8125rem; } .status .paths-card p:nth-child(4) { font-size: .75rem; } .status .paths-card .paths-ask { margin-top: 6px; font-size: .8125rem; } .paths-feet .replay { min-height: 32px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { padding: 0; font-size: .8125rem; white-space: nowrap; } .large .learn-link.paths-text { white-space: normal; } }
 .paths-feet > div { display: grid; }
 .paths-words { padding: 4px 6px; border-radius: 12px; }
 .status .people-said p + p + p { font-size: .875rem; color: var(--muted); }

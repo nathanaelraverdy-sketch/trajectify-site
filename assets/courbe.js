@@ -16,18 +16,18 @@
       welcomeNote: 'Aucune donnée de santé demandée.',
       prompt: 'Comment imaginez\u2011vous l’évolution de son\u00a0poids\u00a0?', person: 'Imaginez une personne de 100\u00a0kg qui commence un traitement pour perdre du\u00a0poids.', made: 'Exemple fictif, non\u00a0personnalisé.',
       chartLabel: 'Zone de dessin : évolution du poids d’une personne fictive de 100 kg, de 115 à 60 kg, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
-      start: 'Tracez l’évolution que vous imaginez sur un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
+      start: 'Tracez la courbe que vous\u00a0imaginez.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       method: 'Méthode complète et sources',
       sections: [
-        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
+        ['Le projet', 'Trajectify est un projet indépendant d’éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
         ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d’une personne et ne dit rien de l’efficacité d’un traitement. Votre dessin est affiché à côté de la moyenne d’un groupe. Il n’est jamais comparé aux courbes simulées ni rapproché du profil d’une personne.'],
         ['Votre dessin', 'Il reste sur votre appareil.'],
-        ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
+        ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois. Les graphiques l’affichent en kilos pour une personne fictive de 100\u00a0kg : 1\u00a0% correspond à 1\u00a0kg.'],
         ['Référence', window.TRJ_SCENE.figures.fr],
       ],
-      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n’est demandée. Elle ne remplace pas l’avis d’un professionnel de santé : n’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
+      footerNote: 'Cette visualisation n’évalue ni une personne ni un traitement. Aucune donnée de santé n’est demandée. Elle ne remplace pas l’avis d’un professionnel de santé : n’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       close: 'Fermer',
     },
     en: {
@@ -40,8 +40,8 @@
       welcomeStart: 'Start',
       welcomeNote: 'No health data requested.',
       prompt: 'How do you imagine their weight\u00a0changing?', person: 'Imagine a person weighing 100\u00a0kg who starts weight-\u2060loss\u00a0treatment.', made: 'Fictional example, not\u00a0personalised.',
-      chartLabel: 'Drawing area: weight of a fictional person of 100 kg, from 115 to 60 kg, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
-      start: 'Draw the change you imagine over one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
+      chartLabel: 'Drawing area: weight of a fictional person weighing 100 kg, from 115 to 60 kg, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
+      start: 'Draw the curve you\u00a0imagine.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       method: 'Full method and sources',
       sections: [
@@ -49,7 +49,7 @@
         ...window.TRJ_SCENE.study.en,
         ['What the visualisation does not show', 'It does not predict anyone’s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person’s profile.'],
         ['Your drawing', 'It stays on your device.'],
-        ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
+        ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months. The charts show it in kilos for a fictional person weighing 100\u00a0kg: 1% is 1\u00a0kg.'],
         ['Reference', window.TRJ_SCENE.figures.en],
       ],
       footerNote: 'This visualisation does not assess a person or a treatment. No health data is requested. It does not replace advice from a healthcare professional: do not stop or change your treatment without talking to your doctor.',
@@ -95,7 +95,7 @@
   function redrawUser() {
     userPath.setAttribute('d', g.path(userCurve(), state.last));
     const started = state.last > 0;
-    pulse.style.display = startName.style.display = L.sides.style.display = started ? 'none' : '';
+    pulse.style.display = startName.style.display = started ? 'none' : '';
     $('draw-next').hidden = !started;   // the buttons take the place of the way to the other version
     $('number-link').hidden = started;
     $('draw-again').disabled = !started;

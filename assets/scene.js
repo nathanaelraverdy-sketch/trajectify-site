@@ -16,7 +16,7 @@ window.TRJ_SCENE = (function () {
   const study = {
     fr: [
       ['L’étude', population.fr],
-      ['Observé, simulé ou illustratif\u00a0?', 'Observé\u00a0: la perte de poids moyenne à un an (8,7\u00a0%), les moyennes selon l’arrêt ou la poursuite du traitement et la répartition des résultats à un an. Ces chiffres viennent de l’étude.\nSimulé, à partir de ces résultats\u00a0: les points d’arrivée des 100\u00a0trajectoires. Ils reproduisent, à la précision des arrondis près, la moyenne, la dispersion et les proportions de perte de poids rapportées dans l’étude. Ces proportions ne disent pas combien de personnes ont pris du poids\u00a0: les 18\u00a0prises de poids parmi les 100\u00a0lignes et les valeurs les plus extrêmes sont des hypothèses de simulation.\nIllustratif\u00a0: la forme de ces lignes avant un an, leurs écarts en cours de route et les reprises de poids éventuelles. Ce sont des hypothèses. La correspondance avec les statistiques à un an ne constitue pas une validation des trajets intermédiaires. Une position à 3 ou 6\u00a0mois n’est pas un résultat attendu. Le trajet de la moyenne avant un an est une reconstruction estimée, et non une moyenne observée : il combine les courbes de trois groupes de l’étude, relevées approximativement sur un graphique. Il a servi à régler le niveau général des lignes à six mois\u00a0; il n’est pas affiché.\nCes 100\u00a0lignes sont un ensemble d’exemples parmi plusieurs possibles. Elles ne reconstituent pas les parcours des patients de l’étude.\nLes six courbes montrées après la moyenne sont choisies parmi ces 100\u00a0lignes pour montrer des parcours différents, dont un qui finit près de la moyenne\u00a0; les 94\u00a0autres s’affichent sur demande, derrière elles. Sur ce graphique, leur dessin est adouci\u00a0: seules leurs valeurs au départ et à 3, 6, 9 et 12\u00a0mois sont gardées, reliées par une courbe. Elles ne représentent pas des catégories de l’étude et n’indiquent pas la fréquence des résultats.'],
+      ['Observé, simulé ou illustratif\u00a0?', 'Observé\u00a0: la perte de poids moyenne à un an (8,7\u00a0%), les moyennes selon l’arrêt ou la poursuite du traitement et la répartition des résultats à un an. Ces chiffres viennent de l’étude.\nSimulé, à partir de ces résultats\u00a0: les points d’arrivée des 100\u00a0trajectoires. Ils reproduisent, à la précision des arrondis près, la moyenne, la dispersion et les proportions de perte de poids rapportées dans l’étude. Ces proportions ne disent pas combien de personnes ont pris du poids\u00a0: les 18\u00a0prises de poids parmi les 100\u00a0lignes et les valeurs les plus extrêmes sont des hypothèses de simulation.\nIllustratif\u00a0: la forme de ces lignes avant un an, leurs écarts en cours de route et les reprises de poids éventuelles. Ce sont des hypothèses. La correspondance avec les statistiques à un an ne constitue pas une validation des trajets intermédiaires. Une position à 3 ou 6\u00a0mois n’est pas un résultat attendu. Le trajet de la moyenne avant un an est une reconstruction estimée, et non une moyenne observée\u00a0: il combine les courbes de trois groupes de l’étude, relevées approximativement sur un graphique. Il a servi à régler le niveau général des lignes à six mois\u00a0; il n’est pas affiché.\nCes 100\u00a0lignes sont un ensemble d’exemples parmi plusieurs possibles. Elles ne reconstituent pas les parcours des patients de l’étude.\nLes six courbes montrées après la moyenne sont choisies parmi ces 100\u00a0lignes pour montrer des parcours différents, dont un qui finit près de la moyenne\u00a0; les 94\u00a0autres s’affichent sur demande, derrière elles. Sur ce graphique, leur dessin est adouci\u00a0: seules leurs valeurs au départ et à 3, 6, 9 et 12\u00a0mois sont gardées, reliées par une courbe. Elles ne représentent pas des catégories de l’étude et n’indiquent pas la fréquence des résultats.'],
       ['Les limites', 'Étude d’observation dans un seul réseau de soins, en Ohio et en Floride, avec deux médicaments\u00a0: les résultats peuvent être différents ailleurs ou avec un autre traitement.\nL’étude porte sur 7\u00a0881\u00a0personnes ayant commencé un traitement et pesées au moins une fois dans l’année qui a suivi. Parmi elles, 6\u00a0477 avaient un poids mesuré à environ un an\u00a0: la moyenne de 8,7\u00a0% porte sur ces dernières.\nL’étude décrit des différences entre des groupes, sans prouver leur cause. Ces données ne permettent pas, à elles seules, de prédire un résultat individuel.'],
       ['Pourquoi les résultats diffèrent', 'Dans l’étude, une perte d’au moins 10\u00a0% du poids en un an était plus fréquente avec l’un des deux médicaments étudiés, avec une dose élevée et chez les personnes qui n’avaient pas arrêté le traitement, ou l’avaient arrêté plus tard. Elle était aussi plus fréquente chez les femmes. Un traitement y est compté comme arrêté après plus de 90\u00a0jours sans médicament\u00a0: dans les 3 premiers mois, ou entre 3 et 12 mois. Sinon, il est compté comme poursuivi, même avec une interruption plus courte ou un changement de médicament. Ce sont des associations, pas des causes prouvées. Les données de l’étude ne disent pas qui suivait aussi un programme d’alimentation ou d’activité physique, ou voyait un diététicien\u00a0: elle ne permet donc pas d’évaluer le rôle de l’alimentation ou de l’activité physique. Les autres facteurs affichés sont généraux\u00a0: ils ne sont pas des résultats de cette étude.'],
       ['Perte de poids à un an sur 100 personnes', `Moins de 5 % (poids stable ou en hausse compris)\u00a0: ${a}\nDe 5 à moins de 10 %\u00a0: ${b}\nDe 10 à moins de 15 %\u00a0: ${c}\nDe 15 à moins de 20 %\u00a0: ${d}\nAu moins 20 %\u00a0: ${e}`],
@@ -258,7 +258,6 @@ window.TRJ_SCENE = (function () {
 
   // The charts show a fictional person of 100 kg, so that one percent is one kilo: the data stay in percent
   const kilos = v => `${(100 + v).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 })}\u00a0kg`;
-  const signed = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${loss(v)}`;
 
   // ---------------------------------------------------------------- Chart geometry, sized to the screen
 
@@ -266,7 +265,7 @@ window.TRJ_SCENE = (function () {
   function geometry(svg) {
     const r = svg.getBoundingClientRect();
     const w = r.width, h = r.height;
-    const m = { l: w < 310 ? 68 : w < 480 ? 74 : 80, r: 8, t: 6, b: 28 };
+    const m = { l: w < 310 ? 44 : w < 480 ? 48 : 54, r: 8, t: 6, b: 28 };
     const plotW = w - m.l - m.r;
     const plotH = Math.min(h - m.t - m.b, plotW * 1.7);
     const y0 = m.t + (h - m.t - m.b - plotH) / 4;
@@ -305,39 +304,32 @@ window.TRJ_SCENE = (function () {
     return e;
   };
 
-  // Axes: a few light lines, in percent of the starting weight. Returns the layers to draw in.
-  // The starting weight is named, not numbered
+  // Axes: a few light lines, in kilos for a person of 100 kg. Returns the layers to draw in
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   const AXIS = {
-    fr: { start: 'départ', months: ['Départ', '6\u00a0mois', '1\u00a0an'], gain: 'Prise de poids', loss: 'Perte de poids' },
-    en: { start: 'start', months: ['Start', '6\u00a0months', '1\u00a0year'], gain: 'Weight gain', loss: 'Weight loss' },
+    fr: { months: ['Départ', '6\u00a0mois', '1\u00a0an'] },
+    en: { months: ['Start', '6\u00a0months', '1\u00a0year'] },
   };
   function axes(svg, g) {
     const names = AXIS[language()];
     svg.textContent = '';
     svg.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`);
     const L = {};
-    for (const name of ['grid', 'sides', 'user', 'end', 'top']) L[name] = el('g', {}, svg);
+    for (const name of ['grid', 'user', 'end', 'top']) L[name] = el('g', {}, svg);
     L.grid.setAttribute('class', 'grid');
-    const write = (x, y, anchor, words, cls = 'axis-text') => { el('text', { x, y, 'text-anchor': anchor, class: cls }, cls === 'zone-name' ? L.sides : L.grid).textContent = words; };
+    const write = (x, y, anchor, words, cls = 'axis-text') => { el('text', { x, y, 'text-anchor': anchor, class: cls }, L.grid).textContent = words; };
     const low = g.Y(0) - g.Y(10) < 18;   // a phone held sideways: every other line is named, so that the words stay apart
     for (const v of [10, 0, -10, -20, -30, -40]) {
       const y = g.Y(v);
       el('line', { x1: g.x0, x2: g.x1, y1: y, y2: y, class: v === 0 ? 'zero' : 'gridline' }, L.grid);
       if (low && v % 20) continue;
-      const both = g.Y(0) - g.Y(10) > 34, x = g.x0 - (v ? 10 : 16);   // clear of the ring around the first point
-      write(x, y + (both ? 1 : 4), 'end', kilos(v), 'axis-text kilos');
-      if (both) write(x, y + 14, 'end', v ? signed(v) : names.start, 'axis-text share');
+      write(g.x0 - 15, y + 5, 'end', 100 + v, v ? 'axis-text' : 'axis-text from-here');   // clear of the ring around the first point
     }
+    write(g.x0 - 15, g.Y(10) - (low ? -5 : 14), 'end', 'kg');   // the unit, once, above the numbers
     [0, 6, 12].forEach((mo, i) => {
       if (mo === 6 && g.x1 - g.x0 < 170) return;   // no room between the two others
       write(g.X(mo), g.y1 + 21, ['start', 'middle', 'end'][i], names.months[i]);
     });
-    // Which side is which, in words
-    if (!low) {
-      write(g.x0 + 6, g.Y(10) - 8, 'start', names.gain, 'zone-name');
-      write(g.x0 + 6, g.Y(-40) - 8, 'start', names.loss, 'zone-name');
-    }
     return L;
   }
 
@@ -388,7 +380,7 @@ window.TRJ_SCENE = (function () {
 
   const scene = {
     CURVES, legal, privacy,
-    own: null, chartData, study, studies, sources, figures, contexts, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, kilos, signed, geometry, smooth, el, axes, sheet,
+    own: null, chartData, study, studies, sources, figures, contexts, about, writeAbout, openAbout, reducedMotion, escapeHTML, loss, kilos, geometry, smooth, el, axes, sheet,
     screens, visit, back, rewind, begin, testing, screen: () => screenName, detectLanguage, saveLanguage,
   };
   return scene;
