@@ -77,12 +77,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outli
 /* The two legal pages, under the first and the last screens */
 .welcome .legal-links, .status .legal-links { flex: none; margin: 0; font-size: .875rem; color: var(--muted); }
 :is(.welcome, .status) .legal-links a { display: inline-block; padding: 12px 4px; color: inherit; }
-#welcome-curves { width: 100%; max-width: 420px; margin: 26px 0 14px; }
-@media (max-height: 580px) and (orientation: portrait) { #welcome-curves { max-width: 320px; margin: 20px 0 10px; } }
+#welcome-curves { width: 84%; max-width: 340px; margin: 36px 0 24px; }
+@media (max-height: 580px) and (orientation: portrait) { #welcome-curves { max-width: 250px; margin: 24px 0 14px; } }
 /* The journeys without a scale, on the welcome and last screens */
 .curves { display: block; width: 100%; overflow: visible; fill: var(--sim-strong); }
-.curves path { fill: none; stroke: var(--sim-strong); stroke-width: 1.8; stroke-linecap: round; }
-.curves .curves-grid { stroke: var(--grid); stroke-width: 1; opacity: .5; }
+.curves path { fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linecap: round; }
 /* Short or narrow phones: everything stays on one screen, button included */
 @media (max-height: 700px), (max-width: 359px) {
   .welcome { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
@@ -233,7 +232,7 @@ dialog.avis, .avis .sheet-body { max-height: 92dvh; }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   #welcome:not([hidden]) { display: grid; grid-template-columns: 1fr 1.3fr; align-content: safe center; column-gap: 28px; }
   #welcome > * { grid-column: 2; justify-self: center; }
-  #welcome-curves { grid-area: 1 / 1 / 6 / 2; align-self: center; margin: 0; }
+  #welcome-curves { grid-area: 1 / 1 / 6 / 2; width: 100%; align-self: center; margin: 0; }
 }
 /* Another screen covers the drawing: nothing of it shows, even while that screen fades in */
 .away { opacity: 0; visibility: hidden; }
