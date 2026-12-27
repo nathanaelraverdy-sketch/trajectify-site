@@ -326,6 +326,10 @@ summary.row .icon:last-child { transition: transform .25s; }
 .end-next .card b { margin: 0; font-size: 1rem; text-wrap: wrap; }
 .card > .icon { width: 18px; height: 18px; }
 .end-again { min-height: 44px; margin-top: 6px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: .9375rem; color: var(--muted); cursor: pointer; }
+/* "About Trajectify", then the two legal pages; on two lines where one is too short */
+.end-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; font-size: .875rem; color: var(--muted); }
+.end-links button { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; font-weight: 500; color: var(--primary); cursor: pointer; }
+@media (max-width: 440px), (max-height: 480px) { .end-links { flex-direction: column; } .end-links > span { display: none; } .end-links button { margin-bottom: -8px; } }
 @media (max-height: 900px) { .journeys { max-width: 316px; margin-top: 24px; } .status .journeys + .end-means { margin-top: 22px; } .end-next { margin-top: 24px; } .end-next .card { margin-top: 8px; } .end-again { margin-top: 2px; } }
 @media (max-height: 800px) { .status.end .legal-links { margin-block: -8px; } }
 @media (max-height: 760px) { .journeys { max-width: 253px; margin-top: 16px; } .status .journeys + .end-means { margin-top: 16px; } .status .end-means { margin-top: 10px; } .end-next { margin-top: 18px; } }
@@ -382,3 +386,18 @@ summary.row .icon:last-child { transition: transform .25s; }
 @media (max-width: 359px) { :root:not(.large) .learn-link.paths-text { font-size: .8125rem; } }
 .paths-words { display: grid; }
 .row .icon:has(> circle[r="5"]:only-child) { color: var(--logo); }   /* observed: the point of the average, as in the path */
+/* A short phone: "Start again" and "About Trajectify" on one line, so that the last screen still fits */
+@media (max-height: 790px) and (orientation: portrait) {
+  :root:not(.large) .end-next { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 12px; } .end-next .card, .end-next .legal-links { flex: 0 0 100%; } :root:not(.large) .end-links { display: contents; } .end-links button { margin: 2px 0 0; font-size: .875rem; }
+}
+/* "About Trajectify" */
+.status.identity { justify-content: safe center; text-align: center; }
+.identity h2 { margin-top: 14px; }
+.status.identity h2 { font-size: min(2.25rem, 54px); color: var(--logo); }
+.status.identity p { max-width: 420px; text-wrap: balance; }
+.status.identity .signature { font-size: min(1.375rem, 33px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--primary); }
+.status.identity .journeys { width: 84%; max-width: 300px; }
+.status.identity p.plain { margin-top: 12px; font-size: 1.0625rem; }
+.status.identity .journeys + p.plain { margin-top: 26px; }
+@media (max-height: 760px) { .identity h2 { margin-top: 6px; } .status.identity .journeys { max-width: 220px; margin-top: 16px; } .status.identity p.plain { margin-top: 10px; font-size: 1rem; } .status.identity .journeys + p.plain { margin-top: 16px; } }
+@media (max-height: 600px) { .status.identity .journeys { max-width: 150px; margin-top: 10px; } }

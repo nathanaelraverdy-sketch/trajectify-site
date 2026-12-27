@@ -113,6 +113,13 @@ window.TRJ_RETENIR = (function () {
       ['why', 'branch', 'Why do results\u00a0differ?', 'Factors that may influence weight\u00a0loss.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'What the study\u00a0found.'],
       ['data', 'book', 'Behind the\u00a0data', 'The science behind\u00a0Trajectify.']] },
   };
+  // "About Trajectify", from a quiet link on the last screen: what the project is for, an aim and not a result
+  const identityText = {
+    fr: { page: 'À propos de Trajectify', signature: 'Des données scientifiques à la\u00a0compréhension.', lines: ['Des données cliniques complexes sont souvent communiquées par des chiffres\u00a0simplifiés.', 'Trajectify crée des expériences scientifiques interactives qui visent à rendre compréhensibles les données derrière ces\u00a0chiffres.',
+      'Premier domaine d’application\u00a0: la diversité des résultats des traitements pour perdre du\u00a0poids.', 'Notre vision\u00a0: une nouvelle façon de communiquer les données cliniques, dans tous les domaines de la\u00a0santé.'] },
+    en: { page: 'About Trajectify', signature: 'Turning evidence into\u00a0understanding.', lines: ['Complex clinical evidence is often communicated through simplified\u00a0numbers.', 'Trajectify creates interactive scientific experiences that aim to make the evidence behind those numbers\u00a0understandable.',
+      'The first application: understanding the diversity of weight\u2011loss treatment\u00a0outcomes.', 'Our vision: a new way to communicate clinical evidence across\u00a0healthcare.'] },
+  };
   // The screens of the path. The first is one chart that unfolds where it stands (`drawPaths`): the reader's expectation, dashed, and the
   // average, a point; then six simulated journeys, as the expectation fades; then the 94 other lines, a few at a time, and what to keep of them
   const pathText = {
@@ -321,7 +328,11 @@ window.TRJ_RETENIR = (function () {
           ${card('data-panel="more"', 'library', ...more)}
           ${title ? card('data-act="opinion"', 'speech', title, time) : ''}
           <button type="button" class="end-again" data-act="again">${escapeHTML(again)}</button>
-          <p class="legal-links">${S.legal(lang)}</p></div>`;
+          <div class="end-links"><button type="button" data-panel="identity">${escapeHTML(identityText[lang].page)}</button><span aria-hidden="true">·</span><p class="legal-links">${S.legal(lang)}</p></div></div>`;
+    },
+    identity(lang) {
+      const { page, signature, lines } = identityText[lang];
+      return `<p class="label">${escapeHTML(page)}</p><h2 tabindex="-1">Trajectify</h2><p class="signature">${escapeHTML(signature)}</p><div class="journeys">${S.CURVES}</div>${lines.map(line => `<p class="plain">${escapeHTML(line)}</p>`).join('')}`;
     },
     more: lang => menu(moreText[lang]),
     why(lang) {
@@ -379,8 +390,8 @@ window.TRJ_RETENIR = (function () {
     example: [lang => pathText[lang].next, () => S.visit('end')],
   };
 
-  const CLASSES = { chart: 'paths', people: 'people', example: 'two', end: 'end', more: 'explore', mean: 'mean', why: 'why', status: 'stopping', data: 'data', studies: 'publications' };
-  const PAGES = ['mean', 'why', 'status', 'data', 'studies'];
+  const CLASSES = { chart: 'paths', people: 'people', example: 'two', end: 'end', more: 'explore', mean: 'mean', why: 'why', status: 'stopping', data: 'data', studies: 'publications', identity: 'identity' };
+  const PAGES = ['mean', 'why', 'status', 'data', 'studies', 'identity'];
   function write(glide) {
     const lang = language();
     panel = S.screen() === 'paths' ? 'chart' : S.screen();
@@ -398,7 +409,7 @@ window.TRJ_RETENIR = (function () {
     screen.classList.toggle('whole', next.hidden);   // the page takes the room of the buttons
     button.hidden = !main;
     if (main) button.textContent = main[0](lang);
-    back.querySelector('span').textContent = pathText[lang][main ? 'back' : name === 'more' || name === 'why' && direct ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
+    back.querySelector('span').textContent = pathText[lang][main ? 'back' : ['more', 'identity'].includes(name) || name === 'why' && direct ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
     next.classList.toggle('alone', !main);
   }
 
@@ -501,7 +512,7 @@ window.TRJ_RETENIR = (function () {
     if (name === 'people' && !move.back) nested = move.from === 'data';
     if (name === 'why' && !move.back) direct = move.from === 'end';
     if ((name === 'more' || ['people', 'mean', 'why', 'status', 'data'].includes(name)) && window.TRJ_AVIS && !window.TRJ_AVIS.given()) opened.add(name);
-    if (['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
+    if (['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies', 'identity'].includes(move.from)) {
       status.classList.add('out');
       await wait(250);
       if (mine !== turn) return;
@@ -524,7 +535,7 @@ window.TRJ_RETENIR = (function () {
       await new Promise(ok => setTimeout(ok, 50));
     }
   }
-  for (const name of ['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies']) S.screens[name] = show;
+  for (const name of ['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies', 'identity']) S.screens[name] = show;
 
   // "Start again": nothing is left of the visit before
   function restart() {
