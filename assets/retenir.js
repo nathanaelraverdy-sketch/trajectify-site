@@ -114,18 +114,18 @@ window.TRJ_RETENIR = (function () {
       sum: ['Une moyenne.', 'Des parcours différents.'],
       start: 'Départ', end: '1\u00a0an',
       own: ['Vous', 'imaginiez'], average: ['Moyenne'],
-      note: ['Ils sont simulés\u00a0: aucun n’est celui d’un vrai\u00a0patient.', 'Ils ne disent pas quels résultats sont les plus\u00a0courants.'], count: '100\u00a0parcours simulés à partir de résultats publiés à un\u00a0an. Avant un\u00a0an, le tracé des courbes est\u00a0hypothétique. Ils ne représentent ni de vrais patients, ni d’autres utilisateurs de\u00a0Trajectify.',
+      note: ['Ils sont simulés\u00a0: aucun n’est celui d’un vrai\u00a0patient.', 'Ils ne disent pas quels résultats sont les plus\u00a0courants.'], count: '100\u00a0parcours simulés à partir de résultats publiés à un\u00a0an. Avant un\u00a0an, le tracé des courbes est\u00a0hypothétique. Ces parcours ne représentent ni de vrais patients, ni d’autres utilisateurs de\u00a0Trajectify.',
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', next: 'Continuer',
       means: 'La moyenne ne suffit pas à juger du résultat d’un traitement pour une\u00a0personne.', two: ['Deux personnes de 100\u00a0kg ont perdu du\u00a0poids.', '2\u00a0kg', '16\u00a0kg', 'En moyenne\u00a0:', '9\u00a0kg perdus', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: 'La moyenne ne définit pas votre\u00a0parcours.',
       again: 'Recommencer l’expérience', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
       after: 'A study of 6,477\u00a0adults', real: 'What about in real\u00a0life?', loss: ['average weight loss at one\u00a0year,', 'or {k} for a person weighing\u00a0100\u00a0kg.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Discover the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
-      names: ['Six example\u00a0journeys', 'These curves show how much results can differ from one person to\u00a0another.'], replay: 'Watch again',
+      names: ['Six example\u00a0journeys', 'These curves illustrate how much results can differ from one person to\u00a0another.'], replay: 'Watch again',
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year',
       own: ['You', 'imagined'], average: ['Average'],
-      note: ['They are simulated: none belongs to a real\u00a0patient.', 'They do not show which results are most\u00a0common.'], count: '100\u00a0journeys simulated from published one\u2011year\u00a0results. Before one\u00a0year, the shape of the curves is\u00a0hypothetical. They represent neither real patients nor other Trajectify\u00a0users.',
+      note: ['They are simulated: none belongs to a real\u00a0patient.', 'They do not show which results are most\u00a0common.'], count: '100\u00a0journeys simulated from published one\u2011year\u00a0results. Before one\u00a0year, the shape of the curves is\u00a0hypothetical. These journeys represent neither real patients nor other Trajectify\u00a0users.',
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', next: 'Continue',
       means: 'The average is not enough to judge the result of a treatment for one\u00a0person.', two: ['Two people weighing 100\u00a0kg lost\u00a0weight.', '2\u00a0kg', '16\u00a0kg', 'On average:', '9\u00a0kg lost', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
       shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: 'The average does not define your\u00a0journey.',
@@ -195,7 +195,7 @@ window.TRJ_RETENIR = (function () {
     write(grid, x0, y1 + 19, words.start);
     write(grid, wide ? x1 : x1 + 6, y1 + 19, words.end, { 'text-anchor': wide ? 'middle' : 'end' });   // clear of the names beside it
     const others = layer('others'), mine = layer('own'), six = layer('six'), mean = layer('mean');
-    // A name and its figure, then what it measures, beside the end of a line, centred on `y`. The two figures are what the eye meets first
+    // A name and its figure, beside the end of a line, centred on `y`. The two figures are what the eye meets first
     const line = h < 250 ? 12 : wide ? 19 : 14, size = h < 250 ? 19 : wide ? 36 : 22;
     const label = (parent, y, names, figure) => {
       if (large) return;   // large texts: the names are under the chart, in full size
@@ -255,7 +255,7 @@ window.TRJ_RETENIR = (function () {
     const mine = own && `${words.own.join(' ')} ${S.kilos(own.expected)}`;
     for (const n of [1, 2, 3, 4]) status.classList.toggle(`step-${n}`, n === step);
     status.querySelector('.paths-chart').setAttribute('aria-label', `${words.scale}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.names[0]}. ${words.note.join(' ')} ${step > 2 ? `${words.count} ` : ''}${words.spoken} ${mean}`}`);
-    status.querySelector('.paths-said').textContent = [`${S.loss(MEAN)} ${words.loss.join(' ').replace('{k}', lostKilos())} ${words.ask}`, `${words.names[0]}. ${words.note.join(' ')}`, `${words.names[1]} ${words.count}`, words.keep][step - 1];
+    status.querySelector('.paths-said').textContent = [`${S.loss(MEAN)} ${words.loss.join(' ').replace('{k}', lostKilos())} ${words.ask}`, `${words.names[0]}. ${words.note.join(' ')}`, `${words.names[1]} ${words.count}`, `${words.keep} ${words.shown}`][step - 1];
     status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, S.kilos(own.expected), '', 'mine'], [words.average, S.kilos(MEAN), words.from, 'theirs']]
       .filter(Boolean).map(([name, figure, unit, cls]) => `<p class="${cls}">${escapeHTML(name.join(' '))} <b>${escapeHTML(figure)}</b> ${escapeHTML(unit)}</p>`).join('');
   }
@@ -442,7 +442,7 @@ window.TRJ_RETENIR = (function () {
     addLines();
     writeStep();
     writeButtons();
-    if (!reducedMotion) status.querySelector('.paths-words').animate([{ backgroundColor: 'var(--band)' }, { backgroundColor: 'var(--band)', offset: .6 }, { backgroundColor: 'transparent' }], { duration: 2600, easing: 'ease-out' });
+    if (!reducedMotion && step > 1) status.querySelector('.paths-words').animate([{ backgroundColor: 'var(--band)' }, { backgroundColor: 'var(--band)', offset: .6 }, { backgroundColor: 'transparent' }], { duration: 2600, easing: 'ease-out' });
   }
 
   // The parts of a page that the reader has opened
