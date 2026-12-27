@@ -282,6 +282,9 @@
 .row > span { flex: 1; min-width: 0; }
 .row .icon { flex: none; width: 24px; height: 24px; color: var(--primary); }
 .row strong { display: block; }
+/* A name, then a sentence: the picture stays beside the name */
+.why .row { align-items: flex-start; padding: 12px 0; font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+.why .row strong { margin-bottom: 2px; font-size: 1.0625rem; line-height: 1.35; color: var(--text); }
 .data .row, .publications .row { font-size: .9375rem; color: var(--muted); }
 .data .row strong, .publications .row strong { font-size: 1.0625rem; line-height: 1.3; }
 .publications .label { display: block; }
@@ -311,7 +314,7 @@ summary.row .icon:last-child { transition: transform .25s; }
 .status.end { justify-content: flex-start; text-align: center; }
 .end-said, .end-next { flex: none; width: 100%; max-width: 440px; margin-inline: auto; }
 .status.end h2 { font-size: var(--title); }
-.journeys { --tall: 17em; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; width: 100%; max-width: 400px; margin: 14px auto 0; padding-right: 6px; font-size: .8125rem; line-height: 1.2; color: var(--muted); }
+.journeys { --tall: 16em; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; width: 100%; max-width: 400px; margin: 14px auto 0; padding-right: 6px; font-size: .8125rem; line-height: 1.2; color: var(--muted); }
 .journeys-marks { position: relative; display: grid; height: var(--tall); }
 .journeys-marks span { position: relative; grid-area: 1 / 1; height: 0; text-align: right; line-height: 0; white-space: nowrap; }   /* its middle on its line */
 .journeys svg { width: 100%; height: var(--tall); overflow: visible; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linecap: round; }
@@ -325,6 +328,13 @@ summary.row .icon:last-child { transition: transform .25s; }
 .status .end-note i { display: inline-block; height: 0; margin-right: .4em; border: .3em solid var(--logo); }   /* the point of the drawing, black or light with the theme */
 .status .end-means { margin-top: 10px; font-size: 1rem; }
 .end-next { margin-top: 28px; }
+/* The two cards: why results differ, then the feedback */
+.end-why { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--surface); font: inherit; font-size: .9375rem; line-height: 1.3; text-align: left; color: var(--muted); cursor: pointer; }
+.end-why > span { flex: 1; min-width: 0; }
+.end-why span span { display: block; margin-top: 3px; }
+.end-why strong { font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); }
+.end-why .icon { color: var(--primary); }
+.end-why:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .end-ask { position: relative; padding: 16px 16px 6px; border-radius: 20px; background: var(--surface); text-align: left; }
 .end-ask h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
 .status .end-ask p { margin-top: 3px; font-size: .9375rem; line-height: 1.3; text-wrap: pretty; }
@@ -336,17 +346,21 @@ summary.row .icon:last-child { transition: transform .25s; }
 .end-links { display: grid; justify-items: center; margin-top: 8px; }
 .end-links button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 1rem; font-weight: 500; color: var(--primary); cursor: pointer; }
 .end-links .end-again { font-size: .9375rem; font-weight: 400; color: var(--muted); }
-@media (max-height: 760px) { .journeys { --tall: 12em; margin-top: 10px; } .status .end-note { margin-top: 4px; } .end-next { margin-top: 20px; } .end-ask { padding-top: 12px; } .end-links { margin-top: 2px; } }
-@media (max-height: 660px) { .journeys { --tall: 10em; } }
+@media (max-height: 760px) { .journeys { --tall: 11em; margin-top: 10px; } .status .end-note { margin-top: 4px; } .end-next { margin-top: 16px; } .end-why { margin-bottom: 8px; padding-block: 10px; } .end-ask { padding-top: 12px; } .end-links { margin-top: 2px; } }
 /* An iPhone with Safari's two bars: the two links share a line */
-@media (max-height: 620px) and (orientation: portrait) {
-  .status .end-means { margin-top: 6px; font-size: .9375rem; line-height: 1.3; } .journeys { --tall: 9.5em; margin-top: 8px; } .journeys .journeys-mean { stroke-width: 9; } .status .end-note { margin-top: 2px; font-size: .8125rem; } .end-next { margin-top: 14px; } .end-ask { padding-top: 10px; }
+@media (max-height: 700px) and (orientation: portrait) {
+  .journeys { --tall: 10em; }
   :root:not(.large) .end-links { display: flex; justify-content: space-evenly; } :root:not(.large) .end-links button { padding: 0 6px; font-size: .9375rem; white-space: nowrap; }
+}
+@media (max-height: 660px) { .journeys { --tall: 9em; } }
+@media (max-height: 620px) and (orientation: portrait) {
+  .status .end-means { margin-top: 6px; font-size: .9375rem; line-height: 1.3; } .journeys { --tall: 8em; margin-top: 8px; } .journeys .journeys-mean { stroke-width: 9; } .status .end-note { margin-top: 2px; font-size: .8125rem; } .end-next { margin-top: 10px; } .end-ask { padding-top: 10px; }
+  :root:not(.large) .end-why span span { display: none; }   /* the title says it */
 }
 @media (max-height: 620px) and (max-width: 340px) { :root:not(.large) .end-links button { gap: 3px; padding: 0 4px; font-size: .875rem; } }
 /* Phone held sideways: the message beside the card */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
-  .status.end { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; align-content: safe center; column-gap: 28px; } .end-next { margin-top: 0; } .end-ask h3 { font-size: .9375rem; }
+  .status.end { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; align-content: safe center; column-gap: 28px; } .end-next { margin-top: 0; } .end-ask h3 { font-size: .9375rem; } :root:not(.large) .end-why span span { display: none; }
   .status.end h2 { font-size: min(1.375rem, 33px); } .journeys { --tall: 8em; margin-top: 10px; } .large .journeys { font-size: .6875rem; } .journeys .journeys-mean { stroke-width: 9; }
 }
 .large .remember.whole .below-arrow { position: static; flex: none; order: 1; align-self: flex-end; margin: 0 8px 8px; }   /* no buttons beside it: under the page, not over it */

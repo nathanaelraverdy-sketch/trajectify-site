@@ -22,17 +22,21 @@ window.TRJ_RETENIR = (function () {
       cause: 'These findings do not establish cause and effect or predict individual\u00a0outcomes.',
       doctor: 'Always talk to your doctor before making any changes to your\u00a0treatment.', about: 'About these results' },
   };
-  // The page `why`. Two lists that must not be confused: what results varied with in the study
-  // (associations, not causes), then general factors, which it did not weigh. Biology and health come before habits, so that nobody feels blamed
+  // The page `why`. Two cards that must not be confused, each under its level of evidence: what results varied with in the study
+  // (associations, not causes), then general knowledge, which is not a result of the study. Nobody should feel blamed
   const reasons = {
-    fr: { title: 'Pourquoi les résultats varient\u2011ils\u00a0?', sub: 'De nombreux facteurs peuvent influencer la réponse aux traitements pour perdre du\u00a0poids.',
-      studied: ['Ce que montre l’étude', [['pill', 'Le type de médicament et sa\u00a0dose'], ['calendar', 'La poursuite ou l’arrêt du\u00a0traitement']], 'L’étude a mis en évidence des associations, sans établir de lien de cause à\u00a0effet.'],
-      general: ['D’autres facteurs peuvent également jouer un\u00a0rôle', [['dna', 'Nos particularités\u00a0biologiques'], ['heart', 'Notre état de\u00a0santé'], ['food', 'Nos habitudes\u00a0alimentaires'], ['steps', 'Notre activité\u00a0physique'], ['home', 'Nos conditions de\u00a0vie']], 'Les habitudes alimentaires et l’activité physique n’ont pas été évaluées dans cette\u00a0étude.'],
-      end: 'La perte de poids ne reflète pas, à elle seule, les efforts d’une\u00a0personne.', about: 'Sources et limites de l’étude' },
-    en: { title: 'Why do results\u00a0vary?', sub: 'Many factors can influence how people respond to weight\u2011loss\u00a0treatment.',
-      studied: ['What the study\u00a0found', [['pill', 'The type and dose of\u00a0medication'], ['calendar', 'Continuing or stopping\u00a0treatment']], 'The study found associations, but cannot establish cause and\u00a0effect.'],
-      general: ['Other factors may also play a\u00a0role', [['dna', 'Our individual\u00a0biology'], ['heart', 'Our overall\u00a0health'], ['food', 'Our eating\u00a0habits'], ['steps', 'Our physical\u00a0activity'], ['home', 'Our life\u00a0circumstances']], 'Eating habits and physical activity were not assessed in this\u00a0study.'],
-      end: 'On its own, weight loss does not reflect the effort a person puts\u00a0in.', about: 'Sources and limits of the study' },
+    fr: { title: 'Pourquoi les résultats diffèrent\u2011ils\u00a0?', sub: 'Même avec le même médicament, les personnes peuvent répondre\u00a0différemment.',
+      studied: ['Observé dans l’étude', [['pill', 'Le traitement', 'Les résultats variaient selon le médicament, sa dose et la poursuite ou l’arrêt du traitement. Ce sont des associations, pas des causes\u00a0démontrées.']]],
+      general: ['Connaissances scientifiques\u00a0générales', [['dna', 'Notre biologie', 'Nos organismes peuvent répondre différemment à un même médicament. La faim et la satiété varient aussi d’une personne à\u00a0l’autre.'],
+        ['heart', 'Notre santé', 'Certains problèmes de santé et d’autres médicaments peuvent aussi influencer l’évolution du\u00a0poids.'],
+        ['steps', 'Notre vie quotidienne', 'L’alimentation, l’activité physique, le sommeil et les conditions de vie peuvent aussi jouer un rôle. La perte de poids ne reflète pas, à elle seule, les efforts d’une\u00a0personne.']], 'Ces trois points ne sont pas des résultats de cette\u00a0étude.'],
+      end: ['Il y a rarement une seule\u00a0explication.', 'Plusieurs facteurs peuvent intervenir en même temps. Même avec les connaissances scientifiques actuelles, il n’est pas toujours possible d’expliquer pourquoi une personne perd plus de poids qu’une\u00a0autre.'], about: 'Qu’a réellement observé l’étude\u00a0?' },
+    en: { title: 'Why do results\u00a0differ?', sub: 'Even with the same medication, people can respond\u00a0differently.',
+      studied: ['Observed in the\u00a0study', [['pill', 'The treatment', 'Results varied with the medication, its dose and whether treatment was continued or stopped. These are associations, not proven\u00a0causes.']]],
+      general: ['General scientific\u00a0knowledge', [['dna', 'Our biology', 'Our bodies can respond differently to the same medication. Hunger and fullness also vary from one person to\u00a0another.'],
+        ['heart', 'Our health', 'Health conditions and other medications may also influence how weight\u00a0changes.'],
+        ['steps', 'Our daily lives', 'Eating habits, physical activity, sleep and living circumstances may also play a role. On its own, weight loss does not reflect the effort a person puts\u00a0in.']], 'These three points are not findings of this\u00a0study.'],
+      end: ['There is rarely just one\u00a0explanation.', 'Several factors can play a role at the same time. Even with current scientific knowledge, we cannot always explain why one person loses more weight than\u00a0another.'], about: 'What did the study actually\u00a0observe?' },
   };
   /* Icons: Lucide (lucide.dev). ISC License. Copyright (c) 2026 Lucide Icons and Contributors.
      Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
@@ -99,17 +103,17 @@ window.TRJ_RETENIR = (function () {
   const moreText = {
     fr: { title: 'Aller plus loin', text: 'Comprendre la science derrière des résultats\u00a0différents.', cards: [
       ['people', 'bars', 'Les résultats à un\u00a0an', 'À quel point la perte de poids a\u2011t\u2011elle\u00a0varié\u00a0?'], ['mean', 'average', 'Comprendre la\u00a0moyenne', 'Que signifie vraiment 8,7\u00a0%\u00a0?'],
-      ['why', 'branch', 'Pourquoi les résultats varient\u2011ils\u00a0?', 'Les facteurs qui peuvent influencer la perte de\u00a0poids.'], ['status', 'pill', 'Poursuite ou arrêt du\u00a0traitement', 'Ce que montre\u00a0l’étude.'],
+      ['why', 'branch', 'Pourquoi les résultats diffèrent\u2011ils\u00a0?', 'Les facteurs qui peuvent influencer la perte de\u00a0poids.'], ['status', 'pill', 'Poursuite ou arrêt du\u00a0traitement', 'Ce que montre\u00a0l’étude.'],
       ['data', 'book', 'Derrière les\u00a0chiffres', 'La science derrière\u00a0Trajectify.']] },
     en: { title: 'Explore further', text: 'Understand the science behind different treatment\u00a0outcomes.', cards: [
       ['people', 'bars', 'Results at one\u00a0year', 'How much did weight loss\u00a0vary?'], ['mean', 'average', 'Understanding the\u00a0average', 'What does 8.7% really\u00a0mean?'],
-      ['why', 'branch', 'Why do results\u00a0vary?', 'Factors that may influence weight\u00a0loss.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'What the study\u00a0found.'],
+      ['why', 'branch', 'Why do results\u00a0differ?', 'Factors that may influence weight\u00a0loss.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'What the study\u00a0found.'],
       ['data', 'book', 'Behind the\u00a0data', 'The science behind\u00a0Trajectify.']] },
   };
   // The screens of the path. The first is one chart that unfolds where it stands (`drawPaths`): the reader's expectation, dashed, and the
   // average, a point; then six simulated journeys, as the expectation fades; then the 94 other lines, a few at a time, and what to keep of them
   const pathText = {
-    fr: { back: 'Retour', toMenu: 'Retour au menu', toData: 'Retour aux chiffres', toEnd: 'Retour au résumé',
+    fr: { back: 'Retour', toMenu: 'Retour au menu', toData: 'Retour aux chiffres', toEnd: 'Retour au résumé', reasons: 'Découvrez ce qui peut expliquer ces\u00a0différences.',
       after: 'Une étude en vie réelle auprès de 6\u00a0477\u00a0adultes', real: 'Et dans la réalité\u00a0?', loss: ['de perte de poids moyenne observée à un\u00a0an.', '*Pour une personne de 100\u00a0kg\u00a0: {k} perdus, soit un\u00a0poids de\u00a0{w}.', 'Traitement poursuivi ou\u00a0arrêté.'], ask: 'Mais que se cache\u2011t\u2011il derrière cette\u00a0moyenne\u00a0?', discover: 'Découvrir les parcours', from: 'pour 100\u00a0kg au départ', scale: 'Poids d’une personne fictive de 100 kg', study: 'À propos de l’étude',
       names: ['Six parcours\u00a0différents', 'Une même moyenne peut cacher des résultats très\u00a0différents.'], replay: 'Revoir',
       sum: ['Une moyenne.', 'Des parcours différents.'],
@@ -120,7 +124,7 @@ window.TRJ_RETENIR = (function () {
       means: 'La moyenne ne suffit pas à juger du résultat d’un traitement pour une\u00a0personne.', two: ['Deux personnes ont le même poids de\u00a0départ.', '100\u00a0kg\u00a0chacune', '2\u00a0kg', '16\u00a0kg', 'perdus', 'Perte de poids\u00a0moyenne', '9\u00a0kg', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
       marks: ['Prise de\u00a0poids', 'Poids de\u00a0départ', 'Perte de\u00a0poids'], shown: 'Parcours simulés, à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée',
       again: 'Recommencer', more: 'Aller plus loin' },
-    en: { back: 'Back', toMenu: 'Back to menu', toData: 'Back to the data', toEnd: 'Back to the summary',
+    en: { back: 'Back', toMenu: 'Back to menu', toData: 'Back to the data', toEnd: 'Back to the summary', reasons: 'Discover what may explain these\u00a0differences.',
       after: 'A real-\u2060world study of 6,477\u00a0adults', real: 'What happens in real\u00a0life?', loss: ['observed average weight loss at one\u00a0year.', '*For a person starting at 100\u00a0kg: {k} lost, leaving\u00a0{w}.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Explore the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
       names: ['Six different\u00a0journeys', 'The same average can hide very different\u00a0results.'], replay: 'Replay',
       sum: ['One average.', 'Many journeys.'],
@@ -315,17 +319,18 @@ window.TRJ_RETENIR = (function () {
           <p><strong>${end}</strong></p></div>`;
     },
     end(lang) {
-      const { sum, means, shown, dot, more, again } = pathText[lang], [title, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
+      const { sum, means, shown, dot, reasons: what, more, again } = pathText[lang], [title, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
       return `<div class="end-said"><h2 tabindex="-1">${sentences(sum)}</h2><p class="end-means">${escapeHTML(means)}</p>${journeys(pathText[lang])}<p class="end-note"><span class="sentence">${escapeHTML(shown)}</span> <span class="sentence"><i aria-hidden="true"></i>${escapeHTML(dot)}</span></p></div>
-        <div class="end-next">${title ? `<div class="end-ask"><h3>${escapeHTML(title)}</h3><p class="end-time">${escapeHTML(time)}</p><button type="button" class="end-give" data-act="opinion">${escapeHTML(act)}${icon('next')}</button></div>` : ''}
+        <div class="end-next"><button type="button" class="end-why" data-panel="why"><span><strong>${escapeHTML(reasons[lang].title)}</strong> <span>${escapeHTML(what)}</span></span>${icon('next')}</button>
+          ${title ? `<div class="end-ask"><h3>${escapeHTML(title)}</h3><p class="end-time">${escapeHTML(time)}</p><button type="button" class="end-give" data-act="opinion">${escapeHTML(act)}${icon('next')}</button></div>` : ''}
           <div class="end-links"><button type="button" data-panel="more">${escapeHTML(more)}${icon('next')}</button><button type="button" class="end-again" data-act="again">${escapeHTML(again)}</button></div>
           <p class="legal-links">${S.legal(lang)}</p></div>`;
     },
     more: lang => menu(moreText[lang]),
     why(lang) {
-      const { title, sub, studied, general, end, about } = reasons[lang];
-      const list = ([name, items, said]) => `<h3>${escapeHTML(name)}</h3><div class="tile rows" role="list">${items.map(([picture, item]) => `<div class="row" role="listitem">${icon(picture)}<span>${escapeHTML(item)}</span></div>`).join('')}</div><p class="small">${escapeHTML(said)}</p>`;
-      return `<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(sub)}</p>${list(studied)}${list(general)}<p class="lesson">${escapeHTML(end)}</p>${aboutRow('why', about)}`;
+      const { title, sub, studied, general, end: [end, several], about } = reasons[lang];
+      const list = ([name, items, said]) => `<h3>${escapeHTML(name)}</h3><div class="tile rows" role="list">${items.map(([picture, item, words]) => `<div class="row" role="listitem">${icon(picture)}<span><strong>${escapeHTML(item)}</strong> ${escapeHTML(words)}</span></div>`).join('')}</div>${said ? `<p class="small">${escapeHTML(said)}</p>` : ''}`;
+      return `<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(sub)}</p>${list(studied)}${list(general)}<p class="lesson">${escapeHTML(end)}</p><p class="plain">${escapeHTML(several)}</p>${aboutRow('why', about)}`;
     },
     status(lang) {
       const { title, sub, kilos, labels, unit, found, cause, doctor, about } = statusText[lang];
@@ -344,7 +349,7 @@ window.TRJ_RETENIR = (function () {
           <p class="facts">${facts.map(([figure, name]) => `<span class="fact"><strong>${escapeHTML(figure)}</strong> <span>${escapeHTML(name)}</span></span>`).join(' ')}</p><p class="small">${escapeHTML(source)}</p></div>
         <h3>${escapeHTML(seen)}</h3><div class="tile rows" role="list">${kinds.map(([picture, ...texts]) => `<div class="row" role="listitem">${head(picture, texts)}</div>`).join('')}</div>
         <h3>${escapeHTML(explore)}</h3><div class="tile rows">
-          ${fold('book', 'study', paragraphs([...S.contexts[lang].average[1].slice(0, -1), S.figures[lang]]) + `<h4>${escapeHTML(differ[0])}</h4>${paragraphs([differ[1]])}`)}
+          ${fold('book', 'study', paragraphs([...S.contexts[lang].average[1].slice(0, -1), S.figures[lang]]) + `<h4>${escapeHTML(differ[0])}</h4>${paragraphs(differ[1].split('\n'))}`)}
           ${fold('line', 'built', paragraphs([...kindsOf[1].split('\n'), S.sources[lang].note]))}${page('bars', 'people')}
           ${fold('shield', 'limits', paragraphs(limits[1].split('\n')))}${page('library', 'studies')}
           ${fold('file', 'rights', window.TRJ_SOURCES.html(lang))}</div>`;
@@ -396,7 +401,7 @@ window.TRJ_RETENIR = (function () {
     screen.classList.toggle('whole', next.hidden);   // the page takes the room of the buttons
     button.hidden = !main;
     if (main) button.textContent = main[0](lang);
-    back.querySelector('span').textContent = pathText[lang][main ? 'back' : name === 'more' ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
+    back.querySelector('span').textContent = pathText[lang][main ? 'back' : name === 'more' || name === 'why' && direct ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
     next.classList.toggle('alone', !main);
   }
 
@@ -489,14 +494,15 @@ window.TRJ_RETENIR = (function () {
   }, 120); });
 
   // Shows a screen. `move.from`: the one before; `move.back`: reached with "Back"
-  // `nested`: the results at one year, opened from the data. `unfolded`: what was open there, for the way back
-  let turn = 0, nested = false, unfolded = [];
+  // `nested`: the results at one year, opened from the data. `direct`: why results differ, opened from the last screen of the path. `unfolded`: what was open there, for the way back
+  let turn = 0, nested = false, direct = false, unfolded = [];
   async function show(move) {
     status.classList.remove('arrive');
     const mine = ++turn, name = S.screen(), chart = name === 'paths';
     shown = performance.now();
     if (move.from === 'data' && panel === 'data') unfolded = parts();
     if (name === 'people' && !move.back) nested = move.from === 'data';
+    if (name === 'why' && !move.back) direct = move.from === 'end';
     if ((name === 'more' || ['people', 'mean', 'why', 'status', 'data'].includes(name)) && window.TRJ_AVIS && !window.TRJ_AVIS.given()) opened.add(name);
     if (['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
       status.classList.add('out');
