@@ -113,11 +113,11 @@ window.TRJ_RETENIR = (function () {
       ['why', 'branch', 'Why do results\u00a0differ?', 'Factors that may influence weight\u00a0loss.'], ['status', 'pill', 'Continuing or stopping\u00a0treatment', 'What the study\u00a0found.'],
       ['data', 'book', 'Behind the\u00a0data', 'The science behind\u00a0Trajectify.']] },
   };
-  // "About Trajectify", from a quiet link on the last screen: what the project is for, an aim and not a result
+  // "About Trajectify", from a quiet link on the last screen: what the project is for, an aim and not a result. The signature stays in English in both languages
   const identityText = {
-    fr: { page: 'À propos de Trajectify', signature: 'Des données scientifiques à la\u00a0compréhension.', lines: ['Des données cliniques complexes sont souvent communiquées par des chiffres\u00a0simplifiés.', 'Trajectify crée des expériences scientifiques interactives qui visent à rendre compréhensibles les données derrière ces\u00a0chiffres.',
+    fr: { page: 'À propos de Trajectify', lines: ['Des données cliniques complexes sont souvent communiquées par des chiffres\u00a0simplifiés.', 'Trajectify crée des expériences scientifiques interactives qui visent à rendre compréhensibles les données derrière ces\u00a0chiffres.',
       'Premier domaine d’application\u00a0: la diversité des résultats des traitements pour perdre du\u00a0poids.', 'Notre vision\u00a0: une nouvelle façon de communiquer les données cliniques, dans tous les domaines de la\u00a0santé.'] },
-    en: { page: 'About Trajectify', signature: 'Turning evidence into\u00a0understanding.', lines: ['Complex clinical evidence is often communicated through simplified\u00a0numbers.', 'Trajectify creates interactive scientific experiences that aim to make the evidence behind those numbers\u00a0understandable.',
+    en: { page: 'About Trajectify', lines: ['Complex clinical evidence is often communicated through simplified\u00a0numbers.', 'Trajectify creates interactive scientific experiences that aim to make the evidence behind those numbers\u00a0understandable.',
       'The first application: understanding the diversity of weight\u2011loss treatment\u00a0outcomes.', 'Our vision: a new way to communicate clinical evidence across\u00a0healthcare.'] },
   };
   // The screens of the path. The first is one chart that unfolds where it stands (`drawPaths`): the reader's expectation, dashed, and the
@@ -129,7 +129,7 @@ window.TRJ_RETENIR = (function () {
       sum: ['Une moyenne.', 'Des parcours différents.'],
       start: 'Départ', end: '1\u00a0an',
       own: ['Vous', 'imaginiez'], average: ['Moyenne', 'observée'],
-      base: '*Équivaut à la perte de poids moyenne observée de 8,7\u00a0%, pour un poids de départ de\u00a0100\u00a0kg.', note: ['Ces parcours simulés illustrent à quel point les réponses à un traitement peuvent varier d’une personne à\u00a0l’autre.', 'Ils ne représentent pas de vrais patients et n’indiquent pas la fréquence de chaque\u00a0résultat.'], count: ['100\u00a0parcours simulés à partir de statistiques\u00a0publiées.', 'Avant un\u00a0an, le tracé est\u00a0hypothétique.', 'Ils ne représentent ni de vrais\u00a0patients, ni d’autres\u00a0utilisateurs.'],
+      base: '*Équivaut à la perte de poids moyenne observée de 8,7\u00a0%, pour un poids de départ de\u00a0100\u00a0kg.', basis: ['Des données scientifiques\u00a0réelles.', 'Des parcours individuels simulés en s’appuyant sur plusieurs études\u00a0scientifiques.'], note: ['Ces exemples illustrent la diversité des réponses à un traitement, sans indiquer la fréquence de chaque\u00a0résultat.'], count: ['Les 100\u00a0résultats à un\u00a0an reproduisent les principales statistiques de l’étude de\u00a0référence.', 'La forme des trajectoires est simulée en s’appuyant sur d’autres études\u00a0scientifiques.'],
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', others: 'Découvrir d’autres parcours', next: 'Continuer',
       means: ['Les résultats d’un traitement peuvent être très différents d’une personne à\u00a0l’autre.', 'La moyenne nous dit ce qui s’est passé dans un groupe, mais pas ce qui se passera pour\u00a0chacun.'], two: ['Deux personnes ont le même poids de\u00a0départ.', '100\u00a0kg\u00a0chacune', '2\u00a0kg', '16\u00a0kg', 'perdus', 'Perte de poids\u00a0moyenne', '9\u00a0kg', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
       again: 'Recommencer', reasons: 'Traitement, biologie, santé et vie\u00a0quotidienne.', more: ['Aller plus loin', 'Les résultats, la moyenne et l’étude en\u00a0détail.'] },
@@ -139,9 +139,9 @@ window.TRJ_RETENIR = (function () {
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year',
       own: ['You', 'imagined'], average: ['Observed', 'average'],
-      base: '*Equivalent to the observed 8.7% average weight loss for a starting weight of\u00a0100\u00a0kg.', note: ['These simulated journeys illustrate how differently people may respond to\u00a0treatment.', 'They do not represent actual patients or show how common each outcome\u00a0is.'], count: ['100\u00a0simulated journeys based on published\u00a0statistics.', 'Before one\u00a0year, the curves are\u00a0hypothetical.', 'They do not represent real patients or other\u00a0users.'],
+      base: '*Equivalent to the observed 8.7% average weight loss for a starting weight of\u00a0100\u00a0kg.', basis: ['Real scientific\u00a0data.', 'Individual journeys simulated, informed by several scientific\u00a0studies.'], note: ['These examples illustrate how differently people may respond to treatment, without showing how common each outcome\u00a0is.'], count: ['Together, the 100\u00a0one\u2011year outcomes reproduce the main statistics of the reference\u00a0study.', 'The shape of the trajectories is simulated, informed by other scientific\u00a0studies.'],
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', others: 'Explore more journeys', next: 'Continue',
-      means: ['Treatment results can vary greatly from one person to\u00a0another.', 'An average tells us what happened in a group, but not what will happen to each\u00a0individual.'], two: ['Two people start at the same\u00a0weight.', '100\u00a0kg\u00a0each', '2\u00a0kg', '16\u00a0kg', 'lost', 'Average weight\u00a0loss', '9\u00a0kg', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
+      means: ['Responses to treatment can differ greatly from one person to\u00a0another.', 'An average describes what happened across a group, but it doesn’t tell us what any one person can\u00a0expect.'], two: ['Two people start at the same\u00a0weight.', '100\u00a0kg\u00a0each', '2\u00a0kg', '16\u00a0kg', 'lost', 'Average weight\u00a0loss', '9\u00a0kg', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
       again: 'Start again', reasons: 'Treatment, biology, health and daily\u00a0life.', more: ['Explore further', 'The results, the average and the study in\u00a0detail.'] },
   };
   // The 100 people at one year, one of the optional subjects: one figure, one sentence, 100 shapes, four levels.
@@ -264,8 +264,8 @@ window.TRJ_RETENIR = (function () {
     const mean = `${words.average.join(' ')} ${S.kilos(MEAN)} ${words.from}`, own = S.own;
     const mine = own && `${words.own.join(' ')} ${S.kilos(own.expected)}`;
     for (const n of [1, 2, 3]) status.classList.toggle(`step-${n}`, n === step);
-    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.scale}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.names[0]}. ${words.note.join(' ')} ${step > 2 ? `${words.count.join(' ')} ` : ''}${words.spoken} ${mean}`}`);
-    status.querySelector('.paths-said').textContent = [`${S.loss(MEAN)} ${kilos(words.loss.join(' ')).replace('*', '')} ${words.ask}`, `${words.names[0]}. ${words.note.join(' ')} ${mean}. ${words.base.slice(1)}`, `${words.names[1]} ${words.count.join(' ')} ${mean}. ${words.base.slice(1)}`][step - 1];
+    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.scale}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.names[0]}. ${words.basis.join(' ')} ${words.note.join(' ')} ${step > 2 ? `${words.count.join(' ')} ` : ''}${words.spoken} ${mean}`}`);
+    status.querySelector('.paths-said').textContent = [`${S.loss(MEAN)} ${kilos(words.loss.join(' ')).replace('*', '')} ${words.ask}`, `${words.names[0]}. ${words.basis.join(' ')} ${words.note.join(' ')} ${mean}. ${words.base.slice(1)}`, `${words.names[1]} ${words.count.join(' ')} ${mean}. ${words.base.slice(1)}`][step - 1];
     status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, S.kilos(own.expected), '', 'mine'], [words.average, `${S.kilos(MEAN)}*`, words.from, 'theirs']]
       .filter(Boolean).map(([name, figure, unit, cls]) => `<p class="${cls}">${escapeHTML(name.join(' '))} <b>${escapeHTML(figure)}</b> ${escapeHTML(unit)}</p>`).join('');
   }
@@ -286,14 +286,14 @@ window.TRJ_RETENIR = (function () {
         <h3>${escapeHTML(why)}</h3><p class="plain">${escapeHTML(matters)}</p><p>${escapeHTML(general)}</p>${aboutRow('mean', about)}`;
     },
     chart(lang) {
-      const { after, study, real, loss, ask, sum, names, base, note, count, replay } = pathText[lang];
+      const { after, study, real, loss, ask, sum, names, base, basis, note, count, replay } = pathText[lang];
       const at = (steps, html, cls) => `<p class="${cls} ${steps.map(n => `on-${n}`).join(' ')}">${html}</p>`;
       return `<div class="paths-head"><h2 tabindex="-1"><span class="on-1">${escapeHTML(real)}</span> <span class="on-2 on-3">${sentences(sum)}</span></h2>
           <button type="button" class="learn-link about-study paths-text" data-info="average" aria-label="${escapeHTML(`${after}. ${study}`)}">${escapeHTML(after)}${icon('info')}</button></div>
         <button type="button" class="learn-link replay on-3" data-act="replay">${icon('replay')}${escapeHTML(replay)}</button><svg class="chart paths-chart" role="img"></svg><div class="paths-legend" aria-hidden="true"></div>
         <div class="paths-feet"><div class="paths-card on-1" aria-hidden="true"><div><p class="paths-loss">${S.loss(MEAN)}</p>${loss.map(line => `<p>${escapeHTML(kilos(line))}</p>`).join('')}</div><p class="paths-ask">${escapeHTML(ask)}</p></div>
           <div><div class="paths-words"><div aria-hidden="true">${names.map((name, i) => at([i + 2], escapeHTML(name), 'paths-name')).join('')}</div>
-          <div aria-hidden="true">${at([2], sentences(note), 'paths-note')}${at([3], sentences(count), 'paths-count')}</div></div>
+          <div aria-hidden="true"><div class="on-2"><p class="paths-basis">${sentences(basis)}</p><p class="paths-note">${sentences(note)}</p></div>${at([3], sentences(count), 'paths-count')}</div></div>
           <p class="paths-base on-2 on-3" aria-hidden="true">${escapeHTML(base)}</p></div></div>
         <p class="spoken paths-said" aria-live="polite"></p>`;
     },
@@ -331,8 +331,8 @@ window.TRJ_RETENIR = (function () {
           <div class="end-links"><button type="button" data-panel="identity">${escapeHTML(identityText[lang].page)}</button><span aria-hidden="true">·</span><p class="legal-links">${S.legal(lang)}</p></div></div>`;
     },
     identity(lang) {
-      const { page, signature, lines } = identityText[lang];
-      return `<p class="label">${escapeHTML(page)}</p><h2 tabindex="-1">Trajectify</h2><p class="signature">${escapeHTML(signature)}</p><div class="journeys">${S.CURVES}</div>${lines.map(line => `<p class="plain">${escapeHTML(line)}</p>`).join('')}`;
+      const { page, lines } = identityText[lang];
+      return `<p class="label">${escapeHTML(page)}</p><h2 tabindex="-1">Trajectify</h2><p class="signature" lang="en">Turning evidence into\u00a0understanding.</p><div class="journeys">${S.CURVES}</div>${lines.map(line => `<p class="plain">${escapeHTML(line)}</p>`).join('')}`;
     },
     more: lang => menu(moreText[lang]),
     why(lang) {
