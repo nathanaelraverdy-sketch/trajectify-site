@@ -90,6 +90,14 @@ window.TRJ_SCENE = (function () {
         fr: 'Consensus international\u00a0: le poids n’est pas entièrement sous le contrôle de la volonté. La génétique, la biologie et l’environnement y contribuent.',
         en: 'International consensus: weight is not entirely under a person’s control. Genetics, biology and the environment all contribute.' }]],
   ];
+  // The same for the page `mean`: judging a treatment on more than weight
+  const outcomes = { article: 'Obesity in adults: a clinical practice guideline.', reference: 'Wharton S, et al. CMAJ, 2020;192(31):E875‑E891.', doi: '10.1503/cmaj.191707',
+    fr: 'Recommandations canadiennes\u00a0: la prise en charge de l’obésité devrait viser une meilleure santé et un meilleur bien‑être, et pas seulement la perte de poids. Plusieurs auteurs déclarent des liens financiers avec des fabricants de\u00a0médicaments.',
+    en: 'Canadian guideline: obesity care should aim for better health and well‑being, not just weight loss. Several authors declare financial ties with drug\u00a0companies.' };
+  const outcomesText = {
+    fr: ['Source de l’information générale', '«\u00a0L’efficacité d’un traitement ne s’évalue pas uniquement sur la perte de poids\u00a0» ne vient pas de l’étude, mais de connaissances\u00a0générales.'],
+    en: ['Source for the general information', '“A treatment’s effectiveness cannot be assessed from weight loss alone” does not come from the study, but from general\u00a0knowledge.'],
+  };
   const generalText = {
     fr: ['Sources des explications générales', 'Ces publications ne portent pas sur les mêmes personnes que l’étude. Elles aident à comprendre pourquoi les résultats peuvent varier, sans expliquer ceux d’une personne en\u00a0particulier.'],
     en: ['Sources for the general explanations', 'These publications are not about the same people as the study. They help explain why results may vary, not the results of any one\u00a0person.'],
@@ -145,13 +153,13 @@ window.TRJ_SCENE = (function () {
   // The optional subjects: what their pages leave out is one press away
   const more = {
     fr: {
-      mean: ['À propos de l’étude', [...contexts.fr.average[1], 'La moyenne ne signifie pas que chaque personne a perdu 8,7\u00a0% de son poids, ni que la plupart ont obtenu ce\u00a0résultat.']],
+      mean: ['À propos de l’étude et sources', [...contexts.fr.average[1], 'La moyenne ne signifie pas que chaque personne a perdu 8,7\u00a0% de son poids, ni que la plupart ont obtenu ce\u00a0résultat.']],
       status: ['À propos de ces résultats', ['Ces pourcentages sont des pertes de poids moyennes dans chaque groupe, un an après le début du traitement. Ce ne sont pas des proportions de\u00a0personnes.', 'Un traitement est compté comme arrêté après plus de 90\u00a0jours sans médicament. Sinon, il est compté comme poursuivi, même avec une interruption plus courte ou un changement de\u00a0médicament.',
         'Les résultats variaient aussi beaucoup au sein de chaque\u00a0groupe.', 'Les personnes peuvent arrêter un traitement pour de nombreuses raisons\u00a0: effets indésirables, coût, accès au médicament ou réponse au traitement. Ces facteurs peuvent aussi contribuer à expliquer les différences observées entre les\u00a0groupes.', 'Ces résultats décrivent les variations de poids observées pendant la première année suivant le début du traitement. Ils ne permettent pas de prédire l’évolution du poids d’une personne après un arrêt, ni de connaître son évolution au-delà de cette première\u00a0année.', figures.fr]],
       why: ['Qu’a réellement observé l’étude\u00a0?', [...study.fr[3][1].split('\n'), 'L’étude ne permet pas de savoir pourquoi une personne a perdu plus ou moins de poids qu’une\u00a0autre.']],
     },
     en: {
-      mean: ['About the study', [...contexts.en.average[1], 'The average does not mean that each person lost 8.7% of their weight, or that most people had this\u00a0result.']],
+      mean: ['About the study and sources', [...contexts.en.average[1], 'The average does not mean that each person lost 8.7% of their weight, or that most people had this\u00a0result.']],
       status: ['About these results', ['These percentages are the average weight loss in each group, one year after starting treatment. They are not shares of\u00a0people.', 'Treatment is counted as stopped after more than 90\u00a0days without medication. Otherwise it is counted as continued, even with a shorter break or a change of\u00a0medication.',
         'Results also varied widely within each\u00a0group.', 'People may stop treatment for many different reasons, including side effects, cost, access to medication or their response to treatment. These factors may also help explain the differences observed between\u00a0groups.', 'These results describe the weight changes observed during the first year after starting treatment. They cannot predict how a person’s weight would change after stopping, or say how it changed beyond that first\u00a0year.', figures.en]],
       why: ['What did the study actually\u00a0observe?', [...study.en[3][1].split('\n'), 'The study cannot tell us why one person lost more or less weight than\u00a0another.']],
@@ -166,7 +174,8 @@ window.TRJ_SCENE = (function () {
     document.getElementById('source-title').textContent = title;
     document.getElementById('source-context').innerHTML = lines.map(line => `<p>${escapeHTML(line)}</p>`).join('')
       + (context === 'why' ? `<p>${escapeHTML(studies[0].reference)} ${link(studies[0].doi)}</p><h3>${escapeHTML(generalText[lang][0])}</h3><p>${escapeHTML(generalText[lang][1])}</p>`
-        + general.map(([subject, works]) => `<h4>${escapeHTML(subject[lang])}</h4><ul class="studies">${works.map(work => cited(work, lang)).join('')}</ul>`).join('') : '');
+        + general.map(([subject, works]) => `<h4>${escapeHTML(subject[lang])}</h4><ul class="studies">${works.map(work => cited(work, lang)).join('')}</ul>`).join('') : '')
+      + (context === 'mean' ? `<h3>${escapeHTML(outcomesText[lang][0])}</h3><p>${escapeHTML(outcomesText[lang][1])}</p><ul class="studies">${cited(outcomes, lang)}</ul>` : '');
   }
   function openAbout(name = screenName) {
     context = name === 'draw' && document.getElementById('number') ? 'number' : name;
