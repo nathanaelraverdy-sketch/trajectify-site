@@ -59,6 +59,10 @@ window.TRJ_SCENE = (function () {
   ];
   // General knowledge, which is not a result of the reference study: one or more publications for each subject of the page `why`
   const general = [
+    [{ fr: 'Un traitement identique', en: 'The same treatment' }, [
+      { article: 'Tirzepatide Once Weekly for the Treatment of Obesity.', reference: 'Jastreboff AM, et al. New England Journal of Medicine, 2022;387:205‑216.', doi: '10.1056/NEJMoa2206038',
+        fr: 'Essai randomisé financé par un fabricant de médicaments. Parmi les personnes qui devaient recevoir la même dose, la plus élevée, environ 57\u00a0% ont perdu au moins 20\u00a0% de leur poids en 72\u00a0semaines, alors qu’environ 9\u00a0% en ont perdu moins de 5\u00a0%. Dans l’étude principale, au contraire, les médicaments et les doses\u00a0variaient.',
+        en: 'Randomised trial funded by a drug company. Among people assigned to the same dose, the highest, about 57% lost at least 20% of their weight in 72\u00a0weeks, while about 9% lost less than 5%. In the main study, by contrast, medications and doses\u00a0varied.' }]],
     [{ fr: 'Notre biologie', en: 'Our biology' }, [
       { article: 'Genetic predictors of GLP1 receptor agonist weight loss and side effects.', reference: 'Su QJ, et al. Nature, 2026;653:770‑775.', doi: '10.1038/s41586-026-10330-z',
         fr: 'Auprès de 27\u00a0885\u00a0personnes, la perte de poids et les effets indésirables variaient beaucoup d’une personne à l’autre avec des médicaments pour perdre du poids. Une variation génétique était associée à une perte un peu plus grande (environ 0,8\u00a0kg par copie). Les poids étaient déclarés par les personnes elles‑mêmes, clientes de la société de tests génétiques qui a mené l’étude, et les gènes n’expliquaient qu’une petite part des\u00a0différences.',

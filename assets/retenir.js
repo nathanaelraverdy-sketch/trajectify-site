@@ -124,9 +124,9 @@ window.TRJ_RETENIR = (function () {
       own: ['Vous', 'imaginiez'], average: ['Moyenne', 'observée'],
       base: '*Équivaut à la perte de poids moyenne observée de 8,7\u00a0%, pour un poids de départ de\u00a0100\u00a0kg.', note: ['Ces parcours simulés illustrent à quel point les réponses à un traitement peuvent varier d’une personne à\u00a0l’autre.', 'Ils ne représentent pas de vrais patients et n’indiquent pas la fréquence de chaque\u00a0résultat.'], count: ['100\u00a0parcours simulés à partir de statistiques\u00a0publiées.', 'Avant un\u00a0an, le tracé est\u00a0hypothétique.', 'Ils ne représentent ni de vrais\u00a0patients, ni d’autres\u00a0utilisateurs.'],
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', others: 'Découvrir d’autres parcours', next: 'Continuer',
-      means: ['Une moyenne décrit un groupe, pas une\u00a0personne.', 'Comprendre ces différences aide à mieux interpréter les résultats d’un traitement et à nuancer ses\u00a0attentes.'], two: ['Deux personnes ont le même poids de\u00a0départ.', '100\u00a0kg\u00a0chacune', '2\u00a0kg', '16\u00a0kg', 'perdus', 'Perte de poids\u00a0moyenne', '9\u00a0kg', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
+      means: ['La moyenne décrit les résultats d’un groupe.', 'Mais avec le même traitement, chacun peut réagir\u00a0différemment.'], two: ['Deux personnes ont le même poids de\u00a0départ.', '100\u00a0kg\u00a0chacune', '2\u00a0kg', '16\u00a0kg', 'perdus', 'Perte de poids\u00a0moyenne', '9\u00a0kg', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
       marks: ['Prise de\u00a0poids', 'Poids de\u00a0départ', 'Perte de\u00a0poids'], shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée',
-      again: 'Recommencer', more: ['Aller plus loin', 'Pourquoi les résultats diffèrent, et ce que dit\u00a0l’étude.'] },
+      again: 'Recommencer', reasons: 'De nombreux facteurs peuvent aider à expliquer ces\u00a0différences.', more: ['Aller plus loin', 'Les résultats, la moyenne et l’étude en\u00a0détail.'] },
     en: { back: 'Back', toMenu: 'Back to menu', toData: 'Back to the data', toEnd: 'Back to the summary',
       after: 'A real-\u2060world study of 6,477\u00a0adults', real: 'What happens in real\u00a0life?', loss: ['observed average weight loss at one\u00a0year.', '*For a person starting at 100\u00a0kg: {k} lost, leaving\u00a0{w}.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Explore the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
       names: ['Six different\u00a0journeys', 'The same average can hide very different\u00a0results.'], replay: 'Replay',
@@ -135,9 +135,9 @@ window.TRJ_RETENIR = (function () {
       own: ['You', 'imagined'], average: ['Observed', 'average'],
       base: '*Equivalent to the observed 8.7% average weight loss for a starting weight of\u00a0100\u00a0kg.', note: ['These simulated journeys illustrate how differently people may respond to\u00a0treatment.', 'They do not represent actual patients or show how common each outcome\u00a0is.'], count: ['100\u00a0simulated journeys based on published\u00a0statistics.', 'Before one\u00a0year, the curves are\u00a0hypothetical.', 'They do not represent real patients or other\u00a0users.'],
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', others: 'Explore more journeys', next: 'Continue',
-      means: ['An average tells us about a group, not an\u00a0individual.', 'Understanding these differences can help us make sense of treatment results and put our expectations into\u00a0perspective.'], two: ['Two people start at the same\u00a0weight.', '100\u00a0kg\u00a0each', '2\u00a0kg', '16\u00a0kg', 'lost', 'Average weight\u00a0loss', '9\u00a0kg', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
+      means: ['An average describes the results of a group.', 'But even with the same treatment, people can respond\u00a0differently.'], two: ['Two people start at the same\u00a0weight.', '100\u00a0kg\u00a0each', '2\u00a0kg', '16\u00a0kg', 'lost', 'Average weight\u00a0loss', '9\u00a0kg', 'Yet neither person lost 9\u00a0kg.', 'Fictional example'],
       marks: ['Weight\u00a0gain', 'Starting\u00a0weight', 'Weight\u00a0loss'], shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average',
-      again: 'Start again', more: ['Explore further', 'Why results differ, and what the study\u00a0found.'] },
+      again: 'Start again', reasons: 'Many factors can help explain these\u00a0differences.', more: ['Explore further', 'The results, the average and the study in\u00a0detail.'] },
   };
   // The 100 people at one year, one of the optional subjects: one figure, one sentence, 100 shapes, four levels.
   // All the shapes are full, a darker and a paler blue: full and empty would read as success and failure. It opens on the first level, the lowest:
@@ -325,10 +325,11 @@ window.TRJ_RETENIR = (function () {
           <p><strong>${end}</strong></p></div>`;
     },
     end(lang) {
-      const { sum, means, shown, more, again } = pathText[lang], [title, time] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
+      const { sum, means, shown, reasons: factors, more, again } = pathText[lang], [title, time] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
       return `<div class="end-said"><h2 tabindex="-1">${sentences(sum)}</h2>${journeys(pathText[lang])}
-          <p class="end-means">${escapeHTML(means[0])}</p><p class="end-use">${escapeHTML(means[1])}</p><p class="end-note">${escapeHTML(shown)}</p></div>
-        <div class="end-next">${card('data-panel="more"', 'library', ...more)}
+          <p class="end-means">${escapeHTML(means.join(' '))}</p><p class="end-note">${escapeHTML(shown)}</p></div>
+        <div class="end-next">${card('data-panel="why"', 'branch', reasons[lang].title, factors)}
+          ${card('data-panel="more"', 'library', ...more)}
           ${title ? card('data-act="opinion"', 'speech', title, time) : ''}
           <button type="button" class="end-again" data-act="again">${escapeHTML(again)}</button>
           <p class="legal-links">${S.legal(lang)}</p></div>`;
@@ -408,7 +409,7 @@ window.TRJ_RETENIR = (function () {
     screen.classList.toggle('whole', next.hidden);   // the page takes the room of the buttons
     button.hidden = !main;
     if (main) button.textContent = main[0](lang);
-    back.querySelector('span').textContent = pathText[lang][main ? 'back' : name === 'more' ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
+    back.querySelector('span').textContent = pathText[lang][main ? 'back' : name === 'more' || name === 'why' && direct ? 'toEnd' : name === 'studies' || name === 'people' && nested ? 'toData' : 'toMenu'];
     next.classList.toggle('alone', !main);
   }
 
@@ -502,13 +503,14 @@ window.TRJ_RETENIR = (function () {
 
   // Shows a screen. `move.from`: the one before; `move.back`: reached with "Back"
   // `nested`: the results at one year, opened from the data. `unfolded`: what was open there, for the way back
-  let turn = 0, nested = false, unfolded = [];
+  let turn = 0, nested = false, direct = false, unfolded = [];
   async function show(move) {
     status.classList.remove('arrive');
     const mine = ++turn, name = S.screen(), chart = name === 'paths';
     shown = performance.now();
     if (move.from === 'data' && panel === 'data') unfolded = parts();
     if (name === 'people' && !move.back) nested = move.from === 'data';
+    if (name === 'why' && !move.back) direct = move.from === 'end';
     if ((name === 'more' || ['people', 'mean', 'why', 'status', 'data'].includes(name)) && window.TRJ_AVIS && !window.TRJ_AVIS.given()) opened.add(name);
     if (['paths', 'people', 'example', 'end', 'more', 'mean', 'why', 'status', 'data', 'studies'].includes(move.from)) {
       status.classList.add('out');
