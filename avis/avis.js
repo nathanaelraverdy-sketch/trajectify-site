@@ -9,7 +9,7 @@ window.TRJ_AVIS = (function () {
   const STRINGS = {
     fr: {
       title: 'Votre expérience',
-      intro: '3\u00a0questions facultatives\u00a0· Environ 1\u00a0minute',
+      intro: '3\u00a0questions facultatives\u00a0· Environ\u00a01\u00a0minute',
       questions: ['Qu’est\u2011ce qui vous a le plus\u00a0marqué\u00a0?',
         'Cette expérience a\u2011t\u2011elle changé votre façon de voir les résultats des traitements pour perdre du\u00a0poids\u00a0?',
         'Que pourrions\u2011nous rendre plus clair ou plus intéressant\u00a0?'],
@@ -23,7 +23,7 @@ window.TRJ_AVIS = (function () {
       whatsapp: 'Envoyer par WhatsApp', begin: 'Mes réponses Trajectify\u00a0:', meta: '«\u00a0Envoyer par WhatsApp\u00a0» transmet le texte à WhatsApp (Meta) dès que vous touchez ce\u00a0bouton.',
       opened: ['WhatsApp s’ouvre avec vos réponses.', 'Choisissez à qui les envoyer, puis envoyez le message. Si WhatsApp ne s’ouvre pas, copiez vos réponses et collez\u2011les dans un message ou un e\u2011mail.'],
       long: ['Votre texte est long\u00a0: il est copié.', 'Dans WhatsApp, choisissez à qui l’envoyer, puis collez\u2011le dans le message. Si WhatsApp ne s’ouvre pas, collez\u2011le dans un autre message ou un e\u2011mail.'],
-      invite: ['Votre avis nous\u00a0intéresse', '3\u00a0questions facultatives\u00a0· Environ 1\u00a0minute', 'Donner mon avis'],
+      invite: ['Votre avis nous\u00a0intéresse', '3\u00a0questions facultatives\u00a0· Environ\u00a01\u00a0minute'],
       to: 'Vous pouvez partager vos réponses avec la personne qui vous a fait découvrir\u00a0Trajectify.',
       others: 'Autres façons de partager', how: 'Utilisation de vos réponses',
       share: 'Partager mes réponses', copy: 'Copier mes réponses',
@@ -34,11 +34,11 @@ window.TRJ_AVIS = (function () {
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'version 5.9.17 du 27 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
+      version: 'version 5.9.18 du 27 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your experience',
-      intro: '3\u00a0optional questions\u00a0· About 1\u00a0minute',
+      intro: '3\u00a0optional questions\u00a0· About\u00a01\u00a0minute',
       questions: ['What struck you\u00a0most?',
         'Has this experience changed the way you see the results of weight\u2011loss\u00a0treatment?',
         'What could we have made clearer or more\u00a0interesting?'],
@@ -52,7 +52,7 @@ window.TRJ_AVIS = (function () {
       whatsapp: 'Share via WhatsApp', begin: 'My Trajectify answers:', meta: 'Selecting “Share via WhatsApp” passes your answers to WhatsApp\u00a0(Meta).',
       opened: ['WhatsApp opens with your answers.', 'Choose who to send them to, then send the message. If WhatsApp does not open, copy your answers and paste them into a message or email.'],
       long: ['Your text is long, so it has been copied.', 'In WhatsApp, choose who to send it to, then paste it into the message. If WhatsApp does not open, paste it into another message or email.'],
-      invite: ['We’d love your\u00a0feedback', '3\u00a0optional questions\u00a0· About 1\u00a0minute', 'Share feedback'],
+      invite: ['We’d love your\u00a0feedback', '3\u00a0optional questions\u00a0· About\u00a01\u00a0minute'],
       to: 'You can share your answers with the person who introduced you to\u00a0Trajectify.',
       others: 'Other sharing options', how: 'How we use your feedback',
       share: 'Share my answers', copy: 'Copy my answers',
@@ -63,7 +63,7 @@ window.TRJ_AVIS = (function () {
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'version 5.9.17 of 27 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
+      version: 'version 5.9.18 of 27 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
