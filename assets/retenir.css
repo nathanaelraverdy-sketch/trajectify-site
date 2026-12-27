@@ -310,6 +310,7 @@ summary.row .icon:last-child { transition: transform .25s; }
 .status .end-note { margin-top: 8px; font-size: .875rem; }
 .end-note .sentence + .sentence { margin-left: .4em; }
 .status .end-note i { display: inline-block; height: 0; margin-right: .4em; border: .3em solid var(--logo); }   /* the point of the drawing, black or light with the theme */
+.status .end-means { margin-top: 10px; font-size: 1rem; }
 .end-next { margin-top: 28px; }
 .end-ask { position: relative; padding: 16px 16px 6px; border-radius: 20px; background: var(--surface); text-align: left; }
 .end-ask h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--primary); text-wrap: balance; }
