@@ -49,7 +49,7 @@
 .sentence { display: inline-block; }
 .chart.paths-chart { flex: 1 1 0; width: 100%; min-height: 196px; max-height: 520px; margin-top: 12px; overflow: visible; }   /* what the words leave: nothing to scroll for */
 .paths-head { flex: none; }
-.paths-feet { flex: none; display: grid; align-content: center; margin-top: 8px; text-align: center; }
+.paths-feet { flex: none; padding: 4px 6px; border-radius: 12px; display: grid; align-content: center; margin-top: 8px; text-align: center; }
 .paths-feet > div { display: grid; align-items: end; }
 .paths-feet p { grid-area: 1 / 1; }
 .paths-feet > div + div { align-items: start; }
@@ -70,9 +70,8 @@
 .own .name { fill: var(--own); }
 .paths-chart .tie { fill: none; stroke: var(--logo); stroke-width: 1; }
 .paths-chart .own .tie { stroke: var(--own); }
-.paths-chart .own { transition: opacity .9s ease-in-out, visibility 0s .9s; }
 .status.paths.step-1 .own { transition: opacity .5s; }
-.status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; }
+.status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; transition: opacity .8s 1.2s ease-in-out, visibility 0s 2s; }
 .paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: 1; opacity: .38; }
 @keyframes come { from { opacity: 0; } }   /* up to its own paleness, never above */
 .others path { animation: come .7s var(--at) ease-out backwards; }
@@ -80,8 +79,8 @@
 .path path { fill: none; stroke: var(--sim-first); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
 .path circle { fill: var(--sim-first); transform-box: fill-box; transform-origin: center; }
 /* The six help to understand; once the 94 others come they thin out among them, and none counts more than another */
-.step-3 .path path, .step-4 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .68; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; }
-.step-3 .path circle, .step-4 .path circle { fill: var(--sim-strong); transform: scale(.65); transition: transform 3.5s ease-in-out, fill 3.5s; }
+.step-3 .path path, .step-4 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .68; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; transition-delay: 1.2s; }
+.step-3 .path circle, .step-4 .path circle { fill: var(--sim-strong); transform: scale(.65); transition: transform 3.5s ease-in-out, fill 3.5s; transition-delay: 1.2s; }
 .still.paths .path path, .still.paths .path circle { transition: none; }
 .path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
 .still .path path, .still .path > g, .still .others path, .path.drawn path, .path.drawn > g, .others .drawn { animation: none; }
@@ -202,16 +201,16 @@
 .status .example p { margin: 0; font-size: 1rem; line-height: 1.3; }
 .status .example p strong { font-size: 1.125rem; font-weight: 600; color: var(--primary); }
 .example-people { display: grid; grid-template-columns: 1fr 1fr; max-width: 360px; margin: 16px auto 0; }
-.example-person { display: grid; justify-items: center; font-size: .9375rem; line-height: 1.25; color: var(--muted); }
+.example-person { display: grid; justify-items: center; }
 .example-person .icon { width: 32px; height: 32px; margin-bottom: 4px; color: var(--sim-strong); }
 .status .example b { font-size: min(2.125rem, 46px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--primary); }
 .example-brace { display: block; overflow: visible; width: 50%; max-width: 180px; height: 30px; margin: 10px auto 6px; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .status .example .example-average { margin-bottom: 14px; }
 .example-average span { display: block; }
 .status .example .example-average b { font-size: min(2.75rem, 54px); }
-.status .example .example-made { margin-top: 12px; font-size: .875rem; }
+.status .example .example-made { font-size: .875rem; color: var(--muted); }
 @media (max-width: 480px) { .status .example p strong { font-size: 1.0625rem; letter-spacing: -.01em; } }
-@media (max-height: 700px) { .example { margin-top: 14px; padding: 14px 12px; } .example-people { margin-top: 10px; } .status .example .example-average { margin-bottom: 8px; } .status .example .example-made { margin-top: 6px; } }
+@media (max-height: 700px) { .example { margin-top: 14px; padding: 14px 12px; } .example-people { margin-top: 10px; } .status .example .example-average { margin-bottom: 8px; } }
 /* An iPhone with Safari's two bars: the whole example shows above the button */
 @media (max-height: 600px) and (orientation: portrait) {
   .status.two h2 { line-height: 1.12; } .example { margin-top: 10px; padding-block: 10px; } .example-person .icon { width: 26px; height: 26px; margin-bottom: 0; } .example-people { margin-top: 6px; }
@@ -220,8 +219,8 @@
 /* Phone held sideways: the message beside its example */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; align-content: safe center; column-gap: 24px; } .status.two > * { margin: 0; }
-  .example { padding-block: 8px; } .example-people { margin-top: 2px; } .example-person { font-size: .875rem; } .example-person .icon { display: none; } .example-brace { height: 18px; margin-block: 2px; }
-  .status .example b { font-size: min(1.5rem, 36px); } .status .example .example-average { margin-bottom: 2px; } .status .example .example-average b { font-size: min(1.75rem, 42px); } .status .example .example-made { margin-top: 2px; }
+  .example { padding-block: 8px; } .example-people { margin-top: 2px; } .example-person .icon { display: none; } .example-brace { height: 18px; margin-block: 2px; }
+  .status .example b { font-size: min(1.5rem, 36px); } .status .example .example-average { margin-bottom: 2px; } .status .example .example-average b { font-size: min(1.75rem, 42px); }
 }
 @media (max-height: 600px) and (orientation: portrait) { .status.people.below { -webkit-mask-image: none; mask-image: none; } }
 /* From the drawing to the average: the reader's line glides (retenir.js), the words and the scale come with it, its name and the average last */

@@ -110,24 +110,24 @@ window.TRJ_RETENIR = (function () {
   const pathText = {
     fr: { back: 'Retour', toMenu: 'Retour au menu', toData: 'Retour aux données', toEnd: 'Retour à la conclusion',
       after: '6\u00a0477\u00a0adultes suivis en vie\u00a0réelle', unit: 'Variation du\u00a0poids', scale: 'Variation du poids initial (%)', study: 'À propos de l’étude',
-      names: ['La moyenne observée', 'Quelques parcours différents', 'Toute la diversité des résultats\u00a0simulés'], first: 'Un\u00a0an après le début d’un traitement médicamenteux pour perdre du poids, poursuivi ou\u00a0arrêté.', replay: 'Revoir',
+      names: ['La moyenne observée', 'Six exemples de\u00a0parcours', 'Des résultats très\u00a0variés'], first: 'Un\u00a0an après le début du traitement, qu’il ait été poursuivi ou\u00a0arrêté.', replay: 'Revoir',
       sum: ['Une moyenne.', 'Des parcours différents.'],
       start: 'Départ', end: '1\u00a0an',
       own: ['Votre', 'attente'], average: ['Moyenne', 'observée'], lost: ['de perte', 'de poids'], gained: ['de prise', 'de poids'], same: 'Poids stable',
-      note: ['Exemples simulés, pas de vrais\u00a0patients.', 'Ils ne montrent pas la fréquence des\u00a0résultats.'], count: '100\u00a0parcours simulés à partir de résultats publiés à un\u00a0an. Trajectoires intermédiaires\u00a0hypothétiques.',
+      note: ['Ils sont simulés\u00a0: aucun n’est celui d’un vrai\u00a0patient.', 'Ils ne disent pas quels résultats sont les plus\u00a0courants.'], count: '100\u00a0parcours simulés à partir de résultats publiés à un\u00a0an. Avant un\u00a0an, le tracé des courbes est\u00a0hypothétique.',
       spoken: 'Les six parcours sont différents\u00a0: l’un finit au-dessus du poids de départ, un autre reste stable, un autre remonte en partie après une baisse, et trois descendent plus ou moins. Ce sont des exemples\u00a0: ils ne disent pas si ces résultats sont fréquents.', next: 'Continuer',
-      tells: 'Une moyenne ne raconte pas chaque\u00a0parcours.', two: ['Imaginons deux personnes.', '2\u00a0%', '16\u00a0%', 'de perte de poids', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
+      tells: 'Une moyenne ne raconte pas chaque\u00a0parcours.', two: ['Deux personnes ont perdu du\u00a0poids.', '2\u00a0%', '16\u00a0%', 'Leur moyenne', '9\u00a0%', 'Pourtant, aucune des deux n’a perdu\u00a09\u00a0%.', 'Exemple fictif'],
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne\u00a0observée', keep: 'La moyenne ne définit pas votre\u00a0parcours.',
       again: 'Recommencer l’expérience', more: 'Aller plus loin' },
     en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the conclusion',
       after: '6,477\u00a0adults in a real-world\u00a0study', unit: 'Weight\u00a0change', scale: 'Change from starting weight (%)', study: 'About the study',
-      names: ['The observed average', 'A few different journeys', 'The full range of simulated\u00a0results'], first: 'One\u00a0year after starting medication to lose weight, whether continued or\u00a0stopped.', replay: 'Watch again',
+      names: ['The observed average', 'Six example\u00a0journeys', 'A wide range of\u00a0results'], first: 'One\u00a0year after starting medication, whether continued or\u00a0stopped.', replay: 'Watch again',
       sum: ['One average.', 'Many journeys.'],
       start: 'Start', end: '1\u00a0year',
       own: ['You', 'expected'], average: ['Observed', 'average'], lost: ['weight', 'loss'], gained: ['weight', 'gain'], same: 'Stable weight',
-      note: ['Simulated examples, not real\u00a0patients.', 'They do not show how common each result\u00a0is.'], count: '100\u00a0journeys simulated from published one\u2011year\u00a0results. Paths in between are\u00a0hypothetical.',
+      note: ['They are simulated: none belongs to a real\u00a0patient.', 'They do not show which results are most\u00a0common.'], count: '100\u00a0journeys simulated from published one\u2011year\u00a0results. Before one\u00a0year, the shape of the curves is\u00a0hypothetical.',
       spoken: 'The six journeys differ: one ends above the starting weight, one stays level, one goes partly back up after a loss, and three go down by different amounts. They are examples: they do not say how common these results are.', next: 'Continue',
-      tells: 'An average does not show every\u00a0journey.', two: ['Imagine two people.', '2%', '16%', 'weight loss', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
+      tells: 'An average does not show every\u00a0journey.', two: ['Two people lost\u00a0weight.', '2%', '16%', 'Their average', '9%', 'Yet neither lost 9%.', 'Fictional example'],
       shown: 'Simulated journeys, for illustration\u00a0only.', dot: 'Observed\u00a0average', keep: 'The average does not define your\u00a0journey.',
       again: 'Start again', more: 'Go further' },
   };
@@ -164,8 +164,8 @@ window.TRJ_RETENIR = (function () {
     const ends = SIX.flat(), top = Math.max(...ends), low = Math.min(...ends), Y = v => (8 + (top - v) / (top - low) * 154).toFixed(2);
     return `<svg class="journeys" viewBox="0 0 360 170" aria-hidden="true">${SIX.map(values => `<path d="${drawn(values.map(v => Number(Y(v))), 6, 348)}"/><circle cx="348" cy="${Y(values[4])}" r="2.75"/>`).join('')}<circle class="journeys-mean" cx="348" cy="${Y(MEAN)}" r="5.5"/></svg>`;
   })();
-  const FADE = 900, STEP = 420, SPREAD = 42;   // ms: the expectation fades; between two of the six lines; between two of the others
-  let step = 1, addLines, timer;   // addLines: draws the lines of the step on the chart already there
+  const LEAD = 1200, FADE = 800, STEP = 420, SPREAD = 42;   // ms: the words come alone (retenir.css too); the expectation fades; between two of the six lines; between two of the others
+  let step = 1, addLines;   // addLines: draws the lines of the step on the chart already there
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
   // `glide`: the reader's line comes from where it was drawn, in the geometry of that screen, and its dashes open on the way
   const GLIDE = 750;
@@ -242,11 +242,11 @@ window.TRJ_RETENIR = (function () {
     }
     addLines = () => {
       if (step > 1 && !six.firstChild) SIX.forEach((values, i) => {
-        const group = el('g', { class: 'path', style: `--at:${FADE + i * STEP}ms` }, six);
+        const group = el('g', { class: 'path', style: `--at:${LEAD + FADE + i * STEP}ms` }, six);
         el('path', { d: curve(values), pathLength: 1 }, group);
         el('circle', { cx: x1, cy: Y(values[4]), r: h < 250 ? 2 : 3.5 }, el('g', {}, group));
       });
-      if (step > 2 && !others.firstChild) OTHERS.forEach((values, i) => el('path', { d: curve(values), style: `--at:${i * SPREAD}ms` }, others));
+      if (step > 2 && !others.firstChild) OTHERS.forEach((values, i) => el('path', { d: curve(values), style: `--at:${LEAD + i * SPREAD}ms` }, others));
     };
     addLines();
   }
@@ -256,7 +256,7 @@ window.TRJ_RETENIR = (function () {
     const mean = `${words.average.join(' ')} ${S.loss(MEAN)} ${words.lost.join(' ')}`, own = S.own;
     const mine = own && `${words.own.join(' ')} ${own.expected ? `${S.loss(own.expected)} ${(own.expected < 0 ? words.lost : words.gained).join(' ')}` : words.same}`;
     for (const n of [1, 2, 3, 4]) status.classList.toggle(`step-${n}`, n === step);
-    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.scale}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.note.join(' ')} ${step > 2 ? `${words.count} ` : ''}${words.spoken} ${mean}`}`);
+    status.querySelector('.paths-chart').setAttribute('aria-label', `${words.scale}. ${step === 1 ? [mine, mean].filter(Boolean).join('. ') : `${words.names[1]}. ${words.note.join(' ')} ${step > 2 ? `${words.count} ` : ''}${words.spoken} ${mean}`}`);
     status.querySelector('.paths-said').textContent = [`${words.names[0]}. ${words.first}`, `${words.names[1]}. ${words.note.join(' ')}`, `${words.names[2]}. ${words.count}`, words.keep][step - 1];
     status.querySelector('.paths-legend').innerHTML = [step === 1 && own && [words.own, own.expected ? S.loss(own.expected) : words.same, own.expected ? (own.expected < 0 ? words.lost : words.gained) : [], 'mine'], [words.average, S.loss(MEAN), words.lost, 'theirs']]
       .filter(Boolean).map(([name, figure, unit, cls]) => `<p class="${cls}">${escapeHTML(name.join(' '))} <b>${escapeHTML(figure)}</b> ${escapeHTML(unit.join(' '))}</p>`).join('');
@@ -300,14 +300,14 @@ window.TRJ_RETENIR = (function () {
     },
     // What an average is, to be seen rather than read: a made-up example of two people, whose average is nobody's result
     example(lang) {
-      const [title, one, other, unit, average, figure, end, made] = pathText[lang].two.map(escapeHTML);
-      const person = value => `<span class="example-person">${icon('person')}<b>${value}</b> <span>${unit}</span></span>`;
+      const [title, one, other, average, figure, end, made] = pathText[lang].two.map(escapeHTML);
+      const person = value => `<span class="example-person">${icon('person')}<b>${value}</b></span>`;
       return `<h2 tabindex="-1">${title}</h2>
-        <div class="example">
+        <div class="example"><p class="example-made">${made}</p>
           <div class="example-people">${person(one)} ${person(other)}</div>
           <svg class="example-brace" viewBox="2 0 156 26" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 2v6q0 6 6 6h62q10 0 10 10q0-10 10-10h62q6 0 6-6V2"/></svg>
           <p class="example-average"><span>${average}</span> <b>${figure}</b></p>
-          <p><strong>${end}</strong></p><p class="example-made">${made}</p></div>`;
+          <p><strong>${end}</strong></p></div>`;
     },
     end(lang) {
       const { tells, shown, dot, more, again } = pathText[lang], [title, said, time, act] = window.TRJ_AVIS?.invite() || [];   // avis/ can be left out of the site
@@ -368,7 +368,7 @@ window.TRJ_RETENIR = (function () {
 
   // The main button of each screen of the path, and where it leads. The optional subjects only have "Back"
   const onward = {
-    paths: [lang => pathText[lang].next, () => (step < 4 ? unfoldChart() : S.visit('example'))],   // while the chart unfolds, straight to its next step
+    paths: [lang => pathText[lang].next, () => (step < 4 ? unfoldChart() : S.visit('example'))],
     example: [lang => pathText[lang].next, () => S.visit('end')],
   };
 
@@ -431,22 +431,17 @@ window.TRJ_RETENIR = (function () {
     status.querySelector('.people-rest').textContent = words.rest.replace('{v}', v);
   }
 
-  // The chart unfolds by itself, one step after the other, with the time to read each (`HOLD`, ms); "Continue" goes to the next step at once.
-  // It waits while a sheet is open or the page is out of sight. Without animations, nothing changes until "Continue"
-  const HOLD = [0, 6500, 8000, 6500];
-  function plan(after = HOLD[step]) {
-    clearTimeout(timer);
-    if (!reducedMotion && step < 4) timer = setTimeout(() => S.screen() === 'paths' && (document.hidden || document.querySelector('dialog[open]') ? plan(1500) : unfoldChart()), after);
-  }
+  // The next step of the chart, always on a press of "Continue". The words change first, on a soft ground that fades, while the chart
+  // holds still (`LEAD`): two things that move at once, and only the chart is seen
   function unfoldChart() {
-    step = reducedMotion && step === 2 ? 4 : step + 1;   // the third only accompanies the lines as they come
+    step += 1;
     stepped = performance.now();
     // Lines already there do not come a second time once the animations are back
     if (status.classList.contains('still')) status.querySelectorAll('.path, .others path').forEach(line => line.classList.add('drawn'));
     status.classList.remove('arrive', 'still');
     addLines();
     writeStep();
-    plan();
+    if (!reducedMotion) status.querySelector('.paths-feet').animate([{ backgroundColor: 'var(--band)' }, { backgroundColor: 'var(--band)', offset: .6 }, { backgroundColor: 'transparent' }], { duration: 2600, easing: 'ease-out' });
   }
 
   // The parts of a page that the reader has opened
@@ -492,7 +487,6 @@ window.TRJ_RETENIR = (function () {
   let turn = 0, nested = false, unfolded = [];
   async function show(move) {
     status.classList.remove('arrive');
-    clearTimeout(timer);
     const mine = ++turn, name = S.screen(), chart = name === 'paths';
     shown = performance.now();
     if (move.from === 'data' && panel === 'data') unfolded = parts();
@@ -515,7 +509,6 @@ window.TRJ_RETENIR = (function () {
     status.scrollTop = 0;
     status.classList.remove('out');
     next.classList.remove('out');
-    if (chart) plan();
     const target = () => (move.back && status.querySelector(`[data-panel="${move.from}"]`)) || status.querySelector('h2');
     for (let i = 0; i < 10 && mine === turn && !status.contains(document.activeElement); i++) {   // it can only take the focus once visible
       target().focus({ preventScroll: !move.back });

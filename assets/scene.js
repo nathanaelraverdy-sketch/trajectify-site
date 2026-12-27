@@ -367,9 +367,11 @@ window.TRJ_SCENE = (function () {
     link.href = to.href;
   });
 
-  // A picture, not a chart: journeys without a scale or a figure, on the welcome screen. One goes up, one stays level: not every journey is a loss
-  const CURVES = `<svg class="curves" viewBox="0 0 320 130" aria-hidden="true"><path class="curves-grid" d="M6 34H314M6 62H314M6 90H314M6 118H314"/>${
-    ['C90 40 180 46 312 10', 'C100 40 210 30 312 37', 'C90 52 190 66 312 64', 'C80 66 180 92 312 92', 'C70 80 170 118 312 122'].map(d => `<path d="M8 34${d}"/><circle cx="312" cy="${d.split(' ').at(-1)}" r="4"/>`).join('')}<circle cx="8" cy="34" r="5"/></svg>`;
+  // A picture, not a chart: five journeys that part from one point, without a scale, a category or an end point. One goes up, one stays level.
+  // One blue; the opacities vary a little, in no order: a darker line for a larger loss would read as a better result
+  const CURVES = `<svg class="curves" viewBox="0 0 320 152" aria-hidden="true">${
+    [['C108 45 208 42 312 8', .9], ['C110 46 200 33 312 42', .65], ['C92 56 200 93 312 81', .8], ['C84 66 188 115 312 113', 1], ['C92 88 190 146 312 147', .7]]
+      .map(([way, shade]) => `<path d="M8 42${way}" stroke-opacity="${shade}"/>`).join('')}<circle cx="8" cy="42" r="4.5"/></svg>`;
 
   // The two legal pages, on the first screen, on the last one and behind "i" everywhere. They open beside the test: the drawing and the answers stay here
   const LEGAL = {

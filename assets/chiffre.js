@@ -10,30 +10,28 @@
       metaTitle: 'Le test de la courbe, version chiffre - Trajectify',
       metaDescription: 'Indiquez le changement de poids que vous imaginez un an après le début d’un médicament pour perdre du poids, puis découvrez les résultats d’une étude en vie réelle.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
-      prompt: 'Quel changement de poids imaginez-vous après un\u00a0an\u00a0?',
-      promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
+      prompt: 'Avec un médicament pour perdre du\u00a0poids, quel résultat imaginez\u2011vous après un\u00a0an\u00a0?',
       direction: 'Perte ou prise de poids', loss: 'Perte de poids', gain: 'Prise de poids', field: 'Votre chiffre après un an, en %',
       ask: 'Du poids de départ', notNumber: 'Indiquez un nombre, par exemple 12 ou 7,5.',
       rangeLoss: 'Pour une perte, un nombre entre 0 et\u00a040.', rangeGain: 'Pour une prise, un nombre entre 0 et\u00a015.',
       confirm: 'Continuer', draw: 'Je préfère dessiner une courbe',
       method: 'Méthode complète et sources',
       sections: [
-        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
+        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
-        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre réponse est comparée à la moyenne d\'un groupe, jamais à une personne.'],
-        ['Votre chiffre', 'Il reste sur votre appareil. Il n\'est ni envoyé, ni enregistré.'],
+        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d’une personne et ne dit rien de l’efficacité d’un traitement. Votre réponse est comparée à la moyenne d’un groupe, jamais à une personne.'],
+        ['Votre chiffre', 'Il reste sur votre appareil. Il n’est ni envoyé, ni enregistré.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
         ['Référence', window.TRJ_SCENE.figures.fr],
       ],
-      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
+      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n’est demandée. Elle ne remplace pas l’avis d’un professionnel de santé : n’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       close: 'Fermer',
     },
     en: {
       metaTitle: 'The curve test, number version - Trajectify',
       metaDescription: 'Give the weight change you imagine one year after starting weight-loss medication, then discover the findings of a real-world study.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
-      prompt: 'What weight change do you imagine after one\u00a0year?',
-      promptSub: 'Imagine starting weight-\u2060loss medication.',
+      prompt: 'With weight-\u2060loss medication, what result do you imagine after one\u00a0year?',
       direction: 'Weight loss or gain', loss: 'Weight loss', gain: 'Weight gain', field: 'Your number after one year, in %',
       ask: 'Of starting weight', notNumber: 'Give a number, for example 12 or 7.5.',
       rangeLoss: 'For a loss, a number between 0 and\u00a040.', rangeGain: 'For a gain, a number between 0 and\u00a015.',
@@ -42,7 +40,7 @@
       sections: [
         ['The project', 'Trajectify is an independent health education project, based on published data. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your answer is compared with a group average, never with a person.'],
+        ['What the visualisation does not show', 'It does not predict anyone’s journey and says nothing about how well a treatment works. Your answer is compared with a group average, never with a person.'],
         ['Your number', 'It stays on your device. It is neither sent nor stored.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', window.TRJ_SCENE.figures.en],
@@ -108,7 +106,7 @@
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
-    $('prompt').innerHTML = `${S.escapeHTML(t('prompt'))} <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`;
+    $('prompt').textContent = t('prompt');
     $('entry-ways').setAttribute('aria-label', t('direction'));
     field.setAttribute('aria-label', t('field'));
     check();

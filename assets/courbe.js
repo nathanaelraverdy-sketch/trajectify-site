@@ -7,49 +7,47 @@
   const STRINGS = {
     fr: {
       metaTitle: 'Le test de la courbe - Trajectify',
-      metaDescription: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du poids. Aucune donnée de santé demandée.',
+      metaDescription: 'Découvrez les différents parcours au cours de l’année qui suit le début d’un traitement pour perdre du poids. Aucune donnée de santé demandée.',
       about: 'À propos et méthode', langSwitch: 'English version', langCode: 'EN',
       welcomeTitle: 'Et si le poids n’évoluait pas de la même façon pour tout le\u00a0monde\u00a0?',
       welcomeSignature: 'Imaginer. Découvrir. Comprendre.',
-      welcomeText: 'Explorez les différentes évolutions du poids après le début d’un médicament pour perdre du\u00a0poids.',
-      welcomeStart: 'Découvrir',
-      welcomeNote: 'Une expérience éducative.\nAucune donnée de santé demandée.',
-      prompt: 'Comment imaginez-vous que votre poids pourrait\u00a0évoluer\u00a0?',
-      promptSub: 'Imaginez que vous commencez un médicament pour perdre du\u00a0poids.',
+      welcomeText: 'Découvrez les différents parcours au cours de l’année qui suit le début d’un traitement pour perdre du\u00a0poids.',
+      welcomeStart: 'Commencer',
+      welcomeNote: 'Aucune donnée de santé demandée.',
+      prompt: 'Avec un médicament, comment imaginez\u2011vous l’évolution de votre\u00a0poids\u00a0?',
       chartLabel: 'Zone de dessin : évolution du poids, de 15 % de prise à 40 % de perte, sur un an. Partez du point, à gauche. Vous pouvez aussi indiquer un chiffre, avec le lien qui suit.',
-      start: 'Tracez la courbe que vous imaginez sur un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
+      start: 'Tracez votre courbe, du départ à un\u00a0an.', number: 'Je préfère indiquer un chiffre', startHere: 'Commencez ici', again: 'Recommencer', confirm: 'Continuer',
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       method: 'Méthode complète et sources',
       sections: [
-        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
+        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
-        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre dessin est affiché à côté de la moyenne d\'un groupe. Il n\'est jamais comparé aux courbes simulées ni rapproché du profil d\'une personne.'],
+        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d’une personne et ne dit rien de l’efficacité d’un traitement. Votre dessin est affiché à côté de la moyenne d’un groupe. Il n’est jamais comparé aux courbes simulées ni rapproché du profil d’une personne.'],
         ['Votre dessin', 'Il reste sur votre appareil.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
         ['Référence', window.TRJ_SCENE.figures.fr],
       ],
-      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
+      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n’est demandée. Elle ne remplace pas l’avis d’un professionnel de santé : n’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       close: 'Fermer',
     },
     en: {
       metaTitle: 'The curve test - Trajectify',
-      metaDescription: 'Explore the different ways weight can change after starting weight-loss medication. No health data requested.',
+      metaDescription: 'Discover the different journeys over the year after starting weight-loss treatment. No health data requested.',
       about: 'About and method', langSwitch: 'Version française', langCode: 'FR',
       welcomeTitle: 'What if weight didn’t change the same way for\u00a0everyone?',
       welcomeSignature: 'Imagine. Discover. Understand.',
-      welcomeText: 'Explore the different ways weight can change after starting weight-\u2060loss\u00a0medication.',
-      welcomeStart: 'Discover',
-      welcomeNote: 'An educational experience.\nNo health data requested.',
-      prompt: 'How do you imagine your weight could\u00a0change?',
-      promptSub: 'Imagine starting weight-\u2060loss medication.',
+      welcomeText: 'Discover the different journeys over the year after starting weight-\u2060loss\u00a0treatment.',
+      welcomeStart: 'Start',
+      welcomeNote: 'No health data requested.',
+      prompt: 'With medication, how do you imagine your weight\u00a0changing?',
       chartLabel: 'Drawing area: weight change, from 15% gain to 40% loss, over one year. Start from the dot, on the left. You can also give a number, with the link that follows.',
-      start: 'Draw the curve you imagine over one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
+      start: 'Draw your curve, from the start to one\u00a0year.', number: 'I’d rather give a number', startHere: 'Start here', again: 'Start over', confirm: 'Continue',
       keepGoing: 'Keep drawing, up to one\u00a0year.', goOn: 'Keep going →',
       method: 'Full method and sources',
       sections: [
         ['The project', 'Trajectify is an independent health education project, based on published data. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person\'s profile.'],
+        ['What the visualisation does not show', 'It does not predict anyone’s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person’s profile.'],
         ['Your drawing', 'It stays on your device.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', window.TRJ_SCENE.figures.en],
@@ -234,7 +232,7 @@
     document.querySelectorAll('.legal-links').forEach(place => { place.innerHTML = S.legal(lang); });
     $('source-body').innerHTML = S.about(t('sections'), lang);
     S.writeAbout();
-    $('prompt').innerHTML = `${S.escapeHTML(t('prompt'))} <span class="prompt-sub">${S.escapeHTML(t('promptSub'))}</span>`;
+    $('prompt').textContent = t('prompt');
   }
 
   $('lang').addEventListener('click', () => {
@@ -247,7 +245,7 @@
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderDraw, 120); });
 
   $('welcome-curves').innerHTML = S.CURVES;
-  // The welcome screen covers the drawing until "Discover"; the logo leads back to it, and the drawing stays as it is
+  // The welcome screen covers the drawing until its button; the logo leads back to it, and the drawing stays as it is
   $('welcome-start').addEventListener('click', () => S.visit('draw'));
   document.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); S.visit('welcome'); });
   S.screens.welcome = ({ first }) => { if (!first) $('welcome-title').focus(); };
