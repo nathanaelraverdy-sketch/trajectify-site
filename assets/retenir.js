@@ -11,27 +11,27 @@ window.TRJ_RETENIR = (function () {
   // as a share of the people. One year after the START of treatment, no cause, no prediction
   const STATUS = [3.6, 6.8, 11.9];
   const statusText = {
-    fr: { title: 'Poursuite ou arrêt du\u00a0traitement', sub: 'Qu’a\u2011t\u2011on observé après un\u00a0an\u00a0?', kilos: 'Pour une personne de 100\u00a0kg, 1\u00a0% correspond à 1\u00a0kg.',
-      labels: ['Arrêt dans les 3\u00a0premiers mois', 'Arrêt entre 3 et 12\u00a0mois', 'Sans arrêt du\u00a0traitement'], unit: 'de perte de poids\u00a0moyenne',
-      found: 'Les personnes ayant arrêté leur traitement avaient, en moyenne, perdu moins de poids à un\u00a0an.',
-      cause: 'Cette observation ne prouve pas un lien de cause à effet et ne prédit pas votre résultat\u00a0individuel.',
-      doctor: 'Ne modifiez pas votre traitement sans en parler à votre\u00a0médecin.', about: 'À propos de ces résultats' },
-    en: { title: 'Continuing or stopping\u00a0treatment', sub: 'What was observed after one\u00a0year?', kilos: 'For a person weighing 100\u00a0kg, 1% is 1\u00a0kg.',
+    fr: { title: 'Poursuite ou arrêt du\u00a0traitement', sub: 'Perte de poids un\u00a0an après le début du\u00a0traitement', kilos: 'Soit {k} pour un poids de départ de\u00a0100\u00a0kg.',
+      labels: ['Arrêt dans les 3\u00a0premiers mois', 'Arrêt entre 3 et 12\u00a0mois', 'Sans arrêt du\u00a0traitement'], unit: 'perte de poids\u00a0moyenne',
+      found: 'À un\u00a0an, les personnes ayant arrêté leur traitement avaient, en moyenne, perdu moins de poids que celles l’ayant\u00a0poursuivi.',
+      cause: 'Ces résultats ne permettent ni d’établir un lien de cause à effet ni de prédire un résultat\u00a0individuel.',
+      doctor: 'Parlez toujours à votre médecin avant de modifier votre\u00a0traitement.', about: 'À propos de ces résultats' },
+    en: { title: 'Continuing or stopping\u00a0treatment', sub: 'Weight loss one\u00a0year after starting\u00a0treatment', kilos: 'Equivalent to {k} for a starting weight of\u00a0100\u00a0kg.',
       labels: ['Stopped within the first 3\u00a0months', 'Stopped between 3 and 12\u00a0months', 'Did not stop\u00a0treatment'], unit: 'average weight\u00a0loss',
-      found: 'People who had stopped treatment had, on average, lost less weight at one\u00a0year.',
-      cause: 'This observation does not prove cause and effect, and does not predict your own\u00a0result.',
-      doctor: 'Do not change your treatment without talking to your\u00a0doctor.', about: 'About these results' },
+      found: 'On average, people who stopped treatment lost less weight at one\u00a0year than those who\u00a0continued.',
+      cause: 'These findings do not establish cause and effect or predict individual\u00a0outcomes.',
+      doctor: 'Always talk to your doctor before making any changes to your\u00a0treatment.', about: 'About these results' },
   };
   // The page `why`. Two lists that must not be confused: what results varied with in the study
   // (associations, not causes), then general factors, which it did not weigh. Biology and health come before habits, so that nobody feels blamed
   const reasons = {
-    fr: { title: 'Pourquoi les résultats varient\u2011ils\u00a0?', sub: 'Plusieurs facteurs peuvent influencer l’évolution du\u00a0poids.',
-      studied: ['Ce que l’étude a\u00a0observé', [['pill', 'Le médicament et sa\u00a0dose'], ['calendar', 'La poursuite ou l’arrêt du\u00a0traitement']], 'Des associations observées, pas des liens de cause à effet\u00a0démontrés.'],
-      general: ['D’autres facteurs peuvent\u00a0intervenir', [['dna', 'Notre biologie'], ['heart', 'Notre état de\u00a0santé'], ['food', 'Notre alimentation'], ['steps', 'Notre activité\u00a0physique']], 'L’alimentation et l’activité physique n’ont pas été mesurées dans cette\u00a0étude.'],
+    fr: { title: 'Pourquoi les résultats varient\u2011ils\u00a0?', sub: 'De nombreux facteurs peuvent influencer la réponse aux traitements pour perdre du\u00a0poids.',
+      studied: ['Ce que montre l’étude', [['pill', 'Le type de médicament et sa\u00a0dose'], ['calendar', 'La poursuite ou l’arrêt du\u00a0traitement']], 'L’étude a mis en évidence des associations, sans établir de lien de cause à\u00a0effet.'],
+      general: ['D’autres facteurs peuvent également jouer un\u00a0rôle', [['dna', 'Nos particularités\u00a0biologiques'], ['heart', 'Notre état de\u00a0santé'], ['food', 'Nos habitudes\u00a0alimentaires'], ['steps', 'Notre activité\u00a0physique'], ['home', 'Nos conditions de\u00a0vie']], 'Les habitudes alimentaires et l’activité physique n’ont pas été évaluées dans cette\u00a0étude.'],
       end: 'La perte de poids ne reflète pas, à elle seule, les efforts d’une\u00a0personne.', about: 'Sources et limites de l’étude' },
-    en: { title: 'Why do results\u00a0vary?', sub: 'Several factors can influence how weight\u00a0changes.',
-      studied: ['What the study\u00a0observed', [['pill', 'The medication and its\u00a0dose'], ['calendar', 'Continuing or stopping\u00a0treatment']], 'Observed associations, not proven cause and\u00a0effect.'],
-      general: ['Other factors may play a\u00a0part', [['dna', 'Our biology'], ['heart', 'Our\u00a0health'], ['food', 'Our eating\u00a0habits'], ['steps', 'Our physical\u00a0activity']], 'Eating habits and physical activity were not measured in this\u00a0study.'],
+    en: { title: 'Why do results\u00a0vary?', sub: 'Many factors can influence how people respond to weight\u2011loss\u00a0treatment.',
+      studied: ['What the study\u00a0found', [['pill', 'The type and dose of\u00a0medication'], ['calendar', 'Continuing or stopping\u00a0treatment']], 'The study found associations, but cannot establish cause and\u00a0effect.'],
+      general: ['Other factors may also play a\u00a0role', [['dna', 'Our individual\u00a0biology'], ['heart', 'Our overall\u00a0health'], ['food', 'Our eating\u00a0habits'], ['steps', 'Our physical\u00a0activity'], ['home', 'Our life\u00a0circumstances']], 'Eating habits and physical activity were not assessed in this\u00a0study.'],
       end: 'On its own, weight loss does not reflect the effort a person puts\u00a0in.', about: 'Sources and limits of the study' },
   };
   /* Icons: Lucide (lucide.dev). ISC License. Copyright (c) 2026 Lucide Icons and Contributors.
@@ -54,6 +54,7 @@ window.TRJ_RETENIR = (function () {
     average: '<path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/>',
     pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7"/><path d="m8.5 8.5 7 7"/>',
     calendar: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 2v3"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/>',
     food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
     steps: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4"/><path d="M4 13h4"/>',
     dna: '<path d="m10 16 1.5 1.5"/><path d="m14 8-1.5-1.5"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m16.5 10.5 1 1"/><path d="m17 6-2.891-2.891"/><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="m20 9 .891.891"/><path d="M3.109 14.109 4 15"/><path d="m6.5 12.5 1 1"/><path d="m7 18 2.891 2.891"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/>',
@@ -70,28 +71,28 @@ window.TRJ_RETENIR = (function () {
   // "Understanding the average": the figure, then what it means for a made-up weight, always 100 kg. Never the reader's own weight:
   // it would read as a personal prediction
   const averageText = {
-    fr: { title: 'Comprendre la\u00a0moyenne', lead: 'Perte de poids moyenne à un\u00a0an', figure: '8,7\u00a0%', unit: 'du poids de\u00a0départ', head: 'Concrètement',
-      example: [['100\u00a0kg', 'Au départ'], ['91,3\u00a0kg', 'Après une perte de 8,7\u00a0%']], made: 'Exemple illustratif, pas une\u00a0prédiction.',
-      but: 'Une moyenne, pas un résultat\u00a0individuel.', others: 'Certaines personnes ont perdu davantage de poids, d’autres moins. La moyenne ne dit pas quel résultat vous\u00a0obtiendrez.', about: 'À propos de l’étude' },
-    en: { title: 'Understanding the\u00a0average', lead: 'Average weight loss at one\u00a0year', figure: '8.7%', unit: 'of starting\u00a0weight', head: 'In practice',
-      example: [['100\u00a0kg', 'At the start'], ['91.3\u00a0kg', 'After losing 8.7%']], made: 'An illustration, not a\u00a0prediction.',
-      but: 'An average, not an individual\u00a0result.', others: 'Some people lost more weight, others less. The average does not say which result you will\u00a0have.', about: 'About the study' },
+    fr: { title: 'Comprendre la\u00a0moyenne', lead: 'Perte de poids moyenne à un\u00a0an', figure: '8,7\u00a0%', unit: 'du poids\u00a0initial', head: 'À quoi cela correspond\u2011il en\u00a0kilos\u00a0?',
+      example: [['100\u00a0kg', 'Poids de départ'], ['91,3\u00a0kg', 'Après une perte de 8,7\u00a0%']], made: 'Un exemple, pas une\u00a0prédiction.',
+      but: 'Une moyenne n’est pas une prédiction\u00a0individuelle.', others: 'Certaines personnes ont perdu davantage de poids, d’autres moins. La moyenne seule ne permet pas de savoir combien de poids vous pourriez\u00a0perdre.', about: 'À propos de l’étude' },
+    en: { title: 'Understanding the\u00a0average', lead: 'Average weight loss at one\u00a0year', figure: '8.7%', unit: 'of starting\u00a0weight', head: 'What does this mean in\u00a0kilograms?',
+      example: [['100\u00a0kg', 'Starting weight'], ['91.3\u00a0kg', 'After an 8.7% weight loss']], made: 'An illustration, not a\u00a0prediction.',
+      but: 'An average is not a personal\u00a0prediction.', others: 'Some people lost more weight, others less. The average alone cannot tell you how much weight you might\u00a0lose.', about: 'About the study' },
   };
   // "Behind the data": where the figures come from in ten seconds, then six subjects to open, and all the method
   // in them. The results at one year and the publications have pages of their own; the texts are those of scene.js and sources.js
   const dataText = {
-    fr: { title: 'Derrière les\u00a0chiffres', sub: 'Comprendre les sources scientifiques et la construction des\u00a0simulations.',
-      study: 'L’étude de\u00a0référence', adults: '6\u00a0477\u00a0adultes', real: 'Une étude en vie réelle sur les traitements médicamenteux de l’obésité.', facts: [['1\u00a0an', 'Suivi du poids'], ['8,7\u00a0%', 'Perte de poids moyenne']], source: 'Gasoyan et\u00a0al. · Obesity · 2025',
-      seen: 'Comprendre les\u00a0visualisations', kinds: [['observed', 'Observé', 'Les résultats publiés dans l’étude.'], ['simulated', 'Simulé', 'Les 100\u00a0résultats à un an, construits à partir des statistiques publiées.'], ['illustrative', 'Illustratif', 'La forme des parcours entre le départ et un\u00a0an.']],
-      explore: 'Explorer en\u00a0détail', parts: { study: ['L’étude de référence', 'Population, traitements étudiés et résultats à un\u00a0an.'], built: ['Comment les parcours sont construits', 'Méthodologie des simulations.'], people: ['Les résultats à un\u00a0an', 'Répartition des pertes de\u00a0poids.'],
-        limits: ['Les limites scientifiques', 'Ce que ces données ne permettent pas de\u00a0conclure.'], studies: ['Les publications scientifiques', '6\u00a0références et leur\u00a0contribution.'], rights: ['Sources et droits d’utilisation', 'Transparence, licences et\u00a0indépendance.'] },
-      basis: 'Les fondements scientifiques', count: '6\u00a0publications scientifiques', given: 'Contribution à Trajectify', read: 'Consulter la publication' },
-    en: { title: 'Behind the\u00a0data', sub: 'Understand the scientific sources and how the simulations were\u00a0built.',
-      study: 'The reference\u00a0study', adults: '6,477\u00a0adults', real: 'A real-world study of medication for obesity.', facts: [['1\u00a0year', 'Weight follow-up'], ['8.7%', 'Average weight loss']], source: 'Gasoyan et\u00a0al. · Obesity · 2025',
-      seen: 'Understanding the\u00a0visualisations', kinds: [['observed', 'Observed', 'The results published in the study.'], ['simulated', 'Simulated', 'The 100\u00a0results at one year, built from the published statistics.'], ['illustrative', 'Illustrative', 'The shape of the journeys between the start and one\u00a0year.']],
-      explore: 'Explore in\u00a0detail', parts: { study: ['The reference study', 'Population, treatments studied and results at one\u00a0year.'], built: ['How the journeys are built', 'How the simulations were made.'], people: ['Results at one\u00a0year', 'How weight loss was\u00a0spread.'],
-        limits: ['The scientific limits', 'What these data do not allow us to\u00a0conclude.'], studies: ['The scientific publications', '6\u00a0references and what they\u00a0contributed.'], rights: ['Sources and rights of use', 'Transparency, licences and\u00a0independence.'] },
-      basis: 'The scientific basis', count: '6\u00a0scientific publications', given: 'What it gives Trajectify', read: 'Read the publication' },
+    fr: { title: 'Derrière les\u00a0chiffres', sub: 'Explorez les bases scientifiques de Trajectify et la façon dont les simulations ont été\u00a0créées.',
+      study: 'L’étude\u00a0principale', adults: '6\u00a0477\u00a0adultes', real: 'Une étude en vie réelle sur des médicaments pour perdre du\u00a0poids.', facts: [['1\u00a0an', 'Suivi'], ['8,7\u00a0%', 'Perte de poids moyenne']], source: 'Gasoyan et\u00a0al. · Obesity · 2025',
+      seen: 'Comprendre les\u00a0visualisations', kinds: [['observed', 'Données observées', 'Résultats rapportés dans l’étude\u00a0d’origine.'], ['simulated', 'Résultats simulés', '100\u00a0résultats simulés à un an, à partir de statistiques\u00a0publiées.'], ['illustrative', 'Trajectoires illustratives', 'Évolutions hypothétiques du poids au cours de\u00a0l’année.']],
+      explore: 'Explorer les données\u00a0scientifiques', parts: { study: ['L’étude principale', 'Qui a participé, quels traitements ont été étudiés et ce que l’étude a\u00a0montré.'], built: ['Comment les trajectoires ont été construites', 'Des statistiques publiées aux trajectoires\u00a0simulées.'], people: ['Les résultats à un\u00a0an', 'Comment la perte de poids variait d’un participant à\u00a0l’autre.'],
+        limits: ['Limites des données scientifiques', 'Ce que les données permettent ou non de\u00a0conclure.'], studies: ['Références scientifiques', 'Six études et leur contribution à\u00a0Trajectify.'], rights: ['Sources et licences d’utilisation', 'Origine des données, licences et\u00a0indépendance.'] },
+      basis: 'Références\u00a0scientifiques', count: '6\u00a0publications scientifiques', given: 'Contribution à Trajectify', read: 'Consulter la publication' },
+    en: { title: 'Behind the\u00a0data', sub: 'Explore the scientific evidence behind Trajectify and how the simulations were\u00a0created.',
+      study: 'The main\u00a0study', adults: '6,477\u00a0adults', real: 'A real-world study of weight\u2011loss\u00a0medications.', facts: [['1\u00a0year', 'Follow-up'], ['8.7%', 'Average weight loss']], source: 'Gasoyan et\u00a0al. · Obesity · 2025',
+      seen: 'Understanding the\u00a0visualisations', kinds: [['observed', 'Observed data', 'Results reported in the original\u00a0study.'], ['simulated', 'Simulated outcomes', '100\u00a0simulated one\u2011year outcomes based on published\u00a0statistics.'], ['illustrative', 'Illustrative journeys', 'Hypothetical weight changes over the course of the\u00a0year.']],
+      explore: 'Explore the\u00a0evidence', parts: { study: ['The main study', 'Who took part, which treatments were studied and what the study\u00a0found.'], built: ['How the journeys were created', 'From published statistics to simulated\u00a0journeys.'], people: ['Results at one\u00a0year', 'How weight loss varied across\u00a0participants.'],
+        limits: ['Limitations of the evidence', 'What the data can and cannot tell\u00a0us.'], studies: ['Scientific references', 'Six studies and their contribution to\u00a0Trajectify.'], rights: ['Sources and licensing', 'Data sources, licensing and\u00a0independence.'] },
+      basis: 'Scientific\u00a0references', count: '6\u00a0scientific publications', given: 'What it gives Trajectify', read: 'Read the publication' },
   };
   // The space "Going further", away from the path: five independent subjects, in any order, from the results to the data. It holds all the science
   // that the path leaves out: simple in front, rich behind
@@ -119,7 +120,7 @@ window.TRJ_RETENIR = (function () {
       means: 'La moyenne ne suffit pas à juger du résultat d’un traitement pour une\u00a0personne.', two: ['Deux personnes ont le même poids de\u00a0départ.', '100\u00a0kg\u00a0chacune', '2\u00a0kg', '16\u00a0kg', 'perdus', 'Perte de poids\u00a0moyenne', '9\u00a0kg', 'Pourtant, aucune des deux personnes n’a perdu\u00a09\u00a0kg.', 'Exemple fictif'],
       shown: 'Parcours simulés à titre\u00a0illustratif.', dot: 'Moyenne de\u00a0l’étude', keep: ['Une moyenne décrit un\u00a0groupe.', 'Elle ne prédit pas votre résultat\u00a0individuel.'],
       again: 'Recommencer', more: 'Aller plus loin' },
-    en: { back: 'Back', toMenu: 'Back to the menu', toData: 'Back to the data', toEnd: 'Back to the summary',
+    en: { back: 'Back', toMenu: 'Back to menu', toData: 'Back to the data', toEnd: 'Back to the summary',
       after: 'A real-\u2060world study of 6,477\u00a0adults', real: 'What happens in real\u00a0life?', loss: ['average weight loss at one\u00a0year,', 'or {k} for a person weighing\u00a0100\u00a0kg.', 'Treatment continued or\u00a0stopped.'], ask: 'But what lies behind this\u00a0average?', discover: 'Explore the journeys', from: 'from 100\u00a0kg at the start', scale: 'Weight of a fictional person weighing 100 kg', study: 'About the study',
       names: ['Six different\u00a0journeys', 'The same average can hide very different individual\u00a0outcomes.'], replay: 'Replay',
       sum: ['One average.', 'Many journeys.'],
@@ -138,13 +139,13 @@ window.TRJ_RETENIR = (function () {
   // the sums of the groups of the engine
   const GROUPS = window.TRJ_COURBE.GROUPS, LEVELS = [5, 10, 15, 20], REACHED = LEVELS.map((_, i) => GROUPS.slice(i + 1).reduce((a, b) => a + b));
   const peopleText = {
-    fr: { title: 'Les résultats à un\u00a0an', of: 'personnes sur\u00a0100', said: 'avaient perdu au moins {v} de leur poids de\u00a0départ.', kilos: 'Soit au moins {k} pour une personne de\u00a0100\u00a0kg.', rest: 'Les autres avaient perdu moins de\u00a0{v}, gardé un poids stable ou pris du\u00a0poids.',
-      ask: 'Explorer les niveaux de perte de poids', least: 'Au moins {v}', note: 'Résultats de l’étude, ramenés à 100\u00a0personnes. Aucun niveau n’est un\u00a0objectif.', about: 'À propos de ces résultats',
-      whole: 'Voir la répartition complète', axis: 'Nombre de personnes sur\u00a0100, selon leur perte de\u00a0poids.', star: '*Inclut le poids stable et la prise de\u00a0poids.',
+    fr: { title: 'Les résultats à un\u00a0an', of: 'personnes sur\u00a0100', said: 'ont perdu au moins {v} de leur poids\u00a0initial.', kilos: 'Soit au moins {k} pour une personne pesant 100\u00a0kg au\u00a0départ.', rest: 'Les {n}\u00a0autres ont perdu moins de\u00a0{v}, ont conservé leur poids ou ont pris du\u00a0poids.',
+      ask: 'Explorez différents niveaux de perte de\u00a0poids', least: 'Au moins {v}', equal: 'Équivalents en kilos pour un poids de départ de\u00a0100\u00a0kg.', note: 'Résultats de l’étude, ramenés à 100\u00a0personnes. Ces chiffres ne sont pas des objectifs\u00a0personnels.', about: 'À propos de ces résultats',
+      whole: 'Voir la répartition complète', axis: 'Nombre de personnes sur\u00a0100 dans chaque tranche de perte de\u00a0poids.', star: '*Inclut les personnes ayant conservé leur poids ou pris du\u00a0poids.',
       ranges: ['Moins de 5\u00a0%*', '5–10\u00a0%', '10–15\u00a0%', '15–20\u00a0%', '20\u00a0% et\u00a0plus'], read: ['Moins de 5\u00a0%', 'De 5 à 10\u00a0%', 'De 10 à 15\u00a0%', 'De 15 à 20\u00a0%', '20\u00a0% et plus'] },
-    en: { title: 'Results at one\u00a0year', of: 'people in\u00a0100', said: 'had lost at least {v} of their starting\u00a0weight.', kilos: 'That is at least {k} for a person weighing\u00a0100\u00a0kg.', rest: 'The others had lost less than\u00a0{v}, kept a stable weight or gained\u00a0weight.',
-      ask: 'Explore the levels of weight loss', least: 'At least {v}', note: 'Study results, scaled to 100\u00a0people. No level is a\u00a0target.', about: 'About these results',
-      whole: 'See the full spread', axis: 'Number of people out of\u00a0100, by weight\u00a0loss.', star: '*Includes stable weight and weight\u00a0gain.',
+    en: { title: 'Results at one\u00a0year', of: 'out of 100\u00a0people', said: 'lost at least {v} of their starting\u00a0weight.', kilos: 'That’s at least {k} for someone starting at\u00a0100\u00a0kg.', rest: 'The remaining {n} lost less than\u00a0{v}, maintained their weight or gained\u00a0weight.',
+      ask: 'Explore different levels of weight\u00a0loss', least: 'At least {v}', equal: 'Kilogram equivalents for a starting weight of\u00a0100\u00a0kg.', note: 'Study results expressed per 100\u00a0people. These figures are not personal\u00a0targets.', about: 'About these results',
+      whole: 'See the full distribution', axis: 'Number of people out of\u00a0100 in each weight\u2011loss\u00a0range.', star: '*Includes people who maintained or gained\u00a0weight.',
       ranges: ['Under 5%*', '5–10%', '10–15%', '15–20%', '20%+'], read: ['Under 5%', '5 to 10%', '10 to 15%', '15 to 20%', '20% or more'] },
   };
   // One chart in four steps. The scale, the axes and the average never move: a step only adds to
@@ -288,12 +289,12 @@ window.TRJ_RETENIR = (function () {
         <p class="spoken paths-said" aria-live="polite"></p>`;
     },
     people(lang) {
-      const { title, ask, least, note, about, whole, axis, star, ranges, read } = peopleText[lang];
+      const { title, ask, least, equal, note, about, whole, axis, star, ranges, read } = peopleText[lang];
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2><div class="people-said" aria-live="polite"></div>
         <div class="people-shapes" aria-hidden="true">${'<i></i>'.repeat(100)}</div><p class="people-rest"></p>
         <p class="people-ask" id="people-question">${escapeHTML(ask)}</p>
-        <div class="levels" role="group" aria-labelledby="people-question">${LEVELS.map((v, i) => `<button type="button" class="level" data-level="${i}" aria-label="${escapeHTML(least.replace('{v}', S.loss(v)))}">${S.loss(v)}</button>`).join('')}</div>
-        <p class="people-note">${escapeHTML(note)}</p>
+        <div class="levels" role="group" aria-labelledby="people-question">${LEVELS.map((v, i) => `<button type="button" class="level" data-level="${i}" aria-label="${escapeHTML(`${least.replace('{v}', S.loss(v))}, ${v}\u00a0kg`)}">${S.loss(v)} <small>${v}\u00a0kg</small></button>`).join('')}</div>
+        <p class="people-note">${sentences([equal, note])}</p>
         <details class="people-whole"><summary>${escapeHTML(whole)}${icon('down')}</summary>
           <ul class="people-chart" role="list">${GROUPS.map((n, i) => `<li style="--n:${n}"><b>${n}</b><i aria-hidden="true"></i><span aria-hidden="true">${escapeHTML(ranges[i])}</span><span class="spoken">${escapeHTML(read[i])}</span></li>`).join('')}</ul>
           <p class="people-star"><span>${escapeHTML(axis)}</span> ${escapeHTML(star)}</p></details>
@@ -326,7 +327,7 @@ window.TRJ_RETENIR = (function () {
     status(lang) {
       const { title, sub, kilos, labels, unit, found, cause, doctor, about } = statusText[lang];
       return `<h2 tabindex="-1">${escapeHTML(title)}</h2><p>${escapeHTML(sub)}</p>
-        <p class="small">${escapeHTML(kilos)}</p><div role="list">${STATUS.map((v, i) => `<div class="tile average-of" role="listitem"><p>${escapeHTML(labels[i])}</p><p class="plain"><strong>${v.toLocaleString(lang)}${lang === 'fr' ? '\u00a0' : ''}%</strong> <span>${escapeHTML(unit)}</span></p></div>`).join('')}</div>
+        <div role="list">${STATUS.map((v, i) => `<div class="tile average-of" role="listitem"><p>${escapeHTML(labels[i])}</p><p class="plain"><strong>${v.toLocaleString(lang)}${lang === 'fr' ? '\u00a0' : ''}%</strong> <span>${escapeHTML(unit)}</span></p><p>${escapeHTML(kilos.replace('{k}', `${v.toLocaleString(lang)}\u00a0kg`))}</p></div>`).join('')}</div>
         <p class="said">${escapeHTML(found)}</p><p>${escapeHTML(cause)}</p><p>${escapeHTML(doctor)}</p>${aboutRow('status', about)}`;
     },
     data(lang) {
@@ -429,7 +430,7 @@ window.TRJ_RETENIR = (function () {
     status.querySelectorAll('.level').forEach((choice, i) => choice.setAttribute('aria-pressed', String(i === level)));
     status.querySelectorAll('.people-shapes i').forEach((shape, i) => shape.classList.toggle('counted', i < REACHED[level]));
     status.querySelector('.people-said').innerHTML = `<p class="people-figure"><b>${REACHED[level]}</b> ${escapeHTML(words.of)}</p> <p>${escapeHTML(words.said).replace('{v}', v)}</p> <p>${escapeHTML(words.kilos).replace('{k}', `${LEVELS[level]}\u00a0kg`)}</p>`;
-    status.querySelector('.people-rest').textContent = words.rest.replace('{v}', v);
+    status.querySelector('.people-rest').textContent = words.rest.replace('{n}', 100 - REACHED[level]).replace('{v}', v);
   }
 
   // The next step of the chart, always on a press of "Continue". The words change first, on a soft ground that fades, while the chart
