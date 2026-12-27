@@ -70,7 +70,6 @@
 .own .name { fill: var(--own); }
 .paths-chart .tie { fill: none; stroke: var(--logo); stroke-width: 1; }
 .paths-chart .own .tie { stroke: var(--own); }
-.paths-chart .own { transition: opacity .9s ease-in-out, visibility 0s .9s; }
 .status.paths.step-1 .own { transition: opacity .5s; }
 .status.paths:not(.step-1) .own { opacity: 0; visibility: hidden; transition: opacity .8s 1.2s ease-in-out, visibility 0s 2s; }
 .paths-chart .others path { fill: none; stroke: var(--sim-strong); stroke-width: 1; opacity: .38; }
@@ -202,7 +201,7 @@
 .status .example p { margin: 0; font-size: 1rem; line-height: 1.3; }
 .status .example p strong { font-size: 1.125rem; font-weight: 600; color: var(--primary); }
 .example-people { display: grid; grid-template-columns: 1fr 1fr; max-width: 360px; margin: 16px auto 0; }
-.example-person { display: grid; justify-items: center; font-size: .9375rem; line-height: 1.25; color: var(--muted); }
+.example-person { display: grid; justify-items: center; }
 .example-person .icon { width: 32px; height: 32px; margin-bottom: 4px; color: var(--sim-strong); }
 .status .example b { font-size: min(2.125rem, 46px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--primary); }
 .example-brace { display: block; overflow: visible; width: 50%; max-width: 180px; height: 30px; margin: 10px auto 6px; fill: none; stroke: var(--sim-strong); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -220,7 +219,7 @@
 /* Phone held sideways: the message beside its example */
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) {
   .status.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; align-content: safe center; column-gap: 24px; } .status.two > * { margin: 0; }
-  .example { padding-block: 8px; } .example-people { margin-top: 2px; } .example-person { font-size: .875rem; } .example-person .icon { display: none; } .example-brace { height: 18px; margin-block: 2px; }
+  .example { padding-block: 8px; } .example-people { margin-top: 2px; } .example-person .icon { display: none; } .example-brace { height: 18px; margin-block: 2px; }
   .status .example b { font-size: min(1.5rem, 36px); } .status .example .example-average { margin-bottom: 2px; } .status .example .example-average b { font-size: min(1.75rem, 42px); }
 }
 @media (max-height: 600px) and (orientation: portrait) { .status.people.below { -webkit-mask-image: none; mask-image: none; } }

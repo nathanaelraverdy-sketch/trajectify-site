@@ -20,14 +20,14 @@
       keepGoing: 'Continuez votre courbe jusqu’à un\u00a0an.', goOn: 'Continuez →',
       method: 'Méthode complète et sources',
       sections: [
-        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d\'un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
+        ['Le projet', 'Trajectify est un projet indépendant d\'éducation en santé, fondé sur des données publiées. Il explore de nouvelles façons de montrer la variabilité des résultats d’un traitement, avec des visualisations interactives. Prototype éducatif gratuit et non commercial : aucune prédiction individuelle, aucun avis médical.'],
         ...window.TRJ_SCENE.study.fr,
-        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d\'une personne et ne dit rien de l\'efficacité d\'un traitement. Votre dessin est affiché à côté de la moyenne d\'un groupe. Il n\'est jamais comparé aux courbes simulées ni rapproché du profil d\'une personne.'],
+        ['Ce que la visualisation ne montre pas', 'Elle ne prédit pas le parcours d’une personne et ne dit rien de l’efficacité d’un traitement. Votre dessin est affiché à côté de la moyenne d’un groupe. Il n’est jamais comparé aux courbes simulées ni rapproché du profil d’une personne.'],
         ['Votre dessin', 'Il reste sur votre appareil.'],
         ['Mesure', 'Variation du poids en pourcentage par rapport au poids de départ, de 0 à 12 mois.'],
         ['Référence', window.TRJ_SCENE.figures.fr],
       ],
-      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n\'est demandée. Elle ne remplace pas l\'avis d\'un professionnel de santé : n\'arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
+      footerNote: 'Cette visualisation n\'évalue ni une personne ni un traitement. Aucune donnée de santé n’est demandée. Elle ne remplace pas l’avis d’un professionnel de santé : n’arrêtez pas et ne modifiez pas votre traitement sans en parler à votre médecin.',
       close: 'Fermer',
     },
     en: {
@@ -47,7 +47,7 @@
       sections: [
         ['The project', 'Trajectify is an independent health education project, based on published data. It explores new ways to show how treatment outcomes vary, through interactive visualisations. Free, non-commercial educational prototype: no individual predictions, no medical advice.'],
         ...window.TRJ_SCENE.study.en,
-        ['What the visualisation does not show', 'It does not predict anyone\'s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person\'s profile.'],
+        ['What the visualisation does not show', 'It does not predict anyone’s journey and says nothing about how well a treatment works. Your drawing is shown beside a group average. It is never compared with the simulated curves or matched with a person’s profile.'],
         ['Your drawing', 'It stays on your device.'],
         ['Measure', 'Weight change as a percentage of starting weight, from 0 to 12 months.'],
         ['Reference', window.TRJ_SCENE.figures.en],
