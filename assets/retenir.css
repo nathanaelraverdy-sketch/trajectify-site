@@ -41,7 +41,7 @@
   .status li span { font-size: .875rem; }
 }
 .explore { text-align: center; }
-/* The average, then six example journeys, then all 100, on one chart (steps 1 to 4, retenir.js): the title and the study stay, the words under it
+/* The average, then six example journeys, then all 100, on one chart (steps 1 to 3, retenir.js): the title and the study stay, the words under it
    take each other's place in one cell, the chart does not move */
 .status.paths, .status.people { justify-content: flex-start; }
 .status.paths h2 { font-size: var(--title); text-align: center; text-wrap: balance; }
@@ -54,17 +54,17 @@
 .paths-words p { grid-area: 1 / 1; }
 .paths-words > div + div { align-items: start; }
 .paths [class*="on-"] { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
-.step-1 .on-1, .step-2 .on-2, .step-3 .on-3, .step-4 .on-4 { opacity: 1; visibility: visible; transition: opacity .5s .3s; }   /* once the words of the step before are gone */
+.step-1 .on-1, .step-2 .on-2, .step-3 .on-3 { opacity: 1; visibility: visible; transition: opacity .5s .3s; }   /* once the words of the step before are gone */
 .still [class*="on-"] { transition: none; }
 .arrive.step-1 .on-1 { animation: fadein .5s .9s ease-out backwards; }   /* with the point it names */
 .status .paths-text { margin-top: 4px; font-size: .9375rem; text-align: center; }
 .status .paths-name { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; color: var(--primary); }
 .learn-link.about-study, .learn-link.replay { gap: 6px; font-size: .875rem; color: var(--muted); text-decoration: none; }
 .learn-link.about-study .icon, .replay .icon { width: 16px; height: 16px; }
-.paths-name small { display: block; white-space: normal; text-wrap: balance; margin-bottom: 6px; font-size: .8125rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.status .paths-base { margin: 6px 0 0; font-size: .8125rem; line-height: 1.3; text-wrap: balance; }   /* what 91.3 kg stands for: under the six journeys and the hundred, at the same place */
 .status .paths-note, .status .paths-count { margin: 3px 0 0; font-size: .875rem; line-height: 1.3; text-wrap: balance; }
 .paths-chart .name { font-size: 13.5px; font-weight: 600; fill: var(--logo); }
-.paths-chart .small { font-size: 12.5px; }
+.paths-chart .small { font-size: 13px; }
 .paths-chart .figure { font-weight: 700; letter-spacing: -.02em; }
 .own .name { fill: var(--own); }
 .paths-chart .tie { fill: none; stroke: var(--logo); stroke-width: 1; }
@@ -78,8 +78,8 @@
 .path path { fill: none; stroke: var(--sim-first); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: path-draw .8s var(--at) ease-in-out both; }
 .path circle { fill: var(--sim-first); transform-box: fill-box; transform-origin: center; }
 /* The six help to understand; once the 94 others come they thin out among them, and none counts more than another */
-.step-3 .path path, .step-4 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .68; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; transition-delay: 1.2s; }
-.step-3 .path circle, .step-4 .path circle { fill: var(--sim-strong); transform: scale(.65); transition: transform 3.5s ease-in-out, fill 3.5s; transition-delay: 1.2s; }
+.step-3 .path path { stroke: var(--sim-strong); stroke-width: 1.7; stroke-opacity: .68; transition: stroke-width 3.5s ease-in-out, stroke 3.5s, stroke-opacity 3.5s; transition-delay: 1.2s; }
+.step-3 .path circle { fill: var(--sim-strong); transform: scale(.65); transition: transform 3.5s ease-in-out, fill 3.5s; transition-delay: 1.2s; }
 .still.paths .path path, .still.paths .path circle { transition: none; }
 .path > g { animation: fadein .4s calc(var(--at) + .6s) ease-out both; }
 .still .path path, .still .path > g, .still .others path, .path.drawn path, .path.drawn > g, .others .drawn { animation: none; }
@@ -147,7 +147,7 @@
   .chart.paths-chart { grid-area: 2 / 2 / 4 / 3; align-self: start; min-height: 0; height: clamp(141px, 100dvh - 196px, 190px); margin: 8px 0 0; }
   .status .paths-name { font-size: .9375rem; }
 }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .status .paths-text { font-size: .8125rem; line-height: 1.25; } .status .paths-note, .status .paths-count { font-size: .75rem; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .status .paths-text { font-size: .8125rem; line-height: 1.25; } .status .paths-note, .status .paths-count { font-size: .8125rem; } }
 @media (max-width: 359px) { .remember .next .main { padding: 0 8px; font-size: .9375rem; } }
 /* 100 people at one year: one figure, one sentence, 100 shapes, four levels. All the shapes are full, in two blues: none is empty */
 .status.people h2 { font-size: min(1.625rem, 39px); text-align: center; }
@@ -350,7 +350,9 @@ summary.row .icon:last-child { transition: transform .25s; }
 .paths-head { text-align: center; }
 .learn-link.paths-text { margin: -6px 0 -8px; font-size: .9375rem; }
 .paths-feet > div { grid-area: 1 / 1; align-self: start; }
-.paths-feet .replay { min-height: 40px; margin: 2px auto 0; }
+/* "Replay" sits beside the top of the chart, where no line passes */
+.learn-link.replay { z-index: 1; align-self: flex-end; height: 44px; margin: 10px -8px -54px 0; padding: 0 8px; }
+.large .learn-link.replay { margin-block: 0; }
 .paths-card > div { padding: 14px 16px; border-radius: 20px; background: var(--surface); }
 .status .paths-card p { margin: 0; font-size: .9375rem; line-height: 1.3; }
 .status .paths-card p:nth-child(4) { font-size: .8125rem; color: var(--muted); }
@@ -363,24 +365,13 @@ summary.row .icon:last-child { transition: transform .25s; }
   .status .paths-card p { font-size: .875rem; line-height: 1.25; }
   .status .paths-card .paths-ask { margin-top: 8px; font-size: .9375rem; }
 }
-@media (max-height: 580px) and (orientation: portrait) { .learn-link.paths-text { margin: -9px 0 -11px; font-size: .8438rem; } .chart.paths-chart { min-height: 160px; margin-top: 4px; } .paths-feet .replay { min-height: 34px; margin-top: 0; } }
-@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { margin: -4px 0; justify-self: center; } .paths-card { padding: 0; } .status .paths-card .paths-loss { font-size: 1.25rem; } .status .paths-card p { font-size: .8125rem; } .status .paths-card p:nth-child(4) { font-size: .75rem; } .status .paths-card .paths-ask { margin-top: 6px; font-size: .8125rem; } .paths-feet .replay { min-height: 32px; } }
+@media (max-height: 580px) and (orientation: portrait) { .learn-link.paths-text { margin: -9px 0 -11px; font-size: .8438rem; } .chart.paths-chart { min-height: 160px; margin-top: 4px; } }
+@media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { margin: -4px 0; justify-self: center; } .paths-card { padding: 0; } .status .paths-card .paths-loss { font-size: 1.25rem; } .status .paths-card p { font-size: .8125rem; } .status .paths-card p:nth-child(4) { font-size: .8125rem; } .status .paths-card .paths-ask { margin-top: 6px; font-size: .8125rem; } .learn-link.replay { grid-area: 2 / 2; align-self: start; justify-self: end; margin-block: 0; } .large .learn-link.replay { grid-area: 4 / 1; justify-self: center; } }
 @media (max-height: 480px) and (orientation: landscape) and (min-width: 480px) { .learn-link.paths-text { padding: 0; font-size: .8125rem; white-space: nowrap; } .large .learn-link.paths-text { margin: 0; white-space: normal; } .large .status.paths { grid-template-rows: auto max-content auto 1fr; } }
 .paths-feet > div { display: grid; }
 .paths-words { padding: 4px 2px; border-radius: 12px; }
 .status .people-said p + p + p { font-size: .875rem; color: var(--muted); }
 @media (max-width: 379px) { :root:not(.large) .learn-link.paths-text { padding-inline: 0; font-size: .875rem; white-space: nowrap; } }
 @media (max-width: 359px) { :root:not(.large) .learn-link.paths-text { font-size: .8125rem; } }
-/* The chart keeps the most room: "Watch again" takes lines that its step leaves empty, and the shortest phones leave out the reminder of the step before */
-@media (max-width: 480px) { :root:not(.large) .paths-feet .replay { margin-top: -38px; } }
-@media (max-height: 660px) and (orientation: portrait) { .paths-name small { display: none; } }
-/* Step 4: the lines stay where they are and pale a little, as the message comes in, larger. It has the whole cell to itself */
-.paths-words { display: grid; } .paths-words > div { grid-area: 1 / 1; } .paths-words > div + div { grid-row: 2; } .paths-words > .paths-kept { display: block; grid-row: 1 / 3; align-self: start; }
-.paths-kept .sentence { display: block; } .status .paths-kept .paths-name { font-size: 1.125rem; }
-.paths-chart :is(.six, .others) { transition: opacity 1s; }
-.step-4 .paths-chart :is(.six, .others) { opacity: .5; }
-.step-4 .paths-kept { transition: opacity 1s .4s; }
-@media (max-width: 379px) { .status .paths-kept .paths-name { font-size: 1rem; } }
-@media (prefers-reduced-motion: reduce) { .paths-chart :is(.six, .others) { transition: none; } }
-@media (min-width: 360px) { .status .paths-kept small { display: block; } }
+.paths-words { display: grid; }
 .row .icon:has(> circle[r="5"]:only-child) { color: var(--logo); }   /* observed: the point of the average, as in the path */

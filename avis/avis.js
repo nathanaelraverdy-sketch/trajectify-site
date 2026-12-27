@@ -9,41 +9,42 @@ window.TRJ_AVIS = (function () {
   const STRINGS = {
     fr: {
       title: 'Votre expérience',
-      intro: 'Votre avis nous aide à améliorer\u00a0Trajectify.',
+      intro: '3\u00a0questions facultatives\u00a0· Environ 1\u00a0minute',
       questions: ['Qu’est\u2011ce qui vous a le plus\u00a0marqué\u00a0?',
         'Cette expérience a\u2011t\u2011elle changé votre façon de voir les résultats des traitements pour perdre du\u00a0poids\u00a0?',
         'Que pourrions\u2011nous rendre plus clair ou plus intéressant\u00a0?'],
       choices: ['Oui, beaucoup', 'Oui, un peu', 'Non, pas vraiment', 'Non, pas du tout'],
-      free: 'Toutes les questions sont\u00a0facultatives.', hint: 'N’indiquez aucune information personnelle ou\u00a0médicale.', write: ['Avec vos propres mots…', null, 'Vos suggestions…'],
-      auto: 'Aucune réponse n’est transmise automatiquement.', close: 'Fermer', thanks: 'Merci pour votre avis',
-      who: 'Vous choisissez à qui envoyer vos réponses.',
+      hint: 'N’indiquez aucune information personnelle ou\u00a0médicale. Rien n’est envoyé\u00a0automatiquement.', write: ['Quelques mots…', null, 'Votre suggestion…'],
+      close: 'Fermer', thanks: 'Merci pour votre avis',
+      who: 'Vous choisissez de les envoyer ou non, et à\u00a0qui.',
       use: 'L’équipe Trajectify utilise celles qu’elle reçoit pour améliorer l’expérience et les supprime au plus tard le 31\u00a0mars\u00a02027.',
       warn: ['Vos réponses n’ont peut\u2011être pas encore été\u00a0envoyées.', 'Si vous recommencez, elles seront\u00a0effacées.', 'Si vous quittez cette page, elles seront\u00a0effacées.'],
       keep: 'Envoyer mes réponses', erase: ['Recommencer et effacer', 'Quitter et effacer'],
       whatsapp: 'Envoyer par WhatsApp', begin: 'Mes réponses Trajectify\u00a0:', meta: '«\u00a0Envoyer par WhatsApp\u00a0» transmet le texte à WhatsApp (Meta) dès que vous touchez ce\u00a0bouton.',
       opened: ['WhatsApp s’ouvre avec vos réponses.', 'Choisissez à qui les envoyer, puis envoyez le message. Si WhatsApp ne s’ouvre pas, copiez vos réponses et collez\u2011les dans un message ou un e\u2011mail.'],
       long: ['Votre texte est long\u00a0: il est copié.', 'Dans WhatsApp, choisissez à qui l’envoyer, puis collez\u2011le dans le message. Si WhatsApp ne s’ouvre pas, collez\u2011le dans un autre message ou un e\u2011mail.'],
-      invite: ['Aidez\u2011nous à améliorer Trajectify', 'Votre avis nous\u00a0intéresse.', '3\u00a0questions\u00a0· Facultatif', 'Donner mon avis'],
+      invite: ['Votre avis nous\u00a0intéresse', '3\u00a0questions facultatives\u00a0· Environ 1\u00a0minute', 'Donner mon avis'],
       to: 'Vous pouvez partager vos réponses avec la personne qui vous a fait découvrir\u00a0Trajectify.',
+      others: 'Autres façons de partager', how: 'Utilisation de vos réponses',
       share: 'Partager mes réponses', copy: 'Copier mes réponses',
       learned: 'Partie facultative («\u00a0Aller plus loin\u00a0») ouverte avant de donner votre avis', yes: 'oui', unread: 'oui, aucune rubrique lue', no: 'non',
       includes: 'Le texte indique aussi la version du site et du test, et les rubriques facultatives ouvertes avant de donner votre avis.',
-      view: 'Relire mes réponses',
+      view: 'Le texte partagé\u00a0:',
       copied: 'Réponses copiées.', paste: 'Collez\u2011les maintenant dans un message ou un e\u2011mail à la personne qui vous a fait découvrir\u00a0Trajectify.',
       shared: 'Vérifiez que votre avis est bien parti dans l’application que vous avez choisie.',
       select: 'La copie n’a pas fonctionné\u00a0: le texte est sélectionné, copiez-le à la main.',
       none: '(pas de réponse)',
-      version: 'version 5.9.14 du 27 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
+      version: 'version 5.9.15 du 27 décembre 2026', test: 'lien de test', open: 'site public', curve: 'dessin', number: 'chiffre',
     },
     en: {
       title: 'Your experience',
-      intro: 'Your feedback helps us improve\u00a0Trajectify.',
-      questions: ['What stood out to you\u00a0most?',
-        'Has this experience changed how you view the results of weight\u2011loss\u00a0treatments?',
-        'What could we make clearer or more\u00a0interesting?'],
+      intro: '3\u00a0optional questions\u00a0· About 1\u00a0minute',
+      questions: ['What struck you\u00a0most?',
+        'Has this experience changed the way you see the results of weight\u2011loss\u00a0treatment?',
+        'What could we have made clearer or more\u00a0interesting?'],
       choices: ['Yes, a lot', 'Yes, a little', 'No, not really', 'No, not at all'],
-      free: 'All questions are\u00a0optional.', hint: 'Please do not include any personal or medical\u00a0information.', write: ['In your own words…', null, 'Your suggestions…'],
-      auto: 'Your answers are not sent automatically.', close: 'Close', thanks: 'Thank you for your feedback',
+      hint: 'Please do not include personal or medical information. Nothing is sent\u00a0automatically.', write: ['A few words…', null, 'Your suggestion…'],
+      close: 'Close', thanks: 'Thank you for your feedback',
       who: 'You decide whether to share them and with\u00a0whom.',
       use: 'The Trajectify team will use any feedback it receives to improve the experience and delete it by 31\u00a0March\u00a02027.',
       warn: ['Your answers may not have been sent\u00a0yet.', 'If you start again, they will be\u00a0erased.', 'If you leave this page, they will be\u00a0erased.'],
@@ -51,17 +52,18 @@ window.TRJ_AVIS = (function () {
       whatsapp: 'Share via WhatsApp', begin: 'My Trajectify answers:', meta: 'Selecting “Share via WhatsApp” passes your answers to WhatsApp\u00a0(Meta).',
       opened: ['WhatsApp opens with your answers.', 'Choose who to send them to, then send the message. If WhatsApp does not open, copy your answers and paste them into a message or email.'],
       long: ['Your text is long, so it has been copied.', 'In WhatsApp, choose who to send it to, then paste it into the message. If WhatsApp does not open, paste it into another message or email.'],
-      invite: ['Help us improve Trajectify', 'We’d love to hear what you\u00a0think.', '3\u00a0questions\u00a0· Optional', 'Share your feedback'],
+      invite: ['We’d love your\u00a0feedback', '3\u00a0optional questions\u00a0· About 1\u00a0minute', 'Share feedback'],
       to: 'You can share your answers with the person who introduced you to\u00a0Trajectify.',
+      others: 'Other sharing options', how: 'How we use your feedback',
       share: 'Share my answers', copy: 'Copy my answers',
       learned: 'Optional part (“Explore further”) opened before giving feedback', yes: 'yes', unread: 'yes, no topic read', no: 'no',
       includes: 'The text also gives the version of the site and of the test, and the optional topics opened before giving feedback.',
-      view: 'Review my answers',
+      view: 'The shared text:',
       copied: 'Answers copied.', paste: 'Now paste them into a message or email to the person who introduced you to\u00a0Trajectify.',
       shared: 'Please check that your feedback was sent in the app you chose.',
       select: 'Copying did not work: the text is selected, copy it by hand.',
       none: '(no answer)',
-      version: 'version 5.9.14 of 27 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
+      version: 'version 5.9.15 of 27 December 2026', test: 'test link', open: 'public site', curve: 'drawing', number: 'number',
     },
   };
   const language = () => (document.documentElement.lang === 'fr' ? 'fr' : 'en');
@@ -150,15 +152,14 @@ window.TRJ_AVIS = (function () {
           ${S.questions.map((question, i) => `<div class="avis-card"><h3 id="avis-question-${i}">${esc(question)}</h3>${i === CHOICE
             ? `<div class="choices" role="group" aria-labelledby="avis-question-${i}">${S.choices.map(c => `<button type="button" class="choice" aria-pressed="false">${esc(c)}<i aria-hidden="true"></i></button>`).join('')}</div>`
             : field(i)}</div>`).join('')}
-          <p class="avis-free">${esc(S.free)}</p><p class="avis-note" id="avis-hint">${esc(S.hint)}</p>
-          <p class="avis-note">${esc(S.auto)} ${esc(S.who)}</p>
-          <p class="avis-note">${esc(S.use)} ${window.TRJ_SCENE.privacy(language())}</p>
-          <details class="send-text"><summary>${esc(S.view)}</summary><pre tabindex="0"></pre><p class="avis-note">${esc(S.includes)}</p></details>
-          <p class="avis-to">${esc(S.to)}</p>
+          <p class="avis-note" id="avis-hint">${esc(S.hint)}</p>
           <button type="button" class="act main avis-share">${native ? SHARE : ''}${esc(native ? S.share : S.copy)}</button>
-          <button type="button" class="act avis-whatsapp" aria-describedby="avis-meta">${TALK}${esc(S.whatsapp)}</button>
-          <p class="avis-note" id="avis-meta">${esc(S.meta)}</p>
-          ${native ? `<button type="button" class="act avis-copy">${esc(S.copy)}</button>` : ''}`;
+          <details class="more"${native ? '' : ' open'}><summary>${esc(S.others)}</summary>
+            <button type="button" class="act avis-whatsapp" aria-describedby="avis-meta">${TALK}${esc(S.whatsapp)}</button>
+            <p class="avis-note" id="avis-meta">${esc(S.meta)}</p>
+            ${native ? `<button type="button" class="act avis-copy">${esc(S.copy)}</button>` : ''}</details>
+          <details class="more avis-how"><summary>${esc(S.how)}</summary><p class="avis-note">${esc(S.to)} ${esc(S.who)}</p><p class="avis-note">${esc(S.use)} ${window.TRJ_SCENE.privacy(language())}</p>
+            <div class="send-text"><p class="avis-note" id="avis-text">${esc(S.view)}</p><pre tabindex="0" aria-labelledby="avis-text"></pre><p class="avis-note">${esc(S.includes)}</p></div></details>`;
         const areas = [...part.querySelectorAll('textarea')];
         S.questions.forEach((_, i) => { if (i !== CHOICE) follow(areas.shift(), i, () => { changed(); write(); }); });
         write();
@@ -309,7 +310,7 @@ window.TRJ_AVIS = (function () {
     changed();
   }
 
-  // The card of the last screen: title, sentence, what it takes, button
+  // The card of the last screen: title, what it takes, button
   const invite = () => STRINGS[language()].invite;
   return { opinion, invite, unsent, changed, given, reset };
 })();
