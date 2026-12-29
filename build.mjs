@@ -69,11 +69,14 @@ if (FEEDBACK && !problems.length) {
 }
 // pitchfest/: the jury demonstration, a frozen copy of the site with its entry page. It is published as it is, and nothing on the site leads to it.
 // Only the rules about requests to other places apply: its texts were checked when the copy was made.
-cpSync('pitchfest', 'dist/pitchfest', { recursive: true });
-for (const file of readdirSync('pitchfest', { recursive: true })) {
-  if (!/\.(html|js|css)$/.test(file)) continue;
-  const text = readFileSync(`pitchfest/${file}`, 'utf8');
-  for (const [pattern, reason] of FORBIDDEN.slice(3)) if (pattern.test(text)) problems.push(`pitchfest/${file}: ${reason}`);
+// charmhealth/: the same copy, with its own entry page, for the CharmHealth Innovation Challenge.
+for (const copy of ['pitchfest', 'charmhealth']) {
+  cpSync(copy, `dist/${copy}`, { recursive: true });
+  for (const file of readdirSync(copy, { recursive: true })) {
+    if (!/\.(html|js|css)$/.test(file)) continue;
+    const text = readFileSync(`${copy}/${file}`, 'utf8');
+    for (const [pattern, reason] of FORBIDDEN.slice(3)) if (pattern.test(text)) problems.push(`${copy}/${file}: ${reason}`);
+  }
 }
 if (problems.length) {
   rmSync('dist', { recursive: true, force: true });
@@ -81,5 +84,5 @@ if (problems.length) {
 }
 console.log(`dist/ ready: ${FILES.length} files published:`);
 for (const dest of published) console.log('  ' + dest);
-console.log('  pitchfest/ (the jury demonstration)');
+console.log('  pitchfest/ and charmhealth/ (the jury demonstrations)');
 console.log('Nothing else is published.');
