@@ -22,23 +22,35 @@
 <script src="demo/assets/theme.js"></script>
 <link rel="stylesheet" href="demo/assets/theme.css">
 <link rel="icon" href="demo/assets/trajectify-logo.svg" type="image/svg+xml">
-<link rel="preload" href="demo/assets/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="demo/assets/fonts.css">
-<link rel="stylesheet" href="entry.css">
+<link rel="preload" href="fonts/LeagueGothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SchibstedGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cover.css">
 </head>
 <body>
-<main>
-  <p class="event">CharmHealth Innovation Challenge 2027 · Interactive demonstration</p>
-  <svg class="logo" viewBox="60 120 910 780" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M626 181 A350 350 0 0 0 181 626" stroke-width="48"/><path d="M856 576 A350 350 0 0 1 282 776" stroke-width="48"/><path d="M122 762 C200 670 290 600 378 572 C470 585 560 560 645 450 C720 355 810 290 900 260" stroke-width="40" stroke-linecap="round"/></g><g fill="currentColor"><circle cx="122" cy="762" r="48"/><circle cx="378" cy="572" r="48"/><circle cx="645" cy="450" r="48"/><circle cx="900" cy="260" r="48"/></g></svg>
-  <h1>Trajectify</h1>
-  <p class="signature">Turning evidence into understanding.</p>
-  <h2>Experience Trajectify for yourself.</h2>
-  <p class="what">Discover a new way to understand the scientific evidence behind weight-loss treatment outcomes.</p>
-  <a class="act main" href="demo/index.html">Launch interactive demo</a>
-  <a class="act" href="film/index.html">Watch the 30-second film</a>
-  <p class="note"><span>2 to 3 minutes</span><i> · </i><span>No download</span><i> · </i><span>No registration</span></p>
-  <p class="note"><span>Educational prototype</span><i> · </i><span>No individual prediction</span></p>
-</main>
-<footer><a href="demo/legal-notice.html">Legal notice</a> · <a href="demo/privacy.html">Privacy</a></footer>
+<!-- The first screen of the demonstration itself, out of focus: it is what comes next -->
+<div class="behind" aria-hidden="true"><iframe src="demo/index.html" title="" tabindex="-1" inert></iframe></div>
+<div class="cover">
+  <header><svg class="logo" viewBox="60 120 910 780" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M626 181 A350 350 0 0 0 181 626" stroke-width="48"/><path d="M856 576 A350 350 0 0 1 282 776" stroke-width="48"/><path d="M122 762 C200 670 290 600 378 572 C470 585 560 560 645 450 C720 355 810 290 900 260" stroke-width="40" stroke-linecap="round"/></g><g fill="currentColor"><circle cx="122" cy="762" r="48"/><circle cx="378" cy="572" r="48"/><circle cx="645" cy="450" r="48"/><circle cx="900" cy="260" r="48"/></g></svg><p class="event">CharmHealth Innovation Challenge 2027 · Interactive demonstration</p></header>
+  <main>
+    <h1>Trajectify</h1>
+    <p class="signature">Turning evidence into understanding.</p>
+    <h2>Experience Trajectify for yourself.</h2>
+    <p class="what">Discover a new way to understand the scientific evidence behind weight-loss treatment outcomes.</p>
+    <div class="acts"><a class="act main" id="launch" href="demo/index.html">Launch interactive demo</a><a class="act" href="film/index.html">Watch the 30-second film</a></div>
+    <p class="note"><span>2 to 3 minutes</span><i> · </i><span>No download</span><i> · </i><span>No registration</span></p>
+    <p class="note"><span>Educational prototype</span><i> · </i><span>No individual prediction</span></p>
+  </main>
+  <footer><a href="demo/legal-notice.html">Legal notice</a> · <a href="demo/privacy.html">Privacy</a></footer>
+</div>
+<script>
+// The demonstration comes into focus before it opens. Without this script, the link works as any other
+document.getElementById('launch').addEventListener('click', function (event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  event.preventDefault();
+  document.body.classList.add('leaving');
+  setTimeout(() => { location.href = this.href; }, 480);
+});
+addEventListener('pageshow', () => document.body.classList.remove('leaving'));   // back from the demonstration
+</script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+/* The first page: the look of the demonstration, whose first screen waits behind it, out of focus */
+@font-face { font-family: 'League'; src: url(fonts/LeagueGothic.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Schib'; src: url(fonts/SchibstedGrotesk-var.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: #0b2030; }
+body { margin: 0; color: #e6f0f5; font-family: 'Schib', system-ui, sans-serif; line-height: 1.4; letter-spacing: -.005em; -webkit-font-smoothing: antialiased; }
+.behind { position: fixed; inset: 0; overflow: hidden; }
+/* Wider than the window, so that the blur has no pale edge */
+.behind iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; filter: blur(9px); transform: scale(1.04); transition: filter .48s ease-out, transform .48s ease-out; }
+.behind::after { content: ''; position: absolute; inset: 0; background: rgba(8, 26, 40, .72); transition: opacity .48s ease-out; }
+.cover { position: relative; min-height: 100vh; min-height: 100dvh; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; transition: opacity .3s ease-out;
+  padding: env(safe-area-inset-top) max(20px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.leaving .cover { opacity: 0; }
+.leaving .behind iframe { filter: none; transform: none; }
+.leaving .behind::after { opacity: 0; }
+p, h1, h2 { margin: 0; text-wrap: balance; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
+.logo { flex: none; width: 34px; height: 29px; color: #fff; }
+.event { font-size: .875rem; text-align: right; color: #cfe4ee; }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 16px; }
+h1 { font: 400 min(calc((100vw - 40px) / 3.2), 13rem)/.9 'League', 'Schib', sans-serif; text-transform: uppercase; color: #fff; }
+.signature { margin-top: 10px; font-size: 1.25rem; font-weight: 500; letter-spacing: -.02em; color: #a9d3e8; }
+h2 { margin-top: 36px; font-size: 1.625rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; color: #fff; }
+.what { margin-top: 10px; max-width: 30em; font-size: 1.0625rem; text-wrap: pretty; }
+.acts { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 14px; }
+.act { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 34px; border-radius: 99px; font-size: 1.125rem; font-weight: 600; text-align: center; text-decoration: none; color: #fff; background: rgba(255, 255, 255, .16); }
+.act:hover { background: rgba(255, 255, 255, .24); }
+.act.main { background: #fff; color: #12324a; }
+.act.main:hover, .act.main:active { background: #dcebf3; }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.note { margin-top: 4px; font-size: .9375rem; color: #cfe4ee; }
+.note span { white-space: nowrap; }
+.note i { font-style: normal; }
+footer { font-size: .875rem; color: #cfe4ee; }
+footer a { display: inline-block; padding: 13px 4px; color: inherit; }
+footer a:first-child { padding-left: 0; }
+@media (max-width: 359px) { .note span { display: block; } .note i { display: none; } }
+/* A computer: the words on the left, the next screen showing more clearly on the right */
+@media (min-width: 900px) {
+  .behind::after { background: linear-gradient(90deg, rgba(8, 26, 40, .9) 0%, rgba(8, 26, 40, .78) 42%, rgba(8, 26, 40, .18) 100%); }
+  h1 { font-size: clamp(9rem, min(23vw, 36vh), 21rem); line-height: .86; }
+  .signature { margin-top: 18px; font-size: 1.625rem; }
+  h2 { font-size: 1.75rem; }
+  .what { font-size: 1.125rem; }
+  .acts { flex-direction: row; gap: 14px; margin: 30px 0 18px; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .acts { flex-direction: row; } .act { padding-inline: 28px; } }
+/* A light device: the pale sky of the demonstration takes the blue of its water, so that the words stay readable */
+@media (prefers-color-scheme: light) {
+  .behind::after { background: linear-gradient(90deg, #10405e, #17506f); mix-blend-mode: multiply; }
+}
+@media (prefers-color-scheme: light) and (min-width: 900px) { .behind::after { background: linear-gradient(90deg, #0f3a55 0%, #15496a 45%, #2a7099 100%); } }
+/* Low windows and phones held sideways */
+@media (max-height: 720px) { h2 { margin-top: 20px; } .acts { margin: 18px 0 10px; } .act { min-height: 50px; } header { min-height: 52px; } .signature { margin-top: 10px; } }
+@media (max-width: 899px) and (max-height: 720px) { h1 { font-size: min(calc((100vw - 40px) / 3.2), 6.5rem); } }
+@media (prefers-reduced-motion: reduce) { .behind *, .behind::after, .cover { transition: none; } }
+@media (forced-colors: active) { .behind { display: none; } .act { border: 1px solid ButtonText; } }
+@media print { .behind { display: none; } }
