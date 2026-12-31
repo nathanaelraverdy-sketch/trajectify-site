@@ -133,6 +133,22 @@ body,#fond :is(button,[role=button],summary,label,svg){-webkit-user-select:none;
 .signature{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 20px Schib;cursor:pointer}.signature svg{width:40px;height:auto}
 #app .top{visibility:hidden}.barre{flex:none;height:62px}.fond .noye .rond{color:var(--ink)}.fond .encore{margin:0 auto 0 18px;white-space:nowrap}.fond .rond{flex:none}
 @media(max-width:759px){.nav{--bn:24px;height:50px;padding-top:4px}.signature{font-size:18px;gap:10px}.signature svg{width:34px}.barre{height:50px}.fond .etapes{gap:12px}.fond .encore{margin-left:0;font-size:15px}.fond .encore~.bouton{padding-left:16px;padding-right:16px;font-size:16px}}@media(max-width:350px){.fond .etapes{gap:8px}.fond .encore{font-size:13px}.fond .encore~.bouton{padding-left:9px;padding-right:9px;font-size:14px}}@media(max-height:480px){.nav,.barre{height:46px}.nav{padding-top:0}}
+/* Les icônes : chacune bouge un instant quand elle arrive, quand on la survole ou qu'on la touche */
+.mer .houle{overflow:visible}
+.ic,.ic *{transform-box:fill-box;transform-origin:center}.ic{overflow:visible}.ic .sillage,.ic .rond-eau{opacity:0}.liste .ic{animation:flotter 5s ease-in-out infinite}.liste li:nth-child(2) .ic{animation-delay:-1.6s}.liste li:nth-child(3) .ic{animation-delay:-3.2s}.liste li:nth-child(4) .ic{animation-delay:-4.3s}@keyframes flotter{50%{translate:0 -2.5px;rotate:2deg}}
+.joue .i-next path{animation:barque 1.1s ease-in-out}.joue .i-next .sillage{animation:sillage 1.1s ease-out;stroke-dasharray:1}@keyframes barque{25%{transform:translate(3px,-2px) rotate(-9deg)}50%{transform:translate(5px,1px) rotate(7deg)}75%{transform:translate(2px,-.5px) rotate(-3deg)}}@keyframes sillage{0%{opacity:0;stroke-dashoffset:1}25%{opacity:.8}60%{opacity:.7;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-1}}
+.joue .i-pill path{animation:roulis 1.3s ease-in-out;transform-box:view-box}@keyframes roulis{20%{transform:translateY(-2px) rotate(-20deg)}45%{transform:translateY(1px) rotate(15deg)}70%{transform:rotate(-8deg)}}
+.joue .i-dna path{animation:helice 1.3s ease-in-out;transform-box:view-box}@keyframes helice{50%{transform:rotate(45deg) scaleX(-1) rotate(-45deg)}}
+.joue .i-heart path:first-child{animation:battre 1.3s ease-in-out}.joue .i-heart path:last-child{animation:tracer 1.3s ease-in-out;stroke-dasharray:1}@keyframes battre{15%,55%{transform:scale(1.1)}35%{transform:scale(.97)}}@keyframes tracer{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.joue .i-steps path{animation:marcher .65s ease-in-out 2}.joue .i-steps path:nth-child(2),.joue .i-steps path:nth-child(3){animation-delay:.32s}@keyframes marcher{40%{transform:translateY(-3.5px)}}
+.joue .i-observed .rond-eau{animation:cercle 1.3s ease-out}@keyframes cercle{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.5)}}.joue .i-observed circle:first-child{animation:goutte 1.3s ease-out}@keyframes goutte{0%{transform:translateY(-9px) scale(.8)}22%{transform:scale(1.12,.85)}40%{transform:none}}
+.joue .i-estimated path{animation:couler 1.3s linear}@keyframes couler{to{stroke-dashoffset:-14}}
+.joue .i-simulated circle{animation:bouee .8s ease-in-out}.joue .i-simulated circle:nth-child(2){animation-delay:.12s}.joue .i-simulated circle:nth-child(3){animation-delay:.24s}.joue .i-simulated circle:nth-child(4){animation-delay:.36s}@keyframes bouee{35%{transform:translateY(-5px)}70%{transform:translateY(2px)}}
+.joue .i-illustrative path{animation:tracer 1.3s ease-in-out;stroke-dasharray:1}
+.joue .i-close{animation:tourbillon 1s cubic-bezier(.3,.8,.3,1)}@keyframes tourbillon{from{rotate:-180deg;scale:.5}}
+.joue>.logoic>path:nth-child(2){animation:courbe 1.2s ease-in-out;stroke-dasharray:1200}@keyframes courbe{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}.logoic circle{transform-box:fill-box}.joue>.logoic circle{animation:balise .8s ease-in-out backwards}.joue>.logoic circle:nth-child(2){animation-delay:.25s}.joue>.logoic circle:nth-child(3){animation-delay:.5s}.joue>.logoic circle:nth-child(4){animation-delay:.75s}@keyframes balise{35%{transform:translateY(-70px)}70%{transform:translateY(26px)}}
+.joue.theme .soleil{animation:rayons 1.2s ease-in-out}.joue.theme .lune{animation:bercer 1.2s ease-in-out}@keyframes rayons{from{rotate:0deg}to{rotate:90deg}}@keyframes bercer{30%{rotate:-16deg}65%{rotate:10deg}}
+.rond{position:relative;overflow:hidden;isolation:isolate}.rond::before{content:"";position:absolute;z-index:-1;left:-50%;top:100%;width:200%;height:200%;border-radius:42%;background:var(--e2);opacity:.45;pointer-events:none}.rond.joue::before{animation:remplir 1.3s ease-in-out}@keyframes remplir{45%{transform:translateY(-29px) rotate(110deg)}100%{transform:rotate(220deg)}}
 /* Le poids du tracé : un seul chiffre, net, de la couleur du titre */
 .s2 .dans{display:none}.s2 .hors{clip-path:none!important}
 /* Sur ordinateur, le curseur et « Retracer » sont sur la ligne des boutons du bas ; --u : un pixel de l'écran */
@@ -195,7 +211,7 @@ body,#fond :is(button,[role=button],summary,label,svg){-webkit-user-select:none;
 .logo::after{content:'Bêta';font:600 13px Schib;padding:3px 10px;border:1.5px solid currentColor;border-radius:99px}[lang=en] .logo::after{content:'Beta'}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="refraction" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".004 .024" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="44" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="sousmoyen" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .07" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0"/></filter><filter id="sousgros" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .035" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0.3"/></filter></svg>
 <main id="app"></main>
-<nav class="etapes noye" id="etapes" aria-label="Trajectify" hidden><button type="button" class="rond" id="prec"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="points" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="bouton" id="suiv">Continuer</button></nav>
+<nav class="etapes noye" id="etapes" aria-label="Trajectify" hidden><button type="button" class="rond" id="prec"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic i-next" style="rotate:180deg"><path d="M9 5l7 7-7 7"/><path class="sillage" pathLength="1" d="M0 12q2-3 4 0t4 0"/></svg></button><span class="points" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="bouton" id="suiv">Continuer</button></nav>
 <div class="couv" id="couv" hidden></div>
 <header class="nav" id="nav" hidden></header>
 <div class="fond" id="fond" hidden></div>
@@ -810,7 +826,7 @@ function fluide(t) {
 const houle = surface();
 function onduler(t) {
   houle.els.forEach((el, k) => {
-    const a = [], force = houle.els.length > 1 ? 2.2 : 1.3; for (let i = 0; i <= COLS; i++) a.push([1000 * i / COLS, 40 + relief(houle, i, t + k * 2700) * force]);
+    const a = [], force = houle.els.length > 1 ? 2.2 : 1.3; for (let i = 0; i <= COLS; i++) { const y = 40 + relief(houle, i, t + k * 2700) * force; a.push([1000 * i / COLS, houle.onde ? houle.onde(i / COLS, y, t) : y]); }
     const d = curve(a), [f, l] = el.children; f.setAttribute('d', d + 'V81H0Z'); l.setAttribute('d', d);
   });
 }
@@ -935,7 +951,7 @@ function arriver(i, geste) {
   courant = i; if (retard3) dessiner3();
   S.forEach((s, k) => { s.hidden = k !== i; if (k !== i) { s.visible = false; const c = $('.flot', s); if (c) c.width = 0; } }); // une toile cachée ne garde pas sa mémoire
   teindreBords(); void S[i].offsetWidth; paraitre(S[i], true); figer();
-  $('#etapes').hidden = !i; $('#suiv').style.visibility = i === S.length - 1 ? 'hidden' : '';
+  jouer(nav.firstChild, 900); $('#etapes').hidden = !i; $('#suiv').style.visibility = i === S.length - 1 ? 'hidden' : '';
   $('#suiv').textContent = traduire({ 1: 'Voir ce que dit l’étude', 3: 'Découvrir les parcours' }[i] || 'Continuer'); $('#etapes').classList.toggle('long', i === 1 || i === 3); $('#etapes').classList.toggle('trace', i === 1); $('#prec').setAttribute('aria-label', traduire('Étape précédente'));
   $$('#etapes i').forEach((x, k) => x.className = k === i ? 'ici' : ''); avancer();
   if (geste) { S[i].tabIndex = -1; S[i].focus({ preventScroll: true }); }
@@ -1063,11 +1079,11 @@ const COUV = {
 const couv = $('#couv'), NETTE = finesse;
 let couvert = location.hash.length < 2, levee = couvert ? 1 : 0, niveau0 = 0; // `levee` : 1 quand l'eau est au titre de la couverture, 0 à sa place dans l'accueil
 // La barre du haut. Elle attend que la première page, qui a la sienne, soit passée
-const nav = $('#nav');
+const nav = $('#nav'), logoic = () => ($('.logo svg', app)?.outerHTML || '').replace('<svg ', '<svg class="logoic" ');
 function barrer() {
   const autre = langue === 'fr' ? 'en' : 'fr'; nav.hidden = couvert && !page; if (nav.lang === langue) return; nav.lang = langue;
-  nav.innerHTML = `<button class="signature" data-n="debut" aria-label="Trajectify, ${langue === 'fr' ? 'retour au début' : 'back to the start'}">${$('.logo svg', app)?.outerHTML || ''}Trajectify</button><button class="theme" data-n="theme"></button><button class="langue" data-n="langue" lang="${autre}" aria-label="${autre === 'en' ? 'English' : 'Français'}">${langue === 'fr' ? '<b>FR</b> EN' : 'FR <b>EN</b>'}</button>`;
-  nommerThemes();
+  nav.innerHTML = `<button class="signature" data-n="debut" aria-label="Trajectify, ${langue === 'fr' ? 'retour au début' : 'back to the start'}">${logoic()}Trajectify</button><button class="theme" data-n="theme"></button><button class="langue" data-n="langue" lang="${autre}" aria-label="${autre === 'en' ? 'English' : 'Français'}">${langue === 'fr' ? '<b>FR</b> EN' : 'FR <b>EN</b>'}</button>`;
+  nommerThemes(); jouer(nav.firstChild, 500);
 }
 nav.addEventListener('click', e => {
   const n = e.target.closest('[data-n]')?.dataset.n; if (n === 'theme') autreTheme(); else if (n === 'langue') autreLangue();
@@ -1075,7 +1091,7 @@ nav.addEventListener('click', e => {
 });
 function couvrir() {
   if (!couvert) return;
-  const c = COUV[langue], logo = $('.logo svg', app)?.outerHTML || '';
+  const c = COUV[langue], logo = logoic();
   finesse = Math.min(finesse, .75); // floue, l'eau n'a pas besoin de finesse
   document.documentElement.classList.add('couvert'); couv.hidden = false; app.inert = true;
   couv.style.setProperty('--quand', calme ? '0s' : enCours ? '2.2s' : '1.1s');
@@ -1083,9 +1099,9 @@ function couvrir() {
     <h1 class="nom"><span class="cs"><span>Trajectify</span></span><span class="cm" aria-hidden="true"><span>Trajectify</span></span></h1><svg class="fil" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="3"/></svg>
     <div class="fonds"><div><p class="signe">${c.signe}</p><h2>${c.titre}</h2><p class="quoi">${c.quoi}</p></div><div><div class="gestes"><button class="bouton" data-c="lancer">${c.lancer}</button><button class="bouton vide" data-c="film">${c.film}</button></div>${c.notes.map(l => `<p class="note">${l.map(x => `<span>${x}</span>`).join(' · ')}</p>`).join('')}</div>
     <footer><a href="#mentions">${traduire('Mentions légales')}</a><a href="#confidentialite">${traduire('Confidentialité')}</a></footer></div>
-    <dialog class="film" aria-label="${c.film}"><button class="rond" data-c="fermer" aria-label="${c.fermer}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><video controls playsinline preload="none" crossorigin="anonymous" poster="${FILM}poster.jpg" src="${FILM}trajectify-film-4bc0f69b.mp4"><track kind="captions" src="${FILM}captions-4db97e0d.vtt" srclang="en" label="English"></video></dialog>`;
+    <dialog class="film" aria-label="${c.film}"><button class="rond" data-c="fermer" aria-label="${c.fermer}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="ic i-close"><path d="M6 6l12 12M18 6L6 18"/></svg></button><video controls playsinline preload="none" crossorigin="anonymous" poster="${FILM}poster.jpg" src="${FILM}trajectify-film-4bc0f69b.mp4"><track kind="captions" src="${FILM}captions-4db97e0d.vtt" srclang="en" label="English"></video></dialog>`;
   $('dialog', couv).addEventListener('close', () => $('video', couv).pause());
-  nommerThemes(); placerCouv();
+  nommerThemes(); placerCouv(); jouer($('header', couv), 1300);
 }
 // Le titre prend la largeur de l'écran ; l'eau le coupe un peu plus bas que son milieu
 function placerCouv() {
@@ -1129,7 +1145,11 @@ function suite() {
   return { [original(l.textContent.trim())]: autreLangue, Commencer: saut(1), 'Voir ce que dit l’étude': saut(2), 'Aller plus loin': vers('sujets'), 'Donner mon avis': vers('avis'), 'Mentions légales': vers('mentions'), Confidentialité: vers('confidentialite') };
 }
 
-const fond = $('#fond'), ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${C.ICONS[n]}</svg>`;
+const fond = $('#fond'), ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ic i-${n}">${n === 'estimated' ? C.ICONS[n] : C.ICONS[n].replaceAll('<path ', '<path pathLength="1" ')}${n === 'next' ? '<path class="sillage" pathLength="1" d="M0 12q2-3 4 0t4 0"/>' : n === 'observed' ? '<circle class="rond-eau" cx="12" cy="12" r="5"/>' : ''}</svg>`;
+// Une icône joue sa petite animation, une fois : à l'arrivée de l'écran, au survol, au toucher. Celles des listes recommencent de temps en temps
+function jouer(e, apres = 0) { if (calme || !e) return; setTimeout(() => { if (!e.isConnected || e.classList.contains('joue')) return; e.classList.add('joue'); setTimeout(() => e.classList.remove('joue'), 1650); }, apres); }
+['pointerover', 'pointerdown'].forEach(n => document.addEventListener(n, e => { const b = e.target.closest?.('button,a,.liste li,.couv header'); if (b && !(n === 'pointerover' && b.contains(e.relatedTarget))) jouer(b); }));
+const jouerListe = (d = 0) => $$('.liste li', fond).forEach((e, i) => jouer(e, d + i * 260)); setInterval(() => { if (page && !enCours && !document.hidden) jouerListe(); }, 7000);
 const MOTS = { fr: { retour: 'Retour', avant: 'Écran précédent', suite: 'Sujet suivant', encore: 'Recommencer' }, en: { retour: 'Back', avant: 'Previous screen', suite: 'Next topic', encore: 'Start again' } };
 const paras = l => l.map(x => `<p>${x.replace(/^(Observé|Estimé|Simulé|Illustratif|Observed|Estimated|Simulated|Illustrative)/, '<strong>$1</strong>')}</p>`).join('');
 const rang = (h, titre, sous) => `<a class="rang" href="#${h}"><span>${titre}${sous ? `<span>${sous}</span>` : ''}</span>${ic('next')}</a>`;
@@ -1239,7 +1259,7 @@ function deferler(changer, sens) {
   const clore = () => {
     if (fini) return; fini = true; clearTimeout(garde); rideau.hidden = true; if (enCours === clore) enCours = null;
     if (sens < 0) changer(); else $('.ecran', fond)?.classList.remove('entre');
-    fond.classList.remove('deferle'); fond.style.clipPath = ''; bandes.forEach(b => b.style.clipPath = ''); textes.flat().forEach(x => x.style.transform = x.style.opacity = '');
+    fond.classList.remove('deferle'); fond.style.clipPath = ''; bandes.forEach(b => b.style.clipPath = ''); if (sens > 0 && page === 'avis') balancer(w < 760 ? 9 : 15, -1); textes.flat().forEach(x => x.style.transform = x.style.opacity = '');
   }, garde = setTimeout(clore, 4000);
   // Bord d'une bande, de haut en bas ; `i` décale son ondulation
   const bord = (x, a, b, i, t) => { const l = []; for (let k = 0, m = Math.max(4, Math.round((b - a) / 26)); k <= m; k++) { const y = a + (b - a) * k / m; l.push([x + Math.sin(y / 74 + i * 1.7 + t / 210) * 17 + Math.sin(y / 31 - t / 170) * 6, y]); } return l; };
@@ -1263,14 +1283,14 @@ const GRANDIR = 760, POSER = 1000;
 function grandir(changer, h1, sens) {
   if (enCours) enCours();
   if (calme || document.hidden || sens > 0 && !$('.couches', fond)) return changer();
-  const w = innerWidth, h = innerHeight, t0 = performance.now(), m = surface(), [HAUT, MILIEU, BAS] = teintes(h1), BAIN = teinter('bain'); let fini = false, fait = false, etiquettes = [];
+  const w = innerWidth, h = innerHeight, t0 = performance.now(), m = surface(), [HAUT, MILIEU, BAS] = teintes(h1), BAIN = teinter('bain'); let fini = false, fait = false, etiquettes = [], retombe = 1; const plein0 = -70;
   // Où est la bande : entre sa surface et celle de la suivante. L'avis part de la dernière, sous son bouton
   const place = () => { const l = [...$$('.couches>a', fond)], i = l.findIndex(a => a.hash === '#' + h1), j = i < 0 ? l.length - 1 : i; return { a: l[j], i: j, haut: l[j].getBoundingClientRect().top, bas: l[j + 1] ? l[j + 1].getBoundingClientRect().top : h + 60 }; };
   let b = sens > 0 ? place() : null, eau = sens > 0 ? 0 : houle.y; const COULEUR = i => teinter('e' + (i && i + 1)); let C0 = b && COULEUR(b.i);
   // Le nom du sujet reste un instant sur sa vague, puis s'y fond
   if (b) etiquettes = [...b.a.querySelectorAll('b,span')].map(x => { const r = x.getBoundingClientRect(), c = getComputedStyle(x), y = document.createElement('div'); y.className = 'etiquette'; y.setAttribute('aria-hidden', 'true'); y.textContent = x.textContent; Object.assign(y.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 2 + 'px', font: c.font, letterSpacing: c.letterSpacing, color: c.color }); document.body.append(y); return y; });
-  const une = () => { if (fait) return; fait = true; etiquettes.forEach(x => x.remove()); if (sens < 0) fond.classList.add('deferle'); changer(); if (sens > 0) eau = houle.y; else if ($('.couches', fond)) { b = place(); C0 = COULEUR(b.i); } };
-  const clore = () => { if (fini) return; fini = true; clearTimeout(garde); une(); rideau.hidden = true; if (sens < 0) $('.ecran', fond)?.classList.remove('entre'); fond.classList.remove('deferle'); if (enCours === clore) enCours = null; }, garde = setTimeout(clore, 4500);
+  const une = () => { if (fait) return; fait = true; etiquettes.forEach(x => x.remove()); if (sens < 0) fond.classList.add('deferle'); changer(); if (sens > 0) { eau = houle.y; if (h1 === 'avis') { retombe = 0; const u1 = unite(); houle.onde = (u, y) => y + (mele(plein0, eau, retombe) - eau + (Math.sin(u * 8 + performance.now() / 380) * 9 + Math.sin(u * 15 - performance.now() / 460) * 4) * (1.6 * (1 - retombe))) / u1; } } else if ($('.couches', fond)) { b = place(); C0 = COULEUR(b.i); } };
+  const clore = () => { if (fini) return; fini = true; clearTimeout(garde); une(); rideau.hidden = true; if (sens < 0) $('.ecran', fond)?.classList.remove('entre'); fond.classList.remove('deferle'); if (sens > 0 && h1 === 'avis') { $('.mer', fond)?.style.removeProperty('--bain'); balancer(w < 760 ? 9 : 15); } if (enCours === clore) enCours = null; }, garde = setTimeout(clore, 4500);
   const vagues = (y, t, d, force) => Array.from({ length: NP + 1 }, (_, i) => { const u = i / NP; return [u * w, y + (Math.sin(u * 8 + t / 380 + d) * 9 + Math.sin(u * 15 - t / 460 + d) * 4 + (m.h[i >> 1] + m.h[(i + 1) >> 1]) / 2) * force]; });
   // Une bande d'eau entre deux surfaces, de la couleur du sujet (c = 0) à celle de l'eau de la page (c = 1)
   const peindre = (y0, y1, t, c, v, force) => {
@@ -1284,6 +1304,7 @@ function grandir(changer, h1, sens) {
     if (fini) return; const e = Math.max(0, t - t0), [d1, d2] = sens > 0 ? [GRANDIR, POSER] : [POSER * .8, GRANDIR * 1.1], suite = e > d1, k = borne((suite ? e - d1 - 40 : e) / (suite ? d2 : d1), 0, 1), plein = -70, fonds = h + 70; if (suite) une();
     pousser(m, Math.random(), alea(-1.4, 1.4) * ressorts(m, t) / 2, .08); R2.clearRect(0, 0, w, h);
     if (sens > 0 && !suite) { const q = lisse(k) ** .9; peindre(mele(b.haut, plein, q), mele(b.bas, fonds, q), t, 0, 1, .4 + 1.6 * Math.sin(Math.PI * k)); etiquettes.forEach(x => { x.style.opacity = borne(1.25 - k * 2.4, 0, 1); x.style.transform = `translateX(${(k * 46).toFixed(1)}px)`; }); }
+    else if (sens > 0 && h1 === 'avis') { retombe = 1 - (1 - k) ** 2.4; $('.mer', fond).style.setProperty('--bain', `rgb(${teinte(C0 || MILIEU, BAIN, lisse(borne(k * 2.6, 0, 1)))})`); const v = borne(1 - k * 4, 0, 1); if (v) { R2.fillStyle = `rgba(${teinte(C0 || MILIEU, BAIN, lisse(borne(k * 2.6, 0, 1)))},${v.toFixed(3)})`; R2.beginPath(); R2.moveTo(0, h); for (let i = 0; i <= COLS; i++) R2.lineTo(w * i / COLS, eau + unite() * (houle.onde(i / COLS, 40) - 40)); R2.lineTo(w, h); R2.fill(); } }
     else if (sens > 0) { const q = 1 - (1 - k) ** 2.4; peindre(mele(plein, eau, q), fonds, t, lisse(borne(k * 1.5 - .3, 0, 1)), borne((1 - k) * 4, 0, 1), 1.6 * (1 - k) + .2); }
     else if (!suite) { const q = lisse(k); peindre(mele(eau, plein, q), fonds, t, 1 - lisse(borne(k * 1.6, 0, 1)), borne(k * 6, 0, 1), .2 + 1.6 * k); }
     else if (b) { const q = 1 - (1 - k) ** 2.6; peindre(mele(plein, b.haut, q), mele(fonds, b.bas, q), t, 0, borne((1 - k) * 3.5, 0, 1), .4 + 1.4 * (1 - k)); }
@@ -1337,7 +1358,7 @@ function afficher(i, sens = 0) {
   const pied = $('.etapes', fond); pied.classList.toggle('noye', page === 'sujets');
   pied.innerHTML = page === 'sujets' ? `<button class="rond" data-f="retour" aria-label="${m.retour}"><span style="rotate:180deg;display:flex">${ic('next')}</span></button><button class="encore" data-f="encore">${m.encore}</button><a class="bouton" href="#avis">${traduire('Donner mon avis')}</a>`
     : `<button class="rond" data-f="${feuille ? 'recule' : 'retour'}" aria-label="${feuille ? m.avant : m.retour}"><span style="rotate:180deg;display:flex">${ic('next')}</span></button><span class="points" role="img" aria-label="${feuille + 1} / ${n}">${n > 8 ? `${feuille + 1} / ${n}` : n > 1 ? feuilles.map((_, j) => `<i${j === feuille ? ' class="ici"' : ''}></i>`).join('') : ''}</span>${!suite ? '<span></span>' : GESTES[suite[1]] ? `<button class="bouton" data-f="${suite[1]}">${suite[0]}</button>` : `<a class="bouton" href="#${suite[1]}">${suite[0]}</a>`}`;
-  noter();
+  noter(); jouerListe(1100); $$('.couches>a,.rang', z).forEach((e, i) => jouer(e, 1500 + i * 140)); jouer(nav.firstChild, 900);
   niveler(!!sens); teindreBords(); $('h1', fond).focus({ preventScroll: true });
 }
 // L'eau de la page : à la hauteur de sa donnée, sinon plus haute à chaque écran
@@ -1354,6 +1375,7 @@ const TRAVERSEE = 1250;
 function franchir(i, sens) {
   if (enCours) enCours();
   if (calme || document.hidden) return afficher(i, sens);
+  if (page === 'avis') return soulever(i, sens);
   const z = $('.ecran', fond), vieux = z.cloneNode(true), y0 = houle.y, haut = z.offsetTop, saisie = $('textarea', z)?.value; if (saisie !== undefined) $('textarea', vieux).value = saisie;
   vieux.classList.remove('entre'); vieux.classList.add('vieux'); vieux.style.top = haut + 'px'; vieux.inert = true; vieux.setAttribute('aria-hidden', 'true');
   afficher(i, sens); z.classList.remove('entre'); z.after(vieux);
@@ -1376,6 +1398,29 @@ function franchir(i, sens) {
     // La vague se fond dans l'eau de la page de chaque côté de sa crête
     const g = R2.createLinearGradient(x - marge, 0, x + marge, 0); for (let o = 0; o <= 20; o++) g.addColorStop(o / 20, `rgba(0,0,0,${lisse(borne((1 - Math.abs(o / 10 - 1)) / .75, 0, 1)).toFixed(3)})`);
     R2.globalCompositeOperation = 'destination-in'; R2.fillStyle = g; R2.fillRect(0, 0, w, h); R2.globalCompositeOperation = 'source-over';
+    k < 1 ? requestAnimationFrame(pas) : clore();
+  })(t0);
+}
+// « Donner mon avis » : rien par-dessus. C'est l'eau du bas elle-même qui se soulève, traverse l'écran avec les textes, retombe à son nouveau niveau et balance avant de se calmer
+const unite = () => (houle.el.getBoundingClientRect().height || 80) / 80; // sur téléphone, la bande d'eau est moins haute
+function balancer(force, sens = 1) {
+  const t0 = performance.now(), u1 = unite();
+  const onde = houle.onde = (u, y, t) => { const e = Math.max(0, t - t0); if (e > 4200 && houle.onde === onde) houle.onde = null; return y + sens * force / u1 * Math.cos(Math.PI * u) * Math.sin(e / 310) * Math.exp(-e / 950); };
+}
+function soulever(i, sens) {
+  const z = $('.ecran', fond), vieux = z.cloneNode(true), y0 = houle.y, haut = z.offsetTop, saisie = $('textarea', z)?.value; if (saisie !== undefined) $('textarea', vieux).value = saisie;
+  vieux.classList.remove('entre'); vieux.classList.add('vieux'); vieux.style.top = haut + 'px'; vieux.inert = true; vieux.setAttribute('aria-hidden', 'true');
+  houle.onde = null; afficher(i, sens); z.classList.remove('entre'); z.after(vieux);
+  const mer = $('.mer', fond), w = innerWidth, y1 = houle.y, bas = Math.max(y0, y1), sommet = innerHeight * .1, large = Math.max(w * .24, 170), marge = 2.4 * large, flou = Math.max(70, w * .07), u1 = unite(), t0 = performance.now(), DUREE = 1700; let fini = false, x = sens > 0 ? w + marge : -marge, p = 0;
+  const poser = y => { mer.style.transition = 'none'; mer.style.transform = `translateY(${y}px)`; };
+  const clore = () => { if (fini) return; fini = true; clearTimeout(garde); vieux.remove(); z.style.maskImage = z.style.webkitMaskImage = z.style.translate = ''; poser(y1); balancer(w < 760 ? 9 : 15, sens); if (enCours === clore) enCours = null; }, garde = setTimeout(clore, 4000);
+  const fondre = (e, gauche, dx, dy) => { const m = `linear-gradient(90deg,${gauche ? '#000' : '#0000'} ${(x - dx - (gauche ? 1.6 * flou : 0)).toFixed(1)}px,${gauche ? '#0000' : '#000'} ${(x - dx + (gauche ? 0 : 1.6 * flou)).toFixed(1)}px)`; e.style.maskImage = e.style.webkitMaskImage = m; e.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`; };
+  // La surface : le niveau d'avant devant la vague, le nouveau derrière, et la crête entre les deux
+  poser(bas); houle.onde = (u, y) => { const d = (u * w - x) / large, niveau = mele(y0, y1, lisse(borne(.5 + sens * d / 3, 0, 1))); return y + (niveau - bas - (niveau - sommet) * Math.exp(-d * d * (sens * d > 0 ? .75 : 1.6)) * lisse(borne(Math.min(p, 1 - p) * 7, 0, 1))) / u1; };
+  enCours = clore;
+  (function pas(t) {
+    if (fini) return; const k = borne((t - t0) / DUREE, 0, 1); p = mele(k, lisse(k), .75); x = sens > 0 ? w + marge - p * (w + 2 * marge) : p * (w + 2 * marge) - marge;
+    fondre(vieux, sens > 0, -sens * 60 * p * p, -16 * p); fondre(z, sens < 0, sens * 80 * (1 - p) ** 2, 14 * (1 - p)); pousser(houle, borne(x / w, 0, 1), -.25);
     k < 1 ? requestAnimationFrame(pas) : clore();
   })(t0);
 }
@@ -1415,9 +1460,9 @@ fond.addEventListener('click', e => {
   const couche = e.target.closest('.couches a'); if (couche) houle.el = $('.houle', couche); // le passage part de la couche choisie
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.f) GESTES[b.dataset.f](); else if (b.dataset.n) { niveau = +b.dataset.n; bassin(); niveler(true); }
-  else if (b.dataset.c) { reponses[1] = reponses[1] === +b.dataset.c ? null : +b.dataset.c; envoye = false; noter(); }
+  else if (b.dataset.c) { reponses[1] = reponses[1] === +b.dataset.c ? null : +b.dataset.c; envoye = false; noter(); if (page === 'avis') { const q = b.getBoundingClientRect(); pousser(houle, (q.left + q.width / 2) / innerWidth, 2.4, .09); } }
 });
-fond.addEventListener('input', e => { if (e.target.dataset.q) { reponses[e.target.dataset.q] = e.target.value; envoye = false; noter(); } });
+fond.addEventListener('input', e => { if (e.target.dataset.q) { reponses[e.target.dataset.q] = e.target.value; envoye = false; noter(); const q = e.target.getBoundingClientRect(); pousser(houle, (q.left + Math.random() * q.width) / innerWidth, .9); } });
 function autreLangue() {
   passage(() => {
     langue = langue === 'fr' ? 'en' : 'fr'; try { sessionStorage.setItem('langue', langue); } catch {}
