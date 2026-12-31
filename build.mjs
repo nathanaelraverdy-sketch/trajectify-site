@@ -29,6 +29,9 @@ const FORBIDDEN = [
 ];
 
 // What each rule looks at: everything, apart from four things wanted here
+// The CharmHealth copy sends the feedback, on the visitor's action only, to the team's own table: that single request is allowed, any other is refused
+const DESTINATION = 'https://script.google.com/macros/s/AKfycbwual8CaDVKshc01wcPcaS-I9ZmHpNtVHd7m79NEBSssSEN5NtL04q7KVMxlKD_TaaZfQ/exec';
+const withoutFeedback = text => text.replace(`const DESTINATION = '${DESTINATION}'`, '').replace('await fetch(DESTINATION, ', '');
 const checked = (path, reason, text) => (
   // The feedback screen may have text fields
   path === 'avis/avis.js' && reason === 'form' ? text.replaceAll('<textarea', '')
@@ -74,7 +77,7 @@ for (const copy of ['pitchfest', 'charmhealth']) {
   cpSync(copy, `dist/${copy}`, { recursive: true });
   for (const file of readdirSync(copy, { recursive: true })) {
     if (!/\.(html|js|css)$/.test(file)) continue;
-    const text = readFileSync(`${copy}/${file}`, 'utf8');
+    const raw = readFileSync(`${copy}/${file}`, 'utf8'), text = copy === 'charmhealth' && ['index.html', 'demo/index.html'].includes(file) ? withoutFeedback(raw) : raw;
     for (const [pattern, reason] of FORBIDDEN.slice(3)) if (pattern.test(text)) problems.push(`${copy}/${file}: ${reason}`);
   }
 }
