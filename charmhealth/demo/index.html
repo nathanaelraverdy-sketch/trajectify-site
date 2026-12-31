@@ -64,8 +64,6 @@ html{background:var(--papier)}[hidden]{display:none!important}
 /* Au-delà du parcours : des écrans qui tiennent sans défiler */
 .fond{--b:max(clamp(24px,4.5vw,64px),calc(50vw - 656px));position:fixed;inset:0;z-index:10;overflow:hidden;display:flex;flex-direction:column;background:var(--papier);color:var(--ink);font:400 clamp(18px,1.5vw,22px)/1.45 Schib}
 .fond [tabindex="-1"]:focus{outline:none}.fond a{color:inherit;text-underline-offset:4px}
-.barre{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--b) 0;font-weight:600;font-size:17px}
-.barre button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:10px}.fond .barre svg{width:20px}
 .ecran{flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(6px,7vh,84px) var(--b) 122px}.ecran.cent,.ecran.chute,.ecran.profondeurs{padding-top:clamp(4px,2vh,24px);padding-bottom:84px}.ecran.couches{padding-top:clamp(4px,2vh,24px);padding-bottom:0}
 .vieux{position:absolute;left:0;right:0;bottom:0;pointer-events:none}.vieux *{animation:none!important}
 .fond h1,.fond h2,.couches b,.dit b,.geant,.puits b,.faits b,.ligne b{font-family:Schib;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
@@ -106,9 +104,9 @@ html{background:var(--papier)}[hidden]{display:none!important}
 /* Avis */
 .corps textarea{display:block;width:100%;max-width:820px;height:min(230px,34vh);border-radius:18px;border:1.5px solid var(--filet2);padding:16px 18px;background:var(--carte);color:inherit;font:400 19px/1.45 Schib;resize:none}.corps ::placeholder{color:var(--discret);opacity:1}
 .choix2{display:flex;flex-wrap:wrap;gap:12px}.choix2 button{border:0;border-radius:99px;background:var(--carte);color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;padding:16px 28px;font:600 19px Schib;cursor:pointer;transition:background .3s}.choix2 button[aria-pressed=true]{background:var(--teal);color:var(--surteal);box-shadow:none}.renvois{display:flex;flex-wrap:wrap;gap:4px 28px}.renvois a{padding:8px 0}
-@media(max-width:760px){.barre{padding-top:6px;font-size:16px}.barre .logo2{display:none!important}.ecran{padding-bottom:104px}.ecran.cent,.ecran.chute,.ecran.profondeurs{padding-bottom:74px}.tete{grid-template-columns:1fr}.niveaux{max-width:none;gap:8px}.fond .dit{gap:14px}.dit span{line-height:1.25}.couches>a{grid-template-columns:1fr 24px;gap:3px 16px;padding:8px var(--b)}.couches>a:last-child{padding-bottom:76px}.couches span{grid-row:2}.couches>a>svg:last-child{grid-column:2;grid-row:1/3;width:22px}.houle{height:56px}.mer .houle{top:-28px}.mer::after{top:27px}.couches .houle{top:-27px}.noms{font-size:15px;line-height:1.3}.boutons{gap:9px}.boutons .bouton{width:100%;padding:12px 20px}.renvois a{padding:6px 0}.choix2{flex-direction:column}.barres li{grid-template-columns:112px 1fr 32px}}
+@media(max-width:760px){.ecran{padding-bottom:104px}.ecran.cent,.ecran.chute,.ecran.profondeurs{padding-bottom:74px}.tete{grid-template-columns:1fr}.niveaux{max-width:none;gap:8px}.fond .dit{gap:14px}.dit span{line-height:1.25}.couches>a{grid-template-columns:1fr 24px;gap:3px 16px;padding:8px var(--b)}.couches>a:last-child{padding-bottom:76px}.couches span{grid-row:2}.couches>a>svg:last-child{grid-column:2;grid-row:1/3;width:22px}.houle{height:56px}.mer .houle{top:-28px}.mer::after{top:27px}.couches .houle{top:-27px}.noms{font-size:15px;line-height:1.3}.boutons{gap:9px}.boutons .bouton{width:100%;padding:12px 20px}.renvois a{padding:6px 0}.choix2{flex-direction:column}.barres li{grid-template-columns:112px 1fr 32px}}
 @media(max-height:700px){.geant{font-size:min(25vw,27vh)}}
-@media(max-height:480px){.fond{font-size:16px}.fond h1{font-size:22px}.barre{padding-top:0}.sur{display:none}.ecran{padding-top:2px;padding-bottom:74px}.chapo{padding-top:4px}.corps{padding-top:8px}.corps>*+*{margin-top:8px}.corps textarea{height:23vh}.choix2 button,.boutons .bouton{padding:10px 20px}.dit b{font-size:44px}.dit span{font-size:15px}.geant{font-size:24vh}}
+@media(max-height:480px){.fond{font-size:16px}.fond h1{font-size:22px}.sur{display:none}.ecran{padding-top:2px;padding-bottom:74px}.chapo{padding-top:4px}.corps{padding-top:8px}.corps>*+*{margin-top:8px}.corps textarea{height:23vh}.choix2 button,.boutons .bouton{padding:10px 20px}.dit b{font-size:44px}.dit span{font-size:15px}.geant{font-size:24vh}}
 @media(max-height:720px) and (max-width:760px){.sur{display:none}.ecran{padding-top:14px}.corps textarea{height:min(190px,27vh)}.fond{font-size:17px}.fond h1{font-size:27px}.dit b{font-size:52px}.dit span{font-size:16px}.niveaux p{font-size:15px}.niveau{padding:9px 4px}.petit{font-size:15px}.corps.couches{padding-top:32px}.couches b{font-size:18px}}
 
 /* Une étape à la fois, sans défilement */
@@ -130,6 +128,11 @@ body,#fond :is(button,[role=button],summary,label,svg){-webkit-user-select:none;
 .points{display:flex;gap:9px}.points i{width:9px;height:9px;border-radius:9px;background:var(--filet);transition:width .4s ease,background .3s}.points .ici{width:26px;background:var(--teal)}
 .trace .points{visibility:hidden}.noye .points i{background:#eef5f866}.noye .points .ici{background:#eef5f8}
 .s7 .o{color:#eef5f8}.s7 .o::before{background:#ffffff2b}
+/* La barre du haut : la même sur tous les écrans, à la place de celle de la première page */
+.nav{--bn:64px;position:fixed;z-index:11;left:0;right:0;top:0;height:62px;padding:8px var(--bn) 0;display:flex;align-items:center;gap:8px;color:var(--ink);pointer-events:none;animation:adieu .9s ease reverse both}.nav[hidden]{display:none}.nav button{pointer-events:auto}
+.signature{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 20px Schib;cursor:pointer}.signature svg{width:40px;height:auto}
+#app .top{visibility:hidden}.barre{flex:none;height:62px}.fond .noye .rond{color:var(--ink)}.fond .encore{margin:0 auto 0 18px;white-space:nowrap}.fond .rond{flex:none}
+@media(max-width:759px){.nav{--bn:24px;height:50px;padding-top:4px}.signature{font-size:18px;gap:10px}.signature svg{width:34px}.barre{height:50px}.fond .etapes{gap:12px}.fond .encore{margin-left:0;font-size:15px}.fond .encore~.bouton{padding-left:16px;padding-right:16px;font-size:16px}}@media(max-width:350px){.fond .etapes{gap:8px}.fond .encore{font-size:13px}.fond .encore~.bouton{padding-left:9px;padding-right:9px;font-size:14px}}@media(max-height:480px){.nav,.barre{height:46px}.nav{padding-top:0}}
 /* Le poids du tracé : un seul chiffre, net, de la couleur du titre */
 .s2 .dans{display:none}.s2 .hors{clip-path:none!important}
 /* Sur ordinateur, le curseur et « Retracer » sont sur la ligne des boutons du bas ; --u : un pixel de l'écran */
@@ -194,6 +197,7 @@ body,#fond :is(button,[role=button],summary,label,svg){-webkit-user-select:none;
 <main id="app"></main>
 <nav class="etapes noye" id="etapes" aria-label="Trajectify" hidden><button type="button" class="rond" id="prec"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="points" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button type="button" class="bouton" id="suiv">Continuer</button></nav>
 <div class="couv" id="couv" hidden></div>
+<header class="nav" id="nav" hidden></header>
 <div class="fond" id="fond" hidden></div>
 <div class="lisiere" aria-hidden="true"></div><div class="lisiere bas" aria-hidden="true"></div>
 <div class="avis" id="avis" role="status"></div>
@@ -783,7 +787,7 @@ function recit(m, k, e, pas) {
 let vite = [0, 0], avant = null, precedent, lentes = 0;
 addEventListener('pointermove', e => { if (avant) vite = [e.clientX - avant[0], e.clientY - avant[1]]; avant = [e.clientX, e.clientY]; });
 const cadre = s => ({ x: x => (x + s.cote) * s.z, y: y => (y + s.haut) * s.z });
-const remous = (m, u, pas) => pousser(m, u, borne(vite[1] * .02 + Math.abs(vite[0]) * -.014, -1, 1) * pas / 2);
+const remous = (m, u, pas, force = 1) => pousser(m, u, borne(vite[1] * .02 + Math.abs(vite[0]) * -.014, -1, 1) * pas / 2 * force);
 
 function fluide(t) {
   const dt = t - (precedent ?? t), bouge = avant && Math.abs(vite[0]) + Math.abs(vite[1]) > .1; precedent = t;
@@ -797,7 +801,7 @@ function fluide(t) {
     if (bouge && Math.abs(avant[1] - cadre(s).y(m.y + m.dy)) < 70) remous(m, avant[0] / innerWidth, pas);
     couler(m, t);
   });
-  if (houle.el?.isConnected && !$('#fond').hidden) { const pas = ressorts(houle, t); if (bouge) { const r = houle.el.getBoundingClientRect(); if (Math.abs(avant[1] - r.top - r.height / 2) < 70) remous(houle, (avant[0] - r.left) / r.width, pas); } onduler(t); }
+  if (houle.el?.isConnected && !$('#fond').hidden) { const pas = ressorts(houle, t); if (bouge) { const r = houle.el.getBoundingClientRect(); if (Math.abs(avant[1] - r.top - r.height / 2) < 70) remous(houle, (avant[0] - r.left) / r.width, pas, .22); } onduler(t); }
   vite = vite.map(v => v * .8 ** (dt / 16.7));
   requestAnimationFrame(fluide);
 }
@@ -895,14 +899,14 @@ function passage(changer) {
 }
 
 // Le prototype sans défilement : une étape à la fois, qui remplit l'écran, et une barre pour avancer
-const HAUTEURS = { 1440: [[16, 880], [40, 880], [40, 880], [40, 850], [40, 880], [40, 880], [40, 880]], 390: [[10, 842], [36, 802], [36, 802], [36, 812], [36, 802], [36, 802], [36, 838]] }; // haut et bas du contenu de chaque étape
+const HAUTEURS = { 1440: [[16, 880], [40, 850], [40, 850], [40, 850], [40, 880], [40, 880], [40, 880]], 390: [[10, 842], [36, 802], [36, 802], [36, 812], [36, 802], [36, 802], [36, 838]] }; // haut et bas du contenu de chaque étape
 let courant = 0;
 
 // Met chaque étape à l'échelle de l'écran, puis étire l'eau et le tracé jusqu'aux bords
 function cadrer() {
   const tel = W === 390; P = { ...L[W] };
   S.forEach((s, k) => {
-    const [a, b] = HAUTEURS[W][k], h = innerHeight - (k ? tel ? 68 : 76 : 0), z = Math.min(innerWidth / W, h / (b - a)), m = (innerWidth / z - W) / 2, y = (h / z - (b - a)) / 2 - a, g = tel ? Math.min(m, 60) : 0;
+    const [a, b] = HAUTEURS[W][k], sous = k ? innerHeight <= 480 ? 40 : tel ? 46 : 58 : 0, h = innerHeight - (k ? tel ? 68 : 76 : 0) - sous, z = Math.min(innerWidth / W, h / (b - a)), m = (innerWidth / z - W) / 2, y = (h / z - (b - a)) / 2 - a + sous / z, g = tel ? Math.min(m, 60) : 0;
     Object.assign(s, { z, cote: m, haut: y, fin: innerHeight / z - y });
     const c = $('.flot', s); if (c) Object.assign(c.style, { left: -m + 'px', top: -y + 'px', width: innerWidth / z + 'px', height: innerHeight / z + 'px' });
     Object.assign(s.style, { zoom: z, left: m + 'px', top: y + 'px' });
@@ -1058,6 +1062,17 @@ const COUV = {
 };
 const couv = $('#couv'), NETTE = finesse;
 let couvert = location.hash.length < 2, levee = couvert ? 1 : 0, niveau0 = 0; // `levee` : 1 quand l'eau est au titre de la couverture, 0 à sa place dans l'accueil
+// La barre du haut. Elle attend que la première page, qui a la sienne, soit passée
+const nav = $('#nav');
+function barrer() {
+  const autre = langue === 'fr' ? 'en' : 'fr'; nav.hidden = couvert && !page; if (nav.lang === langue) return; nav.lang = langue;
+  nav.innerHTML = `<button class="signature" data-n="debut" aria-label="Trajectify, ${langue === 'fr' ? 'retour au début' : 'back to the start'}">${$('.logo svg', app)?.outerHTML || ''}Trajectify</button><button class="theme" data-n="theme"></button><button class="langue" data-n="langue" lang="${autre}" aria-label="${autre === 'en' ? 'English' : 'Français'}">${langue === 'fr' ? '<b>FR</b> EN' : 'FR <b>EN</b>'}</button>`;
+  nommerThemes();
+}
+nav.addEventListener('click', e => {
+  const n = e.target.closest('[data-n]')?.dataset.n; if (n === 'theme') autreTheme(); else if (n === 'langue') autreLangue();
+  else if (n === 'debut') { if (couvert) ouvrir(''); else if (page) GESTES.debut(); else if (courant) passage(() => arriver(0, true)); }
+});
 function couvrir() {
   if (!couvert) return;
   const c = COUV[langue], logo = $('.logo svg', app)?.outerHTML || '';
@@ -1089,7 +1104,7 @@ function tremper(m) {
 }
 function decouvrir() {
   if (!couvert) return;
-  couvert = false; finesse = NETTE; toiles(); couv.inert = true; couv.classList.add('part'); document.documentElement.classList.remove('couvert'); app.inert = false;
+  couvert = false; barrer(); finesse = NETTE; toiles(); couv.inert = true; couv.classList.add('part'); document.documentElement.classList.remove('couvert'); app.inert = false;
   const m = S[0].mer; if (m) [.2, .55, .85].forEach((u, i) => pousser(m, u, i % 2 ? 3 : -3, .12));
   animer(1300, k => levee = 1 - k, () => { levee = 0; couv.hidden = true; couv.innerHTML = ''; figer(); });
   S[0].tabIndex = -1; S[0].focus({ preventScroll: true });
@@ -1276,11 +1291,11 @@ function grandir(changer, h1, sens) {
   })(t0);
 }
 function montrer(h, ou) {
-  const avantPage = page; if (page) places[page] = feuille; page = fond.dataset.page = h; fond.hidden = !h; app.inert = !!h || couvert; $('#etapes').inert = couv.inert = !!h;
+  const avantPage = page; if (page) places[page] = feuille; page = fond.dataset.page = h; fond.hidden = !h; app.inert = !!h || couvert; $('#etapes').inert = couv.inert = !!h; barrer();
   if (!h) { teindreBords(); document.title = 'Trajectify'; fond.innerHTML = ''; if (couvert) return $(`[href="#${avantPage}"]`, couv)?.focus({ preventScroll: true }); const n = { avis: 'Donner mon avis', mentions: 'Mentions légales', confidentialite: 'Confidentialité' }[avantPage] || 'Aller plus loin'; $(`[data-a="${n}"]`, app)?.focus({ preventScroll: true }); return; }
   if (NOMS[h]) lus.add(h); if (h === 'resultats' && NOMS[avantPage] !== 'people' && avantPage !== 'proportions') { niveau = 0; PARENT.resultats = avantPage === 'donnees' ? 'donnees' : 'sujets'; }
   const m = MOTS[langue];
-  fond.innerHTML = `<div class="mer" aria-hidden="true">${vague('bain')}</div><div class="barre"><button data-f="retour"><span style="rotate:180deg;display:flex">${ic('next')}</span>${m.retour}</button><button class="logo2" data-f="debut">Trajectify</button><button class="theme" data-f="theme"></button><button data-f="langue" lang="${langue === 'fr' ? 'en' : 'fr'}">${langue === 'fr' ? 'English' : 'Français'}</button></div>
+  fond.innerHTML = `<div class="mer" aria-hidden="true">${vague('bain')}</div><div class="barre"></div>
     <div class="ecran"></div><nav class="etapes" aria-label="${C.moreText[langue].title}"></nav>`;
   nommerThemes(); feuilleter(); afficher(ou ?? (PARENT[avantPage] === h ? places[h] || 0 : 0));
 }
@@ -1320,8 +1335,8 @@ function afficher(i, sens = 0) {
   z.innerHTML = composer(e); z.className = 'ecran ' + (e.fixe || ''); z.style.setProperty('--dx', sens * 30 + 'px'); z.style.setProperty('--dy', sens ? '0px' : '18px'); const c = $('.corps', z); regler(); if (page !== 'sujets' && depasse(c)) { c.classList.add('serre'); c.tabIndex = 0; } z.classList.add('entre');
   const suite = !fin ? [traduire('Continuer'), 'avance'] : k >= 0 ? [ORDRE[k + 1] ? m.suite : traduire('Donner mon avis'), ORDRE[k + 1] || 'avis'] : page === 'avis' ? null : [m.retour, 'retour'];
   const pied = $('.etapes', fond); pied.classList.toggle('noye', page === 'sujets');
-  pied.innerHTML = page === 'sujets' ? `<button class="encore" data-f="encore">${m.encore}</button><a class="bouton" href="#avis">${traduire('Donner mon avis')}</a>`
-    : `<button class="rond" data-f="recule" aria-label="${m.avant}"${feuille ? '' : ' style="visibility:hidden"'}><span style="rotate:180deg;display:flex">${ic('next')}</span></button><span class="points" role="img" aria-label="${feuille + 1} / ${n}">${n > 8 ? `${feuille + 1} / ${n}` : n > 1 ? feuilles.map((_, j) => `<i${j === feuille ? ' class="ici"' : ''}></i>`).join('') : ''}</span>${!suite ? '<span></span>' : GESTES[suite[1]] ? `<button class="bouton" data-f="${suite[1]}">${suite[0]}</button>` : `<a class="bouton" href="#${suite[1]}">${suite[0]}</a>`}`;
+  pied.innerHTML = page === 'sujets' ? `<button class="rond" data-f="retour" aria-label="${m.retour}"><span style="rotate:180deg;display:flex">${ic('next')}</span></button><button class="encore" data-f="encore">${m.encore}</button><a class="bouton" href="#avis">${traduire('Donner mon avis')}</a>`
+    : `<button class="rond" data-f="${feuille ? 'recule' : 'retour'}" aria-label="${feuille ? m.avant : m.retour}"><span style="rotate:180deg;display:flex">${ic('next')}</span></button><span class="points" role="img" aria-label="${feuille + 1} / ${n}">${n > 8 ? `${feuille + 1} / ${n}` : n > 1 ? feuilles.map((_, j) => `<i${j === feuille ? ' class="ici"' : ''}></i>`).join('') : ''}</span>${!suite ? '<span></span>' : GESTES[suite[1]] ? `<button class="bouton" data-f="${suite[1]}">${suite[0]}</button>` : `<a class="bouton" href="#${suite[1]}">${suite[0]}</a>`}`;
   noter();
   niveler(!!sens); teindreBords(); $('h1', fond).focus({ preventScroll: true });
 }
@@ -1406,7 +1421,7 @@ fond.addEventListener('input', e => { if (e.target.dataset.q) { reponses[e.targe
 function autreLangue() {
   passage(() => {
     langue = langue === 'fr' ? 'en' : 'fr'; try { sessionStorage.setItem('langue', langue); } catch {}
-    appliquer(); W = 0; monter(); couvrir(); if (page) montrer(page, feuille);
+    appliquer(); W = 0; monter(); couvrir(); barrer(); if (page) montrer(page, feuille);
   });
 }
 // Clair ou sombre : celui de l'appareil, sauf si la personne a choisi. Le bouton montre l'astre du moment, son nom dit où il mène
@@ -1419,7 +1434,7 @@ function mettreTheme(v) { theme = v; document.documentElement.dataset.theme = v;
 let aube;
 function changerTheme(v) {
   if (v === theme) return; if (calme || enCours || document.hidden || !document.startViewTransition) return mettreTheme(v);
-  aube?.skipTransition(); const b = [...(!fond.hidden ? $$('.theme', fond) : couvert ? $$('.theme', couv) : $$('.theme', app))].find(x => x.offsetWidth);
+  aube?.skipTransition(); const b = [...$$('.theme', nav.hidden ? couv : nav)].find(x => x.offsetWidth);
   $$('.theme').forEach(x => x.style.viewTransitionName = ''); if (b) b.style.viewTransitionName = 'astre';
   const t = aube = document.startViewTransition(() => mettreTheme(v)); t.ready.catch(() => {});
   t.finished.catch(() => {}).then(() => { if (aube === t) { aube = null; if (b) b.style.viewTransitionName = ''; } });
@@ -1433,5 +1448,5 @@ const repartager = () => { if (!page || document.activeElement?.matches('textare
 addEventListener('resize', repartager); document.fonts?.ready.then(repartager);
 addEventListener('keydown', e => { if (e.key === 'Escape' && page) GESTES.retour(); });
 addEventListener('beforeunload', e => { if (donne() && !envoye) e.preventDefault(); });
-if (langue === 'en') appliquer(); if (demande()) montrer(demande()); else couvrir();
+if (langue === 'en') appliquer(); if (demande()) montrer(demande()); else couvrir(); barrer();
 </script></body></html>
