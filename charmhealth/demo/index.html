@@ -84,6 +84,8 @@ html{background:var(--papier)}[hidden]{display:none!important}
 .corps.couches{display:flex;flex-direction:column;overflow:visible;margin:0 calc(-1*var(--b));padding:44px 0 0}.couches>a{flex:1;min-height:0;max-width:none;margin:0!important;position:relative;display:grid;grid-template-columns:1fr minmax(0,440px) 32px;gap:4px 32px;align-content:center;align-items:center;padding:14px var(--b);background:linear-gradient(var(--e),var(--e)) 0 27px no-repeat;box-shadow:0 30px var(--e);color:#f3f8fa;text-decoration:none}.couches>a:first-child{color:#06121c}.couches>a:last-child{padding-bottom:84px;flex:1 0 70px}
 .couches .houle{position:absolute;left:0;top:-39px;pointer-events:none}.couches b{font-size:clamp(20px,2.4vw,34px);line-height:1.1}.couches span{font-size:clamp(15px,1.3vw,19px);line-height:1.3}.couches>a>svg:last-child{width:26px;transition:translate .3s ease}.couches b,.couches span,.couches>a>svg:last-child{position:relative;z-index:1}
 @media(hover:hover){.couches b{transition:translate .4s cubic-bezier(.2,.9,.3,1)}.couches>a:hover b{translate:10px 0}.couches>a:hover>svg:last-child{translate:8px 0}}
+/* Pendant que les bandes arrivent une à une, elles n'ont pas d'autre animation */
+.deferle .couches>a{animation:none!important}.etiquette{position:fixed;z-index:21;margin:0;pointer-events:none;font-family:Schib}
 /* Résultats : cent personnes, de part et d'autre de la surface */
 .corps.cent{display:flex;flex-direction:column}.corps.cent>*{max-width:none}.tete{display:grid;grid-template-columns:1fr auto;gap:12px 64px;align-items:center}
 .fond .dit{display:flex;align-items:center;gap:22px}.dit b{font-size:clamp(64px,8vw,116px);line-height:1;font-variant-numeric:tabular-nums;min-width:1.15em}.dit span{max-width:30em;line-height:1.3;font-size:clamp(18px,1.6vw,23px)}.dit small{display:block;font-size:.8em;margin-top:5px}
@@ -1202,7 +1204,77 @@ const PARENT = { resultats: 'sujets', moyenne: 'sujets', pourquoi: 'sujets', arr
 let page = '', feuille = 0, feuilles = []; const places = {}; // l'écran quitté dans chaque page, pour y revenir
 const demande = () => { const h = location.hash.slice(1); return Object.hasOwn(PAGES, h) ? h : ''; };
 function ouvrir(h) { if (h) location.hash = h; else { history.pushState(null, '', location.pathname + location.search); aiguiller(); } }
-function aiguiller() { const h = demande(); if (h !== page) passage(() => montrer(demande())); }
+let cible = null; // un même changement d'adresse est annoncé deux fois, par hashchange et par popstate
+function aiguiller() {
+  const h = demande(), va = () => montrer(demande()); if (h === page || enCours && h === cible) return; cible = h;
+  if (!couvert && !page && GRANDES.includes(h)) return deferler(va, 1);
+  if (!couvert && !h && GRANDES.includes(page)) return deferler(va, -1);
+  if (page === 'sujets' && (ORDRE.includes(h) || h === 'avis')) return grandir(va, h, 1);
+  if (h === 'sujets' && ORDRE.includes(page)) return grandir(va, page, -1);
+  passage(va);
+}
+// « Aller plus loin » et « Donner mon avis » : un front de vague balaie l'écran vers la droite, puis chaque bande d'eau arrive à son tour ; au retour, tout repart vers la gauche
+const GRANDES = ['sujets', 'avis'], BALAI = 900, RETARD = 120;
+function deferler(changer, sens) {
+  if (enCours) enCours();
+  if (calme || document.hidden) return changer();
+  if (sens > 0) { fond.classList.add('deferle'); changer(); }
+  const w = innerWidth, h = innerHeight, bandes = page === 'sujets' ? [...$$('.couches>a', fond)] : [$('.mer', fond)], t0 = performance.now(), n = bandes.length, duree = BALAI + n * RETARD; let fini = false;
+  const lieux = bandes.map(b => { const r = b.getBoundingClientRect(); return [r.top, Math.min(r.bottom, h)]; }), hauts = bandes.map(b => b.offsetHeight), textes = bandes.map(b => [...b.children].filter(x => !x.matches('.houle')));
+  const clore = () => {
+    if (fini) return; fini = true; clearTimeout(garde); rideau.hidden = true; if (enCours === clore) enCours = null;
+    if (sens < 0) changer(); else $('.ecran', fond)?.classList.remove('entre');
+    fond.classList.remove('deferle'); fond.style.clipPath = ''; bandes.forEach(b => b.style.clipPath = ''); textes.flat().forEach(x => x.style.transform = x.style.opacity = '');
+  }, garde = setTimeout(clore, 4000);
+  // Bord d'une bande, de haut en bas ; `i` décale son ondulation
+  const bord = (x, a, b, i, t) => { const l = []; for (let k = 0, m = Math.max(4, Math.round((b - a) / 26)); k <= m; k++) { const y = a + (b - a) * k / m; l.push([x + Math.sin(y / 74 + i * 1.7 + t / 210) * 17 + Math.sin(y / 31 - t / 170) * 6, y]); } return l; };
+  const couper = (e, l) => e.style.clipPath = `polygon(-40px ${l[0][1].toFixed(1)}px,${l.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join()},-40px ${l[l.length - 1][1].toFixed(1)}px)`;
+  const ligne = (l, v, e) => { R2.strokeStyle = `rgba(255,255,255,${v})`; R2.lineWidth = e; R2.beginPath(); l.forEach(([x, y], k) => k ? R2.lineTo(x, y) : R2.moveTo(x, y)); R2.stroke(); };
+  enCours = clore; rideau.hidden = false;
+  (function pas(t) {
+    if (fini) return; const e = Math.max(0, t - t0), p = i => { const d = sens > 0 ? i * RETARD : (n - i) * RETARD, k = borne((e - d) / BALAI, 0, 1); return sens > 0 ? 1 - (1 - k) ** 3 : 1 - lisse(k) ** 1.3; }, x = i => mele(-40, w + 40, p(i));
+    R2.clearRect(0, 0, w, h);
+    const f = bord(x(0), -20, h + 20, 0, t); couper(fond, f); ligne(f, .95, 3);
+    bandes.forEach((b, i) => {
+      const [a, z] = lieux[i], l = bord(x(i + 1), -60, hauts[i] + 60, i + 1, t); couper(b, l);
+      ligne(l.map(([X, y]) => [X, y + a]).filter(([, y]) => y >= a - 4 && y <= z + 4), .75, 2.5);
+      textes[i].forEach(y => { const k = p(i + 1); y.style.transform = `translateX(${(-(1 - k) * 130).toFixed(1)}px)`; y.style.opacity = borne(k * 1.6 - .5, 0, 1).toFixed(3); });
+    });
+    e < duree ? requestAnimationFrame(pas) : clore();
+  })(t0);
+}
+// Un sujet choisi : sa vague grandit jusqu'à remplir l'écran, puis se pose sur l'eau de la page ; au retour, elle reprend sa place dans le menu
+const GRANDIR = 760, POSER = 1000;
+function grandir(changer, h1, sens) {
+  if (enCours) enCours();
+  if (calme || document.hidden || sens > 0 && !$('.couches', fond)) return changer();
+  const w = innerWidth, h = innerHeight, t0 = performance.now(), m = surface(), [HAUT, MILIEU, BAS] = teintes(h1), BAIN = teinter('bain'); let fini = false, fait = false, etiquettes = [];
+  // Où est la bande : entre sa surface et celle de la suivante. L'avis part de la dernière, sous son bouton
+  const place = () => { const l = [...$$('.couches>a', fond)], i = l.findIndex(a => a.hash === '#' + h1), j = i < 0 ? l.length - 1 : i; return { a: l[j], i: j, haut: l[j].getBoundingClientRect().top, bas: l[j + 1] ? l[j + 1].getBoundingClientRect().top : h + 60 }; };
+  let b = sens > 0 ? place() : null, eau = sens > 0 ? 0 : houle.y; const COULEUR = i => teinter('e' + (i && i + 1)); let C0 = b && COULEUR(b.i);
+  // Le nom du sujet reste un instant sur sa vague, puis s'y fond
+  if (b) etiquettes = [...b.a.querySelectorAll('b,span')].map(x => { const r = x.getBoundingClientRect(), c = getComputedStyle(x), y = document.createElement('div'); y.className = 'etiquette'; y.setAttribute('aria-hidden', 'true'); y.textContent = x.textContent; Object.assign(y.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 2 + 'px', font: c.font, letterSpacing: c.letterSpacing, color: c.color }); document.body.append(y); return y; });
+  const une = () => { if (fait) return; fait = true; etiquettes.forEach(x => x.remove()); if (sens < 0) fond.classList.add('deferle'); changer(); if (sens > 0) eau = houle.y; else if ($('.couches', fond)) { b = place(); C0 = COULEUR(b.i); } };
+  const clore = () => { if (fini) return; fini = true; clearTimeout(garde); une(); rideau.hidden = true; if (sens < 0) $('.ecran', fond)?.classList.remove('entre'); fond.classList.remove('deferle'); if (enCours === clore) enCours = null; }, garde = setTimeout(clore, 4500);
+  const vagues = (y, t, d, force) => Array.from({ length: NP + 1 }, (_, i) => { const u = i / NP; return [u * w, y + (Math.sin(u * 8 + t / 380 + d) * 9 + Math.sin(u * 15 - t / 460 + d) * 4 + (m.h[i >> 1] + m.h[(i + 1) >> 1]) / 2) * force]; });
+  // Une bande d'eau entre deux surfaces, de la couleur du sujet (c = 0) à celle de l'eau de la page (c = 1)
+  const peindre = (y0, y1, t, c, v, force) => {
+    const a = vagues(y0, t, 0, force), z = vagues(y1, t, 1.9, force), g = R2.createLinearGradient(0, y0, 0, Math.max(y1, y0 + 1));
+    [[0, HAUT], [.5, MILIEU], [1, BAS]].forEach(([o, x]) => g.addColorStop(o, `rgba(${teinte(teinte(C0 || MILIEU, x, borne((y1 - y0) / h * 1.2 - .3, 0, 1)), BAIN, c)},${v.toFixed(3)})`));
+    R2.fillStyle = g; R2.fill(new Path2D(curve(a) + z.reverse().map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join('') + 'Z'));
+    R2.strokeStyle = `rgba(255,255,255,${(.9 * v).toFixed(3)})`; R2.lineWidth = 3; R2.stroke(new Path2D(curve(a))); if (y1 < h + 30) { R2.lineWidth = 1.5; R2.stroke(new Path2D(curve(z.reverse()))); }
+  };
+  enCours = clore; rideau.hidden = false;
+  (function pas(t) {
+    if (fini) return; const e = Math.max(0, t - t0), [d1, d2] = sens > 0 ? [GRANDIR, POSER] : [POSER * .8, GRANDIR * 1.1], suite = e > d1, k = borne((suite ? e - d1 - 40 : e) / (suite ? d2 : d1), 0, 1), plein = -70, fonds = h + 70; if (suite) une();
+    pousser(m, Math.random(), alea(-1.4, 1.4) * ressorts(m, t) / 2, .08); R2.clearRect(0, 0, w, h);
+    if (sens > 0 && !suite) { const q = lisse(k) ** .9; peindre(mele(b.haut, plein, q), mele(b.bas, fonds, q), t, 0, 1, .4 + 1.6 * Math.sin(Math.PI * k)); etiquettes.forEach(x => { x.style.opacity = borne(1.25 - k * 2.4, 0, 1); x.style.transform = `translateX(${(k * 46).toFixed(1)}px)`; }); }
+    else if (sens > 0) { const q = 1 - (1 - k) ** 2.4; peindre(mele(plein, eau, q), fonds, t, lisse(borne(k * 1.5 - .3, 0, 1)), borne((1 - k) * 4, 0, 1), 1.6 * (1 - k) + .2); }
+    else if (!suite) { const q = lisse(k); peindre(mele(eau, plein, q), fonds, t, 1 - lisse(borne(k * 1.6, 0, 1)), borne(k * 6, 0, 1), .2 + 1.6 * k); }
+    else if (b) { const q = 1 - (1 - k) ** 2.6; peindre(mele(plein, b.haut, q), mele(fonds, b.bas, q), t, 0, borne((1 - k) * 3.5, 0, 1), .4 + 1.4 * (1 - k)); }
+    e > d1 + 40 + d2 ? clore() : requestAnimationFrame(pas);
+  })(t0);
+}
 function montrer(h, ou) {
   const avantPage = page; if (page) places[page] = feuille; page = fond.dataset.page = h; fond.hidden = !h; app.inert = !!h || couvert; $('#etapes').inert = couv.inert = !!h;
   if (!h) { teindreBords(); document.title = 'Trajectify'; fond.innerHTML = ''; if (couvert) return $(`[href="#${avantPage}"]`, couv)?.focus({ preventScroll: true }); const n = { avis: 'Donner mon avis', mentions: 'Mentions légales', confidentialite: 'Confidentialité' }[avantPage] || 'Aller plus loin'; $(`[data-a="${n}"]`, app)?.focus({ preventScroll: true }); return; }
