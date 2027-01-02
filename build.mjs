@@ -29,7 +29,7 @@ const FORBIDDEN = [
 ];
 
 // What each rule looks at: everything, apart from four things wanted here
-// The CharmHealth copy sends the feedback, on the visitor's action only, to the team's own table: that single request is allowed, any other is refused
+// The demonstration (demo/) sends the feedback, on the visitor's action only, to the team's own table: that single request is allowed, any other is refused
 const DESTINATION = 'https://script.google.com/macros/s/AKfycbwual8CaDVKshc01wcPcaS-I9ZmHpNtVHd7m79NEBSssSEN5NtL04q7KVMxlKD_TaaZfQ/exec';
 const withoutFeedback = text => text.replace(`const DESTINATION = '${DESTINATION}'`, '').replace('await fetch(DESTINATION, ', '');
 const checked = (path, reason, text) => (
@@ -70,15 +70,16 @@ if (FEEDBACK && !problems.length) {
     writeFileSync(`dist/${path}`, text);
   }); } catch (e) { problems.push(e.message); }
 }
-// pitchfest/: the jury demonstration, a frozen copy of the site with its entry page. It is published as it is, and nothing on the site leads to it.
-// Only the rules about requests to other places apply: its texts were checked when the copy was made.
-// charmhealth/: the same copy, with its own entry page, for the CharmHealth Innovation Challenge.
-for (const copy of ['pitchfest', 'charmhealth']) {
+// demo/: the interactive demonstration shown outside the public site, published as it is. Nothing on the public site leads to it.
+// Only the rules about requests to other places apply. No competition may be named in it: the same address is given to all of them.
+// charmhealth/ and pitchfest/: the addresses already given out. They only lead to demo/.
+for (const copy of ['demo', 'pitchfest', 'charmhealth']) {
   cpSync(copy, `dist/${copy}`, { recursive: true });
   for (const file of readdirSync(copy, { recursive: true })) {
-    if (!/\.(html|js|css)$/.test(file)) continue;
-    const raw = readFileSync(`${copy}/${file}`, 'utf8'), text = copy === 'charmhealth' && ['index.html', 'demo/index.html'].includes(file) ? withoutFeedback(raw) : raw;
+    if (!/\.(html|js|css|vtt)$/.test(file)) continue;
+    const raw = readFileSync(`${copy}/${file}`, 'utf8'), text = copy === 'demo' && file === 'index.html' ? withoutFeedback(raw) : raw;
     for (const [pattern, reason] of FORBIDDEN.slice(3)) if (pattern.test(text)) problems.push(`${copy}/${file}: ${reason}`);
+    if (/charm ?health|pitch ?fest/i.test(text.replace(/base64,[^)"']*/g, ''))) problems.push(`${copy}/${file}: a competition is named`);
   }
 }
 if (problems.length) {
@@ -87,5 +88,5 @@ if (problems.length) {
 }
 console.log(`dist/ ready: ${FILES.length} files published:`);
 for (const dest of published) console.log('  ' + dest);
-console.log('  pitchfest/ and charmhealth/ (the jury demonstrations)');
+console.log('  demo/, and the older addresses that lead to it');
 console.log('Nothing else is published.');
